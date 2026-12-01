@@ -1,9 +1,19 @@
 # ==========================================
 # ETAPA 1: Construcción (Build)
 # ==========================================
-FROM gradle:8.14-jdk17-alpine AS build
+FROM eclipse-temurin:23-jdk AS build
 
 WORKDIR /home/gradle/project
+
+# Install Gradle on the same Java version required by the project toolchain.
+RUN apt-get update && apt-get install -y wget unzip && rm -rf /var/lib/apt/lists/*
+
+ARG GRADLE_VERSION=8.14.2
+RUN wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip \
+    && unzip -q gradle-${GRADLE_VERSION}-bin.zip \
+    && mv gradle-${GRADLE_VERSION} /opt/gradle \
+    && rm gradle-${GRADLE_VERSION}-bin.zip
+ENV PATH="${PATH}:/opt/gradle/bin"
 
 # Copiar archivos raíz de configuración de Gradle
 COPY build.gradle settings.gradle main.gradle gradle.properties lombok.config ./
@@ -14,9 +24,10 @@ COPY domain ./domain
 COPY infrastructure ./infrastructure
 COPY deployment ./deployment
 
-# Configurar permisos de usuario para Gradle
-USER root
-RUN chown -R gradle:gradle /home/gradle/project
+# Keep the build process unprivileged, matching the Gradle image's original user.
+RUN groupadd --system gradle \
+    && useradd --system --gid gradle --home-dir /home/gradle --create-home gradle \
+    && chown -R gradle:gradle /home/gradle/project
 USER gradle
 
 # Construir el ejecutable bootJar sin daemon
@@ -25,7 +36,7 @@ RUN gradle clean bootJar --no-daemon
 # ==========================================
 # ETAPA 2: Ejecución (Runtime)
 # ==========================================
-FROM eclipse-temurin:17-jre-alpine
+FROM eclipse-temurin:23-jre
 
 WORKDIR /app
 
