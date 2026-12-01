@@ -50,10 +50,12 @@ addItem / updateQuantity / removeItem ─► cartStore (al instante) ─► cart
 
 1. Cada cambio programa el envío de ese producto. Si llegan más cambios antes de 400 ms, se reemplaza: una ráfaga es una petición.
 2. La tarea lee la cantidad local **al ejecutarse** y pide al servidor esa cantidad absoluta. Quitar el último producto, o `clearCart`, vacía el carrito del servidor de esa tienda.
-3. La respuesta trae el carrito completo. Gana el servidor (precio, nombre, cantidad, productos de otro dispositivo), salvo en productos con cambios aún pendientes.
+3. La respuesta trae el carrito completo y `maxQuantity`, que alimenta `stockSnapshot`. Gana el servidor (precio, nombre, cantidad, productos de otro dispositivo), salvo en productos con cambios aún pendientes.
 4. Errores:
    - Producto no disponible → se quita y se avisa.
    - Tienda no disponible → se vacía y se avisa.
+   - Stock insuficiente → se ajusta a lo disponible, se avisa y se reenvía; con `0` disponible, se quita.
+   - `STORE_CONFLICT` → el cambio se conserva en `pendingSync` y no se puede confirmar el pedido.
    - Red o sesión → queda en `pendingSync` (`syncStatus: 'error'`) y se reintenta con el siguiente cambio, con el evento `online` o en `flushSync`.
 5. **Arranque:** con la sesión confirmada, `MainLayoutShell` llama a `syncWithServer`: lee el carrito de la tienda local, reconcilia y sube lo pendiente. Sin tienda local no puede descubrir el carrito del servidor hasta migrar a C2, que el backend ya implementa ([BACKEND.md](./BACKEND.md) §7).
 6. **Checkout:** `flushSync()` envía todo de inmediato y devuelve `ok` cuando el servidor coincide. Tras crear el pedido, `resetAfterCheckout()` limpia solo el local, porque el servidor ya convirtió el carrito.
@@ -71,7 +73,7 @@ Confirmar ─► cartStore.flushSync() ─► dirección (seleccionada | createA
 ```
 
 1. **Precarga:** al abrir el carrito con productos se precargan la ruta y las direcciones (caché de 30 s en memoria).
-2. **Carrito:** `flushSync` deja el carrito del servidor igual al local; si queda algo sin confirmar, no se envía el pedido.
+2. **Carrito:** `flushSync` deja el carrito del servidor igual al local; si queda algo sin confirmar (productos o vaciados), no se envía el pedido. Si al sincronizar cambian productos, cantidades o precios, se detiene para que el usuario los revise (`cartChanged`).
 3. **Dirección:**
    - Se usa la guardada que esté seleccionada.
    - Si es nueva, se crea en `ms-users` con las coordenadas del GPS ("Usar mi ubicación", con una geocodificación inversa de Mapbox) o, sin GPS, con la geocodificación de la dirección escrita.

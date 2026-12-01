@@ -26,7 +26,7 @@ UI (componentes) ── lee con selectores ──► Stores Zustand
 | `filterStore` | Categorías activas, sin lógica de filtrado | — |
 | `storesStore` | `masterStores` (zona cargada), `stores` (filtradas) y selección | — |
 | `cartStore` | Caché optimista del carrito de `ms-orders` | `cart-storage` (v3, con cambios pendientes), TTL de 24 h |
-| `orderStore` | Pedidos mock, máximo 20 | `order-storage` |
+| `orderStore` | Pedidos reales de `ms-orders` con seguimiento simulado, máximo 20 | `order-storage` |
 | `toastStore` | Notificaciones, máximo 4 visibles | — |
 
 ## 3. Servicios

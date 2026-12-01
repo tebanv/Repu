@@ -57,3 +57,19 @@ export function clearCheckoutAttempt(): void {
     // Nada que limpiar.
   }
 }
+
+/**
+ * ¿La sincronización cambió lo que el usuario vio (productos, cantidades o
+ * precios)? En ese caso el checkout se detiene para que lo revise.
+ */
+export function cartChanged(
+  before: Array<{ productId: string; quantity: number; price: number }>,
+  after: Array<{ productId: string; quantity: number; price: number }>,
+): boolean {
+  if (before.length !== after.length) return true;
+  const seen = new Map(before.map((item) => [item.productId, item]));
+  return after.some((item) => {
+    const previous = seen.get(item.productId);
+    return !previous || previous.quantity !== item.quantity || previous.price !== item.price;
+  });
+}

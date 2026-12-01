@@ -162,6 +162,22 @@ describe('cartService — cantidad absoluta sobre la API actual', () => {
     expect(result?.items[0].quantity).toBe(1);
   });
 
+  it('INSUFFICIENT_STOCK: informa la cantidad absoluta disponible y relee después', async () => {
+    fetchMock
+      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
+      .mockResolvedValueOnce(
+        jsonResponse({ code: 'INSUFFICIENT_STOCK', message: 'x', details: { available: 1 } }, 409),
+      )
+      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
+      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 3 }])));
+    await getServerCart('s1');
+
+    await expect(setServerItemQuantity('s1', 'p1', 5)).rejects.toMatchObject({ available: 3 });
+    await setServerItemQuantity('s1', 'p1', 3);
+
+    expect(calls()[2]).toBe('GET /ms-orders/cart?companyId=s1');
+  });
+
   it('clearServerCart borra cada ítem conocido', async () => {
     fetchMock
       .mockResolvedValueOnce(
@@ -189,6 +205,7 @@ describe('cartService — clasificación de errores', () => {
   it.each([
     [new HttpError(404, 'x', undefined, 'PRODUCT_NOT_AVAILABLE'), 'product_unavailable'],
     [new HttpError(404, 'x', undefined, 'COMPANY_NOT_FOUND'), 'store_unavailable'],
+    [new HttpError(409, 'x', undefined, 'STORE_CONFLICT'), 'store_conflict'],
     [new HttpError(401, 'x'), 'unauthorized'],
     [new HttpError(503, 'x'), 'retryable'],
     [new TypeError('Failed to fetch'), 'retryable'],

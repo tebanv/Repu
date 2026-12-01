@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { checkoutFingerprint, clearCheckoutAttempt, getCheckoutAttemptKey } from '../checkoutAttempt';
+import { cartChanged, checkoutFingerprint, clearCheckoutAttempt, getCheckoutAttemptKey } from '../checkoutAttempt';
 import { formatOrderNumber } from '../orderFormat';
 
 // Clave de idempotencia por intento de compra (docs/PLAN-PEDIDOS.md §2.4).
@@ -44,4 +44,17 @@ describe('formatOrderNumber', () => {
     expect(formatOrderNumber({ id: 'uuid', number: 42 })).toBe('#42');
     expect(formatOrderNumber({ id: 'REP-2026-AB12', number: null })).toBe('REP-2026-AB12');
   });
+});
+
+describe('cartChanged', () => {
+  const item = { productId: 'p1', quantity: 2, price: 100 };
+
+  it('sin cambios → false', () => expect(cartChanged([item], [{ ...item }])).toBe(false));
+
+  it.each([
+    ['cantidad', [{ ...item, quantity: 1 }]],
+    ['precio', [{ ...item, price: 90 }]],
+    ['producto', [{ ...item, productId: 'p2' }]],
+    ['producto quitado', []],
+  ])('%s distinto → true', (_label, after) => expect(cartChanged([item], after)).toBe(true));
 });

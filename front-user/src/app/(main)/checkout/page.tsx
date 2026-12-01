@@ -38,6 +38,7 @@ import {
 import { forwardGeocode, reverseGeocode } from '@/services/geocodingService';
 import { describeCheckoutError } from '@/services/orderService';
 import {
+  cartChanged,
   checkoutFingerprint,
   clearCheckoutAttempt,
   getCheckoutAttemptKey,
@@ -237,6 +238,15 @@ export default function CheckoutPage() {
       }
       const cartAfterSync = useCartStore.getState();
       if (cartAfterSync.itemCount === 0 || cartAfterSync.storeId !== storeId) return;
+      // Lo que se cobra debe ser lo que el usuario vio: si cambió, lo revisa antes.
+      if (cartChanged(cartSummary.items, cartAfterSync.items)) {
+        pushToast({
+          variant: 'warning',
+          title: 'Tu carrito cambió',
+          message: 'Actualizamos productos, cantidades o precios. Revisa el resumen y confirma de nuevo.',
+        });
+        return;
+      }
 
       // 2. Dirección
       const addressId = await resolveAddressId();

@@ -5,6 +5,18 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-01 — Errores propios del front en carrito y checkout
+
+### Cambios implementados
+1. **`STORE_CONFLICT`:** ya no se descarta el pendiente; `flushSync` deja de responder `ok` con un carrito que el servidor no tiene.
+2. **`flushSync`:** cuenta también los vaciados sin confirmar (`pendingClearStoreIds`).
+3. **`INSUFFICIENT_STOCK`:** ajusta a lo disponible, avisa y reenvía; `CartStockError` lleva la cantidad absoluta. `maxQuantity` (C4) alimenta `stockSnapshot`.
+4. **Checkout:** si la sincronización cambia productos, cantidades o precios, se detiene para que el usuario los revise (`cartChanged`).
+5. **Docs:** `BACKEND.md` §3 y §6, `ARCHITECTURE.md` §2, `DATAFLOW.md` y `TESTING.md`.
+
+### Decisión
+- Sin compensar C6: la migración a C1–C3 espera al backend, como ya estaba documentado.
+
 ## 2026-11-19 — Revisión de C1–C3 de `ms-orders` contra el código
 
 ### Contexto

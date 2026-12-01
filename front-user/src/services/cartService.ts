@@ -31,6 +31,8 @@ interface CartItemResponse {
   unitPrice?: number | string | null;
   quantity: number;
   subtotal?: number | string | null;
+  /** Stock disponible (C4); `0` si está agotado o desactivado. */
+  maxQuantity?: number | null;
 }
 
 interface CartResponse {
@@ -50,6 +52,8 @@ export interface ServerCartItem {
   /** Precio actual en COP enteros (`COALESCE(oferta, base)` del servidor). */
   unitPrice: number;
   quantity: number;
+  /** Máximo que el servidor permite hoy; ausente si no lo informa. */
+  maxQuantity?: number;
 }
 
 export interface ServerCart {
@@ -66,12 +70,34 @@ export type CartSyncErrorKind =
   | 'product_unavailable'
   /** La tienda no existe o está inactiva: vaciar el carrito. */
   | 'store_unavailable'
+  /** El servidor no tiene stock para la cantidad pedida: ajustarla y avisar. */
+  | 'insufficient_stock'
+  /** El carrito activo del servidor es de otra tienda: conservar el pendiente. */
+  | 'store_conflict'
   /** Sesión vencida: lo maneja el flujo global de auth. */
   | 'unauthorized'
   /** Red o 5xx: conservar el cambio pendiente y reintentar. */
   | 'retryable'
   /** Otro 4xx: el servidor rechazó el cambio; volver al estado del servidor. */
   | 'rejected';
+
+/** Stock insuficiente, con la cantidad total (absoluta) que sí se puede pedir. */
+export class CartStockError extends HttpError {
+  readonly available: number;
+
+  constructor(source: HttpError, available: number) {
+    super(source.status, source.message, source.payload, source.code);
+    this.name = 'CartStockError';
+    this.available = available;
+  }
+}
+
+/** `details.available` del error de `ms-orders`; `null` si no viene. */
+function readAvailable(error: HttpError): number | null {
+  const details = (error.payload as { details?: { available?: unknown } } | undefined)?.details;
+  const value = details?.available;
+  return typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.floor(value)) : null;
+}
 
 function toCop(value: unknown): number {
   const parsed = Number(value);
@@ -86,6 +112,8 @@ export function toServerCart(raw: CartResponse): ServerCart {
     name: item.productName?.trim() || null,
     unitPrice: toCop(item.unitPrice),
     quantity: Math.max(0, Math.floor(Number(item.quantity) || 0)),
+    maxQuantity:
+      typeof item.maxQuantity === 'number' ? Math.max(0, Math.floor(item.maxQuantity)) : undefined,
   }));
   return { id: raw.id, storeId: raw.companyId, items, total: toCop(raw.total) };
 }
@@ -95,6 +123,8 @@ export function classifyCartSyncError(error: unknown): CartSyncErrorKind {
   if (error.status === 401) return 'unauthorized';
   if (error.code === 'PRODUCT_NOT_AVAILABLE') return 'product_unavailable';
   if (error.code === 'COMPANY_NOT_FOUND') return 'store_unavailable';
+  if (error instanceof CartStockError) return 'insufficient_stock';
+  if (error.code === 'STORE_CONFLICT') return 'store_conflict';
   if (error.status >= 500 || error.status === 408 || error.status === 429) return 'retryable';
   return 'rejected';
 }
@@ -171,7 +201,16 @@ async function applyQuantity(
   }
   const base = cart?.items.find((item) => item.productId === productId)?.quantity ?? 0;
   if (quantity > base) {
-    cart = await postItem(storeId, productId, quantity - base);
+    try {
+      cart = await postItem(storeId, productId, quantity - base);
+    } catch (error) {
+      if (!(error instanceof HttpError) || error.code !== 'INSUFFICIENT_STOCK') throw error;
+      // `base` puede estar desactualizado: la siguiente operación relee el carrito.
+      staleStores.add(storeId);
+      // En `POST`, `available` es lo que aún cabe sobre lo que ya hay en el carrito.
+      const remaining = readAvailable(error);
+      throw remaining === null ? error : new CartStockError(error, base + remaining);
+    }
   }
   return cart;
 }
