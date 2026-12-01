@@ -5,10 +5,12 @@ FROM eclipse-temurin:23-jdk AS build
 
 WORKDIR /home/gradle/project
 
-# Install Gradle on the same Java version required by the project toolchain.
-RUN apt-get update && apt-get install -y wget unzip && rm -rf /var/lib/apt/lists/*
+# Gradle's Linux native platform library requires the C++ runtime.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends wget unzip libstdc++6 \
+    && rm -rf /var/lib/apt/lists/*
 
-ARG GRADLE_VERSION=8.14.2
+ARG GRADLE_VERSION=9.2.1
 RUN wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip \
     && unzip -q gradle-${GRADLE_VERSION}-bin.zip \
     && mv gradle-${GRADLE_VERSION} /opt/gradle \
