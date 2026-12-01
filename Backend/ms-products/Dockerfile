@@ -1,21 +1,9 @@
 # ==========================================
 # ETAPA 1: Construcción (Build)
 # ==========================================
-FROM eclipse-temurin:23-jdk AS build
+FROM gradle:8.13.0-jdk23-corretto AS build
 
 WORKDIR /home/gradle/project
-
-# Gradle's Linux native platform library requires the C++ runtime.
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends wget unzip libstdc++6 \
-    && rm -rf /var/lib/apt/lists/*
-
-ARG GRADLE_VERSION=9.2.1
-RUN wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip \
-    && unzip -q gradle-${GRADLE_VERSION}-bin.zip \
-    && mv gradle-${GRADLE_VERSION} /opt/gradle \
-    && rm gradle-${GRADLE_VERSION}-bin.zip
-ENV PATH="${PATH}:/opt/gradle/bin"
 
 # Copiar archivos raíz de configuración de Gradle
 COPY build.gradle settings.gradle main.gradle gradle.properties lombok.config ./
@@ -26,10 +14,9 @@ COPY domain ./domain
 COPY infrastructure ./infrastructure
 COPY deployment ./deployment
 
-# Keep the build process unprivileged, matching the Gradle image's original user.
-RUN groupadd --system gradle \
-    && useradd --system --gid gradle --home-dir /home/gradle --create-home gradle \
-    && chown -R gradle:gradle /home/gradle/project
+# Keep the build process unprivileged, using the user provided by the Gradle image.
+USER root
+RUN chown -R gradle:gradle /home/gradle/project
 USER gradle
 
 # Construir el ejecutable bootJar sin daemon
