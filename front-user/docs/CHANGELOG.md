@@ -5,6 +5,41 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-01 — Landing: llegada con zoom en lugar de los cables
+
+### Cambios implementados
+1. **Mapa de la moto sin "Vender con Repu":** el botón repetía el del cierre. Quedan la oferta, la lista de espera y los puntos "¿Tu local?".
+2. **Sale la escena de los cables y el logo** (antes 6–7): bornes, pinzas con física, chispa, logo dibujado y la frase "La batería llega a donde se te apagó el carro". Con ella salen `SceneTerminals.tsx`, `engine/rope.ts`, `art/logoPaths.ts`, sus sonidos (pinza, imán, silencio) y su CSS (~280 líneas).
+3. **Nueva escena 7, la llegada** (`SceneArrival`, 110 svh, sin texto): la cámara vuela hacia el carro al que llegó la moto, el pin del carro se vuelve el pin de Repu y la cámara lo atraviesa. Ahí el carro arranca (sonido, vibración, batería al 100 %), una luz cian → violeta se abre y se apaga sobre el fondo del cierre, y el cierre sube con su propio zoom. Detalle en [ARCHITECTURE.md](./ARCHITECTURE.md) §8.
+4. **Batería:** ahora llega a 100 % al arrancar el carro en la llegada (`ARRIVAL_PHASE.ignite`), no con la chispa. Store: `spark`/`cables` → `ignited`.
+5. **Paradas:** 18. La llegada no tiene: un gesto desde la última parada de la ciudad recorre el zoom y deja en el cierre. El desplazamiento de la rueda dura hasta 1,5 s para que el zoom se alcance a ver.
+6. **`RepuPin`** (`art/RepuPin.tsx`): el ícono del login, compartido por la portada y la llegada.
+7. **Corrección:** en pantallas anchas el contenido del cierre quedaba pegado a la izquierda. La grilla heredaba `justify-content: space-between` de `.lx-stage`; ahora tiene `place-content: center`.
+8. **Tests:** batería y paradas adaptadas a la llegada (212/212). Docs: `ARCHITECTURE` §8, `FOLDER_STRUCTURE`, `TESTING`, `ROADMAP` (sale el pendiente del logo vectorial, que ya no se usa).
+
+### Medido (Chromium, CPU 4x)
+- **Llegada:** 57–59 fps en 375 px y 57–60 fps en 1440 px, sin frames > 50 ms.
+- **Ciudad:** 57 fps en 375 px; 56–57 fps en 1440 px tras la primera pasada.
+- **Paradas:** una por gesto de rueda (6 golpes de 400 px) en las 17 transiciones, en 375 px y 1440 px.
+- **Respaldo y movimiento reducido:** sin la llegada y sin errores.
+
+## 2026-12-01 — Landing: portada nueva, sonido por defecto y paradas del scroll
+
+### Cambios implementados
+1. **Portada:** sin "Esta página arranca descargada", sin los botones de sonido ni "Mejor con sonido". Ahora el ícono (pin + rayo) y el "REPU" del login, sobre un campo de limaduras como el del login pero quieto (no sigue al puntero ni al dedo): las agujas dibujan los arcos entre un borne + y un borne − a los lados del nombre, y una banda de luz los recorre de + a −. Abajo, "Desliza para conocernos" (táctil) o "Haz scroll para conocernos" (puntero), que también es un enlace a la primera parada.
+2. **Sonido activado por defecto;** se apaga con el botón de la esquina superior izquierda. Arranca en el primer toque, clic o tecla (los navegadores no permiten audio antes de un gesto así, y el scroll no cuenta); mientras espera, el botón muestra un anillo que respira.
+3. **Paradas del scroll:** 20 paradas (`SNAP_BEATS`) donde cada escena ya mostró lo suyo. Tacto y teclado usan snap nativo obligatorio con `scroll-snap-stop: always`; la rueda y el trackpad pasan por `scrollStepper` (un gesto = una parada, con la inercia ignorada). Arquitectura en [ARCHITECTURE.md](./ARCHITECTURE.md) §8.
+4. **Rangos de las ventajas** movidos a `landingWorld.ts` (`SHOP_PERK_RANGES`, `ROUTE_PERK_RANGES`): las escenas y las paradas usan los mismos valores.
+5. **Imagen Open Graph** como PNG estático (`opengraph-image.png` + `.alt.txt`). Con `opengraph-image.tsx` dentro de un grupo de rutas, los tipos que genera `next dev` (Next 16.3 canary) lo validaban como route handler y `pnpm type-check` fallaba después de correr `pnpm dev`; el build de producción no tenía el problema.
+6. **Tests:** +4 de paradas (212/212). Docs: `ARCHITECTURE` §8, `FOLDER_STRUCTURE`, `TESTING`.
+
+### Medido (Chromium, CPU 4x)
+- **Portada quieta:** la primera versión redibujaba todas las agujas en cada cuadro: 32,1 fps en 375 px y 18,3 en 1440 px. Con la capa en reposo cacheada y solo la banda de luz por cuadro a 30 Hz: 59,8 fps / peor 33 ms y 56,5 fps / peor 34 ms, sin frames > 50 ms. Fuera de pantalla no dibuja.
+- **Paradas:** antes de `scrollStepper`, un giro fuerte de rueda saltaba hasta 7 paradas de una vez. Después: una parada por gesto en las 19 transiciones, hacia abajo y hacia arriba, en 375 px y 1440 px.
+
+### Pendiente
+- El deslizamiento táctil fuerte no se pudo probar aquí: el Chromium sin interfaz no ejecuta gestos táctiles sintéticos. Hay que probarlo en un teléfono real ([TESTING.md](./TESTING.md) §3).
+
 ## 2026-12-01 — Landing pública en `/` y mapa en `/mapa`
 
 ### Cambios implementados
@@ -12,7 +47,7 @@
 2. **Landing "La página sin batería"** en el grupo `(landing)`: estática, sin sesión, red, cookies ni analítica. Arquitectura en [ARCHITECTURE.md](./ARCHITECTURE.md) §8; flujo en [APP_FLOW.md](./APP_FLOW.md) §2.
 3. **Logo redibujado:** `logoPaths.ts` (~3,8 KB, 441 puntos) en vez del SVG de 684 KB, con ojo, guiño y sonrisa separados para animarlos.
 4. **Formulario de comercios:** `leadService` (marcador sin endpoint), `leadValidation`, tipos `lead.ts`. Sin envío real: responde "aún no se reciben" y ofrece WhatsApp.
-5. **Open Graph:** `opengraph-image.tsx` estático; `metadataBase` desde `NEXT_PUBLIC_SITE_URL`.
+5. **Open Graph:** imagen estática para compartir (hoy `opengraph-image.png`, ver la entrada siguiente); `metadataBase` desde `NEXT_PUBLIC_SITE_URL`.
 6. **Entorno:** `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example` (sin valores) y como `ARG`/`ENV` del `Dockerfile`.
 7. **Tests:** +31 (`landingWorld`, `leadValidation`, `leadService`, `matcher` con `/mapa`). 208/208.
 8. **Docs:** `APP_FLOW`, `AUTHENTICATION` §6–7, `ARCHITECTURE` §2, §3 y §8, `FOLDER_STRUCTURE`, `ROADMAP` §4.1, `TESTING`, `README`.

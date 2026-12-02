@@ -15,25 +15,25 @@
 /* Escenas y ritmo                                                     */
 /* ================================================================== */
 
-export type SceneId = 's1' | 's2' | 's3' | 's45' | 's67' | 's8';
+export type SceneId = 's1' | 's2' | 's3' | 's45' | 's7' | 's8';
 
 /**
  * `len` = svh de scroll durante los que la escena ocupa el escenario.
  *
- * Patrón "teatro + pista": todas las escenas s1–s67 viven apiladas en un
+ * Patrón "teatro + pista": todas las escenas s1–s7 viven apiladas en un
  * escenario sticky (`.lx-theater`) y unos espaciadores vacíos (`.lx-tl-*`,
  * altura `len + 100lvh`, solapados `-100lvh`) aportan los view-timelines vía
  * `timeline-scope`. Así los cortes son fundidos, nunca una escena deslizándose
  * sobre otra, y no hay scroll muerto entre escenas.
  * `s8` (cierre) va en el flujo normal después del teatro; su `len` es su alto.
- * Total ≈ 1230 svh ≈ 60–90 s de recorrido con lectura cómoda.
+ * `s7` es la llegada: un zoom hacia el carro que lleva al cierre, sin texto.
  */
 export const SCENES: ReadonlyArray<{ id: SceneId; len: number }> = [
   { id: 's1', len: 70 },
   { id: 's2', len: 160 },
   { id: 's3', len: 180 },
   { id: 's45', len: 420 },
-  { id: 's67', len: 200 },
+  { id: 's7', len: 110 },
   { id: 's8', len: 100 },
 ];
 
@@ -46,15 +46,56 @@ export const GATE_LEN = 100;
 /** Fracciones del tramo s45: ruta (escena 4) y luces de la ciudad (escena 5). */
 export const ROUTE_PHASE = { start: 0.04, end: 0.6 } as const;
 export const LIGHTS_PHASE = { camStart: 0.62, camEnd: 0.76, storesStart: 0.76, storesEnd: 0.9 } as const;
-/** Fracción del tramo s67 a partir de la cual los cables se conectan solos. */
-export const AUTO_CONNECT_AT = 0.5;
+/**
+ * Escena 7 (llegada): fracciones del tramo. La cámara vuela hacia el carro,
+ * el carro arranca en `ignite` (batería al 100 %) y la luz cubre la pantalla
+ * antes de que suba el cierre.
+ */
+export const ARRIVAL_PHASE = { uiOut: 0.12, ignite: 0.45, cover: 0.65 } as const;
+
+/** Rangos (% del tramo) de cada ventaja: comercios (escena 3) y usuario (escena 4). */
+export const SHOP_PERK_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [40, 56],
+  [55, 71],
+  [70, 86],
+  [85, 100],
+];
+export const ROUTE_PERK_RANGES: ReadonlyArray<readonly [number, number]> = [
+  [13, 25],
+  [24, 37],
+  [36, 49],
+  [48, 61],
+];
+
+const perkBeat = ([a, b]: readonly [number, number]) => (a + b) / 200;
+
+/**
+ * Paradas del scroll (fracción 0–1 de cada tramo). En cada una lo que la
+ * escena tenía que mostrar ya está completo; el navegador no puede pasarlas de
+ * largo aunque el gesto sea fuerte (`scroll-snap-stop: always`), así que un
+ * scroll nuevo lleva a la siguiente. Entre parada y parada la animación corre
+ * sola mientras el navegador desliza.
+ */
+export const SNAP_BEATS: Readonly<Record<Exclude<SceneId, 's8'>, readonly number[]>> = {
+  // Titular y carro varado (la pista aparece entre 32 % y 84 %).
+  s1: [0.55],
+  // Titular con el carro; ficha antes de pedir; pedido confirmado.
+  s2: [0.14, 0.64, 0.86],
+  // Local ya abierto con su titular; luego una ventaja por parada.
+  s3: [0.3, ...SHOP_PERK_RANGES.map(perkBeat)],
+  // Titular de la ruta; una ventaja por parada (la moto avanza entre ellas);
+  // ciudad abierta; locales y oferta.
+  s45: [0.075, ...ROUTE_PERK_RANGES.map(perkBeat), LIGHTS_PHASE.camEnd, 0.95],
+  // Llegada: sin paradas. Un solo gesto recorre el zoom y deja en el cierre.
+  s7: [],
+};
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
- * Carga de la batería (0–99) según la escena y su progreso local (0–1).
- * El 100 % solo lo da la chispa (escena 7), nunca el scroll.
+ * Carga de la batería (0–100) según la escena y su progreso local (0–1).
+ * Llega a 100 % justo cuando el carro arranca (escena 7, `ARRIVAL_PHASE.ignite`).
  */
 export function batteryAt(scene: SceneId | 'gate', p: number): number {
   const t = clamp01(p);
@@ -71,10 +112,10 @@ export function batteryAt(scene: SceneId | 'gate', p: number): number {
       if (t <= ROUTE_PHASE.end) return lerp(38, 70, route);
       return lerp(70, 90, clamp01((t - ROUTE_PHASE.end) / (LIGHTS_PHASE.storesEnd - ROUTE_PHASE.end)));
     }
-    case 's67':
-      return lerp(90, 99, clamp01(t / AUTO_CONNECT_AT));
+    case 's7':
+      return lerp(90, 100, clamp01(t / ARRIVAL_PHASE.ignite));
     case 's8':
-      return 99;
+      return 100;
   }
 }
 

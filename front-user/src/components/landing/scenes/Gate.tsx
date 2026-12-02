@@ -1,47 +1,52 @@
 'use client';
 
 /**
- * Escena 0 — Compuerta de sonido. Primera pantalla, en el flujo normal (no es
- * un modal): quien hace scroll sin elegir entra sin sonido y nadie queda
- * atrapado. Los dos botones son enlaces a `#lx-s1`, así funcionan sin JS.
+ * Escena 0 — Portada. Mismo nombre e ícono del login (pin + rayo, "REPU" en
+ * Chakra Petch con degradado) sobre un campo de limaduras entre los bornes de
+ * una batería (`GateField`). El sonido ya está activado por defecto; se apaga
+ * con el botón de la esquina. Solo invita a deslizar.
+ *
+ * El enlace inferior lleva a la primera parada del scroll (o a la escena 1
+ * en el respaldo); sin JS es un ancla normal a `#lx-s1`.
  */
 
 import { LANDING_COPY } from '@/lib/landingContent';
-import useLandingStore from '@/store/landingStore';
-import { enableAudio } from '../engine/audio';
+import RepuPin from '../art/RepuPin';
+import GateField from './GateField';
 
 const copy = LANDING_COPY.gate;
 
 export default function Gate() {
-  const setSound = useLandingStore((s) => s.setSound);
-
-  const enter = (withSound: boolean) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    // El AudioContext nace dentro de este gesto (política de autoplay).
-    setSound(withSound ? enableAudio() : false);
+    const sda = document.getElementById('lx')?.dataset.lx === 'sda';
+    const target = document.getElementById(sda ? 'lx-beat-s1' : 'lx-s1');
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    document.getElementById('lx-s1')?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
+    target?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
   };
 
   return (
     <section id="lx-gate" className="lx-gate" aria-labelledby="lx-gate-title">
+      <GateField />
+      <span className="lx-sr">{copy.fieldAlt}</span>
       <div className="lx-gate-inner">
+        {/* Pin de mapa (destino) y rayo (energía): el ícono del login. */}
+        <RepuPin gradientId="lx-gate-grad" className="lx-gate-icon" pinClassName="lx-gate-pin" boltClassName="lx-gate-bolt" />
         <h1 id="lx-gate-title" className="lx-gate-title">
           <span className="lx-gate-brand">{copy.title}</span>
           <span className="lx-gate-sub">{copy.subtitle}</span>
         </h1>
-        <p className="lx-gate-line">{copy.line}</p>
-        <div className="lx-gate-actions">
-          <a href="#lx-s1" className="lx-btn lx-btn-primary lx-js-only" onClick={enter(true)}>
-            {copy.withSound}
-          </a>
-          <a href="#lx-s1" className="lx-btn lx-btn-ghost" onClick={enter(false)}>
-            {copy.withoutSound}
-          </a>
-        </div>
-        <p className="lx-gate-hint lx-js-only">{copy.hint}</p>
       </div>
-      <span className="lx-gate-scroll" aria-hidden="true" />
+      <a href="#lx-s1" className="lx-gate-cue" onClick={go}>
+        <span className="lx-hint-touch">{copy.cueTouch}</span>
+        <span className="lx-hint-pointer">{copy.cuePointer}</span>
+        <noscript>
+          <span>{copy.cueTouch}</span>
+        </noscript>
+        <svg className="lx-gate-chevron" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </a>
     </section>
   );
 }

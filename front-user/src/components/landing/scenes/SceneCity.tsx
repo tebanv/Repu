@@ -13,13 +13,23 @@
 
 import type { CSSProperties } from 'react';
 import { LANDING_COPY } from '@/lib/landingContent';
-import { CAR_POINT, CITY_CAM, ROUTE, SHOP_POINT, STAGE_3D, WORLD_H, WORLD_W, routeLightClusters, routeSegments } from '@/lib/landingWorld';
+import {
+  CAR_POINT,
+  CITY_CAM,
+  ROUTE,
+  ROUTE_PERK_RANGES,
+  SHOP_POINT,
+  STAGE_3D,
+  WORLD_H,
+  WORLD_W,
+  routeLightClusters,
+  routeSegments,
+} from '@/lib/landingWorld';
 import Moto from '../art/Moto';
 import { SkylineBogota, SkylineMedellin } from '../art/Scenery';
 import CityCanvas from './CityCanvas';
 import { CityPicker, CityStores } from './CityControls';
 import SceneSection from './SceneSection';
-import SellButton from '../ui/SellButton';
 
 const SEGMENTS = routeSegments();
 const CLUSTERS = routeLightClusters();
@@ -44,12 +54,7 @@ const REST = {
 export default function SceneCity() {
   const route = LANDING_COPY.route;
   const lights = LANDING_COPY.lights;
-  const perkRanges: Array<[number, number]> = [
-    [13, 25],
-    [24, 37],
-    [36, 49],
-    [48, 61],
-  ];
+  const perkRanges = ROUTE_PERK_RANGES;
   const stageStyle = {
     perspective: `${STAGE_3D.perspective}px`,
     perspectiveOrigin: `${STAGE_3D.originX * 100}% ${STAGE_3D.originY * 100}%`,
@@ -131,9 +136,6 @@ export default function SceneCity() {
       <div className="lx-shot lx-copy-bottom lx-lights-copy lx-offer">
         <p className="lx-offer-line">{lights.offer}</p>
         <p className="lx-offer-wait">{lights.waitlist}</p>
-        <SellButton source="city-spot" className="lx-btn lx-btn-ghost lx-btn-sm">
-          {lights.sell}
-        </SellButton>
       </div>
     </SceneSection>
   );

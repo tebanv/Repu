@@ -7,19 +7,34 @@
  *   progreso (una lectura por frame, coalescida con rAF; listener pasivo).
  * - Escribe el porcentaje de batería (texto + aria) solo cuando cambia de entero.
  * - Dispara los hitos de sonido y vibración de cada escena, una sola vez.
+ * - Arranca el carro en la escena 7 (`ARRIVAL_PHASE.ignite`): sonido,
+ *   vibración, batería al 100 % y anuncio.
  * - Refleja el estado discreto del store en atributos del contenedor raíz
- *   (`data-spark`, `data-ignited`, `data-city`, `data-scene`): así el CSS
+ *   (`data-ignited`, `data-city`, `data-scene`): así el CSS
  *   reacciona sin re-renderizar React.
  * - En modo respaldo (`io`/`rm`) añade `.lx-in` a cada escena con
  *   IntersectionObserver.
  */
 
 import { useEffect } from 'react';
-import { SCENES, ROUTE_PHASE, batteryAt, type SceneId } from '@/lib/landingWorld';
+import { ARRIVAL_PHASE, SCENES, ROUTE_PHASE, batteryAt, type SceneId } from '@/lib/landingWorld';
 import { LANDING_COPY } from '@/lib/landingContent';
 import useLandingStore from '@/store/landingStore';
 import { publishScroll } from './engine/scrollBus';
-import { disableAudio, playCrankFail, playNotify, setDrone, setMotoThrottle, suspendAudio } from './engine/audio';
+import {
+  disableAudio,
+  enableAudio,
+  isAudioRunning,
+  onAudioRunningChange,
+  playCrackle,
+  playCrankFail,
+  playEngineStart,
+  playNotify,
+  setDrone,
+  setMotoThrottle,
+  suspendAudio,
+} from './engine/audio';
+import { createScrollStepper } from './engine/scrollStepper';
 import { HAPTIC, vibrate } from './engine/haptics';
 
 const MILESTONES = [25, 50, 75];
@@ -51,10 +66,13 @@ export default function LandingController() {
       vh = window.innerHeight;
       const y = window.scrollY;
       const stageH = theater?.offsetHeight || vh;
-      geo = sections.map(({ id, el, flow }) => {
-        const r = el.getBoundingClientRect();
-        return { id, flow, top: r.top + y, h: el.offsetHeight, len: Math.max(1, el.offsetHeight - stageH) };
-      });
+      geo = sections
+        .map(({ id, el, flow }) => {
+          const r = el.getBoundingClientRect();
+          return { id, flow, top: r.top + y, h: el.offsetHeight, len: Math.max(1, el.offsetHeight - stageH) };
+        })
+        // La llegada no existe en el respaldo (display: none): no cuenta.
+        .filter((g) => g.h > 0);
     };
 
     // --- Estado de hitos (una sola vez por visita) ---
@@ -96,7 +114,7 @@ export default function LandingController() {
       }
 
       const state = useLandingStore.getState();
-      const ignited = state.spark === 'bloom' || state.spark === 'done';
+      const ignited = state.ignited;
       const pct = ignited ? 100 : Math.round(batteryAt(scene, p));
 
       if (pct !== lastPct) {
@@ -130,14 +148,21 @@ export default function LandingController() {
         fired.add('notify');
         playNotify();
       }
-      // Llegar al cierre sin chispa (botón Saltar o scroll rápido): la página
-      // queda encendida sin la secuencia, para no castigar a quien tiene prisa.
-      if (scene === 's8' && !ignited && state.spark === 'idle') state.skipToIgnited();
+      // La cámara cruza el pin: el carro arranca.
+      if (scene === 's7' && p >= ARRIVAL_PHASE.ignite && !ignited) {
+        state.ignite();
+        playCrackle();
+        playEngineStart();
+        vibrate([...HAPTIC.ignite]);
+        announce(LANDING_COPY.arrival.announce);
+      }
+      // Llegar al cierre sin pasar por la llegada (Saltar, respaldo): la
+      // página queda encendida sin la secuencia.
+      if (scene === 's8' && !ignited) state.ignite();
 
       // --- Capas continuas de sonido ---
       if (state.sound) {
-        const sparkBusy = state.spark === 'dark' || state.spark === 'arc' || state.spark === 'logo';
-        setDrone(scene === 'gate' || scene === 's1' || sparkBusy ? 0 : ignited ? 0.25 : pct / 100);
+        setDrone(scene === 'gate' || scene === 's1' ? 0 : ignited ? 0.25 : pct / 100);
         const inRoute = scene === 's45' && p > ROUTE_PHASE.start && p < ROUTE_PHASE.end;
         setMotoThrottle(inRoute ? Math.min(1, Math.abs(velocity) / 2.2) : 0);
       }
@@ -159,8 +184,12 @@ export default function LandingController() {
     measure();
     schedule();
 
+    // Rueda: un gesto = una parada (solo con las animaciones de scroll).
+    const stepper = sticky ? createScrollStepper(root) : null;
+
     const onResize = () => {
       measure();
+      stepper?.measure();
       schedule();
     };
     window.addEventListener('scroll', schedule, { passive: true });
@@ -187,21 +216,41 @@ export default function LandingController() {
 
     // --- Store → atributos del DOM ---
     const apply = (s: ReturnType<typeof useLandingStore.getState>) => {
-      root.dataset.spark = s.spark;
-      root.dataset.cables = s.cables;
       root.dataset.city = s.city;
-      if (s.spark === 'bloom' || s.spark === 'done') root.dataset.ignited = 'true';
+      if (s.ignited) root.dataset.ignited = 'true';
       else delete root.dataset.ignited;
     };
     apply(useLandingStore.getState());
     const unsub = useLandingStore.subscribe((s, prev) => {
       apply(s);
       if (prev.sound && !s.sound) disableAudio();
-      if (s.spark !== prev.spark) schedule();
+      if (s.ignited !== prev.ignited) schedule();
     });
 
     const onVisibility = () => suspendAudio(document.hidden);
     document.addEventListener('visibilitychange', onVisibility);
+
+    // --- Sonido activado por defecto ---
+    // El navegador solo deja arrancar audio dentro de un gesto de activación
+    // (toque, clic o tecla; el scroll con rueda no cuenta). Se intenta en cada
+    // uno hasta que suene. El botón de sonido decide por sí mismo.
+    const syncAudioAttr = () => {
+      const on = useLandingStore.getState().sound;
+      root.dataset.audio = !on ? 'off' : isAudioRunning() ? 'on' : 'waiting';
+    };
+    const unlock = (e: Event) => {
+      if (!useLandingStore.getState().sound || isAudioRunning()) return;
+      const target = e.target as Element | null;
+      if (target?.closest?.('.lx-sound')) return;
+      if (!enableAudio()) useLandingStore.getState().setSound(false);
+    };
+    const UNLOCK_EVENTS = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click'] as const;
+    UNLOCK_EVENTS.forEach((t) => window.addEventListener(t, unlock, { capture: true, passive: true }));
+    const offAudio = onAudioRunningChange(syncAudioAttr);
+    const unsubSound = useLandingStore.subscribe((s, prev) => {
+      if (s.sound !== prev.sound) syncAudioAttr();
+    });
+    syncAudioAttr();
 
     return () => {
       window.cancelAnimationFrame(raf);
@@ -209,6 +258,10 @@ export default function LandingController() {
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
+      UNLOCK_EVENTS.forEach((t) => window.removeEventListener(t, unlock, { capture: true }));
+      offAudio();
+      unsubSound();
+      stepper?.destroy();
       ro.disconnect();
       io?.disconnect();
       unsub();

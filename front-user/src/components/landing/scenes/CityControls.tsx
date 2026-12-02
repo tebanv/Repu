@@ -6,11 +6,13 @@
  * - CityStores: locales de ejemplo y puntos "¿Tu local?" como botones 2D
  *   sobre la proyección del plano 3D (`projectWorldPoint`): texto nítido y foco
  *   de teclado normal. Las posiciones se recalculan solo al cambiar el tamaño.
+ *   La misma proyección da el punto de fuga de la llegada (`--dive-x/y` en
+ *   #lx): el carro en pantalla.
  */
 
 import { useEffect, useRef, type CSSProperties } from 'react';
 import { LANDING_CITIES, LANDING_COPY, OPEN_SPOTS, SAMPLE_STORES } from '@/lib/landingContent';
-import { CITY_CAM, STAGE_3D, projectWorldPoint } from '@/lib/landingWorld';
+import { CAR_POINT, CITY_CAM, STAGE_3D, projectWorldPoint } from '@/lib/landingWorld';
 import useLandingStore from '@/store/landingStore';
 import { playTick } from '../engine/audio';
 import { HAPTIC, vibrate } from '../engine/haptics';
@@ -53,14 +55,17 @@ export function CityStores() {
       const width = stage.clientWidth;
       const height = stage.clientHeight;
       const zoom = parseFloat(getComputedStyle(stage).getPropertyValue('--lx-zoom')) || 1;
+      const project = (x: number, y: number) =>
+        projectWorldPoint({ x, y }, { width, height, zoom, tiltDeg: CITY_CAM.tilt, cam: CITY_CAM, ...STAGE_3D });
       el.querySelectorAll<HTMLElement>('[data-wx]').forEach((node) => {
-        const p = projectWorldPoint(
-          { x: Number(node.dataset.wx), y: Number(node.dataset.wy) },
-          { width, height, zoom, tiltDeg: CITY_CAM.tilt, cam: CITY_CAM, ...STAGE_3D }
-        );
+        const p = project(Number(node.dataset.wx), Number(node.dataset.wy));
         node.style.left = `${p.x.toFixed(1)}px`;
         node.style.top = `${p.y.toFixed(1)}px`;
       });
+      const car = project(CAR_POINT.x, CAR_POINT.y);
+      const root = document.getElementById('lx');
+      root?.style.setProperty('--dive-x', `${car.x.toFixed(1)}px`);
+      root?.style.setProperty('--dive-y', `${car.y.toFixed(1)}px`);
     };
     place();
     const ro = new ResizeObserver(place);

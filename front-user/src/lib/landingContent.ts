@@ -116,7 +116,6 @@ export const LANDING_COPY = {
     title: 'Repu · Baterías, llantas y repuestos a domicilio en Bogotá y Medellín',
     description:
       'Pide baterías, llantas y autopartes a locales cercanos y recíbelas donde estés, con seguimiento del pedido. Para conductores, motociclistas, mecánicos y comercios de repuestos.',
-    tagline: 'La batería llega a donde se te apagó el carro.',
     ogAlt: 'Repu: la batería llega a donde se te apagó el carro.',
   },
 
@@ -132,10 +131,9 @@ export const LANDING_COPY = {
   gate: {
     title: 'Repu',
     subtitle: 'Baterías, llantas y repuestos a domicilio en Bogotá y Medellín.',
-    line: 'Esta página arranca descargada.',
-    hint: 'Dura un minuto. Mejor con sonido.',
-    withSound: 'Activar sonido y entrar',
-    withoutSound: 'Entrar sin sonido',
+    cueTouch: 'Desliza para conocernos',
+    cuePointer: 'Haz scroll para conocernos',
+    fieldAlt: 'Limaduras de hierro alineadas entre los bornes positivo y negativo de una batería.',
   },
 
   stranded: {
@@ -187,22 +185,11 @@ export const LANDING_COPY = {
     offer: offerLine,
     // TODO(negocio): ver MERCHANT_WAITLIST_COUNT.
     waitlist: `Comercios en lista de espera: ${MERCHANT_WAITLIST_COUNT}`,
-    sell: 'Vender con Repu',
   },
 
-  terminals: {
-    title: 'Conecta los bornes.',
-    redHint: 'Arrastra el cable rojo al borne +',
-    blackHint: 'Ahora el negro al borne −',
-    orderHint: 'Primero el rojo, al positivo.',
-    redButton: 'Conectar el cable rojo al borne positivo',
-    blackButton: 'Conectar el cable negro al borne negativo',
-    connectedRed: 'Cable rojo conectado.',
-    connectedBlack: 'Cable negro conectado.',
-    sceneAlt: 'Primer plano de una batería nueva con sus dos bornes y dos cables, rojo y negro.',
-  },
-
-  spark: {
+  arrival: {
+    label: 'Llegó la batería',
+    sceneAlt: 'La cámara vuela hacia el carro: la moto llegó, el carro arranca y la pantalla se llena de luz.',
     announce: 'El carro arrancó. Batería al 100 %.',
   },
 

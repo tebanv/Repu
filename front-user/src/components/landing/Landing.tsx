@@ -3,7 +3,7 @@
  *
  * Estructura:
  *   Compuerta (flujo normal)
- *   Show: teatro sticky con s1–s67 apiladas + pista de espaciadores con los
+ *   Show: teatro sticky con s1–s7 apiladas + pista de espaciadores con los
  *         view-timelines (ver SCENES en landingWorld.ts)
  *   Cierre (flujo normal)
  *
@@ -18,12 +18,12 @@
 
 import type { CSSProperties } from 'react';
 import { LANDING_COPY } from '@/lib/landingContent';
-import { THEATER_SCENES, buildLandingKeyframesCss } from '@/lib/landingWorld';
+import { SNAP_BEATS, THEATER_SCENES, buildLandingKeyframesCss } from '@/lib/landingWorld';
 import LandingController from './LandingController';
 import Gate from './scenes/Gate';
+import SceneArrival from './scenes/SceneArrival';
 import SceneCity from './scenes/SceneCity';
 import SceneClosing from './scenes/SceneClosing';
-import SceneTerminals from './scenes/SceneTerminals';
 import { ScenePin, SceneShop, SceneStranded } from './scenes/StoryScenes';
 import { ChargeMeter, SkipLink, SoundToggle } from './ui/Chrome';
 import SellDialogHost from './ui/SellDialogHost';
@@ -35,7 +35,7 @@ const KEYFRAMES = buildLandingKeyframesCss();
 
 export default function Landing() {
   return (
-    <div id="lx" className="lx-root" data-city="bogota" data-spark="idle" suppressHydrationWarning>
+    <div id="lx" className="lx-root" data-city="bogota" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: BOOT }} />
       <style dangerouslySetInnerHTML={{ __html: KEYFRAMES }} />
       <LandingController />
@@ -54,11 +54,21 @@ export default function Landing() {
             <ScenePin />
             <SceneShop />
             <SceneCity />
-            <SceneTerminals />
+            <SceneArrival />
           </div>
           <div className="lx-track" aria-hidden="true">
             {THEATER_SCENES.map((s) => (
-              <div key={s.id} id={`lx-tl-${s.id}`} className={`lx-tl lx-tl-${s.id}`} style={{ '--len': s.len } as CSSProperties} />
+              <div key={s.id} id={`lx-tl-${s.id}`} className={`lx-tl lx-tl-${s.id}`} style={{ '--len': s.len } as CSSProperties}>
+                {/* Paradas del scroll (ver SNAP_BEATS): marcadores vacíos. */}
+                {SNAP_BEATS[s.id as keyof typeof SNAP_BEATS].map((p, i) => (
+                  <i
+                    key={p}
+                    id={i === 0 ? `lx-beat-${s.id}` : undefined}
+                    className="lx-snap"
+                    style={{ '--p': p } as CSSProperties}
+                  />
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -66,7 +76,7 @@ export default function Landing() {
       </main>
 
       <SellDialogHost />
-      {/* Anuncios importantes (porcentaje por hitos, cables, chispa). */}
+      {/* Anuncios importantes (porcentaje por hitos, arranque del carro). */}
       <p id="lx-live" className="lx-sr" aria-live="polite" />
       <noscript>
         <p className="lx-sr">{LANDING_COPY.meta.description}</p>

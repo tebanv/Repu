@@ -1,7 +1,7 @@
 /**
  * Vibración corta (Android). iOS no expone `navigator.vibrate`: no falla, solo
- * no vibra. Los navegadores exigen activación previa del usuario; la compuerta
- * y los gestos de la escena 6 la dan.
+ * no vibra. Los navegadores exigen activación previa del usuario (un toque o
+ * clic en la página); sin ella no vibra, sin error.
  */
 export function vibrate(pattern: number | number[]): void {
   if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
@@ -16,7 +16,6 @@ export function vibrate(pattern: number | number[]): void {
 export const HAPTIC = {
   crankFail: [30, 90, 30],
   tick: 6,
-  clack: [14, 40, 22],
-  spark: [18, 30, 18, 30, 60],
-  ignite: 90,
+  /** El carro arranca (escena 7). */
+  ignite: [18, 30, 18, 30, 90],
 } as const;

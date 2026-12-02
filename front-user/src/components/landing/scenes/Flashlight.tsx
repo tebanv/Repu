@@ -3,8 +3,7 @@
 /**
  * Idea propia 2 — "La linterna del celular" (escena 1).
  * En la oscuridad total, el dedo o el cursor es la única luz y descubre el
- * carro. Enseña sin instrucciones que la página responde al tacto, antes de
- * los cables de la escena 6.
+ * carro. Enseña sin instrucciones que la página responde al tacto.
  *
  * Implementación barata: un único disco de penumbra (degradado radial) que se
  * mueve con `transform`. Sin canvas, sin máscaras animadas, sin repintado.

@@ -9,6 +9,7 @@
 
 import type { CSSProperties } from 'react';
 import { DEMO_BATTERY, LANDING_COPY } from '@/lib/landingContent';
+import { SHOP_PERK_RANGES } from '@/lib/landingWorld';
 import Car from '../art/Car';
 import { BatteryMini, Finger, Shop } from '../art/Scenery';
 import Flashlight from './Flashlight';
@@ -101,12 +102,7 @@ export function ScenePin() {
 
 export function SceneShop() {
   const copy = LANDING_COPY.shop;
-  const perkRanges: Array<[number, number]> = [
-    [40, 56],
-    [55, 71],
-    [70, 86],
-    [85, 100],
-  ];
+  const perkRanges = SHOP_PERK_RANGES;
   return (
     <SceneSection id="s3" label={copy.title} description={copy.sceneAlt} className="lx-type-3">
       <div className="lx-shot">

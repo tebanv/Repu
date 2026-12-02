@@ -44,8 +44,9 @@ src/
 │   ├── (landing)/                    # Landing pública en `/` (estática, sin sesión)
 │   │   ├── layout.tsx                # Fuente Anybody + landing.css (solo esta ruta) + metadataBase
 │   │   ├── page.tsx                  # Metadata/Open Graph y <Landing/>
-│   │   ├── landing.css               # Estilos lx-: base/respaldo, capa scroll-driven, chispa, cierre, formulario
-│   │   └── opengraph-image.tsx       # Imagen para compartir (estática, generada en build)
+│   │   ├── landing.css               # Estilos lx-: base/respaldo, capa scroll-driven, llegada, cierre, formulario
+│   │   ├── opengraph-image.png       # Imagen para compartir (estática, 1200×630)
+│   │   └── opengraph-image.alt.txt   # Texto alternativo de la imagen
 │   │
 │   ├── (main)/                       # Route group for protected pages
 │   │   ├── layout.tsx                # RSC layout delegating to MainLayoutShell (AuthGuard)
@@ -124,9 +125,9 @@ src/
 │   ├── landing/                      # Landing "La página sin batería" (ARCHITECTURE §8)
 │   │   ├── Landing.tsx               # Server: estructura, script de modo, teatro + pista
 │   │   ├── LandingController.tsx     # Scroll → progreso, porcentaje, aria-live, señales de sonido
-│   │   ├── engine/                   # audio (Web Audio), haptics, scrollBus, rope (Verlet)
-│   │   ├── art/                      # SVG originales: Car, Moto, Scenery, logoPaths (logo redibujado)
-│   │   ├── scenes/                   # Gate, StoryScenes (1–3), SceneCity + CityCanvas + CityControls (4–5), SceneTerminals (6–7), SceneClosing (8), Flashlight, SceneSection
+│   │   ├── engine/                   # audio (Web Audio), haptics, scrollBus, scrollStepper (rueda: un gesto = una parada)
+│   │   ├── art/                      # SVG originales: Car, Moto, Scenery, RepuPin (pin + rayo del login)
+│   │   ├── scenes/                   # Gate + GateField (portada), StoryScenes (1–3), SceneCity + CityCanvas + CityControls (4–5), SceneArrival (7, zoom al cierre), SceneClosing (8), Flashlight, SceneSection
 │   │   └── ui/                       # Chrome (saltar, sonido, medidor), SellButton, SellDialog(Host)
 │   │
 │   └── ui/                           # Generic and reusable UI components
@@ -155,7 +156,7 @@ src/
 │   ├── orderStore.ts                 # Persistent orders store (multi-order, Enfoque B puro)
 │   ├── storesStore.ts                # Nearby stores state and selection
 │   ├── toastStore.ts                 # Global toast notifications store
-│   ├── landingStore.ts               # Hitos discretos de la landing (sonido, ciudad, cables, chispa, formulario)
+│   ├── landingStore.ts               # Hitos discretos de la landing (sonido, ciudad, carro encendido, formulario)
 │   └── __tests__/                    # Vitest suites (cartStore, cartStoreSync, orderStore, authStore, storesStore)
 │
 ├── services/                         # Business logic, interaction with external APIs

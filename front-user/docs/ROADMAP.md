@@ -86,4 +86,3 @@ Todo vive en `src/lib/landingContent.ts` o en `src/services/leadService.ts`, mar
 - [ ] **Política de privacidad** (`PRIVACY_POLICY_URL`): hoy es un marcador.
 - [ ] **Nombres de locales de ejemplo** (`SAMPLE_STORES`): verificar en RUES que no coincidan con negocios reales.
 - [ ] **Promesas frente al producto:** la landing dice "Ves tu pedido moverse en el mapa, en vivo", pero el seguimiento aún es simulado (§2.4). Ajustar el texto o esperar el corte de tracking.
-- [ ] **Logo oficial en vector:** `logoPaths.ts` es un redibujo trazado del PNG/SVG pesado anterior; a tamaño grande se notan pequeñas irregularidades del trazado.

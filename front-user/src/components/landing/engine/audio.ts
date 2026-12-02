@@ -2,10 +2,12 @@
  * Sonido de la landing, sintetizado con Web Audio API: cero archivos de audio.
  *
  * Reglas:
- * - El AudioContext SOLO se crea dentro de un gesto del visitante (compuerta o
- *   botón de sonido). Nada suena por sí solo.
+ * - El sonido está activado por defecto, pero el AudioContext SOLO se crea
+ *   dentro de un gesto que el navegador acepte como activación (toque, clic o
+ *   tecla; la rueda del ratón y el scroll no cuentan). Hasta entonces nada
+ *   suena y el botón de sonido lo indica (`data-audio="waiting"`).
  * - Todo pasa por `master`; silenciar = rampa a 0, no destruir nodos.
- * - Los parámetros continuos (dron, moto, imán) usan `setTargetAtTime` para
+ * - Los parámetros continuos (dron, moto) usan `setTargetAtTime` para
  *   no producir clics y para que llamarlos a 60 Hz sea barato.
  */
 
@@ -19,10 +21,25 @@ let enabled = false;
 // Capas continuas creadas bajo demanda.
 let drone: { gain: GainNode; filter: BiquadFilterNode } | null = null;
 let moto: { gain: GainNode; osc: OscillatorNode; osc2: OscillatorNode; filter: BiquadFilterNode } | null = null;
-let magnet: { gain: GainNode } | null = null;
 let idle: { gain: GainNode; stop: () => void } | null = null;
 
 const MASTER_LEVEL = 0.9;
+
+const runningListeners = new Set<(running: boolean) => void>();
+const notifyRunning = () => runningListeners.forEach((fn) => fn(isAudioRunning()));
+
+/** ¿Está sonando de verdad? (contexto creado, habilitado y no suspendido) */
+export function isAudioRunning(): boolean {
+  return enabled && ctx !== null && ctx.state === 'running';
+}
+
+/** Avisa cuando el audio empieza o deja de sonar. Devuelve la desuscripción. */
+export function onAudioRunningChange(fn: (running: boolean) => void): () => void {
+  runningListeners.add(fn);
+  return () => {
+    runningListeners.delete(fn);
+  };
+}
 
 function getCtor(): typeof AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -45,10 +62,12 @@ export function enableAudio(): boolean {
       comp.ratio.value = 4;
       master.connect(comp).connect(ctx.destination);
       noise = makeNoise(ctx);
+      ctx.addEventListener('statechange', notifyRunning);
     }
-    void ctx.resume();
     enabled = true;
     master!.gain.setTargetAtTime(MASTER_LEVEL, ctx.currentTime, 0.05);
+    void ctx.resume().then(notifyRunning, notifyRunning);
+    notifyRunning();
     return true;
   } catch {
     enabled = false;
@@ -59,6 +78,7 @@ export function enableAudio(): boolean {
 export function disableAudio(): void {
   enabled = false;
   if (ctx && master) master.gain.setTargetAtTime(0, ctx.currentTime, 0.05);
+  notifyRunning();
 }
 
 /** Pausa el contexto con la pestaña oculta (batería del teléfono). */
@@ -136,22 +156,13 @@ export function playNotify(): void {
   tone(t + 0.12, 0.7, 1318.5, 0.07);
 }
 
-/** Escena 6: la pinza muerde el borne. */
-export function playClack(): void {
-  if (!ready()) return;
-  const t = ctx!.currentTime + 0.005;
-  burst(t, 0.04, 3400, 4, 0.6);
-  tone(t, 0.09, 95, 0.35, 'sine', 55);
-  tone(t, 0.12, 2400, 0.05, 'triangle');
-}
-
-/** Escena 6: tic al entrar al campo magnético del borne. */
+/** Tic corto (escena 5: encender "¿Tu local?"). */
 export function playTick(): void {
   if (!ready()) return;
   tone(ctx!.currentTime + 0.005, 0.03, 3000, 0.05, 'square');
 }
 
-/** Escena 7: chispazo corto, crepitante. */
+/** Escena 7: chispazo corto, crepitante, al arrancar. */
 export function playCrackle(): void {
   if (!ready()) return;
   const t = ctx!.currentTime + 0.01;
@@ -217,15 +228,6 @@ export function playEngineStart(): void {
   }, 5200);
   // Acorde de llegada (do mayor): resuelve la tensión del arranque.
   for (const [k, hz] of [261.6, 329.6, 392].entries()) tone(catchAt + 0.35 + k * 0.06, 2.6, hz, 0.035);
-}
-
-/** Silencio total por `ms` (el medio segundo de oscuridad antes de la chispa). */
-export function duck(ms: number): void {
-  if (!ready()) return;
-  const now = ctx!.currentTime;
-  master!.gain.cancelScheduledValues(now);
-  master!.gain.setTargetAtTime(0, now, 0.03);
-  master!.gain.setTargetAtTime(MASTER_LEVEL, now + ms / 1000, 0.02);
 }
 
 /* ---------------------- Capas continuas ---------------------- */
@@ -296,21 +298,3 @@ export function setMotoThrottle(v: number): void {
   moto.filter.frequency.setTargetAtTime(380 + x * 900, t, 0.15);
 }
 
-/** Zumbido del imán del borne (escena 6), 0–1 según la cercanía. */
-export function setMagnet(k: number): void {
-  if (!ready()) return;
-  const c = ctx!;
-  if (!magnet && k > 0) {
-    const gain = c.createGain();
-    gain.gain.value = 0;
-    for (const hz of [120, 240.6]) {
-      const o = c.createOscillator();
-      o.frequency.value = hz;
-      o.connect(gain);
-      o.start();
-    }
-    gain.connect(master!);
-    magnet = { gain };
-  }
-  magnet?.gain.gain.setTargetAtTime(Math.max(0, Math.min(1, k)) * 0.035, c.currentTime, 0.05);
-}

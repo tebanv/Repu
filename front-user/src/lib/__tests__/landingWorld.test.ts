@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ARRIVAL_PHASE,
   ROUTE,
   ROUTE_LENGTH,
+  ROUTE_PERK_RANGES,
   SCENES,
+  SHOP_PERK_RANGES,
+  SNAP_BEATS,
   batteryAt,
   batteryAtRootOffset,
   buildCityLots,
@@ -18,11 +22,14 @@ import {
 } from '../landingWorld';
 
 describe('landingWorld — ritmo y batería', () => {
-  it('la batería nunca llega a 100 por scroll (solo la chispa la completa)', () => {
+  it('la batería llega a 100 justo cuando el carro arranca (escena 7), no antes', () => {
+    const starts = sceneStarts();
+    const ignitionAt = starts.s7 + ARRIVAL_PHASE.ignite * SCENES.find((s) => s.id === 's7')!.len;
     for (let off = 0; off <= totalScrollLen(); off += 5) {
       const pct = batteryAtRootOffset(off);
       expect(pct).toBeGreaterThanOrEqual(0);
-      expect(pct).toBeLessThanOrEqual(99);
+      if (off < ignitionAt - 1) expect(pct).toBeLessThan(100);
+      if (off >= ignitionAt) expect(pct).toBe(100);
     }
   });
 
@@ -35,13 +42,14 @@ describe('landingWorld — ritmo y batería', () => {
     }
   });
 
-  it('cada escena entrega la carga del guion (0 → 20 → 38 → 70 → 90 → 99)', () => {
+  it('cada escena entrega la carga del guion (0 → 20 → 38 → 70 → 90 → 100)', () => {
     expect(batteryAt('s1', 1)).toBe(0);
     expect(batteryAt('s2', 1)).toBe(20);
     expect(batteryAt('s3', 1)).toBe(38);
     expect(batteryAt('s45', 0.6)).toBeCloseTo(70);
     expect(batteryAt('s45', 0.9)).toBeCloseTo(90);
-    expect(batteryAt('s67', 1)).toBe(99);
+    expect(batteryAt('s7', ARRIVAL_PHASE.ignite)).toBe(100);
+    expect(batteryAt('s8', 0)).toBe(100);
   });
 
   it('el recorrido total queda en el rango de 60–90 s de lectura (≈1000–1300 svh)', () => {
@@ -128,5 +136,40 @@ describe('landingWorld — proyección', () => {
     const far = projectWorldPoint({ x: 900, y: 200 }, base);
     expect(Math.abs(far.x - 200)).toBeLessThan(Math.abs(near.x - 200));
     expect(far.y).toBeLessThan(near.y);
+  });
+});
+
+describe('landingWorld — paradas del scroll', () => {
+  it('cada escena con contenido tiene paradas crecientes dentro de (0, 1); la llegada no', () => {
+    expect(SNAP_BEATS.s7).toHaveLength(0);
+    for (const s of SCENES.filter((x) => x.id !== 's8' && x.id !== 's7')) {
+      const beats = SNAP_BEATS[s.id as keyof typeof SNAP_BEATS];
+      expect(beats.length).toBeGreaterThan(0);
+      beats.forEach((b, i) => {
+        expect(b).toBeGreaterThan(0);
+        expect(b).toBeLessThan(1);
+        if (i > 0) expect(b).toBeGreaterThan(beats[i - 1]);
+      });
+    }
+  });
+
+  it('cada ventaja tiene una parada donde se ve completa (18 %–82 % de su rango)', () => {
+    const fullyShown = ([a, b]: readonly [number, number], p: number) =>
+      p * 100 >= a + (b - a) * 0.18 && p * 100 <= a + (b - a) * 0.82;
+    for (const r of SHOP_PERK_RANGES) expect(SNAP_BEATS.s3.some((p) => fullyShown(r, p))).toBe(true);
+    for (const r of ROUTE_PERK_RANGES) expect(SNAP_BEATS.s45.some((p) => fullyShown(r, p))).toBe(true);
+  });
+
+  it('la llegada ordena sus fases: texto fuera → arranque → pantalla cubierta', () => {
+    expect(ARRIVAL_PHASE.uiOut).toBeLessThan(ARRIVAL_PHASE.ignite);
+    expect(ARRIVAL_PHASE.ignite).toBeLessThan(ARRIVAL_PHASE.cover);
+    expect(ARRIVAL_PHASE.cover).toBeLessThan(1);
+  });
+
+  it('entre dos paradas nunca hay más de ~1,2 pantallas de recorrido', () => {
+    for (const s of SCENES.filter((x) => x.id !== 's8')) {
+      const beats = SNAP_BEATS[s.id as keyof typeof SNAP_BEATS];
+      for (let i = 1; i < beats.length; i++) expect((beats[i] - beats[i - 1]) * s.len).toBeLessThanOrEqual(120);
+    }
   });
 });
