@@ -64,47 +64,52 @@ export default function SceneCity() {
 
   return (
     <SceneSection id="s45" label={route.title} description={route.sceneAlt} className="lx-type-4 lx-city-stage">
-      <div className="lx-shot lx-city-world" style={stageStyle}>
-        <div className="lx-sky" aria-hidden="true">
-          <SkylineBogota />
-          <SkylineMedellin />
-        </div>
-        <div className="lx-tilt" aria-hidden="true" style={REST.tilt}>
-          <div className="lx-cam" style={REST.cam}>
-            <CityCanvas />
-            {CLUSTERS.map((c) => (
-              <i
-                key={`${c.x}-${c.y}`}
-                className="lx-cluster"
-                style={{ ...at(c.x, c.y), '--a': `${c.at}%`, '--b': `${c.at + 3}%` } as CSSProperties}
-              />
-            ))}
-            {SEGMENTS.map((s) => (
-              <i
-                key={`${s.x}-${s.y}`}
-                className="lx-seg"
-                style={
-                  {
-                    ...at(s.x, s.y),
-                    width: `${s.len}px`,
-                    rotate: `${s.angle}deg`,
-                    '--a': `${s.from}%`,
-                    '--b': `${s.to}%`,
-                  } as CSSProperties
-                }
-              />
-            ))}
-            <i className="lx-mark lx-mark-shop" style={at(SHOP_POINT.x, SHOP_POINT.y)} />
-            <i className="lx-mark lx-mark-car" style={at(CAR_POINT.x, CAR_POINT.y)} />
-            <div className="lx-moto" style={REST.moto}>
-              <Moto />
+      <div className="lx-shot lx-city-world">
+        {/* Capa de la llegada (escena 7): escala hacia el carro. Separada de
+            .lx-city-world para que ningún elemento lleve dos animaciones
+            con timelines distintos (WebKit no las aplicaba bien). */}
+        <div className="lx-dive" style={stageStyle}>
+          <div className="lx-sky" aria-hidden="true">
+            <SkylineBogota />
+            <SkylineMedellin />
+          </div>
+          <div className="lx-tilt" aria-hidden="true" style={REST.tilt}>
+            <div className="lx-cam" style={REST.cam}>
+              <CityCanvas />
+              {CLUSTERS.map((c) => (
+                <i
+                  key={`${c.x}-${c.y}`}
+                  className="lx-cluster"
+                  style={{ ...at(c.x, c.y), '--a': `${c.at}%`, '--b': `${c.at + 3}%` } as CSSProperties}
+                />
+              ))}
+              {SEGMENTS.map((s) => (
+                <i
+                  key={`${s.x}-${s.y}`}
+                  className="lx-seg"
+                  style={
+                    {
+                      ...at(s.x, s.y),
+                      width: `${s.len}px`,
+                      rotate: `${s.angle}deg`,
+                      '--a': `${s.from}%`,
+                      '--b': `${s.to}%`,
+                    } as CSSProperties
+                  }
+                />
+              ))}
+              <i className="lx-mark lx-mark-shop" style={at(SHOP_POINT.x, SHOP_POINT.y)} />
+              <i className="lx-mark lx-mark-car" style={at(CAR_POINT.x, CAR_POINT.y)} />
+              <div className="lx-moto" style={REST.moto}>
+                <Moto />
+              </div>
             </div>
           </div>
+          <span className="lx-fog" aria-hidden="true" />
+          {/* Escena 5: locales de ejemplo y "¿Tu local?". Dentro del mundo para
+              que la proyección use su tamaño también en el respaldo. */}
+          <CityStores />
         </div>
-        <span className="lx-fog" aria-hidden="true" />
-        {/* Escena 5: locales de ejemplo y "¿Tu local?". Dentro del mundo para
-            que la proyección use su tamaño también en el respaldo. */}
-        <CityStores />
       </div>
 
       {/* Escena 4: titular y ventajas para el usuario, una a la vez. */}

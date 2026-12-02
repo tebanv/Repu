@@ -5,6 +5,22 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-01 — Landing: titulares superpuestos en iPhone
+
+### Problema
+En Safari y Chrome de iPhone (los dos usan WebKit), "Tu ciudad se enciende" se veía desde el inicio de la escena de la moto, encima de "Sale con el domiciliario del local". En escritorio (Chrome) se veía bien.
+
+### Causa probable
+El commit `fe05d1c` dio a ese titular, a la oferta y a la ciudad una segunda animación ligada a otra escena (la llegada) para apagarlos o hacer el zoom. Dos animaciones con timelines distintos en un mismo elemento; WebKit dejaba el titular en su estado final. No se pudo reproducir aquí: el WebKit de Playwright no arranca en este equipo por librerías del sistema faltantes.
+
+### Cambios implementados
+1. Una sola animación por elemento en toda la landing. El zoom de la llegada pasa a una capa propia (`.lx-dive`) dentro de la ciudad.
+2. El titular, la oferta, el selector de ciudad y los locales se apagan al final de la escena 5 (97–100 %), con su misma animación, en lugar de al empezar la llegada.
+3. Sale `ARRIVAL_PHASE.uiOut`, que ya no se usa. Docs: `ARCHITECTURE` §8.
+
+### Pendiente
+- Confirmar en un iPhone real.
+
 ## 2026-12-01 — Landing: llegada con zoom en lugar de los cables
 
 ### Cambios implementados

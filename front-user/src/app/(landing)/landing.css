@@ -926,6 +926,12 @@ html:has(.lx-root) {
   overflow: hidden;
 }
 
+/* Capa que escala en la llegada; lleva la perspectiva del escenario. */
+.lx-dive {
+  position: absolute;
+  inset: 0;
+}
+
 .lx-sky {
   position: absolute;
   left: 0;
@@ -1814,32 +1820,23 @@ html:has(.lx-root) {
   /* La ciudad no se funde al final de la escena 5: la llegada la usa. */
   [data-lx='sda'] .lx-city-world { animation-name: lx-shot-in; }
 
-  /* Escena 7 — la llegada. Varias animaciones en un mismo elemento: la de
-     su escena (--tl-s45) y la de la llegada (--tl-s7). La de la llegada va
-     con `forwards`: antes de su rango no pisa a la otra. */
-  [data-lx='sda'] .lx-city-stage > .lx-city-world {
+  /* Escena 7 — la llegada. Regla: UNA animación por elemento. Dos
+     animaciones con timelines distintos en el mismo elemento dejaban, en
+     Safari/Chrome de iPhone, "Tu ciudad se enciende" visible toda la escena.
+     - La cámara vuela en la capa .lx-dive (--tl-s7), no en .lx-city-world.
+     - Textos, selector y locales se apagan al final de su propia escena
+       (97–100 % de --tl-s45), justo antes de que empiece la llegada. */
+  [data-lx='sda'] .lx-dive {
     transform-origin: var(--dive-x, 50%) var(--dive-y, 60%);
-    animation-name: lx-shot-in, lx-dive;
-    animation-timeline: var(--tl), --tl-s7;
-    animation-range: contain 0% contain 100%, contain 0% contain 82%;
-    animation-fill-mode: both, forwards;
-  }
-
-  [data-lx='sda'] .lx-city-stage > .lx-lights-copy {
-    animation-name: lx-lights-copy, lx-s45-out;
-    animation-timeline: var(--tl), --tl-s7;
-    animation-range: contain 0% contain 100%, contain 0% contain 12%;
-    animation-fill-mode: both, forwards;
-  }
-
-  [data-lx='sda'] .lx-city-stage > .lx-lights-copy.lx-offer {
-    animation-name: lx-offer, lx-s45-out;
+    animation: lx-dive linear both;
+    animation-timeline: --tl-s7;
+    animation-range: contain 0% contain 82%;
   }
 
   [data-lx='sda'] :is(.lx-city-stage > .lx-picker-wrap, .lx-stores) {
-    animation: lx-s45-out linear forwards;
-    animation-timeline: --tl-s7;
-    animation-range: contain 0% contain 12%;
+    animation: lx-s45-tail linear both;
+    animation-timeline: var(--tl);
+    animation-range: contain 0% contain 100%;
   }
 
   [data-lx='sda'] :is(.lx-arrival-veil, .lx-arrival-light, .lx-arrival-pin) {
@@ -2027,12 +2024,14 @@ html:has(.lx-root) {
 
 @keyframes lx-lights-copy {
   0%, 66% { opacity: 0; }
-  72%, 100% { opacity: 1; }
+  72%, 97% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 @keyframes lx-offer {
   0%, 86% { opacity: 0; translate: 0 16px; }
-  92%, 100% { opacity: 1; translate: 0 0; }
+  92%, 97% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 0; }
 }
 
 @keyframes lx-stores-tag {
@@ -2050,9 +2049,10 @@ html:has(.lx-root) {
   6%, 100% { opacity: 1; }
 }
 
-@keyframes lx-s45-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+/* Selector de ciudad y locales: se apagan al cerrar la escena 5. */
+@keyframes lx-s45-tail {
+  0%, 97% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* La cámara vuela hacia el carro: lenta al principio, rápida al final. */

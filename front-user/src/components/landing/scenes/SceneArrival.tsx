@@ -3,7 +3,7 @@
  *
  * La ciudad de la escena 5 sigue en pantalla (su escenario se extiende sobre
  * este tramo) y la cámara vuela hacia el carro al que llegó la moto
- * (`lx-dive`, en el mismo `.lx-city-world`). Aquí solo viven las capas que van
+ * (`lx-dive`, en la capa `.lx-dive` de la ciudad). Aquí solo viven las capas que van
  * encima, todas con `transform`/`opacity` ligadas al scroll:
  *
  * 1. El pin del carro se convierte en el pin de Repu y la cámara lo atraviesa.

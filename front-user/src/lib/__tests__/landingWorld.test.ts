@@ -160,8 +160,8 @@ describe('landingWorld — paradas del scroll', () => {
     for (const r of ROUTE_PERK_RANGES) expect(SNAP_BEATS.s45.some((p) => fullyShown(r, p))).toBe(true);
   });
 
-  it('la llegada ordena sus fases: texto fuera → arranque → pantalla cubierta', () => {
-    expect(ARRIVAL_PHASE.uiOut).toBeLessThan(ARRIVAL_PHASE.ignite);
+  it('la llegada ordena sus fases: arranque → pantalla cubierta', () => {
+    expect(ARRIVAL_PHASE.ignite).toBeGreaterThan(0);
     expect(ARRIVAL_PHASE.ignite).toBeLessThan(ARRIVAL_PHASE.cover);
     expect(ARRIVAL_PHASE.cover).toBeLessThan(1);
   });

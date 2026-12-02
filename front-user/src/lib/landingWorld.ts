@@ -51,7 +51,7 @@ export const LIGHTS_PHASE = { camStart: 0.62, camEnd: 0.76, storesStart: 0.76, s
  * el carro arranca en `ignite` (batería al 100 %) y la luz cubre la pantalla
  * antes de que suba el cierre.
  */
-export const ARRIVAL_PHASE = { uiOut: 0.12, ignite: 0.45, cover: 0.65 } as const;
+export const ARRIVAL_PHASE = { ignite: 0.45, cover: 0.65 } as const;
 
 /** Rangos (% del tramo) de cada ventaja: comercios (escena 3) y usuario (escena 4). */
 export const SHOP_PERK_RANGES: ReadonlyArray<readonly [number, number]> = [
