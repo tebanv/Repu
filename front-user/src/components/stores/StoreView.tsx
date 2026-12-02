@@ -278,7 +278,7 @@ export default function StoreView({ slug }: StoreViewProps) {
           No pudimos encontrar la tienda que buscas. Es posible que haya cambiado de dirección o no esté disponible.
         </p>
         <Link
-          href="/"
+          href="/mapa"
           className="px-6 py-3 bg-accent text-black font-bold rounded-lg hover:bg-accent/90 transition-colors"
         >
           Volver al mapa

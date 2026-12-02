@@ -41,5 +41,5 @@ export const config = {
    * Debe ser constante (Next la analiza en build). Al crear una ruta
    * autenticada nueva, agregarla aquí.
    */
-  matcher: ['/', '/store/:path*', '/checkout', '/order/:path*'],
+  matcher: ['/mapa', '/store/:path*', '/checkout', '/order/:path*'],
 };

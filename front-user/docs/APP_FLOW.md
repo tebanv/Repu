@@ -15,9 +15,11 @@ Repu conecta a conductores con tiendas de autopartes cercanas para pedir baterí
 
 ## 2. Flujo del cliente
 
-**Acceso.** Inicia sesión en `/login`. Sin sesión válida, cualquier ruta del grupo `(main)` redirige allí.
+**Llegada (`/`).** Landing pública "La página sin batería", sin sesión ni llamadas de red: una historia con scroll que termina en *Pedir ahora* (`/mapa`), *Vender con Repu* (formulario de comercios) y *Ya tengo cuenta* (`/login`). Su arquitectura está en [ARCHITECTURE.md](./ARCHITECTURE.md) §8.
 
-**Descubrimiento (`/`).**
+**Acceso.** Inicia sesión en `/login`. Sin sesión válida, cualquier ruta del grupo `(main)` redirige allí. Tras el login se llega a `/mapa`.
+
+**Descubrimiento (`/mapa`).**
 1. Concede el GPS y el mapa se centra en su ubicación. Si lo deniega o lo pospone, navega desde una ubicación por defecto y puede activarlo con la cápsula flotante.
 2. Ve las tiendas cercanas y las filtra por batería, llanta o repuesto.
 3. Selecciona una tienda (pin o lista), ve su tarjeta y entra al catálogo.
@@ -28,7 +30,7 @@ Repu conecta a conductores con tiendas de autopartes cercanas para pedir baterí
 6. Revisa el carrito en un drawer, disponible también desde el header.
 
 **Checkout (`/checkout`): pedido real, pago simulado.**
-7. Con el carrito vacío, se le redirige a `/`.
+7. Con el carrito vacío, se le redirige a `/mapa`.
 8. Elige una de sus direcciones guardadas (precargada la principal) o agrega una nueva: con "Usar mi ubicación" o escribiéndola. La nueva se guarda en su cuenta. Agrega instrucciones para el repartidor.
 9. Revisa el total. El envío aparece "por confirmar" y no entra en el total hasta que el backend lo calcule ([ROADMAP.md](./ROADMAP.md) §4). La tarifa de servicio es 0.
 10. Elige Wompi, la única opción en la UI, y confirma.
@@ -47,8 +49,9 @@ Puede tener varios pedidos activos a la vez; los consulta desde el drawer del he
 
 | Ruta | Pantalla |
 |---|---|
+| `/` | Landing pública (estática, sin sesión) |
 | `/login` | Inicio de sesión |
-| `/` | Mapa, filtros y tiendas |
+| `/mapa` | Mapa, filtros y tiendas |
 | `/store/[slug]` | Catálogo de una tienda |
 | `/checkout` | Dirección, pago y confirmación |
 | `/order/[id]` | Seguimiento del pedido |

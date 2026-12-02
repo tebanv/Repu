@@ -23,12 +23,13 @@ describe('proxy — guard optimista por cookie', () => {
   });
 
   it('una cookie vacía no cuenta como sesión', () => {
-    const response = proxy(requestWithCookie('/', 'repu_session_dev='));
+    const response = proxy(requestWithCookie('/mapa', 'repu_session_dev='));
     expect(getRedirectUrl(response)).toBe('http://localhost:3000/login');
   });
 
   it.each([
-    ['/', true],
+    ['/mapa', true],
+    ['/', false],
     ['/checkout', true],
     ['/store/baterias-la-42', true],
     ['/order/7f1c2a9e-3b4d-4e5f-8a6b-1c2d3e4f5a6b', true],

@@ -5,6 +5,58 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-01 — Landing pública en `/` y mapa en `/mapa`
+
+### Cambios implementados
+1. **Rutas:** el mapa pasa de `/` a `/mapa` (`git mv` de `(main)/page.tsx`). `proxy.ts` protege `/mapa` y deja `/` fuera del `matcher`. Login, checkout, tienda, pedido y tracking navegan a `/mapa`. `not-found` sigue enlazando a `/`.
+2. **Landing "La página sin batería"** en el grupo `(landing)`: estática, sin sesión, red, cookies ni analítica. Arquitectura en [ARCHITECTURE.md](./ARCHITECTURE.md) §8; flujo en [APP_FLOW.md](./APP_FLOW.md) §2.
+3. **Logo redibujado:** `logoPaths.ts` (~3,8 KB, 441 puntos) en vez del SVG de 684 KB, con ojo, guiño y sonrisa separados para animarlos.
+4. **Formulario de comercios:** `leadService` (marcador sin endpoint), `leadValidation`, tipos `lead.ts`. Sin envío real: responde "aún no se reciben" y ofrece WhatsApp.
+5. **Open Graph:** `opengraph-image.tsx` estático; `metadataBase` desde `NEXT_PUBLIC_SITE_URL`.
+6. **Entorno:** `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example` (sin valores) y como `ARG`/`ENV` del `Dockerfile`.
+7. **Tests:** +31 (`landingWorld`, `leadValidation`, `leadService`, `matcher` con `/mapa`). 208/208.
+8. **Docs:** `APP_FLOW`, `AUTHENTICATION` §6–7, `ARCHITECTURE` §2, §3 y §8, `FOLDER_STRUCTURE`, `ROADMAP` §4.1, `TESTING`, `README`.
+
+### Rendimiento medido
+Chromium headless (Playwright 1.65), CPU 4x por CDP, build de producción. Cada escena se recorre con scroll continuo; se mide el intervalo entre frames (`requestAnimationFrame`). Equipo: Intel Haswell con su GPU integrada; la composición fue por SwiftShader (GPU por software, peor caso). Corrida con el equipo en reposo:
+
+| Escena | 375 px: fps prom. / peor frame | 1440 px: fps prom. / peor frame | Frames > 50 ms |
+|---|---|---|---|
+| 0 Compuerta | 60 / 17 ms | 60 / 17 ms | 0 |
+| 1 Carro varado | 60 / 17 ms | 60 / 17 ms | 0 |
+| 2 Pin y pedido | 60 / 17 ms | 54,8 / 50 ms | 0 |
+| 3 Local | 60 / 17 ms | 56,9 / 33 ms | 0 |
+| 4–5 Ruta y ciudad | 59,2 / 33 ms | 53 / 50 ms | 0 |
+| 6–7 Arrastre y chispa | 59 / 100 ms* | 59,8 / 33 ms | 1* / 0 |
+| 8 Cierre | 60 / 17 ms | 60 / 17 ms | 0 |
+
+\* El frame de 100 ms coincide con una captura de pantalla de Playwright; sin capturas, la chispa en 375 px no tuvo ningún frame > 40 ms en dos corridas.
+
+- **Bytes de la primera carga:** 363 KB transferidos (comprimidos), incluidos el CSS global de Tailwind y las fuentes del layout raíz que comparte toda la app. El formulario y Framer Motion no se descargan hasta abrirlo.
+- **Variación:** con otras aplicaciones usando CPU/GPU, la misma build bajó a 20–40 fps en 1440 px. Los números de la tabla son de la corrida con el equipo en reposo (carga ~0,7–2).
+
+### Simplificaciones hechas por medición
+- **Canvas de cables:** se redibujaba en cada frame aunque la escena 6 no estuviera a la vista (el IntersectionObserver ve como "visibles" todas las escenas del teatro). Ahora depende de la escena en curso y se detiene a los 2,5 s sin interacción.
+- **Escenas lejanas fuera del árbol de render** (`display:none` según `data-scene`, con margen de una escena): menos animaciones recalculadas por frame. Con este cambio y el anterior, medidos juntos, la escena 4–5 en 375 px pasó de 32,8 a 49,2 fps.
+- **Ciudad como imagen:** el canvas de 1500×2100 dentro del plano 3D animado costaba ~20 fps (sin él, 59,6); se convierte en `<img>` (blob local) tras dibujarlo. 375 px: ~40 → ~58 fps.
+- **Se probó y se descartó** quitar `preserve-3d` del plano: Chrome crea una superficie intermedia y la escena bajó ~10 fps.
+
+### Correcciones encontradas en la revisión visual
+- En 375 px, las pinzas en reposo quedaban bajo los botones de sonido y *Saltar*: el plano macro de la batería baja de 3,6x a 2,6x y la pinza nunca sube de la barra superior.
+- El título "Conecta los bornes." seguía visible sobre el logo encendido (la animación de opacidad ganaba a la regla estática); se oculta con `visibility`.
+- En escritorio, el estante de la escena 3 tapaba el titular: el local baja y su tamaño se limita por el alto. El pin de la escena 2 y el LED de la tablet siguen naciendo en el mismo punto.
+- Respaldo (`io`, `rm`, sin JS): las escenas 3 y 4–5 superponían texto, arte y nombres de locales. Ahora cada escena es un póster en flujo (titular → ilustración → texto), y los locales se proyectan sobre el tamaño de la ilustración.
+- Sin JavaScript, la escena 6 quedaba sin salida (no se pueden conectar los cables): se muestra ya encendida.
+
+### Decisiones
+- `eslint.config.mjs` no se tocó (decisión del usuario); el código nuevo se revisó con una configuración temporal fuera del repo.
+- La lista de espera muestra "N" hasta tener la cifra real (decisión del usuario).
+- Ideas propias aprobadas: la linterna (escena 1), la letra que "se carga" (peso y ancho por escena) y la sonrisa del logo como arco de la chispa.
+
+### Pendiente
+- Lo que falta antes de publicar está en [ROADMAP.md](./ROADMAP.md) §4.1 (endpoint del formulario, número de WhatsApp, oferta, política de privacidad, lista de espera, nombres de ejemplo, promesa de seguimiento en vivo).
+- QA manual en Firefox, Safari y lectores de pantalla ([TESTING.md](./TESTING.md) §3).
+
 ## 2026-12-01 — Errores propios del front en carrito y checkout
 
 ### Cambios implementados

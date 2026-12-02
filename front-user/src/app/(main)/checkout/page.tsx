@@ -78,7 +78,7 @@ export default function CheckoutPage() {
   // Redirección si el carrito está vacío y ya rehidrató
   useEffect(() => {
     if (hasHydrated && cartSummary.itemCount === 0 && !confirmedOrder) {
-      router.replace('/');
+      router.replace('/mapa');
     }
   }, [hasHydrated, cartSummary.itemCount, confirmedOrder, router]);
 
@@ -369,7 +369,7 @@ export default function CheckoutPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
-                onClick={() => router.push('/')}
+                onClick={() => router.push('/mapa')}
                 className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Home size={16} />

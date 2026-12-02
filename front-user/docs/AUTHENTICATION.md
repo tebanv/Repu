@@ -93,13 +93,13 @@ Detalles:
 
 **`authStore.ts`:** acciones `login`, `logout`, `clearError`, `setHasHydrated` e `initialize`. `initialize()` es idempotente y revalida contra el perfil. Cualquier error, incluido uno de red, deja al usuario como no autenticado.
 
-**`src/proxy.ts`:** guard optimista. En `/`, `/store/*`, `/checkout` y `/order/*`, si no existe la cookie `__Host-repu_session` ni `repu_session_dev`, responde `307 → /login` antes de renderizar. No valida la cookie ni llama al backend (guía de Next: en `proxy` solo se leen cookies). Una ruta autenticada nueva debe agregarse a su `matcher`.
+**`src/proxy.ts`:** guard optimista. En `/mapa`, `/store/*`, `/checkout` y `/order/*`, si no existe la cookie `__Host-repu_session` ni `repu_session_dev`, responde `307 → /login` antes de renderizar. No valida la cookie ni llama al backend (guía de Next: en `proxy` solo se leen cookies). Una ruta autenticada nueva debe agregarse a su `matcher`. `/` es la landing pública y queda fuera del `matcher`.
 
 **`MainLayoutShell.tsx`:** guard de cliente y fuente real de la sesión. Espera `hasHydrated` y `!isLoading`; sin sesión válida (cookie vencida o revocada), redirige a `/login`.
 
 ## 7. Flujos
 
-**Login:** `LoginForm` valida y llama a `authStore.login()`. La cookie queda guardada por el navegador, el perfil construye el `User` (`name = firstName + lastName`, o el email si faltan) y se navega a `/`.
+**Login:** `LoginForm` valida y llama a `authStore.login()`. La cookie queda guardada por el navegador, el perfil construye el `User` (`name = firstName + lastName`, o el email si faltan) y se navega a `/mapa`.
 
 **Logout:** `AppHeader` llama a `authStore.logout()` y navega a `/login`. El estado local se limpia aunque falle la red.
 

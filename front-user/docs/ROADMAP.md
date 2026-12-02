@@ -73,3 +73,17 @@ Carrito y checkout: plan en [PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md) (pasos 1–9 he
 - [ ] Métodos de pago reales; el tipo admite cinco y la UI solo ofrece Wompi.
 - [ ] Notificaciones push y SMS/WhatsApp.
 - [ ] Frentes `front-store`, `front-driver` y `front-admin`.
+
+### 4.1 Landing pública (`/`): antes de publicarla
+
+Todo vive en `src/lib/landingContent.ts` o en `src/services/leadService.ts`, marcado con `TODO`.
+
+- [ ] **Envío del formulario "Vender con Repu":** no hay endpoint. Definir con backend dónde se guardan los comercios interesados; hoy `leadService` responde "aún no se reciben" y ofrece WhatsApp.
+- [ ] **Seguridad del formulario:** el servidor debe repetir la trampa y el tiempo mínimo, y limitar envíos por IP/número.
+- [ ] **`NEXT_PUBLIC_WHATSAPP_NUMBER`** y **`NEXT_PUBLIC_SITE_URL`** en el despliegue (build args en el `Dockerfile`).
+- [ ] **Oferta de lanzamiento** (`MERCHANT_LAUNCH_OFFER`, hoy "0 % de comisión durante 30 días"): confirmarla con negocio.
+- [ ] **Lista de espera** (`MERCHANT_WAITLIST_COUNT`): hoy muestra "N".
+- [ ] **Política de privacidad** (`PRIVACY_POLICY_URL`): hoy es un marcador.
+- [ ] **Nombres de locales de ejemplo** (`SAMPLE_STORES`): verificar en RUES que no coincidan con negocios reales.
+- [ ] **Promesas frente al producto:** la landing dice "Ves tu pedido moverse en el mapa, en vivo", pero el seguimiento aún es simulado (§2.4). Ajustar el texto o esperar el corte de tracking.
+- [ ] **Logo oficial en vector:** `logoPaths.ts` es un redibujo trazado del PNG/SVG pesado anterior; a tamaño grande se notan pequeñas irregularidades del trazado.

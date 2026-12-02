@@ -57,7 +57,7 @@ export default function OrderTrackingPage() {
       <div className="min-h-screen bg-gray-950 text-white flex flex-col justify-between">
         <header className="px-4 py-4 border-b border-white/10 flex items-center justify-between">
           <Link
-            href="/"
+            href="/mapa"
             className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors"
           >
             <ArrowLeft size={16} />
@@ -77,7 +77,7 @@ export default function OrderTrackingPage() {
 
           <button
             type="button"
-            onClick={() => router.push('/')}
+            onClick={() => router.push('/mapa')}
             className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-black font-bold text-xs flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all cursor-pointer"
           >
             <Home size={16} />
@@ -104,7 +104,7 @@ export default function OrderTrackingPage() {
       title: '¡Gracias por calificar!',
       message: 'Tu opinión nos ayuda a mantener la mejor calidad en repuestos y entrega.',
     });
-    router.push('/');
+    router.push('/mapa');
   };
 
   const handleSkipRating = () => {
@@ -114,12 +114,12 @@ export default function OrderTrackingPage() {
       title: '¡Pedido finalizado!',
       message: 'Gracias por comprar en Repu. ¡Esperamos verte pronto!',
     });
-    router.push('/');
+    router.push('/mapa');
   };
 
   const handleCloseModal = () => {
     setIsRatingModalOpen(false);
-    router.push('/');
+    router.push('/mapa');
   };
 
   return (
