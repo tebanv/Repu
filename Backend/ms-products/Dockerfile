@@ -1,25 +1,29 @@
 # ==========================================
 # ETAPA 1: Construcción (Build)
 # ==========================================
-FROM gradle:8.13.0-jdk23-corretto AS build
+FROM eclipse-temurin:23-jdk AS build
 
 WORKDIR /home/gradle/project
 
-# Copiar archivos raíz de configuración de Gradle
-COPY build.gradle settings.gradle main.gradle gradle.properties lombok.config ./
+# Instalar dependencias necesarias (wget y unzip para Gradle si no está incluido)
+RUN apt-get update && apt-get install -y wget unzip && rm -rf /var/lib/apt/lists/*
 
-# Copiar los módulos de Clean Architecture
+# Descargar e instalar Gradle 8.14 manualmente
+ARG GRADLE_VERSION=8.14.2
+RUN wget -q https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip \
+    && unzip -q gradle-${GRADLE_VERSION}-bin.zip \
+    && mv gradle-${GRADLE_VERSION} /opt/gradle \
+    && rm gradle-${GRADLE_VERSION}-bin.zip
+ENV PATH="${PATH}:/opt/gradle/bin"
+
+# Copiar archivos de configuración y código fuente
+COPY build.gradle settings.gradle main.gradle gradle.properties lombok.config ./
 COPY applications ./applications
 COPY domain ./domain
 COPY infrastructure ./infrastructure
 COPY deployment ./deployment
 
-# Keep the build process unprivileged, using the user provided by the Gradle image.
-USER root
-RUN chown -R gradle:gradle /home/gradle/project
-USER gradle
-
-# Construir el ejecutable bootJar sin daemon
+# Compilar el proyecto
 RUN gradle clean bootJar --no-daemon
 
 # ==========================================
@@ -29,10 +33,8 @@ FROM eclipse-temurin:23-jre
 
 WORKDIR /app
 
-# Copiar el JAR generado desde la etapa de compilación
 COPY --from=build /home/gradle/project/applications/app-service/build/libs/*.jar app.jar
 
-# El puerto interno será mapeado según corresponda en el docker-compose-apps.yaml
 EXPOSE 8080
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

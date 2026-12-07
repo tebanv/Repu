@@ -1,11 +1,11 @@
 buildscript {
 	ext {
-		cleanArchitectureVersion = '4.0.5'
-		springBootVersion = '4.0.1'
-		sonarVersion = '7.2.2.6593'
-		jacocoVersion = '0.8.14'
+        cleanArchitectureVersion = '4.6.2'
+		springBootVersion = '4.1.1'
+        sonarVersion = '7.5.0.8588'
+		jacocoVersion = '0.8.15'
 		pitestVersion = '1.19.0-rc.2'
-        lombokVersion = '1.18.42'
+        lombokVersion = '1.18.48'
 	}
 }
 
