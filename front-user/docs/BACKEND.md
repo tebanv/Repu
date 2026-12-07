@@ -68,8 +68,11 @@ Todas exigen sesión, salvo el health check. Los prefijos son inconsistentes: co
 
 | Método | Ruta |
 |---|---|
-| `GET` | `/cart` |
-| `POST` | `/cart/items` |
+| `GET`, `DELETE` | `/api/cart` |
+| `POST` | `/api/cart/items` |
+| `PUT` | `/api/cart/items/{productId}` |
+| `GET` | `/cart` (*legacy*) |
+| `POST` | `/cart/items` (*legacy*) |
 | `DELETE` | `/cart/items/{itemId}` |
 | `GET` | `/orders/active` |
 | `GET` | `/api/orders` |
@@ -119,7 +122,7 @@ docker compose -f docker-compose-apps.yaml up -d --build
 docker logs -f repu_ms_auth
 ```
 
-Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador usa los `rewrites` de Next, definidos en `next.config.js` con las variables de origen del [README](../README.md). Cubren `/ms-auth`, `/ms-users`, `/ms-companies`, `/ms-products` y `/ms-categories`; `ms-orders` y `ms-manage-payment` se agregan con sus cortes.
+Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador usa los `rewrites` de Next, definidos en `next.config.js` con las variables de origen del [README](../README.md). Cubren `/ms-auth`, `/ms-users`, `/ms-companies`, `/ms-products`, `/ms-categories` y `/ms-orders`; `ms-manage-payment` se agrega con su corte.
 
 ## 7. Gaps y pedidos al backend
 

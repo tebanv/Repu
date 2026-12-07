@@ -106,7 +106,7 @@ export default function OrderTrackingHeader({
         {/* Lado izquierdo: Botón volver + Info de orden */}
         <div className="flex items-center gap-3 min-w-0">
           <Link
-            href="/"
+            href="/mapa"
             className="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all flex-shrink-0"
             aria-label="Volver al inicio"
           >

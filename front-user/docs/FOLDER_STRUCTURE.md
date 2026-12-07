@@ -41,9 +41,17 @@ src/
 │   │   └── login/
 │   │       └── page.tsx              # RSC login page mounting LoginForm
 │   │
+│   ├── (landing)/                    # Landing pública en `/` (estática, sin sesión)
+│   │   ├── layout.tsx                # Fuente Anybody + landing.css (solo esta ruta) + metadataBase
+│   │   ├── page.tsx                  # Metadata/Open Graph y <Landing/>
+│   │   ├── landing.css               # Estilos lx-: base/respaldo, capa scroll-driven, llegada, cierre, formulario
+│   │   ├── opengraph-image.png       # Imagen para compartir (estática, 1200×630)
+│   │   └── opengraph-image.alt.txt   # Texto alternativo de la imagen
+│   │
 │   ├── (main)/                       # Route group for protected pages
 │   │   ├── layout.tsx                # RSC layout delegating to MainLayoutShell (AuthGuard)
-│   │   ├── page.tsx                  # RSC main page mounting PageLayout
+│   │   ├── mapa/
+│   │   │   └── page.tsx              # RSC map page mounting PageLayout (`/mapa`)
 │   │   ├── checkout/
 │   │   │   └── page.tsx              # Client checkout page (CheckoutHeader, DeliveryAddressCard, PaymentMethodSelector, OrderSummaryCard)
 │   │   ├── order/
@@ -114,6 +122,14 @@ src/
 │   │   ├── OrderRatingModal.tsx      # Order rating modal (OrderRating type)
 │   │   └── ActiveOrdersDrawer.tsx    # Drawer listing active orders
 │   │
+│   ├── landing/                      # Landing "La página sin batería" (ARCHITECTURE §8)
+│   │   ├── Landing.tsx               # Server: estructura, script de modo, teatro + pista
+│   │   ├── LandingController.tsx     # Scroll → progreso, porcentaje, aria-live, señales de sonido
+│   │   ├── engine/                   # audio (Web Audio), haptics, scrollBus, scrollStepper (rueda: un gesto = una parada)
+│   │   ├── art/                      # SVG originales: Car, Moto, Scenery, RepuPin (pin + rayo del login)
+│   │   ├── scenes/                   # Gate + GateField (portada), StoryScenes (1–3), SceneCity + CityCanvas + CityControls (4–5), SceneArrival (7, zoom al cierre), SceneClosing (8), Flashlight, SceneSection
+│   │   └── ui/                       # Chrome (saltar, sonido, medidor), SellButton, SellDialog(Host)
+│   │
 │   └── ui/                           # Generic and reusable UI components
 │       ├── AdCarousel.tsx            # Commercial banner carousel
 │       ├── LoadingIndicator.tsx      # Spinner loading indicator
@@ -128,6 +144,7 @@ src/
 │   ├── address.ts                    # SavedAddress, NewAddressInput (direcciones de ms-users)
 │   ├── order.ts                      # PaymentMethod, OrderStatus, DeliveryAddress, OrderBreakdown (Order/DriverInfo/Rating contract for checkout/tracking/orderStore)
 │   ├── toast.ts                      # Toast, ToastVariant, ToastPayload
+│   ├── lead.ts                       # MerchantLeadInput, LeadCity, MerchantType (formulario de comercios)
 │   ├── declarations.d.ts             # CSS & window global ambient declarations
 │   └── index.ts                      # Barrel re-export file
 │
@@ -139,6 +156,7 @@ src/
 │   ├── orderStore.ts                 # Persistent orders store (multi-order, Enfoque B puro)
 │   ├── storesStore.ts                # Nearby stores state and selection
 │   ├── toastStore.ts                 # Global toast notifications store
+│   ├── landingStore.ts               # Hitos discretos de la landing (sonido, ciudad, carro encendido, formulario)
 │   └── __tests__/                    # Vitest suites (cartStore, cartStoreSync, orderStore, authStore, storesStore)
 │
 ├── services/                         # Business logic, interaction with external APIs
@@ -151,7 +169,8 @@ src/
 │   ├── orderService.ts               # Checkout idempotente y cancelación en ms-orders; errores → recuperación
 │   ├── geocodingService.ts           # Mapbox Search v6 (reverse/forward), solo por acción del usuario
 │   ├── geolocationService.ts         # Browser geolocation abstraction
-│   └── __tests__/                    # Vitest suites (api, authService, httpClient, cartService, addressService, orderService, geocodingService)
+│   ├── leadService.ts                # Formulario de comercios: marcador sin endpoint (LEAD_NOT_CONFIGURED) + enlace de WhatsApp
+│   └── __tests__/                    # Vitest suites (api, authService, httpClient, cartService, addressService, orderService, geocodingService, leadService)
 │   # Nota: services/ es el único punto de contacto con los microservicios Spring (ADR-002)
 │
 ├── lib/                              # Pure utilities, helpers, constants
@@ -162,7 +181,10 @@ src/
 │   ├── syncQueue.ts                  # Cola con coalescing por clave y ejecución en serie (sincronización del carrito)
 │   ├── checkoutAttempt.ts            # Clave de idempotencia del intento de compra (sessionStorage + huella)
 │   ├── orderFormat.ts                # formatOrderNumber (#123 o id mock)
-│   └── __tests__/                    # Vitest suites (storageSync, analytics, syncQueue, checkoutAttempt)
+│   ├── landingContent.ts             # Todo el texto de la landing + constantes editables (oferta, lista de espera, política)
+│   ├── landingWorld.ts               # Escenas, batería por escena, ciudad/ruta y keyframes calculados en build
+│   ├── leadValidation.ts             # Validación del formulario de comercios (celular colombiano, nombre, consentimiento)
+│   └── __tests__/                    # Vitest suites (storageSync, analytics, syncQueue, checkoutAttempt, landingWorld, leadValidation)
 │
 ├── test/
 │   └── setup.ts                      # Vitest global setup (in-memory localStorage for node env)

@@ -38,6 +38,7 @@ import {
 import { forwardGeocode, reverseGeocode } from '@/services/geocodingService';
 import { describeCheckoutError } from '@/services/orderService';
 import {
+  cartChanged,
   checkoutFingerprint,
   clearCheckoutAttempt,
   getCheckoutAttemptKey,
@@ -77,7 +78,7 @@ export default function CheckoutPage() {
   // Redirección si el carrito está vacío y ya rehidrató
   useEffect(() => {
     if (hasHydrated && cartSummary.itemCount === 0 && !confirmedOrder) {
-      router.replace('/');
+      router.replace('/mapa');
     }
   }, [hasHydrated, cartSummary.itemCount, confirmedOrder, router]);
 
@@ -237,6 +238,15 @@ export default function CheckoutPage() {
       }
       const cartAfterSync = useCartStore.getState();
       if (cartAfterSync.itemCount === 0 || cartAfterSync.storeId !== storeId) return;
+      // Lo que se cobra debe ser lo que el usuario vio: si cambió, lo revisa antes.
+      if (cartChanged(cartSummary.items, cartAfterSync.items)) {
+        pushToast({
+          variant: 'warning',
+          title: 'Tu carrito cambió',
+          message: 'Actualizamos productos, cantidades o precios. Revisa el resumen y confirma de nuevo.',
+        });
+        return;
+      }
 
       // 2. Dirección
       const addressId = await resolveAddressId();
@@ -359,7 +369,7 @@ export default function CheckoutPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
-                onClick={() => router.push('/')}
+                onClick={() => router.push('/mapa')}
                 className="flex-1 py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <Home size={16} />

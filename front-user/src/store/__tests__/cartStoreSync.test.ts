@@ -192,6 +192,60 @@ describe('cartStore ↔ ms-orders — errores', () => {
   });
 });
 
+describe('cartStore ↔ ms-orders — conflicto, vaciado y stock', () => {
+  const stockError = (available: number) =>
+    new cartService.CartStockError(new HttpError(409, 'x', undefined, 'INSUFFICIENT_STOCK'), available);
+
+  it('STORE_CONFLICT conserva el pendiente y flushSync no responde ok', async () => {
+    service.setServerItemQuantity.mockRejectedValue(new HttpError(409, 'x', undefined, 'STORE_CONFLICT'));
+    useCartStore.getState().addItem(product(), 1);
+    expect(await useCartStore.getState().flushSync()).toEqual({ ok: false, pendingCount: 1 });
+    expect(useCartStore.getState().items).toHaveLength(1);
+    expect(service.getServerCart).not.toHaveBeenCalled();
+  });
+
+  it('un vaciado sin confirmar impide el ok de flushSync', async () => {
+    service.clearServerCart.mockRejectedValue(new TypeError('Failed to fetch'));
+    useCartStore.setState({ pendingClearStoreIds: ['s0'] });
+    expect(await useCartStore.getState().flushSync()).toEqual({ ok: false, pendingCount: 1 });
+  });
+
+  it('stock insuficiente: ajusta, avisa y reenvía lo disponible', async () => {
+    service.setServerItemQuantity
+      .mockRejectedValueOnce(stockError(3))
+      .mockResolvedValueOnce(serverCart('s1', [['p1', 3]]));
+    useCartStore.getState().addItem(product(), 5);
+    await useCartStore.getState().flushSync();
+    // El reenvío respeta el debounce; el segundo flush lo vence.
+    expect((await useCartStore.getState().flushSync()).ok).toBe(true);
+    const state = useCartStore.getState();
+    expect(service.setServerItemQuantity).toHaveBeenLastCalledWith('s1', 'p1', 3);
+    expect(state.items[0]).toMatchObject({ quantity: 3, stockSnapshot: 3 });
+    expect(state.cartNotice?.code).toBe('STOCK_ADJUSTED');
+  });
+
+  it('sin stock: quita el producto y avisa', async () => {
+    service.setServerItemQuantity.mockRejectedValue(stockError(0));
+    useCartStore.getState().addItem(product(), 2);
+    expect((await useCartStore.getState().flushSync()).ok).toBe(true);
+    expect(useCartStore.getState().items).toEqual([]);
+    expect(useCartStore.getState().cartNotice?.title).toBe('Producto agotado');
+  });
+
+  it('maxQuantity menor que la cantidad del servidor: ajusta y sube el cambio', async () => {
+    const cart = serverCart('s1', [['p1', 5]]);
+    cart.items[0].maxQuantity = 2;
+    service.getServerCart.mockResolvedValue(cart);
+    echoServer();
+    useCartStore.setState({ storeId: 's1' });
+    await useCartStore.getState().syncWithServer();
+    expect((await useCartStore.getState().flushSync()).ok).toBe(true);
+    expect(service.setServerItemQuantity).toHaveBeenCalledWith('s1', 'p1', 2);
+    expect(useCartStore.getState().items[0].quantity).toBe(2);
+    expect(useCartStore.getState().cartNotice?.code).toBe('STOCK_ADJUSTED');
+  });
+});
+
 describe('cartStore ↔ ms-orders — arranque y reconciliación', () => {
   it('syncWithServer: gana el servidor en lo no pendiente y sube lo pendiente', async () => {
     echoServer().set('s1', new Map([['otro-dispositivo', 2]]));

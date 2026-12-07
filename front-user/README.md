@@ -15,6 +15,8 @@ pnpm dev                     # http://localhost:3000
 | Variable | Uso |
 |---|---|
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Mapa |
+| `NEXT_PUBLIC_SITE_URL` | URL canónica de la landing (`/`) para Open Graph; vacía = `http://localhost:3000` |
+| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp de ventas del formulario "Vender con Repu" (solo dígitos, con indicativo); vacía = sin botón |
 | `AUTH_API_ORIGIN`, `USERS_API_ORIGIN`, `COMPANIES_API_ORIGIN`, `PRODUCTS_API_ORIGIN`, `CATEGORIES_API_ORIGIN`, `ORDERS_API_ORIGIN` | Destino de los `rewrites` de desarrollo (solo servidor) |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Ya sin uso; se retiran con el paquete de Supabase |
 

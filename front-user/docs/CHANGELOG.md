@@ -5,6 +5,121 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-01 — Landing: titulares superpuestos en iPhone
+
+### Problema
+En Safari y Chrome de iPhone (los dos usan WebKit), "Tu ciudad se enciende" se veía desde el inicio de la escena de la moto, encima de "Sale con el domiciliario del local". En escritorio (Chrome) se veía bien.
+
+### Causa probable
+El commit `fe05d1c` dio a ese titular, a la oferta y a la ciudad una segunda animación ligada a otra escena (la llegada) para apagarlos o hacer el zoom. Dos animaciones con timelines distintos en un mismo elemento; WebKit dejaba el titular en su estado final. No se pudo reproducir aquí: el WebKit de Playwright no arranca en este equipo por librerías del sistema faltantes.
+
+### Cambios implementados
+1. Una sola animación por elemento en toda la landing. El zoom de la llegada pasa a una capa propia (`.lx-dive`) dentro de la ciudad.
+2. El titular, la oferta, el selector de ciudad y los locales se apagan al final de la escena 5 (97–100 %), con su misma animación, en lugar de al empezar la llegada.
+3. Sale `ARRIVAL_PHASE.uiOut`, que ya no se usa. Docs: `ARCHITECTURE` §8.
+
+### Pendiente
+- Confirmar en un iPhone real.
+
+## 2026-12-01 — Landing: llegada con zoom en lugar de los cables
+
+### Cambios implementados
+1. **Mapa de la moto sin "Vender con Repu":** el botón repetía el del cierre. Quedan la oferta, la lista de espera y los puntos "¿Tu local?".
+2. **Sale la escena de los cables y el logo** (antes 6–7): bornes, pinzas con física, chispa, logo dibujado y la frase "La batería llega a donde se te apagó el carro". Con ella salen `SceneTerminals.tsx`, `engine/rope.ts`, `art/logoPaths.ts`, sus sonidos (pinza, imán, silencio) y su CSS (~280 líneas).
+3. **Nueva escena 7, la llegada** (`SceneArrival`, 110 svh, sin texto): la cámara vuela hacia el carro al que llegó la moto, el pin del carro se vuelve el pin de Repu y la cámara lo atraviesa. Ahí el carro arranca (sonido, vibración, batería al 100 %), una luz cian → violeta se abre y se apaga sobre el fondo del cierre, y el cierre sube con su propio zoom. Detalle en [ARCHITECTURE.md](./ARCHITECTURE.md) §8.
+4. **Batería:** ahora llega a 100 % al arrancar el carro en la llegada (`ARRIVAL_PHASE.ignite`), no con la chispa. Store: `spark`/`cables` → `ignited`.
+5. **Paradas:** 18. La llegada no tiene: un gesto desde la última parada de la ciudad recorre el zoom y deja en el cierre. El desplazamiento de la rueda dura hasta 1,5 s para que el zoom se alcance a ver.
+6. **`RepuPin`** (`art/RepuPin.tsx`): el ícono del login, compartido por la portada y la llegada.
+7. **Corrección:** en pantallas anchas el contenido del cierre quedaba pegado a la izquierda. La grilla heredaba `justify-content: space-between` de `.lx-stage`; ahora tiene `place-content: center`.
+8. **Tests:** batería y paradas adaptadas a la llegada (212/212). Docs: `ARCHITECTURE` §8, `FOLDER_STRUCTURE`, `TESTING`, `ROADMAP` (sale el pendiente del logo vectorial, que ya no se usa).
+
+### Medido (Chromium, CPU 4x)
+- **Llegada:** 57–59 fps en 375 px y 57–60 fps en 1440 px, sin frames > 50 ms.
+- **Ciudad:** 57 fps en 375 px; 56–57 fps en 1440 px tras la primera pasada.
+- **Paradas:** una por gesto de rueda (6 golpes de 400 px) en las 17 transiciones, en 375 px y 1440 px.
+- **Respaldo y movimiento reducido:** sin la llegada y sin errores.
+
+## 2026-12-01 — Landing: portada nueva, sonido por defecto y paradas del scroll
+
+### Cambios implementados
+1. **Portada:** sin "Esta página arranca descargada", sin los botones de sonido ni "Mejor con sonido". Ahora el ícono (pin + rayo) y el "REPU" del login, sobre un campo de limaduras como el del login pero quieto (no sigue al puntero ni al dedo): las agujas dibujan los arcos entre un borne + y un borne − a los lados del nombre, y una banda de luz los recorre de + a −. Abajo, "Desliza para conocernos" (táctil) o "Haz scroll para conocernos" (puntero), que también es un enlace a la primera parada.
+2. **Sonido activado por defecto;** se apaga con el botón de la esquina superior izquierda. Arranca en el primer toque, clic o tecla (los navegadores no permiten audio antes de un gesto así, y el scroll no cuenta); mientras espera, el botón muestra un anillo que respira.
+3. **Paradas del scroll:** 20 paradas (`SNAP_BEATS`) donde cada escena ya mostró lo suyo. Tacto y teclado usan snap nativo obligatorio con `scroll-snap-stop: always`; la rueda y el trackpad pasan por `scrollStepper` (un gesto = una parada, con la inercia ignorada). Arquitectura en [ARCHITECTURE.md](./ARCHITECTURE.md) §8.
+4. **Rangos de las ventajas** movidos a `landingWorld.ts` (`SHOP_PERK_RANGES`, `ROUTE_PERK_RANGES`): las escenas y las paradas usan los mismos valores.
+5. **Imagen Open Graph** como PNG estático (`opengraph-image.png` + `.alt.txt`). Con `opengraph-image.tsx` dentro de un grupo de rutas, los tipos que genera `next dev` (Next 16.3 canary) lo validaban como route handler y `pnpm type-check` fallaba después de correr `pnpm dev`; el build de producción no tenía el problema.
+6. **Tests:** +4 de paradas (212/212). Docs: `ARCHITECTURE` §8, `FOLDER_STRUCTURE`, `TESTING`.
+
+### Medido (Chromium, CPU 4x)
+- **Portada quieta:** la primera versión redibujaba todas las agujas en cada cuadro: 32,1 fps en 375 px y 18,3 en 1440 px. Con la capa en reposo cacheada y solo la banda de luz por cuadro a 30 Hz: 59,8 fps / peor 33 ms y 56,5 fps / peor 34 ms, sin frames > 50 ms. Fuera de pantalla no dibuja.
+- **Paradas:** antes de `scrollStepper`, un giro fuerte de rueda saltaba hasta 7 paradas de una vez. Después: una parada por gesto en las 19 transiciones, hacia abajo y hacia arriba, en 375 px y 1440 px.
+
+### Pendiente
+- El deslizamiento táctil fuerte no se pudo probar aquí: el Chromium sin interfaz no ejecuta gestos táctiles sintéticos. Hay que probarlo en un teléfono real ([TESTING.md](./TESTING.md) §3).
+
+## 2026-12-01 — Landing pública en `/` y mapa en `/mapa`
+
+### Cambios implementados
+1. **Rutas:** el mapa pasa de `/` a `/mapa` (`git mv` de `(main)/page.tsx`). `proxy.ts` protege `/mapa` y deja `/` fuera del `matcher`. Login, checkout, tienda, pedido y tracking navegan a `/mapa`. `not-found` sigue enlazando a `/`.
+2. **Landing "La página sin batería"** en el grupo `(landing)`: estática, sin sesión, red, cookies ni analítica. Arquitectura en [ARCHITECTURE.md](./ARCHITECTURE.md) §8; flujo en [APP_FLOW.md](./APP_FLOW.md) §2.
+3. **Logo redibujado:** `logoPaths.ts` (~3,8 KB, 441 puntos) en vez del SVG de 684 KB, con ojo, guiño y sonrisa separados para animarlos.
+4. **Formulario de comercios:** `leadService` (marcador sin endpoint), `leadValidation`, tipos `lead.ts`. Sin envío real: responde "aún no se reciben" y ofrece WhatsApp.
+5. **Open Graph:** imagen estática para compartir (hoy `opengraph-image.png`, ver la entrada siguiente); `metadataBase` desde `NEXT_PUBLIC_SITE_URL`.
+6. **Entorno:** `NEXT_PUBLIC_SITE_URL` y `NEXT_PUBLIC_WHATSAPP_NUMBER` en `.env.example` (sin valores) y como `ARG`/`ENV` del `Dockerfile`.
+7. **Tests:** +31 (`landingWorld`, `leadValidation`, `leadService`, `matcher` con `/mapa`). 208/208.
+8. **Docs:** `APP_FLOW`, `AUTHENTICATION` §6–7, `ARCHITECTURE` §2, §3 y §8, `FOLDER_STRUCTURE`, `ROADMAP` §4.1, `TESTING`, `README`.
+
+### Rendimiento medido
+Chromium headless (Playwright 1.65), CPU 4x por CDP, build de producción. Cada escena se recorre con scroll continuo; se mide el intervalo entre frames (`requestAnimationFrame`). Equipo: Intel Haswell con su GPU integrada; la composición fue por SwiftShader (GPU por software, peor caso). Corrida con el equipo en reposo:
+
+| Escena | 375 px: fps prom. / peor frame | 1440 px: fps prom. / peor frame | Frames > 50 ms |
+|---|---|---|---|
+| 0 Compuerta | 60 / 17 ms | 60 / 17 ms | 0 |
+| 1 Carro varado | 60 / 17 ms | 60 / 17 ms | 0 |
+| 2 Pin y pedido | 60 / 17 ms | 54,8 / 50 ms | 0 |
+| 3 Local | 60 / 17 ms | 56,9 / 33 ms | 0 |
+| 4–5 Ruta y ciudad | 59,2 / 33 ms | 53 / 50 ms | 0 |
+| 6–7 Arrastre y chispa | 59 / 100 ms* | 59,8 / 33 ms | 1* / 0 |
+| 8 Cierre | 60 / 17 ms | 60 / 17 ms | 0 |
+
+\* El frame de 100 ms coincide con una captura de pantalla de Playwright; sin capturas, la chispa en 375 px no tuvo ningún frame > 40 ms en dos corridas.
+
+- **Bytes de la primera carga:** 363 KB transferidos (comprimidos), incluidos el CSS global de Tailwind y las fuentes del layout raíz que comparte toda la app. El formulario y Framer Motion no se descargan hasta abrirlo.
+- **Variación:** con otras aplicaciones usando CPU/GPU, la misma build bajó a 20–40 fps en 1440 px. Los números de la tabla son de la corrida con el equipo en reposo (carga ~0,7–2).
+
+### Simplificaciones hechas por medición
+- **Canvas de cables:** se redibujaba en cada frame aunque la escena 6 no estuviera a la vista (el IntersectionObserver ve como "visibles" todas las escenas del teatro). Ahora depende de la escena en curso y se detiene a los 2,5 s sin interacción.
+- **Escenas lejanas fuera del árbol de render** (`display:none` según `data-scene`, con margen de una escena): menos animaciones recalculadas por frame. Con este cambio y el anterior, medidos juntos, la escena 4–5 en 375 px pasó de 32,8 a 49,2 fps.
+- **Ciudad como imagen:** el canvas de 1500×2100 dentro del plano 3D animado costaba ~20 fps (sin él, 59,6); se convierte en `<img>` (blob local) tras dibujarlo. 375 px: ~40 → ~58 fps.
+- **Se probó y se descartó** quitar `preserve-3d` del plano: Chrome crea una superficie intermedia y la escena bajó ~10 fps.
+
+### Correcciones encontradas en la revisión visual
+- En 375 px, las pinzas en reposo quedaban bajo los botones de sonido y *Saltar*: el plano macro de la batería baja de 3,6x a 2,6x y la pinza nunca sube de la barra superior.
+- El título "Conecta los bornes." seguía visible sobre el logo encendido (la animación de opacidad ganaba a la regla estática); se oculta con `visibility`.
+- En escritorio, el estante de la escena 3 tapaba el titular: el local baja y su tamaño se limita por el alto. El pin de la escena 2 y el LED de la tablet siguen naciendo en el mismo punto.
+- Respaldo (`io`, `rm`, sin JS): las escenas 3 y 4–5 superponían texto, arte y nombres de locales. Ahora cada escena es un póster en flujo (titular → ilustración → texto), y los locales se proyectan sobre el tamaño de la ilustración.
+- Sin JavaScript, la escena 6 quedaba sin salida (no se pueden conectar los cables): se muestra ya encendida.
+
+### Decisiones
+- `eslint.config.mjs` no se tocó (decisión del usuario); el código nuevo se revisó con una configuración temporal fuera del repo.
+- La lista de espera muestra "N" hasta tener la cifra real (decisión del usuario).
+- Ideas propias aprobadas: la linterna (escena 1), la letra que "se carga" (peso y ancho por escena) y la sonrisa del logo como arco de la chispa.
+
+### Pendiente
+- Lo que falta antes de publicar está en [ROADMAP.md](./ROADMAP.md) §4.1 (endpoint del formulario, número de WhatsApp, oferta, política de privacidad, lista de espera, nombres de ejemplo, promesa de seguimiento en vivo).
+- QA manual en Firefox, Safari y lectores de pantalla ([TESTING.md](./TESTING.md) §3).
+
+## 2026-12-01 — Errores propios del front en carrito y checkout
+
+### Cambios implementados
+1. **`STORE_CONFLICT`:** ya no se descarta el pendiente; `flushSync` deja de responder `ok` con un carrito que el servidor no tiene.
+2. **`flushSync`:** cuenta también los vaciados sin confirmar (`pendingClearStoreIds`).
+3. **`INSUFFICIENT_STOCK`:** ajusta a lo disponible, avisa y reenvía; `CartStockError` lleva la cantidad absoluta. `maxQuantity` (C4) alimenta `stockSnapshot`.
+4. **Checkout:** si la sincronización cambia productos, cantidades o precios, se detiene para que el usuario los revise (`cartChanged`).
+5. **Docs:** `BACKEND.md` §3 y §6, `ARCHITECTURE.md` §2, `DATAFLOW.md` y `TESTING.md`.
+
+### Decisión
+- Sin compensar C6: la migración a C1–C3 espera al backend, como ya estaba documentado.
+
 ## 2026-11-19 — Revisión de C1–C3 de `ms-orders` contra el código
 
 ### Contexto

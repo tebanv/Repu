@@ -58,7 +58,7 @@ export default function LoginForm() {
 
   useEffect(() => {
     if (authHasHydrated && isAuthenticated && phase !== 'success') {
-      router.replace('/');
+      router.replace('/mapa');
     }
   }, [authHasHydrated, isAuthenticated, router, phase]);
 
@@ -113,7 +113,7 @@ export default function LoginForm() {
       // Onda de alineación visible antes de navegar: micro-momento de recompensa
       setPhase('success');
       field?.setMood('success');
-      navTimer.current = window.setTimeout(() => router.push('/'), 900);
+      navTimer.current = window.setTimeout(() => router.push('/mapa'), 900);
     } else {
       setPhase('idle');
       field?.setMood('error');

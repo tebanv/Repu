@@ -20,6 +20,7 @@ import { track } from '@/lib/analytics';
 import { enableCrossTabSync } from '@/lib/storageSync';
 import { createSyncQueue } from '@/lib/syncQueue';
 import {
+  CartStockError,
   classifyCartSyncError,
   clearServerCart,
   getServerCart,
@@ -62,6 +63,14 @@ const STORE_UNAVAILABLE_NOTICE: NoticeTemplate = {
   title: 'Tienda no disponible',
   message: 'La tienda de tu carrito ya no está disponible, así que lo vaciamos.',
 };
+
+function createStockNotice(name: string | undefined, quantity: number): CartNotice {
+  return createCartNotice({
+    code: 'STOCK_ADJUSTED',
+    title: 'Stock insuficiente',
+    message: `Ajustamos ${name ?? 'un producto'} a ${quantity} ${quantity === 1 ? 'unidad' : 'unidades'} por disponibilidad.`,
+  });
+}
 
 /**
  * Normaliza strings opcionales para evitar persistir valores vacíos o inválidos.
@@ -579,12 +588,25 @@ function hasQueuedItemSync(storeId: string, productId: string): boolean {
 /**
  * Reconciliación servidor → local. Gana el servidor salvo en los productos con
  * cambios locales pendientes, que se respetan hasta que su envío confirme.
+ * Si el servidor tiene más unidades de las permitidas, las ajusta, avisa y deja
+ * el producto pendiente: devuelve esos ids para que el llamador los envíe.
  */
 export function reconcileWithServerCart(
   state: CartStoreState,
   cart: ServerCart | null,
   protectedProductIds: Set<string>
-): void {
+): string[] {
+  const adjustedIds: string[] = [];
+  const applyServerQuantity = (item: CartItem, quantity: number, maxQuantity?: number) => {
+    // `0` (agotado o desactivado) no es un límite: lo resuelve el checkout.
+    if (maxQuantity) item.stockSnapshot = maxQuantity;
+    item.quantity = clampQuantityForItem(item, quantity);
+    if (item.quantity === quantity) return;
+    addUnique(state.pendingSync, item.productId);
+    adjustedIds.push(item.productId);
+    state.cartNotice = createStockNotice(item.name, item.quantity);
+  };
+
   const serverItems = new Map((cart?.items ?? []).map((item) => [item.productId, item]));
 
   state.items = state.items.filter((item) => {
@@ -593,19 +615,19 @@ export function reconcileWithServerCart(
     if (!serverItem || serverItem.quantity <= 0) return false;
     item.price = serverItem.unitPrice;
     item.name = serverItem.name ?? item.name;
-    item.quantity = serverItem.quantity;
+    applyServerQuantity(item, serverItem.quantity, serverItem.maxQuantity);
     return true;
   });
 
   // Productos que el servidor tiene y el local no (otro dispositivo o pestaña).
-  // El servidor no envía imagen ni stock: quedan en `null` hasta que la vista
+  // El servidor no envía imagen: queda en `null` hasta que la vista
   // de tienda vuelva a agregarlos con el catálogo.
   for (const serverItem of serverItems.values()) {
     const alreadyLocal = state.items.some((item) => item.productId === serverItem.productId);
     if (alreadyLocal || protectedProductIds.has(serverItem.productId) || serverItem.quantity <= 0) {
       continue;
     }
-    state.items.push({
+    const added: CartItem = {
       productId: serverItem.productId,
       name: serverItem.name ?? 'Producto',
       price: serverItem.unitPrice,
@@ -613,10 +635,13 @@ export function reconcileWithServerCart(
       quantity: serverItem.quantity,
       stockSnapshot: null,
       maxPerOrder: null,
-    });
+    };
+    applyServerQuantity(added, serverItem.quantity, serverItem.maxQuantity);
+    state.items.push(added);
   }
 
   syncCartDerivedState(state);
+  return adjustedIds;
 }
 
 const useCartStore = create<CartStoreState>()(
@@ -903,8 +928,10 @@ const useCartStore = create<CartStoreState>()(
       flushSync: async (): Promise<CartSyncResult> => {
         resumePendingSync();
         await cartSyncQueue.flush();
-        const { pendingSync } = get();
-        return { ok: pendingSync.length === 0, pendingCount: pendingSync.length };
+        // Un vaciado sin confirmar también deja el servidor distinto del local.
+        const { pendingSync, pendingClearStoreIds } = get();
+        const pendingCount = pendingSync.length + pendingClearStoreIds.length;
+        return { ok: pendingCount === 0, pendingCount };
       },
 
       resetAfterCheckout: () => {
@@ -1023,11 +1050,13 @@ function removePending(state: CartStoreState, storeId: string, productId: string
 
 /** Aplica la respuesta del servidor si sigue siendo el carrito de esa tienda. */
 function applyServerCart(storeId: string, cart: ServerCart | null): void {
+  let adjustedIds: string[] = [];
   useCartStore.setState((state) => {
     if (state.storeId !== storeId) return;
     const protectedIds = new Set(state.pendingSync);
-    reconcileWithServerCart(state, cart, protectedIds);
+    adjustedIds = reconcileWithServerCart(state, cart, protectedIds);
   });
+  adjustedIds.forEach((productId) => scheduleItemSync(storeId, productId));
 }
 
 function scheduleItemSync(storeId: string | null, productId: string): void {
@@ -1053,11 +1082,16 @@ async function runItemSync(storeId: string, productId: string): Promise<void> {
     useCartStore.setState((draft) => removePending(draft, storeId, productId));
     applyServerCart(storeId, cart);
   } catch (error) {
-    await handleItemSyncError(storeId, productId, error);
+    await handleItemSyncError(storeId, productId, targetQuantity, error);
   }
 }
 
-async function handleItemSyncError(storeId: string, productId: string, error: unknown): Promise<void> {
+async function handleItemSyncError(
+  storeId: string,
+  productId: string,
+  targetQuantity: number,
+  error: unknown
+): Promise<void> {
   const kind = classifyCartSyncError(error);
 
   if (kind === 'product_unavailable') {
@@ -1091,7 +1125,33 @@ async function handleItemSyncError(storeId: string, productId: string, error: un
     return;
   }
 
-  if (kind === 'rejected') {
+  if (kind === 'insufficient_stock' && error instanceof CartStockError && error.available < targetQuantity) {
+    // La cantidad solo puede bajar en cada vuelta, así que el reenvío termina.
+    const { available } = error;
+    useCartStore.setState((state) => {
+      if (state.storeId !== storeId) return;
+      const item = state.items.find((it) => it.productId === productId);
+      if (!item) return;
+      if (available > 0) {
+        item.stockSnapshot = available;
+        item.quantity = Math.min(item.quantity, available);
+        state.cartNotice = createStockNotice(item.name, item.quantity);
+      } else {
+        state.items = state.items.filter((it) => it.productId !== productId);
+        state.cartNotice = createCartNotice({
+          code: 'PRODUCT_UNAVAILABLE',
+          title: 'Producto agotado',
+          message: `${item.name} ya no tiene unidades disponibles y lo quitamos de tu carrito.`,
+        });
+      }
+      syncCartDerivedState(state);
+      if (available <= 0) removePending(state, storeId, productId);
+    });
+    if (available > 0) scheduleItemSync(storeId, productId);
+    return;
+  }
+
+  if (kind === 'rejected' || kind === 'insufficient_stock') {
     // El servidor no aceptó el cambio: se descarta y se vuelve a su estado.
     if (process.env.NODE_ENV !== 'production') {
       console.warn('[cartStore] el servidor rechazó un cambio del carrito', error);
@@ -1104,7 +1164,7 @@ async function handleItemSyncError(storeId: string, productId: string, error: un
     }
   }
 
-  // `retryable` y `unauthorized`: el cambio queda en `pendingSync` y se
+  // `retryable`, `unauthorized` y `store_conflict`: el cambio queda en `pendingSync` y se
   // reintenta con el siguiente cambio, al volver la conexión o en `flushSync`.
 }
 
