@@ -165,7 +165,7 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
 
 **Pedidos (`ms-orders`)**
 
-> Verificado contra el código el 2026-11-05 (`d93e012`); C1–C4 y la parte de carrito de K3 se revisaron de nuevo el 2026-11-19 contra `d1a51fd` (2026-11-08), solo leyendo el código: no se compiló ni se ejecutaron las pruebas de Java, y no se comprobó qué hay desplegado en el servidor. Plan del front: [PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md). El front no se bloquea por estos puntos: cada ajuste solo cambia `src/services/`.
+> Verificado contra el código el 2026-11-05 (`d93e012`); C1–C4 y la parte de carrito de K3 se revisaron de nuevo el 2026-11-19 contra `d1a51fd` (2026-11-08), solo leyendo el código: no se compiló ni se ejecutaron las pruebas de Java, y no se comprobó qué hay desplegado en el servidor. C6 se revisó otra vez el 2026-12-09 sobre `main` (`f285c8b`), también solo leyendo el código: `ms-orders` no cambia desde `d1a51fd`. Plan del front: [PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md). El front no se bloquea por estos puntos: cada ajuste solo cambia `src/services/`.
 
 *Prioridad 1: antes del smoke del checkout*
 
@@ -173,7 +173,7 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
 
 *Prioridad 2: carrito (rendimiento y robustez)*
 
-> **Estado (2026-11-19): C1, C2, C3 y C4 están implementados en `ms-orders`; C5 no.** El front aún usa el *shim* de la API anterior y migra a C1–C3 cuando se cierren los defectos de C6 (los puntos 1 y 2 impiden un "quitar" y un "cambiar de tienda" fiables). La migración solo toca `src/services/cartService.ts`.
+> **Estado (2026-11-19): C1, C2, C3 y C4 están implementados en `ms-orders`; C5 no.** El front aún usa el *shim* de la API anterior y migra a C1–C3 cuando se cierren los puntos 1 y 2 de C6, que impiden un "quitar" y un "cambiar de tienda" fiables. La migración solo toca `src/services/cartService.ts`.
 
 - **C1. Fijar cantidad absoluta e idempotente (implementado):** `PUT /api/cart/items/{productId}` con `{ companyId, quantity }`, donde `quantity: 0` elimina.
   - Hoy `POST /cart/items` **suma** la cantidad (no es idempotente): un reintento tras un timeout duplica unidades.
@@ -186,14 +186,37 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
   - Hoy el carrito acepta cualquier cantidad y el error aparece recién en el checkout.
   - Con esto, el front ajusta la cantidad en el momento en que el usuario la elige.
 - **C5. Reemplazo en lote (pendiente: no existe `PUT /api/cart`):** `PUT /api/cart` con `{ companyId, items: [{ productId, quantity }] }` en una sola transacción. Cubre dos casos con **un** viaje en lugar de `n`: subir un carrito local previo y cambiar de tienda.
-- **C6. Defectos de la implementación de C1–C3** (revisión del 2026-11-19). Todos son del backend y deben corregirse allí; el front no los compensa.
-  1. **`PUT … quantity: 0` falla con un producto desactivado.** `setItemQuantity` llama siempre a `lockAvailableProduct`, que exige `producto.activo` y `empresa.activo`; si la tienda desactiva un producto que ya está en el carrito, responde `404 PRODUCT_NOT_AVAILABLE` y el usuario no puede quitarlo. Pedido: con `quantity == 0`, borrar la fila sin validar disponibilidad.
-  2. **Un carrito vacío queda atado a la tienda.** `ensureActiveCart` decide `STORE_CONFLICT` solo por empresa, sin mirar los ítems. Quitar el último producto (`PUT 0` o el `DELETE` legacy) deja el carrito `ACTIVO` en esa tienda y agregar algo de otra tienda responde `409`. Pedido: que un carrito sin ítems no cause conflicto, o que quitar el último ítem lo abandone.
-  3. **Bloqueos exclusivos en cada mutación.** `requireActiveCompany` y `lockAvailableProduct` usan `FOR UPDATE` sobre `empresas` y `productos`, lo que serializa a todos los compradores de una tienda. Agregar al carrito no reserva stock, así que basta `FOR SHARE` o `FOR KEY SHARE`; el bloqueo exclusivo solo hace falta en el checkout. Revisar también el orden de bloqueos frente al checkout (riesgo de *deadlock*).
-  4. **`GET /api/cart` escribe.** `findActive` ejecuta `UPDATE … fecha_ultimo_acceso` en cada lectura. Pedido: actualizarlo solo en mutaciones, o con un umbral de tiempo.
-  5. **`GET /api/cart` responde `404 CART_NOT_FOUND` sin carrito.** Es un estado normal, no un error. Pedido: `200` con `items: []`, o `204`. Mientras tanto, `cartService.ts` puede leer ese `404` como "vacío".
-  6. **Pruebas:** hay pruebas del caso de uso con mocks, pero no del adaptador SQL; los casos 1 y 2 y la concurrencia necesitan pruebas de integración.
-  - Menores: `PUT` se parsea a mano con `JsonNode` (el `POST` usa un DTO), los filtros detectan rutas de carrito con `contains("/cart/")` y `DELETE /api/cart` borra los ítems aunque la migración de carrito único habla de conservarlos.
+- **C6. Pendientes de la implementación de C1–C3** (revisión del 2026-11-19, confirmada el 2026-12-09). Todos son del backend y deben corregirse allí; el front no los compensa.
+
+  **Bloquean la migración del front**
+
+  1. **`PUT … quantity: 0` falla con un producto desactivado.** `setItemQuantity` valida que el producto y la empresa estén activos (`lockAvailableProduct`) antes de mirar si la operación es quitar, y responde `404 PRODUCT_NOT_AVAILABLE`. Pedido: con `quantity == 0`, borrar el ítem sin validar disponibilidad ni stock, y sin crear un carrito si no existe (hoy `ensureActiveCart` lo crea). El front actual no se afecta, porque quita con `DELETE /cart/items/{itemId}`.
+     Se cierra cuando:
+     - un producto desactivado que está en el carrito se quita con `PUT 0` y responde `200`;
+     - ocurre lo mismo con la empresa desactivada;
+     - `PUT 0` sin carrito activo no crea ninguno;
+     - repetir el mismo `PUT 0` no da error.
+  2. **Un carrito vacío queda atado a la tienda (afecta al front actual).** `ensureActiveCart` y `findActive` deciden `STORE_CONFLICT` solo por empresa, sin mirar los ítems: tras vaciar el carrito de una tienda no se puede comprar en otra. Pedido: un carrito sin ítems no causa conflicto (se abandona al quitar el último o al agregar de otra tienda), respetando el índice de un carrito activo por usuario.
+     Se cierra cuando:
+     - después de quitar el último ítem de la tienda A, con `PUT 0` o con `DELETE /cart/items/{itemId}`, agregar de la tienda B responde `200`;
+     - en ese estado, `GET /api/cart?companyId=B` no responde `409`;
+     - si el carrito de A aún tiene ítems, agregar de B sigue respondiendo `409 STORE_CONFLICT`.
+
+  **En la misma entrega (rendimiento)**
+
+  3. **Bloqueos exclusivos al modificar el carrito.** `requireActiveCompany` y `lockAvailableProduct` usan `FOR UPDATE` sobre `empresas` y `productos`, así que los compradores de una misma tienda esperan unos por otros. El carrito no reserva stock: basta una lectura normal o `FOR SHARE` (`lockUser` ya serializa por comprador). El bloqueo exclusivo debe quedar solo en el checkout; revisar el orden de bloqueos frente a este (riesgo de *deadlock*).
+     Se cierra cuando:
+     - con la transacción de un comprador abierta al agregar un producto, otro comprador agrega el mismo producto sin esperar;
+     - dos checkouts simultáneos siguen sin poder vender más unidades de las disponibles.
+
+  **Opcionales (no bloquean)**
+
+  4. **`GET /api/cart` escribe.** `findActive` actualiza `fecha_ultimo_acceso` en cada lectura. Mejora: actualizarlo solo en mutaciones, o con un umbral de tiempo.
+  5. **`GET /api/cart` responde `404 CART_NOT_FOUND` sin carrito activo.** `200` con `items: []`, o `204`, sería más limpio, pero el `404` con código estable es aceptable: `cartService.ts` ya lo traduce a "vacío".
+
+  **Pruebas:** los puntos 1 y 2 necesitan pruebas de integración del adaptador contra PostgreSQL; las actuales usan mocks y no ejercitan el SQL.
+
+  Menores: `PUT` se parsea a mano con `JsonNode` (el `POST` usa un DTO), los filtros detectan rutas de carrito con `contains("/cart/")` y `DELETE /api/cart` borra los ítems aunque la migración de carrito único habla de conservarlos.
 
 *Prioridad 2: checkout*
 

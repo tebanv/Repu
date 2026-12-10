@@ -5,6 +5,19 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-09 — Segunda revisión de C6 de `ms-orders`
+
+### Contexto
+- Backend informó que los pendientes estaban corregidos. Se trajo `origin/main` (`f285c8b`) a `echava`: solo cambia el despliegue de `ms-products`; `ms-orders` sigue igual que en `d1a51fd`.
+- **Solo lectura de código:** no se compiló ni se ejecutaron las pruebas de Java.
+
+### Cambios documentales
+- `BACKEND.md` §7: C6 sigue abierto. Los puntos 1 y 2 bloquean la migración del front, el 3 se pide en la misma entrega y el 4 y el 5 pasan a opcionales. Se agregan criterios de cierre.
+- **Decisión:** el front no cambia para esquivar defectos del backend.
+
+### Sin cambios de código
+- No se tocó `src/` ni `Backend/`.
+
 ## 2026-12-01 — Landing: titulares superpuestos en iPhone
 
 ### Problema
