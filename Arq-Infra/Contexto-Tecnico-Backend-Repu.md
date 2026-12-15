@@ -178,12 +178,12 @@ Las rutas actualmente registradas contienen una mezcla de prefijos:
 
 | Método y ruta de router | Comportamiento |
 |---|---|
-| `GET /api/cart` | Devuelve el único carrito activo del comprador; no requiere `companyId`. |
+| `GET /api/cart` | Devuelve el único carrito activo del comprador; `companyId` es opcional y no causa conflicto si el carrito de otra empresa está vacío. |
 | `POST /api/cart/items` | Agrega una cantidad al carrito (operación incremental). |
-| `PUT /api/cart/items/{productId}` | Fija exactamente la cantidad; `0` quita el producto. Valida empresa/producto y stock en transacción; responde con `available`/`maxQuantity`. |
+| `PUT /api/cart/items/{productId}` | Fija exactamente la cantidad; valores positivos validan empresa/producto y stock. `0` quita sin validar disponibilidad ni crear carrito; responde con el carrito vacío no persistido (`id: null`) si no existe carrito aplicable. Los ítems devueltos incluyen `available`/`maxQuantity`. |
 | `DELETE /api/cart` | Idempotente: elimina los ítems y marca el carrito activo como `ABANDONADO`, en una transacción. |
 | `DELETE /cart/items/{itemId}` | Ruta legado de borrado por ID de ítem. Se conserva temporalmente. |
-| `GET /cart?companyId=…`, `POST /cart/items` | Rutas legado mantenidas temporalmente; un cambio de empresa frente al carrito activo produce `STORE_CONFLICT`. |
+| `GET /cart?companyId=…`, `POST /cart/items` | Rutas legado mantenidas temporalmente; otra empresa produce `STORE_CONFLICT` solo cuando el carrito activo aún contiene ítems. |
 | `GET /orders/active` | Lista órdenes activas del principal. |
 | `GET /api/orders?status=&page=&size=` | Lista órdenes accesibles con paginación. |
 | `POST /api/orders/checkout` | Checkout idempotente, transaccional y con reserva de inventario. Requiere `X-Request-ID`. |
@@ -349,6 +349,7 @@ Priorizar estos puntos antes de ampliar funcionalidades; “observado” describ
 | 2026-11-07 | `ms-users` | Recovery de contraseña consume código y debe invalidar sesiones en la misma operación atómica. |
 | 2026-11-07 | CORS/Origin | Allowlist parametrizable incluye orígenes locales y dominios `app.repu.com`/`repu.com`; las mutaciones con cookie deben validar Origin. |
 | 2026-11-08 | `ms-orders` carrito | Nuevas rutas `/api/cart`; cookie obligatoria y rol `COMPRADOR`, cantidad fijada idempotentemente, disponibilidad en respuesta, vaciado transaccional, protección de tienda/ownership y unicidad de carrito activo por usuario con migración no destructiva. |
+| 2026-12-14 | `ms-orders` carrito | `PUT quantity: 0` elimina sin validar disponibilidad ni crear carrito; los carritos vacíos dejan cambiar de tienda bajo el índice único; agregar al carrito ya no bloquea exclusivamente empresas/productos; checkout conserva los locks de producto en orden estable y la reserva condicional de inventario. Falta certificar concurrencia con pruebas de integración PostgreSQL. |
 | 2026-11-07 | Estado de repositorio | Hay modificaciones locales pendientes en múltiples microservicios y archivos de infraestructura/contrato. Antes de asumir que una capacidad está liberada, revisar `git status`, diff y despliegue efectivo. |
 
 ### Decisiones aún por cerrar

@@ -723,6 +723,12 @@ paths:
         /ms-orders/api/cart.
       security:
         - cookieAuth: []
+      parameters:
+        - name: companyId
+          in: query
+          required: false
+          description: Si se especifica, solo produce STORE_CONFLICT cuando el carrito activo de otra empresa contiene productos.
+          schema: { type: string, format: uuid }
       responses:
         '200':
           content:
@@ -738,7 +744,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: El estado legado contiene más de un carrito activo para el comprador.
+          description: El estado legado contiene varios carritos activos o el carrito de otra empresa aún tiene productos.
           content:
             application/json:
               schema:
@@ -802,8 +808,13 @@ paths:
       description: |
         Requiere cookie de sesión y rol COMPRADOR. Operación idempotente:
         establece la cantidad exacta; quantity 0 elimina el producto.
-        Si no hay carrito activo, crea uno. Si ya hay uno para otra empresa,
-        responde STORE_CONFLICT. El stock se valida en la misma transacción.
+        Para quantity mayor que cero, si no hay carrito activo, crea uno; si ya hay
+        uno con productos para otra empresa, responde STORE_CONFLICT y valida el
+        stock en la misma transacción. Quantity 0 solo elimina el producto del
+        carrito activo correspondiente: no valida el estado de empresa/producto,
+        no valida stock y no crea carrito. Si no hay carrito aplicable, o el único
+        activo de otra empresa está vacío, responde 200 con un carrito vacío no
+        persistido (id null).
       security:
         - cookieAuth: []
       parameters:
@@ -819,7 +830,7 @@ paths:
               $ref: '#/components/schemas/CartSetQuantityInput'
       responses:
         '200':
-          description: Carrito actualizado; incluye disponibilidad por producto.
+          description: Carrito actualizado; quantity 0 sin carrito aplicable devuelve un carrito vacío no persistido.
           content:
             application/json:
               schema:
@@ -829,13 +840,13 @@ paths:
         '401':
           $ref: '#/components/responses/Unauthorized'
         '404':
-          description: Empresa inexistente/inactiva o producto no disponible en esa empresa.
+          description: Para quantity mayor que cero, empresa inexistente/inactiva o producto no disponible en esa empresa.
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
         '409':
-          description: Tienda distinta al carrito activo o inventario insuficiente.
+          description: Carrito de otra empresa con productos o inventario insuficiente.
           content:
             application/json:
               schema:
@@ -853,7 +864,7 @@ paths:
         - name: companyId
           in: query
           required: true
-          description: Empresa del único carrito activo; distinto al carrito existente produce STORE_CONFLICT.
+          description: Empresa solicitada; produce STORE_CONFLICT solo si el carrito activo de otra empresa contiene productos.
           schema: { type: string, format: uuid }
       responses:
         '200':
@@ -2111,6 +2122,8 @@ components:
         id:
           type: string
           format: uuid
+          nullable: true
+          description: Null únicamente en el resultado vacío no persistido de PUT quantity 0 sin carrito aplicable.
           example: "b3a9c721-39ab-4221-a4ef-1a2b3c4d5e6f"
         companyId:
           type: string
