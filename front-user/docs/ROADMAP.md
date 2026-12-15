@@ -76,7 +76,9 @@ Carrito y checkout: plan en [PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md) (pasos 1–9 he
 
 ### 4.1 Landing pública (`/`): antes de publicarla
 
-Todo vive en `src/lib/landingContent.ts` o en `src/services/leadService.ts`, marcado con `TODO`.
+El [plan de rediseño de la landing](./PLAN-REDISEÑO_LANDING.md) recoge la auditoría completada en la Fase 0. El prototipo del automóvil (Fase 1) está pendiente de aprobación.
+
+Los pendientes de publicación se encuentran en `src/lib/landingContent.ts` o en `src/services/leadService.ts`, marcados con `TODO`.
 
 - [ ] **Envío del formulario "Vender con Repu":** no hay endpoint. Definir con backend dónde se guardan los comercios interesados; hoy `leadService` responde "aún no se reciben" y ofrece WhatsApp.
 - [ ] **Seguridad del formulario:** el servidor debe repetir la trampa y el tiempo mínimo, y limitar envíos por IP/número.

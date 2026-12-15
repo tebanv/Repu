@@ -36,6 +36,7 @@ Cada tema tiene un único documento dueño. Si un tema se relaciona con otro, se
 | Backend: topología, rutas, seguridad y gaps | [BACKEND.md](docs/BACKEND.md) |
 | Sesión, cookie y autenticación | [AUTHENTICATION.md](docs/AUTHENTICATION.md) |
 | Esquema `repu` y mapeo con los tipos del front | [DATA_MODEL.md](docs/DATA_MODEL.md) |
+| Dirección artística, auditoría y fases del rediseño de la landing pública | [PLAN-REDISEÑO_LANDING.md](docs/PLAN-REDISEÑO_LANDING.md) |
 | Plan del corte de catálogo (activo) | [PLAN-CATALOGO.md](docs/PLAN-CATALOGO.md) |
 | Plan de carrito y checkout contra `ms-orders` (activo) | [PLAN-PEDIDOS.md](docs/PLAN-PEDIDOS.md) |
 | Pruebas y cobertura | [TESTING.md](docs/TESTING.md) |

@@ -5,6 +5,12 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-14 — Plan de rediseño de la landing pública
+
+- El [plan](./PLAN-REDISEÑO_LANDING.md) recoge los resultados de la Fase 0, los criterios de aceptación y la propuesta del prototipo del automóvil, pendiente de aprobación.
+- Se acordó una sola ciudad simulada para la historia. La retirada del selector queda prevista para la Fase 6 y conserva las opciones del formulario de comercios.
+- Solo se actualizó documentación. La auditoría incluyó una revisión en Firefox y 47 pruebas aprobadas en cuatro archivos.
+
 ## 2026-12-09 — Segunda revisión de C6 de `ms-orders`
 
 ### Contexto
