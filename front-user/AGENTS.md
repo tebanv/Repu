@@ -27,6 +27,12 @@ Before analyzing, editing, or generating any code in this repository, you MUST i
 
 Always maintain strict alignment with the patterns defined in these documents.
 
+## Blender GPU
+
+- For **all Blender work** (GUI, headless scripts, tests, imports, exports and renders), run only `"$HOME/Applications/blender-5.3.0-linux-x64/blender"`. Resolve the current user's home directory at runtime. Never invoke bare `blender` or `/usr/bin/blender`. The Fedora build on this workstation lacks CUDA and OptiX. If the official executable is missing or cannot run, report the problem instead of switching installations.
+- For Cycles renders, use the NVIDIA RTX 5050 Laptop GPU with OptiX and disable CPU rendering for the session. If OptiX fails, report the error and try CUDA on the same GPU. If neither backend works, stop the render and report the blocker. Never silently fall back to CPU or save persistent Blender preferences.
+- Verify the actual path tracing device and backend in the Cycles log (`--debug-cycles`, look for `Path tracing on:`). Device enumeration alone does not confirm GPU rendering.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

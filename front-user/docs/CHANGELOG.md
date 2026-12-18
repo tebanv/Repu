@@ -5,6 +5,17 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-17 — Landing: producción del automóvil en siete subfases
+
+- El [plan](./PLAN-REDISEÑO_LANDING.md) §14 agrega la etapa 0.5.6, dividida en las subfases A–G: diseño industrial, vistas maestras, arquitectura y presupuesto del modelo, construcción en Blender, carrocería y materiales, validación cinematográfica y exportación web. Cada subfase tiene trabajo, entregables y criterios de aceptación, y requiere aprobación propia.
+- La Fase 1 pasa a integrar en la escena 01 el automóvil producido; ya no incluye su diseño ni sus materiales.
+- El formato de entrega (renders por capas, GLB o híbrido), el versionado de los `.blend` y la ubicación de los recursos se deciden en 0.5.6-C.
+- Solo documentación: también `ROADMAP` §4.1.
+
+## 2026-12-17 — Blender con aceleración NVIDIA
+
+- Se documentó en [AGENTS.md](../AGENTS.md#blender-gpu) qué instalación usar en todas las tareas de Blender y cómo verificar el uso de la GPU en Cycles. El plan de la landing enlaza la instrucción en la §11.
+
 ## 2026-12-14 — Plan de rediseño de la landing pública
 
 - El [plan](./PLAN-REDISEÑO_LANDING.md) recoge los resultados de la Fase 0, los criterios de aceptación y la propuesta del prototipo del automóvil, pendiente de aprobación.

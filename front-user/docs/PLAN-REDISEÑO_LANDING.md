@@ -1,14 +1,35 @@
-# REPU — Rediseño cinematográfico de la landing page
+# REPU — MAGNETIC WORLD
 ## Dirección creativa, experiencia inmersiva e implementación por fases
 
-> **Estado al 14 de diciembre de 2026.** Fase 0 completada. La Fase 1
-> está pendiente de autorización explícita. El rediseño aún no se ha implementado.
+> **Estado al 17 de diciembre de 2026.** Fase 0 completada el 14 de diciembre.
+> Fase 0.5.5 documentada y en revisión del propietario. El rediseño sigue
+> sin implementar. La siguiente etapa es la producción del automóvil,
+> dividida en las subfases 0.5.6-A a 0.5.6-G (§14). Ninguna ha empezado
+> y cada una requiere autorización expresa. La Fase 1 integra después
+> el resultado en la escena 01.
 >
-> **Decisión confirmada.** Toda la historia transcurre en una única ciudad
-> simulada de inspiración colombiana. Se retirará el selector Bogotá/Medellín
-> en la Fase 6. Esta decisión se limita a la representación de la ciudad
-> en la historia. Se conservan las opciones del formulario de comercios
-> y las referencias a la cobertura del servicio.
+> **Referencia vigente.** El propietario aprobó la opción C para la narración
+> y la opción B para el automóvil. El guion de la §9 sustituye el storyboard
+> preliminar y la distribución de beneficios de la Fase 0. Se conservan su
+> auditoría (§6), sus restricciones y las decisiones técnicas compatibles.
+> La aprobación editorial no certifica las capacidades del servicio (§10.6).
+>
+> **Una sola ciudad simulada**, de inspiración colombiana. En la Fase 6 se
+> retirará el selector Bogotá/Medellín de la historia. Se conservan las
+> opciones del formulario y el espacio para cobertura, sujeto a verificación.
+
+**Guía de lectura**
+
+- Para preparar un fotograma, buscar el mismo número 00–08 en el
+  [mapa técnico](#62-implicaciones-para-la-implementación), el
+  [guion](#9-guion-maestro-y-matriz-de-escenas), la
+  [coreografía](#104-coreografía-por-acontecimiento) y los
+  [encuadres](#122-matriz-de-encuadres-y-áreas-de-lectura).
+- Para decidir qué publicar, consultar la [auditoría editorial](#101-auditoría-de-los-ocho-beneficios)
+  y las [condiciones de publicación](#106-verificación-funcional-y-condiciones-de-publicación).
+- Para retomar el trabajo, revisar las [fases](#14-plan-de-trabajo-obligatorio),
+  la [validación](#15-protocolo-de-validación-visual) y el
+  [punto de partida](#18-cómo-retomar-el-plan).
 
 Actúa como un equipo multidisciplinario compuesto por un director creativo
 digital, un diseñador senior de producto, un director de arte especializado
@@ -99,6 +120,9 @@ Al finalizar cada fase:
 7. Espera mi aprobación explícita antes de continuar.
 
 Una aprobación de una fase autoriza únicamente la siguiente fase indicada.
+Las subfases 0.5.6-A a 0.5.6-G cuentan como fases independientes: aprobar
+una autoriza solo la siguiente letra. En la pausa de 0.5.5, la autorización
+de 0.5.6-A llegará mediante un prompt independiente.
 
 No interpretes una pregunta, observación o solicitud de explicación como
 autorización para avanzar.
@@ -121,6 +145,45 @@ implementadas.
 ---
 
 # 3. VISIÓN CREATIVA
+
+## 3.1. Dirección narrativa aprobada · Opción C
+
+**Minimalista, contextual e inmersiva.** El conductor lleva el hilo de
+un único pedido. Seguimos la batería incluso cuando la cámara se aleja
+del carro. La pregunta del comienzo y la respuesta del final enmarcan
+una historia cotidiana de incertidumbre y alivio.
+
+El problema lleva a la ubicación y a la elección de la batería. Al pedirla,
+la misma referencia pasa a la tablet del local, del estante a la cajuela
+y de la moto al conductor. La cámara se abre para descubrir la red, vuelve
+a la calle inicial y deja que el encendido resuelva la pregunta. Solo
+entonces se presenta la decisión final. «Saltar» permite tomarla desde
+el primer momento, también a quien viene a vender.
+
+Mostrar primero la acción. Reservar palabras para lo que la imagen no
+puede precisar, como la compatibilidad o quién despacha. Cuando el local
+recibe la solicitud, el visitante sigue viendo qué pasa con su pedido.
+Solo se habla directamente al comercio si elige «¿Tu local?» o entra a
+«Vender con Repu». El silencio de la ruta deja ver la distancia recorrida.
+Toda información esencial tiene un equivalente textual accesible.
+
+## 3.2. Voz y tono
+
+Hablar de tú, con verbos concretos y frases breves. La voz es colombiana,
+cercana, tranquila y resolutiva. Decir «carro», «prendió», «domiciliario»,
+«local», «pedido», «repuestos» y «batería». Preguntar sin alarmar, orientar
+sin apremiar y confirmar solo lo ocurrido. Una interfaz de ejemplo se
+identifica antes de mostrar su resultado. En un error, decir qué pasó
+y qué opción sigue disponible.
+
+Evitar tecnicismos fuera de la ficha, anglicismos innecesarios, jerga local
+forzada, exclamaciones de venta, urgencia artificial y superlativos. Dejar
+el futurismo en la imagen. Descartar lemas como «El futuro de la movilidad»,
+«Revolucionamos los repuestos», «Una experiencia sin límites», «Conectamos
+tus necesidades», «La tecnología que transforma tu camino», «Energía que
+mueve tu mundo» y «La revolución automotriz ha comenzado».
+
+## 3.3. Arco de energía
 
 Concepto narrativo:
 
@@ -178,6 +241,31 @@ Busca un equilibrio entre:
 
 El universo visual debe tener personalidad propia y sentirse diseñado
 específicamente para Repu.
+
+**Decisiones artísticas aprobadas para producción futura**
+
+- **Ciudad.** Noche abstracta, arquitectura minimalista y montañas
+  topográficas colombianas. Repetir la curva de la calle, el relieve y
+  los puntos del trayecto a distintas escalas. La identidad urbana surge
+  de esas relaciones, con luz cian y violeta y atmósfera entre planos.
+- **Automóvil B.** Conservar la silueta aprobada del hatchback urbano
+  compacto de cinco puertas. Evolución visual aproximada del 10–15 %
+  en detalles, sin usar esa cifra como cambio de escala. Azul grafito
+  oscuro satinado, superficies esculpidas, cristales ahumados, firma
+  lumínica propia y rines de cinco aspas. Deportivo sobrio, contemporáneo,
+  plausible en Colombia y sin marcas de fabricante. Evitar lujo ostentoso,
+  superdeportivo, nave espacial o prototipo extremo. El magnetismo debe
+  seguir siendo protagonista.
+- **Continuidad 01 ↔ 07.** Usar el mismo punto físico aprobado del conjunto
+  óptico frontal, con idéntica relación geométrica y de escala con el carro.
+  En 01 el flujo intenta alcanzarlo y falla. En 07 se reconecta y sostiene
+  la luz. Las trayectorias curvas sobre el suelo conservan su vínculo con
+  ese punto. Registrar su posición en el vehículo y su proyección por cámara
+  antes de producir variantes. No inventar un lado ni fijarlo en pantalla.
+- **Despacho.** Moto urbana, domiciliario adulto con vestuario oscuro,
+  cajuela posterior y estela magnética violeta o magenta. En el vehículo
+  de reparto el logo de Repu va exclusivamente en la cara posterior de la
+  cajuela. Los laterales quedan libres. Mantener esta regla en cada ángulo.
 
 ## 4.1. Materiales
 
@@ -383,8 +471,10 @@ exista una mejora clara en la experiencia.
 
 La auditoría se realizó en la rama `echava`, sobre la compilación local
 existente. Se inspeccionó la landing en Firefox 159 con los nueve tamaños
-de la §12 y en horizontal a 844 × 390. Se probaron el primer gesto de rueda
-simulado y su reversa, el salto al cierre, la apertura del formulario sin
+de la matriz original de §12 y en horizontal a 844 × 390. La ampliación
+de esa matriz en 0.5.5 queda pendiente de prueba.
+Se probaron el primer gesto de rueda simulado y su reversa,
+el salto al cierre, la apertura del formulario sin
 enviar datos y el respaldo `?respaldo=1`. Pasaron las 47 pruebas de
 `landingWorld`, `leadValidation`, `leadService` y `proxy`.
 
@@ -404,19 +494,31 @@ la composición, pero no reproducen las barras móviles ni los gestos físicos.
 
 ## 6.2. Implicaciones para la implementación
 
-El [diseño técnico vigente](./ARCHITECTURE.md) (§8) sirve de
-base. La numeración del storyboard y los identificadores actuales del código
-son distintos.
+El [diseño técnico vigente](./ARCHITECTURE.md) (§8) es la base.
+La Fase 0 numeraba portada, automóvil, pedido y local del 01 al 04.
+Desde la 0.5.5 usamos **00–08**. El despacho adquiere su propio momento
+narrativo entre local y ruta. La tabla recoge componentes localizados en
+`src/components/landing/`. Ninguna fila exige crear una ruta o un componente.
 
-| Escena del storyboard | Identificador actual | Componentes principales |
+| Guion | Tramo actual | Responsables actuales y punto de continuidad |
 |---|---|---|
-| 01 · Portada | `gate` | `Gate`, `GateField`, `RepuPin` |
-| 02 · Automóvil | `s1` | `SceneStranded`, `Car`, `Flashlight` |
-| 03 · Localización y pedido | `s2` | `ScenePin`, `Car`, `BatteryMini` |
-| 04 · Comercio | `s3` | `SceneShop`, `Shop` |
-| 05–06 · Ruta y ciudad | `s45` | `SceneCity`, `CityCanvas`, `CityControls`, `Moto` |
-| 07 · Llegada | `s7` | `SceneArrival` y la capa `.lx-dive` de `SceneCity` |
-| 08 · Decisión | `s8` | `SceneClosing`, `SellButton`, `SellDialogHost` |
+| 00 · Origen | `gate` | `scenes/Gate`, `GateField`, `art/RepuPin`. El enlace inicial apunta a la primera parada o a `#lx-s1`. |
+| 01 · Problema | `s1` | `SceneStranded` en `scenes/StoryScenes`, `art/Car`, `Flashlight`. Aislar aquí el prototipo. |
+| 02 · Solución | `s2` | `ScenePin` en `StoryScenes`, el mismo `Car`, `BatteryMini` y `Finger` de `art/Scenery`. |
+| 03 · Establecimiento | `s3` | `SceneShop` en `StoryScenes` y `Shop` de `Scenery`. La tablet ya recibe texto. |
+| 04 · Despacho | fin de `s3` → inicio de `s45` | De `SceneShop` a `SceneCity` y `art/Moto`. Hoy el titular está en la ruta. Falta el cierre de cajuela. |
+| 05 · Ruta | `s45` | `SceneCity`, `CityCanvas`, `Moto`, segmentos y luces de `landingWorld`. |
+| 06 · Red | `s45` | `SceneCity`, `CityPicker` y `CityStores` en `scenes/CityControls`. Comparten la proyección con la llegada. |
+| 07 · Llegada | `s7` | `SceneArrival`, `RepuPin` y capa `.lx-dive` de `SceneCity`. Hoy solo hay zoom, luz y anuncio, sin titular en esta escena. |
+| 08 · Decisión | `s8` | `SceneClosing`, `ui/SellButton`, `SellDialogHost` y `SellDialog`. `ui/Chrome` contiene salto, sonido y medidor. |
+
+`src/app/(landing)/page.tsx` declara metadatos y monta `Landing`.
+El layout local carga Anybody y `landing.css`. `Landing.tsx` arma el
+escenario, la pista y los modos. `LandingController` coordina
+`engine/scrollBus`, `scrollStepper`, audio, vibración y anuncios.
+`src/lib/landingContent.ts` concentra los textos, `src/lib/landingWorld.ts`
+la geometría y los hitos, y `src/store/landingStore.ts` los estados discretos.
+La lectura de 0.5.5 es estática. Las mediciones de §6.1 son históricas.
 
 Recomiendo conservar el escenario sticky, la pista de scroll, la geometría
 de `landingWorld.ts`, el contenido centralizado, el campo magnético y la
@@ -577,442 +679,402 @@ La cámara debe tener intención y una trayectoria comprensible.
 
 ---
 
-# 9. STORYBOARD PROPUESTO
-
-Tienes libertad para mejorar este storyboard si encuentras una solución
-más sólida y explicas el motivo antes de implementarla.
-
-## ESCENA 01 — ENERGÍA LATENTE
-
-La portada presenta la identidad de Repu.
-
-El logo se encuentra rodeado por un campo magnético elegante, controlado
-y visualmente refinado.
-
-Los bornes positivo y negativo generan una composición reconocible.
-
-El indicador comienza en 0 %.
-
-La animación ambiental debe ser sutil.
-
-Al comenzar a hacer scroll:
-
-- El campo magnético responde.
-- Las partículas se organizan.
-- La energía se concentra.
-- Aparece un impulso eléctrico.
-- La cámara se aproxima.
-- El impulso intenta avanzar.
-- La energía falla.
-- La escena entra en penumbra.
-
-Ese fallo debe conectar directamente con el intento fallido de encendido
-del automóvil.
-
-El usuario debe sentir que la portada forma parte de la historia.
-
-Conserva una explicación breve y accesible del servicio y una invitación
-discreta a desplazarse.
-
-## ESCENA 02 — EL AUTOMÓVIL VARADO
-
-Esta será una de las escenas protagonistas del rediseño.
-
-Crea una composición automotriz nocturna de alta calidad.
-
-Automóvil original, sin marcas comerciales reconocibles, con un diseño
-contemporáneo y una silueta distintiva.
-
-Explora un ángulo de tres cuartos delantero o trasero según la composición.
-
-El vehículo debe tener:
-
-- Volumen creíble.
-- Perspectiva coherente.
-- Ruedas correctamente integradas.
-- Cristales.
-- Faros reconocibles.
-- Materiales diferenciados.
-- Reflejos controlados.
-- Sombras de contacto.
-- Detalle suficiente para aproximaciones de cámara.
-- Presencia visual.
-
-El entorno puede incluir:
-
-- Una calle urbana colombiana de noche.
-- Pavimento ligeramente húmedo.
-- Bordillos.
-- Iluminación distante.
-- Arquitectura simplificada.
-- Vegetación urbana discreta.
-- Señales de profundidad atmosférica.
-
-El entorno debe acompañar al vehículo sin competir con él.
-
-Durante el scroll:
-
-La energía de la portada alcanza el automóvil.
-
-Los faros intentan encenderse.
-
-La iluminación falla.
-
-La cámara realiza un movimiento contenido que revela la situación.
-
-Aparece el titular:
-
-"¿Se te apagó el carro?"
-
-El titular debe estar compuesto dentro del escenario.
-
-En escritorio utiliza el espacio negativo disponible y una composición
-preferentemente asimétrica.
-
-En móvil diseña un encuadre propio en el que automóvil y titular se
-perciban como una unidad visual.
-
-Elimina la dependencia de la linterna y cualquier instrucción que invite
-a utilizarla.
-
-La escena debe comprenderse sin cursor, sonido ni interacciones adicionales.
-
-## ESCENA 03 — LOCALIZACIÓN Y PEDIDO
-
-El automóvil permanece como elemento de continuidad.
-
-La cámara comienza a elevarse.
-
-Descubrimos la calle, los edificios cercanos y la estructura urbana.
-
-El entorno evoluciona hacia una representación cartográfica tridimensional
-estilizada.
-
-El automóvil se transforma visualmente en el punto de ubicación del usuario.
-
-Un pulso de energía identifica su posición.
-
-Aparece:
-
-"Pide la batería desde donde quedaste."
-
-La energía explora establecimientos cercanos.
-
-Se revela una batería compatible.
-
-Representa visualmente la búsqueda, la compatibilidad y la disponibilidad.
-
-Integra los beneficios correspondientes dentro de la acción.
-
-La ficha debe conservar información útil del producto.
-
-Si se utiliza una representación de la interfaz de Repu, mantén una
-distinción clara entre demostración y controles reales.
-
-La confirmación del pedido origina un impulso luminoso que viaja hasta
-el establecimiento seleccionado.
-
-## ESCENA 04 — EL COMERCIO COBRA VIDA
-
-Reconstruye la escena del comercio con una dirección de arte más ambiciosa.
-
-El impulso del pedido llega al establecimiento.
-
-La cámara entra en un entorno con profundidad.
-
-Considera:
-
-- Estanterías en diferentes planos.
-- Mostrador.
-- Inventario de baterías.
-- Tablet o terminal de pedidos.
-- Iluminación localizada.
-- Detalles de preparación y despacho.
-- Materiales coherentes con el resto de la experiencia.
-
-Primera secuencia:
-
-La tablet recibe una notificación.
-
-La iluminación del establecimiento reacciona al pedido.
-
-Aparece el mensaje:
-
-"Te llegan pedidos digitales, no llamadas perdidas."
-
-Segunda secuencia:
-
-La cámara descubre el producto seleccionado.
-
-La batería correspondiente se ilumina.
-
-El producto sale del estante conservando sus detalles y características
-visuales.
-
-La batería llega al espacio de preparación.
-
-Tercera secuencia:
-
-El pedido se prepara.
-
-La cámara sigue el producto hacia una caja de transporte.
-
-La caja se integra en la motocicleta del domiciliario.
-
-Aparece:
-
-"Tu operación sigue igual: tu local, tu gente, tu moto."
-
-La motocicleta enciende sus luces y comienza el despacho.
-
-Cada nuevo momento de scroll debe provocar un cambio visual significativo.
-
-Prohíbo resolver esta escena mediante una ilustración estática acompañada
-de cuatro textos intercambiables.
-
-## ESCENA 05 — EL PEDIDO EN MOVIMIENTO
-
-La motocicleta comienza su recorrido.
-
-Aprovecha la infraestructura existente de cámara, geometría de rutas,
-iluminación y seguimiento.
-
-Evalúa introducir diferentes perspectivas dentro de un recorrido coherente:
-
-- Salida del establecimiento.
-- Seguimiento cercano de la motocicleta.
-- Desplazamiento lateral.
-- Elevación de cámara.
-- Descubrimiento del mapa.
-- Representación del trayecto completo.
-
-Una línea magenta debe representar el desplazamiento del pedido.
-
-La luz de la motocicleta y la activación progresiva de la ciudad deben
-complementar la sensación de movimiento.
-
-Aparece el mensaje de seguimiento cuando el visitante pueda observar
-claramente la relación entre la motocicleta y la ruta.
-
-La cámara debe anticipar el movimiento con suavidad.
-
-Evita giros agresivos, vibraciones o cambios de dirección desorientadores.
-
-## ESCENA 06 — LA RED DE REPU
-
-La cámara se aleja progresivamente.
-
-El visitante descubre que su pedido forma parte de una red mayor de
-comercios y entregas.
-
-Se encienden diferentes puntos de la ciudad.
-
-Aparecen otras conexiones luminosas de forma selectiva.
-
-La iluminación transforma la ciudad sin convertirla en un mapa saturado.
-
-Aparece:
-
-"Tu ciudad se enciende."
-
-La cámara revela la misma ciudad simulada que se descubrió al elevarse
-sobre el automóvil. La calle inicial, el comercio y el trayecto de la moto
-deben seguir siendo reconocibles al cambiar de escala.
-
-Construye una silueta urbana propia mediante el relieve, la arquitectura
-y la iluminación nocturna. Omite el selector de ciudad y evita atribuir
-el trazado a una ubicación geográfica real.
-
-Los establecimientos ficticios deben identificarse como ejemplos.
-
-Reduce el número de etiquetas simultáneas.
-
-Reserva zonas libres para los titulares, información comercial,
-controles y elementos interactivos.
-
-Los nombres de los establecimientos nunca deben quedar recortados
-ni superponerse con contenido importante.
-
-Mantén la posibilidad de descubrir cómo registrar un comercio.
-
-## ESCENA 07 — LA RECUPERACIÓN DE LA ENERGÍA
-
-Esta escena representa el clímax emocional de la experiencia.
-
-La cámara desciende desde la ciudad.
-
-Reconocemos la misma calle y el mismo automóvil de la escena inicial.
-
-La motocicleta llega.
-
-El pedido se entrega de forma visualmente comprensible.
-
-Una señal de energía recupera progresivamente la iluminación del vehículo.
-
-Se activa el tablero.
-
-Los faros se encienden.
-
-El automóvil arranca.
-
-El indicador alcanza el 100 % en sincronización con ese acontecimiento.
-
-Aparece brevemente:
-
-"Ya prendió."
-
-El entorno responde mediante reflejos y un cambio de iluminación controlado.
-
-La cámara puede aproximarse a uno de los faros y utilizar su luz como
-transición hacia el cierre.
-
-El visitante debe reconocer que el problema planteado al comienzo
-ha quedado resuelto.
-
-Evita destellos agresivos o secuencias que puedan producir molestias
-visuales.
-
-## ESCENA 08 — LA DECISIÓN
-
-Después del momento de máxima intensidad, recupera la calma.
-
-Composición minimalista.
-
-Identidad visual de Repu.
-
-Titular:
-
-"¿Pides o vendes?"
-
-Acciones principales:
-
-- Pedir ahora.
-- Vender con Repu.
-- Ya tengo cuenta.
-
-Conserva los destinos, flujos y funcionalidades existentes.
-
-La escena debe presentar las acciones con claridad, jerarquía visual
-y suficiente espacio.
-
-El indicador de batería puede completar una transformación visual
-coherente hacia la acción principal.
-
-No retrases innecesariamente el acceso al producto.
-
-Mantén siempre una forma accesible y visible de saltar la historia.
+# 9. GUION MAESTRO Y MATRIZ DE ESCENAS
+
+**Guion aprobado, implementación pendiente.** Los textos entre comillas de
+cada ficha se conservan literalmente. Las indicaciones opcionales, los
+datos ilustrativos y las propuestas pendientes se identifican por separado.
+Los encuadres, entradas y salidas son instrucciones para los futuros
+fotogramas. Las columnas complementarias están en §§6.2, 10.4 y 12.2.
+El criterio de cada ficha se comprobará en su fase. Ninguna ficha acredita
+una prueba visual.
+
+## 00 — El origen magnético
+
+- **Objetivo y emoción.** Cualquier visitante reconoce la marca y entiende
+  el servicio en el primer vistazo. Curiosidad sin demora.
+- **Marca y servicio.** «REPU» y «Baterías, llantas y repuestos a domicilio.»
+  En línea independiente, «Bogotá · Medellín» solo con cobertura validada.
+- **Orientación.** Evaluar «Desliza para continuar.» en táctil y «Haz scroll para continuar.»
+  con puntero. Una sola indicación discreta, utilizable también por teclado.
+  «Saltar» lleva a las opciones de 08. Sin lemas adicionales.
+- **Plano y enlace.** Los bornes organizan un campo vivo alrededor del
+  signo de Repu. Al avanzar, las limaduras se concentran, la cámara se
+  acerca y un impulso intenta cruzar la penumbra. Su último reflejo conduce
+  al faro de 01 incluso al detenerse entre planos.
+- **HTML y verificación.** Marca como encabezado principal, servicio legible
+  desde el inicio, enlace real a las opciones. El catálogo existe con
+  datos limitados. Las dos ciudades requieren verificación (§10.6).
+- **Dependencias y aceptación.** Campo, signo y enlace a la primera parada.
+  Con el campo detenido o sin cargar, se entiende qué se pide y se puede
+  llegar de inmediato a pedir, vender o iniciar sesión.
+
+## 01 — El problema
+
+- **Objetivo y emoción.** El conductor reconoce su situación al ver el
+  carro inmóvil de noche. El silencio tras el fallo crea incertidumbre.
+- **Titular único.** «¿Se te apagó el carro?» En móvil, preferir
+  «¿Se te apagó» / «el carro?». Sin subtítulos, beneficios, tarjetas
+  ni instrucciones de linterna.
+- **Plano y enlace.** Tres cuartos delantero del automóvil B. Los reflejos
+  del pavimento húmedo, las ruedas integradas, el bordillo y la arquitectura
+  distante sitúan el vehículo. El campo intenta alimentar la óptica,
+  el tablero y los faros insinúan un arranque y se apagan. El medidor
+  sigue en 0 %. El fallo revela la pregunta. Queda el punto para el ascenso.
+- **HTML y verificación.** Encabezado y descripción del intento fallido.
+  Es una situación ilustrativa. No diagnosticar una avería.
+- **Dependencias y aceptación.** Separar óptica, tablero y reflejos del
+  entorno. Vincular la aparición al hito de fallo, independiente del sonido.
+  Se reconoce el problema sin cursor, gesto extra ni audio. En los dos
+  encuadres, pregunta y silueta se leen juntas y el faro queda libre.
+
+## 02 — La solución
+
+- **Objetivo y emoción.** El conductor descubre que puede pedir desde
+  donde quedó. La incertidumbre cede a una decisión concreta.
+- **Titular.** «Pide la batería desde donde quedaste.» Probar en móvil
+  «Pide la batería» / «desde donde quedaste.» según ancho y tipografía.
+- **Ficha ilustrativa.** Identificar la demostración antes de «Pedir».
+  Después de la acción representada, «Pedido confirmado.» Mostrar nombre,
+  voltaje y especificaciones relevantes de una misma batería de 12 V.
+  Incluir disponibilidad, compatibilidad y garantía solo con información
+  respaldada o rotulada inequívocamente como ejemplo. Sin paradas por atributo.
+- **Plano y enlace.** La cámara sube desde el mismo carro. Calle y edificios
+  revelan la trama urbana. El punto magnético se convierte en ubicación,
+  un pulso descubre el local y la batería elegida se integra en el mapa.
+  Al confirmar, el impulso viaja hasta el LED de la tablet.
+- **HTML y verificación.** Presentar ficha, acción y resultado como secuencia
+  de ejemplo sin foco ni aspecto de botón real. No solicitar GPS, enviar
+  datos, anunciar una compra del visitante ni simular un pago. El catálogo
+  y el pedido existen fuera de la landing con los límites de §10.6.
+- **Dependencias y aceptación.** Conservar geometría, escala de transición
+  y referencia del producto en 03. Deben distinguirse el antes y el después
+  de pedir, sin sugerir filtro automático ni stock garantizado.
+
+## 03 — El establecimiento
+
+- **Objetivo y emoción.** El conductor ve que su pedido llegó al local.
+  La actividad del equipo da confianza y explica la operación al comercio.
+- **Sin titular independiente.** En la tablet, «Pedido nuevo». Como línea
+  ilustrativa, «1 × Batería 12 V», coherente con 02. Sin apelación comercial.
+- **Plano y enlace.** La cámara entra con el impulso. Se enciende la tablet,
+  responde la luz violeta y se revela el producto entre estanterías en
+  profundidad. La batería conserva bornes, carcasa y detalles al pasar
+  al mostrador. El equipo la prepara y el domiciliario la recoge.
+- **HTML y verificación.** Notificación y cantidad legibles, asociadas a una
+  descripción breve de la preparación. Evitar una alerta de sistema real.
+  La operación del comercio es ilustrativa, su aplicación sigue pendiente.
+- **Dependencias y aceptación.** Interior por planos, producto identificable,
+  tablet con texto HTML y continuidad hacia la caja de transporte. Cada avance
+  cambia la acción visible. Se entiende recepción → preparación → recogida
+  sin una lista de beneficios ni una ilustración inmóvil.
+
+## 04 — El despacho
+
+- **Objetivo y emoción.** El conductor descubre quién lleva el pedido.
+  Breve anticipación antes de salir.
+- **Titular único.** «Sale con el domiciliario del local.» Sin reiterar
+  el destino ni otras ventajas. Validar la modalidad de despacho (§10.6).
+- **Plano y enlace.** La batería queda asegurada, se cierra la cajuela y
+  se ve su única marca posterior. La cámara sostiene el encuadre. La moto
+  enciende sus luces y nace la estela. Retirar el titular antes de acelerar.
+- **HTML y verificación.** Encabezado y descripción de la salida en el
+  pedido de ejemplo. No dar por hecho que todos los locales operan así.
+- **Dependencias y aceptación.** Encuadre posterior de moto y domiciliario,
+  tiempo compartido entre preparación e inicio del recorrido. El cierre de
+  la cajuela se reconoce antes de leer y hay un instante de lectura sin
+  movimiento de cámara. No duplicar el titular en 05.
+
+## 05 — La ruta
+
+- **Objetivo y emoción.** El visitante sigue el mismo pedido por la ciudad.
+  Velocidad, escala y expectativa.
+- **Silencio visual narrativo.** Sin titular comercial, tarjetas ni paradas
+  para ventajas. «En camino» es opcional. Si el recorrido parece una interfaz
+  de seguimiento, identificarlo como ilustración, por ejemplo «Ruta de ejemplo».
+  Mantener navegación y accesibilidad.
+- **Plano y enlace.** Seguimiento cercano, desplazamiento lateral y ascenso
+  suave para revelar el trayecto. La línea magenta crece detrás de la moto.
+  Las ventanas responden a su paso. Las laderas quedan al fondo. Anticipar
+  curvas sin giros bruscos, vibración ni cambios de rumbo desconcertantes.
+- **HTML y verificación.** Describir el viaje ilustrativo del local al carro.
+  El seguimiento real sigue pendiente para ambos públicos.
+- **Dependencias y aceptación.** Cámara, moto, estela, luces y segmentos
+  comparten posición. Se conserva la dirección del viaje sin texto añadido.
+  El usuario puede detenerse, avanzar y retroceder sin un bloqueo comercial.
+
+## 06 — La ciudad y la red
+
+- **Objetivo y emoción.** El conductor descubre la escala de la red sin
+  perder su pedido. Un comerciante puede explorar una oportunidad.
+- **Punto principal.** «¿Tu local?» en un único punto disponible. La luz
+  de los demás cuenta cómo se activa la red. Conservar «Locales de ejemplo»
+  al mostrar ubicaciones ficticias. Sin titular obligatorio sobre la ciudad.
+- **Rama opcional.** Seleccionar el punto revela «Recibe pedidos de conductores cercanos.»
+  y «Despacha con tu propio equipo.» La acción «Vender con Repu» abre
+  el flujo comercial. El primer gesto explora y el segundo solicita abrir
+  el formulario. Ningún diálogo automático. Continuar la historia es
+  posible sin seleccionar nada. Se puede llegar a vender desde 00 vía «Saltar».
+- **Plano y enlace.** La cámara abre la misma ciudad simulada. Surgirán
+  pocas conexiones, sin ocultar la calle, el comercio, la ruta ni el destino.
+  Al descender, la energía vuelve al carro. Limitar nombres según espacio.
+- **HTML y verificación.** Botón con nombre que incluya «¿Tu local?»,
+  estado expandido y relación con la invitación. No anunciar un alta. El
+  contacto por formulario aún no se envía y las promesas requieren contraste.
+- **Dependencias y aceptación.** Mantener proyección del carro y etiquetas,
+  foco y diálogo bajo demanda. Poder abrir, cerrar y retomar el mismo punto
+  con teclado o tacto. El punto solo admite interacción mientras sea visible.
+  La invitación no tapa el destino ni fuerza una parada nueva.
+
+## 07 — La llegada
+
+- **Objetivo y emoción.** Resolver la pregunta de 01 para el conductor.
+  El alivio viene de reconocer su carro y ver que arranca.
+- **Único titular.** «Ya prendió.» Sin explicación, beneficios, subtítulos,
+  testimonios, tarjetas, lemas ni botones sobre el desenlace. Mantener
+  los controles esenciales fuera del centro de la acción.
+- **Orden obligatorio.** Seguir esta secuencia sin anticipar la respuesta.
+  1. Llega la moto y se entiende la entrega.
+  2. La energía se reconecta al mismo punto óptico de 01 y activa el tablero.
+  3. Se encienden los faros y arranca el carro.
+  4. El indicador alcanza el 100 % a partir de ese hito.
+  5. Aparece el titular.
+- **Plano y enlace.** Descenso desde la red hasta la calle inicial.
+  Recuperar escala y ángulo reconocibles. Dejar respirar la luz sobre el
+  suelo antes de llevar su reflejo al campo final, sin destellos agresivos.
+- **HTML y verificación.** Describir entrega y encendido una sola vez.
+  El desenlace es ilustrativo. No implica instalación, reparación ni
+  garantía de arranque.
+- **Dependencias y aceptación.** Reutilizar el automóvil B, el anclaje y
+  el hito común del medidor. Comprobar la secuencia en ambos sentidos,
+  también con movimiento reducido. La frase pertenece aquí, nunca al
+  regreso a 01 tras usar «Saltar».
+
+## 08 — La decisión
+
+- **Objetivo y emoción.** Calma y claridad para conductores y comercios.
+- **Marca y pregunta.** «REPU» y «¿Pides o vendes?»
+- **Acciones.** «Pedir ahora» y «Vender con Repu» como principales.
+  «Iniciar sesión» como secundaria. Conservar «Política de privacidad» y
+  pie de marca. «Bogotá · Medellín» queda sujeto a validación.
+- **Plano y enlace.** Las partículas se reorganizan alrededor de la
+  composición. Disminuye la profundidad aparente de la calle y se despeja
+  el centro para las acciones. El entorno recupera el campo interactivo.
+  La decisión queda disponible también al entrar directamente por el salto.
+- **HTML y verificación.** Enlaces al mapa protegido y al login, acción
+  de comercio y acceso real a privacidad. Distinguir contacto de activación.
+  Los pendientes de cada destino figuran en §10.6.
+- **Dependencias y aceptación.** Foco de llegada en la pregunta al saltar,
+  orden lógico de acciones y entrega visual al login (§13.2). Sin cuenta
+  regresiva, espera obligatoria, promociones ni mensajes motivacionales.
 
 ---
 
-# 10. REDISEÑO DE LOS MENSAJES INFORMATIVOS
+# 10. SISTEMA EDITORIAL Y REDISTRIBUCIÓN DE MENSAJES
 
-Los mensajes deben formar parte de la historia.
-
-Actualmente existen beneficios útiles que se presentan de manera
-demasiado repetitiva.
-
-Conserva su significado y plantea una distribución narrativa como la siguiente:
-
-"Te lo llevan a donde estés."
-Momento de localización del vehículo.
-
-"Solo ves lo que le sirve a tu vehículo."
-Momento de selección de la batería compatible.
-
-"Solo pides lo que el local tiene disponible."
-Momento de confirmación de existencias.
-
-"Te encuentran los conductores que están cerca."
-Descubrimiento de establecimientos cercanos.
-
-"Te llegan pedidos digitales, no llamadas perdidas."
-Notificación del pedido en la tablet del comercio.
-
-"Tu operación sigue igual: tu local, tu gente, tu moto."
-Preparación y despacho del pedido.
-
-"Ves en vivo por dónde va tu domiciliario."
-Inicio del seguimiento desde la perspectiva del comercio.
-
-"Ves tu pedido moverse en el mapa, en vivo."
-Seguimiento desde la perspectiva del conductor.
-
-Valida las promesas comerciales y funcionales contra la documentación
-existente.
-
-Si una funcionalidad todavía no está disponible en el producto real,
-identifícala y presenta una alternativa de contenido antes de publicar
-una promesa incorrecta.
-
-No inventes usuarios, cifras, disponibilidad, testimonios, promociones
+Las decisiones de §9 prevalecen sobre propuestas anteriores. Si surge una
+alternativa mejor, justificarla y obtener aprobación antes de sustituir un literal.
+No inventar usuarios, testimonios, cifras, disponibilidad, promociones
 ni establecimientos reales.
 
-Revisa especialmente los valores provisionales, los contadores con N
-y las ofertas pendientes de confirmación.
+## 10.1. Auditoría de los ocho beneficios
 
-Las frases anteriores son propuestas narrativas. Antes de publicarlas,
-contrasta su alcance con [APP_FLOW.md](./APP_FLOW.md) y los
-[pendientes comerciales de la landing](./ROADMAP.md) (§4.1).
-La Fase 0 identificó estas alternativas provisionales.
+Origen literal en `LANDING_COPY.shop.perks` (1–4) y `route.perks` (5–8).
+Las dos tablas se leen por número. Se retiran las ocho pausas dedicadas.
+Se conserva lo útil en la acción, en HTML o en la invitación voluntaria.
 
-| Capacidad comprobada o pendiente | Texto propuesto |
+| ID | Texto original | Público y beneficio | Problema | Decisión aprobada |
+|---|---|---|---|---|
+| 1 | Te llegan pedidos digitales, no llamadas perdidas. | Comercio · recepción digital | Cambia de interlocutor y sugiere que no se pierde ningún pedido. | Demostrar la recepción en la tablet. |
+| 2 | Ves en vivo por dónde va tu domiciliario. | Comercio · seguimiento | No hay vista comercial operativa verificada. | Reservar la promesa hasta disponer de seguimiento real del comercio. |
+| 3 | Te encuentran los conductores que están cerca. | Comercio · descubrimiento | Interrumpe la preparación para vender. | Trasladar al punto opcional de la red. |
+| 4 | Tu operación sigue igual: tu local, tu gente, tu moto. | Comercio · autonomía | Generaliza cómo despacha cada local. | Mostrar la salida y acotar la frase al flujo comercial. |
+| 5 | Te lo llevan a donde estés. | Conductor · entrega | Repite el pedido y sugiere alcance ilimitado. | Integrar el destino en el pedido y retomarlo al llegar. |
+| 6 | Ves tu pedido moverse en el mapa, en vivo. | Conductor · seguimiento | La simulación parece telemetría real. | Mostrar el viaje ilustrativo sin prometer rastreo. |
+| 7 | Solo pides lo que el local tiene disponible. | Conductor · inventario | El stock puede cambiar. | Mostrar la disponibilidad en la ficha, sin garantía absoluta. |
+| 8 | Solo ves lo que le sirve a tu vehículo. | Conductor · compatibilidad | Atribuye al catálogo un filtro automático. | Mostrar datos de compatibilidad cuando los haya. |
+
+| ID | Destino y representación visual | Representación textual | Estado funcional actual | Validación antes de publicar |
+|---|---|---|---|---|
+| 1 | 03 · se activa la tablet | «Pedido nuevo» y línea del producto de ejemplo | Pedido real en checkout, recepción del local ilustrada | Confirmar el canal antes de afirmar recepción comercial. |
+| 2 | 05 · moto sin panel del local | Solo descripción accesible del viaje de ejemplo | Pendiente de implementación | Exigir prueba de la vista del comercio y aprobación de su alcance. |
+| 3 | 06 · se revela un punto entre locales | «Recibe pedidos de conductores cercanos.» | Descubrimiento disponible, captación comercial pendiente | Confirmar zonas, admisión y recepción del negocio. |
+| 4 | 03–04 y 06 · recogida y cajuela | «Despacha con tu propio equipo.» en la invitación | Modalidad no verificable como regla general | Confirmar quién reparte y en qué casos. |
+| 5 | 02 y 07 · ubicación y entrega en el mismo carro | Titular de 02 y descripción de entrega en 07 | Direcciones disponibles, cobertura sin confirmar | Verificar zonas y restricciones de entrega. |
+| 6 | 05 · estela entre origen y destino | «Ruta de ejemplo» cuando corresponda | Avance manual simulado | Validar integración real antes de retomar la promesa. |
+| 7 | 02 · dato junto al producto | Disponibilidad informada o de ejemplo | Stock de catálogo, sin garantía en tiempo real | Verificar fuente y vigencia del dato. |
+| 8 | 02 · detalle de la batería | Vehículos compatibles solo si figuran en la ficha | Lista opcional, sin filtro automático | Validar referencia y vehículos asociados. |
+
+## 10.2. Resto del inventario y cambios de función
+
+Auditoría de `src/lib/landingContent.ts` y sus consumidores. Las propuestas
+de la Fase 0 sobre revisar compatibilidad, consultar disponibilidad y narrar
+el trayecto se conservan como intención informativa en 02 y 05. Quedan
+sustituidas como frases sueltas por la ficha y el silencio de la ruta.
+
+| Origen actual | Tratamiento futuro |
 |---|---|
-| La ficha puede mostrar vehículos compatibles cuando el catálogo los incluye. Falta el filtro automático por vehículo. | «Revisa en la ficha si la batería le sirve a tu carro.» |
-| El catálogo informa disponibilidad y el inventario puede cambiar. | «Consulta la disponibilidad antes de pedir.» |
-| El seguimiento en vivo sigue simulado. Presentar la ruta como ejemplo y omitir la promesa de rastreo para ambos públicos. | «Así viaja el pedido del local hasta tu carro.» |
+| `meta`, `page.tsx`, `opengraph-image.alt.txt` | Conservar SEO, título descriptivo, canonical, Open Graph y texto alternativo coherente con el carro. Revisar las ciudades del título y «donde estés, con seguimiento del pedido» de la descripción. Evitar promesas también en tarjetas compartidas. |
+| `chrome` | Conservar «Saltar» y su destino explícito, «Apagar sonido» y «Encender sonido» según estado. Revisar la etiqueta y los anuncios del medidor (§13.1). |
+| `gate` | «Repu» pasa a «REPU». Separar servicio y ciudades. Las dos variantes «para conocernos» pasan a evaluación como «para continuar». Adaptar la descripción de bornes al plano real. |
+| `stranded` | Conservar pregunta y descripción del carro. Retirar «Toca la pantalla para alumbrar» y «Mueve el cursor para alumbrar». Mover `titleIgnited` a 07. |
+| `pin` y `DEMO_BATTERY` | Mantener titular y «Pedir» ilustrativo. «Pedido confirmado» lleva punto final. Revisar la descripción del dedo si desaparece. Grupo 34, 12 V y 750 CCA proceden de un ejemplo histórico. «Compatible con tu carro» y «Garantía 24 meses» requieren respaldo. |
+| `shop` y `route` | Retirar «Para comercios», «Un local cerca la tiene lista.» y «Para ti». Conservar notificación, mover titular de ruta a 04. Ajustar descripciones de preparación y trayecto. Eliminar «Ciudad» y anuncios de variantes junto con el selector, sin alterar las opciones del formulario. |
+| `lights`, `SAMPLE_STORES`, `OPEN_SPOTS` | La iluminación sustituye «Tu ciudad se enciende.». Conservar identificación de ejemplos. De los tres puntos actuales pasar a uno. Retirar «Encender tu local en el mapa y registrarlo en Repu» como nombre accesible. Describir la apertura de información. Omitir oferta y lista de espera. |
+| `arrival` | Conservar el sentido de «Llegó la batería» en la descripción accesible. Actualizar el zoom descrito y coordinar «El carro arrancó. Batería al 100 %.» con el titular para evitar duplicados. |
+| `closing` | Preservar pregunta y acciones principales. Cambiar «Ya tengo cuenta» por «Iniciar sesión». La ayuda «Entra al mapa y elige un local cercano.» es funcional si hace falta. Retirar «Registra tu local de repuestos o baterías.» mientras no haya registro. Mantener privacidad y validar ciudades. |
+| `sellForm` | «Vende con Repu» identifica hoy el diálogo. Alinear con la acción de 08. Sustituir la expectativa de contacto para activar el local por el estado real antes de pedir datos. Retirar la oferta también aquí. Conservar cierre, ciudad, tipo de comercio, nombre, WhatsApp, ayudas, selección y consentimiento con enlace válido. |
+| `validation`, `sellForm` y `SellDialog` | Conservar errores específicos de nombre, ciudad, celular, tipo y autorización, asociados al campo. «Sitio web» es la trampa oculta. «Enviar», «Enviando…», error y éxito deben corresponder a operaciones reales. No anunciar recepción ni respuesta próxima sin confirmación. Mantener la variante sin WhatsApp y la alternativa con mensaje prellenado solo si el canal existe. |
 
-## 10.1. Tratamiento tipográfico
+## 10.3. Jerarquía tipográfica
 
-Explora una jerarquía que combine:
+| Nivel | Función | Criterio |
+|---|---|---|
+| 1 · Titular cinematográfico | Pregunta, solución, despacho y resolución. Pregunta final como eje de la decisión. | Presencia y contraste alto en espacio negativo. Una o dos líneas, hasta tres justificadas en móvil pequeño a escala habitual. |
+| 2 · Contexto | Tablet, confirmación, estado opcional de ruta y «¿Tu local?» | Breve y próximo al objeto, menor que el titular. El punto interactivo sigue siendo reconocible como botón. |
+| 3 · Información funcional | Datos de ficha, garantía, cobertura, ejemplo, ayuda y errores | Legible incluso en el encuadre más pequeño. Evitar perspectiva o decoración que deforme las letras. |
+| 4 · Conversión | Pedir, vender e iniciar sesión en 08, venta opcional en 06 | Distinguir acciones reales de la demostración. Orden de lectura, foco visible y nombres claros. |
+| 5 · Controles persistentes | Salto, sonido, energía y orientación en la historia | Reservar bordes propios, con acceso inmediato. Separar carga técnica, avance y energía (§13.1). |
 
-- Titulares cinematográficos.
-- Mensajes contextuales.
-- Información técnica integrada.
-- Etiquetas discretas.
-- Mensajes de resolución.
+Probar Anybody con más peso y menor condensación en 01, manteniendo
+la evolución de peso y ancho por escena. Evaluar el texto funcional con
+la fuente de lectura y su sustituta. El orden visual no determina por sí
+solo el nivel semántico de los encabezados. El zoom tiene prioridad sobre
+un número de líneas o una partición concreta.
 
-Conserva el texto como HTML accesible.
+## 10.4. Coreografía por acontecimiento
 
-Evita incrustar información esencial dentro de imágenes o canvas.
+| Escena y detonante | Entrada y cámara | Lectura estable | Salida |
+|---|---|---|---|
+| 00 · organización del campo | Marca ya visible, aumenta el contraste alrededor del signo. | Servicio desde el primer cuadro, sin esperar la animación. | El impulso concentra el campo y conduce al faro. |
+| 01 · intento fallido | Una máscara breve descubre la pregunta al caer la luz. | Cámara en reposo, silueta y pregunta juntas después del fallo. | Atenuar al elevarse el plano, sin ocultar el punto óptico. |
+| 02 · revelación de ubicación | La apertura de la calle descubre el titular. La ficha entra con un desplazamiento corto. | Primero ubicación y elección legibles, después confirmación en el mismo espacio. | El pulso deja la ficha y llega a la tablet. |
+| 03 · activación de tablet | La luz interior sube y aparece la notificación completa. | Mantener letras nítidas hasta identificar el artículo. | La cámara descubre la batería y el mostrador oculta la pantalla. |
+| 04 · cierre de cajuela | El encuadre se asienta, el titular gana opacidad. | Texto fijo y logo posterior libres de cruces. | Retirar por contraste antes de acelerar. |
+| 05 · silencio visual | La moto toma velocidad sin entrada de titular. | El ojo sigue la estela. El rótulo de ejemplo, si hace falta, permanece fijo. | La cámara asciende sin encadenar mensajes. |
+| 06 · activación de locales | Las luces revelan el punto libre al abrir el plano. | Punto estable. Solo por acción aparece la invitación en un área quieta. | Cerrar la invitación o seguir hacia el carro. Evitar dejar foco oculto. |
+| 07 · encendido de faros | Tras el 100 %, el reflejo descubre la respuesta con una variación mínima de escala. | Luz contenida, respuesta inmóvil antes del velo. | Las partículas conducen al cierre, sin tapar anticipadamente el texto. |
+| 08 · reorganización del campo | Las partículas se apartan del centro, las acciones están disponibles de inmediato. | Sin caducidad, fondo calmo incluso con foco o puntero. | Solo por navegación o retroceso. El diálogo conserva el contexto. |
 
-Puedes conservar las tipografías actuales si funcionan con la nueva
-dirección artística.
+La cámara puede descubrir u ocultar palabras completas fuera de su ventana
+de lectura. Evitar máquina de escribir, letras escalonadas, rebotes,
+rotaciones arbitrarias, glitch, resplandor excesivo, vibración, seguimiento
+del cursor y desenfoque prolongado. Durante la lectura solo cabe movimiento
+ambiental sutil, sin arrastrar texto ni alterar su contraste.
 
-Evalúa especialmente el grado de condensación y el peso de los primeros
-titulares.
+## 10.5. Ritmo, lectura y paradas propuestas
 
-La tipografía debe tener presencia, sofisticación y legibilidad.
+**Pauta inicial para un tramo con titular.** Preparación visual del 0 al
+15 %, aparición del 15 al 25 %, lectura estable del 25 al 80 % y salida
+del 80 al 100 %. Son proporciones de progreso local, sin equivalencia fija
+en segundos. Los acontecimientos de §10.4 mandan sobre esta pauta. En 00 y
+08 el texto es inmediato. En 02 se necesitan dos momentos legibles. En 04
+la lectura termina antes de acelerar. En 07 empieza tras el arranque.
 
-## 10.2. Transiciones
+**Inventario actual.** En `landingWorld.ts`, `SHOP_PERK_RANGES` cubre
+40–56, 55–71, 70–86 y 85–100 % de `s3`. `ROUTE_PERK_RANGES` cubre
+13–25, 24–37, 36–49 y 48–61 % de `s45`. `perkBeat` lleva los puntos
+medios a `SNAP_BEATS`. Las 16 paradas internas excluyen portada y cierre.
+La tabla propone **7 momentos de reposo internos** para prototipar.
+Los números de la segunda columna describen el código vigente. Las nuevas
+posiciones se fijarán por acción visible, sin heredar porcentajes a ciegas.
 
-Varía las entradas de texto según la escena.
+| Tramo y longitud actual | Paradas actuales (%) | Propuesta de redistribución | Reposos |
+|---|---|---|---|
+| 00 · portada, 100 svh | Inicio en flujo | Conservar entrada, orientación y salto inmediatos. | Externo |
+| 01 · `s1`, 70 svh | 55 | Conservar una vez apagados los faros y revelada la pregunta. | 1 |
+| 02 · `s2`, 160 svh | 14, 64, 86 | Fusionar titular y elección legible, conservar confirmación. Hoy el pin aparece hacia el 52 % y la ficha se estabiliza al 64 %. Reubicar la lectura junto a la ficha. | 2 |
+| 03 · `s3`, 180 svh | 30 · 48 · 63 · 78 · 92,5 | Reorientar la primera a la tablet activa. Eliminar cuatro paradas de ventajas y acompañar sin interrupción la preparación. | 1 |
+| 04 · entrada de `s45` | 7,5 | Trasladar al cierre de cajuela, antes de que arranque la moto. | 1 |
+| 05 · ruta de `s45` | 19 · 30,5 · 42,5 · 54,5 | Retirar las cuatro interrupciones. Dejar un recorrido continuo que se pueda detener y revertir. | 0 |
+| 06 · red de `s45` | 76, 95 | Fusionar apertura y oferta en la vista ya proyectada con «¿Tu local?» utilizable. La rama comercial no añade desplazamiento obligatorio. | 1 |
+| 07 · `s7`, 110 svh | Ninguna | Añadir una pausa de lectura tras el 100 % y antes del velo. | 1 |
+| 08 · `s8`, 100 svh | Cierre en flujo | Mantener destino directo y permitir que el contenido crezca. | Externo |
 
-Puedes explorar:
+**Condiciones para el prototipo de movimiento.**
 
-- Revelación mediante una zona de luz.
-- Texto descubierto por el movimiento de cámara.
-- Composición parcialmente enmascarada.
-- Aparición vinculada a la activación de un objeto.
-- Cambios sutiles de escala.
-- Transiciones de enfoque.
-- Desplazamientos tipográficos breves.
-- Contraste progresivo del fondo.
-- Movimiento sincronizado con la geometría del entorno.
+- `s45` comparte 420 svh. La moto ya avanza al 4–60 %, la cámara abre al
+  62–76 % y los puntos surgen al 76–90 %. El 7,5 % actual llega tarde para
+  la cajuela. Reservar un intervalo previo o situar el despacho al final
+  de `s3`. Realinear estela, sonido, luces y posición con la misma fuente.
+- Borrar solo los cuatro puntos de ruta dejaría 287,7 svh
+  entre 7,5 y 76 %. `scrollStepper` podría recorrerlos en un gesto
+  (480–1500 ms con 220 ms de quietud). Al fusionar también las paradas
+  de ciudad, el salto crecería. Evaluar scroll nativo continuo en 05,
+  con entrada y salida interrumpibles en ambos sentidos, y revisar
+  el ajuste obligatorio del CSS para tacto y teclado. Recalibrar longitud,
+  cámara y tramos antes de decidir si hace falta alguna guía adicional.
+- En 07, `ARRIVAL_PHASE.ignite` está al 45 % y `cover` al 65 %. Separar
+  la lectura del velo si ese intervalo oculta la respuesta. Un porcentaje
+  disponible no demuestra que la frase se alcance a leer.
+- Ajustar por longitud, complejidad visual, velocidad de interacción y
+  pantalla. Con texto grande, dar más espacio a la ficha y pasar a flujo
+  normal si hace falta. Al detenerse, mantener el mensaje completo. Al
+  invertir, recuperar el estado correspondiente. En gestos rápidos resolver
+  el estado alcanzado sin encolar mensajes ni anuncios. Evitar temporizadores
+  de lectura y esperas forzadas. «Saltar» debe interrumpir cualquier avance.
+- Revisar en su fase `src/lib/__tests__/landingWorld.test.ts`. Hoy exige
+  una parada por ventaja, ninguna en llegada y un máximo de 120 svh entre
+  paradas del mismo tramo. Sustituir esas expectativas solo al validar la
+  nueva distribución. Conservar orden, reversibilidad, continuidad entre
+  tramos y pruebas de batería, ruta y proyección. Medir la duración real
+  en dispositivos antes de revisar el presupuesto de recorrido.
 
-Evita que la frase se mueva mientras el usuario necesita leerla.
+## 10.6. Verificación funcional y condiciones de publicación
 
-Evita animar letra por letra los mensajes informativos.
+Contraste documental con [APP_FLOW.md](./APP_FLOW.md) §§1–4,
+[ROADMAP.md](./ROADMAP.md) §§1–4.1 y lectura del código de `front-user/`.
+**Confirmada** se limita a la conducta identificada aquí. La existencia
+de un texto, un dato de prueba o una opción de formulario no acredita
+operación comercial en producción. Las alternativas de esta tabla son
+**propuestas pendientes**, nunca sustituciones automáticas del guion.
 
-Evita exigir una espera de varios segundos antes de que el mensaje
-sea completamente legible.
+| Afirmación o decisión en conflicto | Clasificación y evidencia | Resolución antes de publicar o alternativa segura |
+|---|---|---|
+| Servicio de baterías, llantas y repuestos a domicilio | **Parcialmente disponible.** Propuesta documentada y filtros de mapa. Catálogo aún con datos de prueba (§2.2 del roadmap). | Confirmar surtido operativo por zona. Si falta, presentar el recorrido como demostración de Repu. |
+| «Bogotá · Medellín» en 00 y 08, título SEO y entrega desde la ubicación | **No verificable con la información disponible.** Las opciones de ciudad y el mapa de ejemplo no prueban cobertura. | Verificar ambas zonas y condiciones con operaciones. Mientras tanto, omitir la línea geográfica y evitar alcance universal en metadatos. |
+| Disponibilidad de inventario | **Parcialmente disponible.** `src/services/api.ts` deriva disponibilidad de stock positivo y `ProductModal` muestra unidades. No asegura reserva. | Usar «Consulta la disponibilidad antes de pedir.» o un dato rotulado como ejemplo. Verificar vigencia. |
+| Compatibilidad por vehículo | **Parcialmente disponible.** `compatibleVehicles` es opcional en la ficha. No hay filtro automático acreditado. | Mostrar solo la lista disponible. Alternativa «Revisa en la ficha si la batería le sirve a tu carro.» |
+| Referencia, especificaciones y garantía de 24 meses | **Ilustrativa** la referencia de `DEMO_BATTERY`. **No verificable con la información disponible** la garantía de venta. | Mantener 12 V coherente entre objetos. Comprobar condiciones por producto o suprimir la garantía y demás datos sin respaldo. |
+| «Pedir ahora» y «Iniciar sesión» | **Confirmada** la navegación a mapa protegido y login. | Respetar el control de sesión. No sugerir compra instantánea ni acceso sin iniciar sesión al mapa. |
+| «Pedir» y «Pedido confirmado.» en 02 | **Ilustrativa** la interacción. **Confirmada** la creación de pedidos en el checkout de la app según su flujo. Pago simulado. | Anteponer «Pedido de ejemplo» en la demostración. No emitir comprobante, cargo, promesa de pago ni confirmación operativa. |
+| Recepción digital y «Recibe pedidos de conductores cercanos.» | **Parcialmente disponible.** Se descubren locales y se crean pedidos. La app de tienda figura como futura. | Verificar recepción efectiva y admisión del local. Alternativa «Conoce cómo vender con Repu.» |
+| «Sale con el domiciliario del local.» y «Despacha con tu propio equipo.» | **No verificable con la información disponible.** El repartidor que ve el cliente es simulado. | Validar la modalidad con operaciones. Alternativa «El pedido sale del local.» y omitir la condición de equipo propio si no se confirma. |
+| Seguimiento en vivo de conductor y comercio | **Pendiente de implementación.** El pedido avanza manualmente. El front no consume SSE y no se acredita un panel de comercio. | Ruta ilustrativa. Reservar ambas promesas y cualquier equivalente en la descripción SEO hasta verificarlas por separado. |
+| «Vender con Repu», registro y contacto | **Confirmada** la apertura del diálogo con JS. **Pendiente de implementación** la recepción de solicitudes. `leadService` devuelve `LEAD_NOT_CONFIGURED` o rechazo sin enviar. | Explicar desde el inicio «El registro en línea aún no está activo.» Ofrecer WhatsApp únicamente con canal configurado y verificado. Si se habilita el envío, identificar el formulario como solicitud de contacto y confirmar solo tras recepción. |
+| Activación del comercio | **No verificable con la información disponible.** Ni el punto iluminado ni el diálogo dan de alta al negocio. | Omitir compromisos de activación o plazos. Explicar el siguiente paso solo al confirmarlo. |
+| Promoción, comisión del 0 % y periodo de 30 días | **Pendiente de aprobación comercial.** `MERCHANT_LAUNCH_OFFER` alimenta ciudad y diálogo. | Retirar en ambos lugares. No inferir gratuidad de otros servicios. |
+| Contador de comercios y nombres del mapa | **No verificable con la información disponible** el contador «N». **Ilustrativas** las ubicaciones. | Sin cifras provisionales ni prueba social inventada. Mantener rótulo de ejemplo, reducir nombres y verificar coincidencias en RUES antes de usarlos. |
+| «Ya prendió.», instalación de batería, diagnóstico, reparación y asistencia mecánica | **Ilustrativa** la resolución. Servicios adicionales **no verificables con la información disponible**. | Mostrar la entrega y la recuperación narrativa. Evitar representar una instalación profesional incluida o garantizar resultados. |
+| Tiempos y precio de entrega | **No verificable con la información disponible** un compromiso de entrega. El checkout calcula una estimación local y el costo está por confirmar. | Sin plazo garantizado, cifras de rapidez ni promesa de envío gratis. |
+| Privacidad y datos de contacto | **Pendiente de implementación** el enlace definitivo. `PRIVACY_POLICY_URL` usa un marcador. | Conservar el acceso en cierre y consentimiento. Validar destino, canal y texto de contacto antes de recoger datos. |
 
-Incluye una zona estable de lectura en el progreso de cada animación.
-
-Los mensajes deben poder comprenderse sin sonido.
+Registrar la resolución de cada conflicto antes de publicar el mensaje
+afectado. Si falta evidencia, mantener el literal aprobado en §9 y revisar
+con el propietario su omisión o la alternativa propuesta. Los pendientes
+funcionales siguen en su [documento de estado](./ROADMAP.md).
 
 ---
 
 # 11. ESTRATEGIA DE RECURSOS VISUALES Y TECNOLOGÍA
+
+Para cualquier trabajo con Blender, sigue la [regla de Blender GPU en AGENTS.md](../AGENTS.md#blender-gpu).
+
+El propietario comunica que el entorno 3D fue validado en la fase anterior.
+El [historial del 17 de diciembre](./CHANGELOG.md) registra la política
+de GPU. No se localizó en `docs/` un informe independiente de rendimiento
+o de renders. Esta fase conserva la regla y no vuelve a diagnosticar el
+equipo. La GPU de producción artística no es un requisito para el visitante.
+
+**Dependencias para futuros fotogramas.** Con autorización de la fase
+correspondiente, partir de la referencia B y su anclaje aprobado, definir
+cámaras horizontal y vertical, registrar proyección y área libre para HTML.
+Comparar 01 con 07 y el inicio del ascenso de 02 antes de multiplicar
+variantes. Encadenar ficha, tablet, estante y cajuela con la misma batería.
+Verificar la cara posterior de la moto en 04 y 05. Reutilizar relieve,
+calle y destino al abrir 06. Reservar una composición legible de bajo coste
+por escena. No producir recursos como parte de la Fase 0.5.5. La producción
+del automóvil sigue las subfases 0.5.6-A a 0.5.6-G de la §14.
 
 La experiencia puede utilizar una arquitectura híbrida.
 
@@ -1116,19 +1178,49 @@ No te limites a reducir proporcionalmente una composición de escritorio.
 - Compatibilidad con safe areas.
 - Comportamiento estable ante cambios de viewport.
 
-Prueba como mínimo:
+## 12.1. Formatos de validación futura
 
-320 × 568
-360 × 800
-375 × 667
-390 × 844
-430 × 932
-768 × 1024
-1280 × 720
-1440 × 900
-1920 × 1080
+| Formato | Referencias mínimas | Prioridad de composición |
+|---|---|---|
+| Móvil pequeño | 320 × 568, 375 × 667 | Un protagonista, texto próximo, menos etiquetas y espacio para controles. Permitir mayor altura de contenido. |
+| Móvil convencional | 360 × 800, 390 × 844 | Lectura vertical conjunta con el objeto, sin huecos dependientes del alto del navegador. |
+| Móvil grande | 412 × 915, 430 × 932 | Aprovechar el alto para relieve y suelo, sin separar el titular de la acción. |
+| Tablet | 768 × 1024 y giro | Mantener unidad vertical o repartir en dos áreas si cabe el texto real. Comprobar tacto. |
+| Escritorio | 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080 | Composición asimétrica con eje de cámara, espacio negativo y profundidad lateral. |
+| Ultrapanorámica | Probar también 21:9 | Extender entorno lateral. Conservar la pareja objeto y mensaje en el centro útil, sin estirar el vehículo. |
+| Horizontal baja | 844 × 390 y giro de móviles pequeños | Distribuir en paralelo antes de reducir letra. Si no cabe, permitir flujo vertical y retirar ornamentos. |
 
-Considera también pantallas horizontales de poca altura.
+## 12.2. Matriz de encuadres y áreas de lectura
+
+En 00–07, reservar esquinas superiores para sonido y salto, franja
+inferior para el medidor y márgenes seguros de pantalla. Las reservas
+se descuentan del área útil **antes** de ubicar texto y protagonista.
+En 08, ceder el centro a las acciones y reservar el pie. Los números
+de líneas son orientativos a escala habitual. La última columna detalla
+qué proteger también al cambiar la altura disponible o girar la pantalla.
+
+| ID | Móvil vertical · posición, alineación y líneas | Escritorio · espacio libre y acción dominante | Poca altura, giro y riesgo al redimensionar |
+|---|---|---|---|
+| 00 | Marca centrada, servicio en 1–2 líneas debajo, cobertura aparte. Guía sobre el medidor. | Centro limpio entre bornes, campo activo en los flancos. | Comprimir campo y separar guía de controles. La marca nunca empuja el salto fuera de vista. |
+| 01 | Pregunta en 2 líneas, a izquierda justo encima de la silueta. Plano próximo con faro libre debajo. | Titular izquierdo en 1–2 líneas. Carro a la derecha, actividad en óptica y reflejo. | Poner texto al lado. Reencuadrar respecto al techo y al faro, evitando hueco vertical y corte de ruedas. |
+| 02 | Titular arriba a izquierda en 2–3 líneas. Ubicación en medio y ficha debajo, fuera del medidor. | Texto a izquierda y mapa a derecha. Ficha en hueco contiguo al pin. | Alternar área de mapa y detalle sin recortar datos. El pin no debe tapar la confirmación. |
+| 03 | Sin titular. Tablet próxima al centro, notificación y producto en dos renglones alineados a izquierda. | Tablet en primer plano, estante y mostrador al lado opuesto. Luz detrás del artículo. | Acercar tablet y luego producto, dejando un fondo tranquilo para la lectura. Evitar miniaturizar las letras. |
+| 04 | Titular superior a izquierda en 2–3 líneas. Cajuela debajo y logo despejado. | Texto en 1–2 líneas en lateral quieto, moto en tres cuartos posterior. | Separar mensaje y cajuela en dos áreas. No cruzar la letra con el logo o la estela. |
+| 05 | Sin titular. Opcional una línea fija en margen libre sobre el medidor. Moto centrada con espacio por delante. | Travelling lateral y relieve en profundidad. Rótulo en borde interior sin cruzar la ruta. | Mantener horizonte, moto y destino. Retirar «En camino» antes de invadir el rótulo de ejemplo. |
+| 06 | Punto en área central alcanzable, una línea. Invitación alineada a izquierda en zona libre, 2–3 líneas por mensaje y acción debajo. | Red a un lado y espacio negativo para invitación al otro. Conservar relación entre punto y texto. | Reproyectar etiquetas con sus dimensiones. Quitar nombres antes de solapar punto, destino, acción o controles. Permitir ampliar el contenido. |
+| 07 | Una línea próxima al carro, en el área de la pregunta de 01. Energía debajo y fuera de las letras. | Recuperar eje izquierdo y vehículo derecho de 01. El reflejo acompaña la respuesta. | Volver al par lateral de 01. Evitar velo, faro bajo el texto o medidor encima del reflejo. |
+| 08 | Marca y pregunta centradas en 1–2 líneas. Acciones apiladas, acceso secundario y privacidad alcanzables. | Centro limpio, dos acciones principales en paralelo si caben. Las partículas quedan en la periferia. | Permitir desplazamiento natural hasta el pie y con teclado virtual. No fijar botones sobre los enlaces. |
+
+**Regla de adaptación para las nueve escenas.** Mantener el momento narrativo
+al cambiar las barras dinámicas, la orientación o el tamaño de la ventana.
+Recalcular límites de lectura con el área segura y las dimensiones reales
+del texto. No reiniciar la historia ni cambiar de parada al llegar la fuente.
+En la transición de portada a 01, componer pregunta y carro como un grupo
+según la caja visible de la silueta y la altura del texto. El espacio adicional
+va al entorno. Evitar fijar sus posiciones por separado mediante distancias
+rígidas. Probar fuente de respaldo, tamaño ampliado, zoom al 200 % y cadenas
+más largas para futuras traducciones. Admitir redistribución de líneas,
+sin elipsis ni recortes de información esencial.
 
 Ningún elemento importante debe quedar cortado, oculto o superpuesto.
 
@@ -1227,6 +1319,117 @@ No utilices flashes agresivos.
 
 Conserva una vía directa para saltar al cierre.
 
+## 13.1. Accesibilidad, energía y alternativas de lectura
+
+**Tres conceptos distintos.**
+
+| Concepto | Significado y tratamiento |
+|---|---|
+| Carga técnica | Disponibilidad de recursos. Solo informar de una espera real que afecte a la tarea. Nunca vincular descargas al indicador del carro. |
+| Progreso narrativo | Lugar en la historia. Orientar con encabezados, secciones y la opción de saltar. Si se expone un avance, identificar la escena sin recitar porcentajes de scroll. |
+| Energía ilustrativa | Metáfora de recuperación del carro, sin telemetría física. Conservar 0 % en 00–01, progresión durante el pedido y 100 % únicamente al arrancar en la secuencia de 07. |
+
+Hoy `ChargeMeter` tiene `role="meter"` y `chrome.meterLabel` dice «Carga de la página».
+`LandingController` actualiza los enteros y anuncia en vivo 25, 50 y 75 %
+además del arranque. **Propuesta de nombre pendiente de prueba** para el
+medidor. Usar «Energía del carro en la historia». Mantener el valor consultable,
+sin convertir cada cambio en anuncio. Priorizar el desenlace una sola vez
+si aporta información adicional. Evitar que lector, título y anuncio repitan
+lo mismo. Al saltar directamente, llevar el foco a la pregunta de 08 sin
+narrar hitos omitidos. Al volver, recuperar la energía del tramo visible,
+sin repetir efectos por cada cruce.
+
+El número, el relleno y el valor accesible deben derivarse del mismo hito,
+sin redondear a 100 antes de encender. Hoy `batteryAt` mantiene 0 al inicio
+y pasa por 20, 38, 70 y 90 % antes del arranque. Son referencias del guion
+actual, no mediciones físicas. `ignited` queda activado al llegar al cierre,
+incluso por salto. Revisar en las fases 7 y 8 la diferencia entre estado visual
+reversible y efectos discretos ya disparados (§6.1).
+
+**Lectura y operación.**
+
+- Entregar el contenido esencial como HTML semántico en orden 00–08.
+  Los textos nunca dependen de imagen, textura, GLB, canvas, WebGL, shader
+  o video. Para 03 y 05 conservar nombres de sección descriptivos sin
+  introducir titulares visibles. Proporcionar descripciones breves de
+  acciones significativas en los planos silenciosos. Evitar duplicar una
+  descripción visible en una segunda lectura oculta.
+- La optimización que oculta escenas distantes no debe cortar la lectura
+  secuencial. Prever una lectura lineal accesible independiente de la
+  cámara, derivada del mismo contenido. En 02 y 03 revisar las capas
+  actuales con `aria-hidden` para incluir confirmación y notificación.
+  Ninguna acción de ejemplo entra en el orden de tabulación.
+- Mantener «Saltar» como enlace a `#cierre`, con foco en `#cierre-title`
+  cuando haya JS. Al ocultarlo en 08, retirar también su foco. Mantener
+  controles nativos, nombres coherentes, foco visible sin obstáculos y
+  activación por teclado sin depender de arrastre, color o sonido.
+  Probar objetivos táctiles cómodos, preferentemente de 44 × 44 px.
+- En 06 poder desplegar y cerrar la invitación, seguir sin abrirla y
+  volver al punto. Hoy `CityStores` enciende el punto y programa el diálogo
+  tras 420 ms la primera vez. Sustituir ese automatismo por la decisión
+  explícita de §9. Para el diálogo conservar cierre con Escape, retorno al
+  disparador visible, etiquetas, ayuda, consentimiento y foco en el primer
+  error. Si no hay envío posible, comunicarlo antes de pedir datos.
+- Comprobar contraste sobre el fondo de menor legibilidad de cada secuencia.
+  Objetivos mínimos de 4,5:1 para texto normal y 3:1 para texto grande y
+  elementos gráficos esenciales. Acompañar luz, audio y vibración con
+  estado comprensible. Permitir detener movimiento ambiental persistente.
+
+**Degradación progresiva y equivalencia narrativa.**
+
+| Condición | Resultado requerido |
+|---|---|
+| Movimiento reducido (`rm`) | Lectura estática, sin vuelos, destellos, parallax ni transiciones obligatorias. Mantener una conclusión explícita en 07 aunque hoy el respaldo la omita. |
+| Sin animaciones dirigidas por scroll (`io` o `?respaldo=1`) | Escenas en flujo normal y contenido completo incluso sin transiciones de entrada. |
+| Sin WebGL, pérdida de contexto o móvil limitado | Usar encuadres estáticos o capas ligeras. Reducir primero partículas, resolución y planos simultáneos. Detener bucles fuera de vista. |
+| Red lenta, error de imagen o fuente | Reservar el espacio del recurso, mantener HTML contrastado y acciones disponibles. Un fallo de carga no debe exigir reintentar para seguir. |
+| JS limitado, demorado o desactivado | Permitir leer, saltar, acceder a mapa, login y privacidad por enlaces. Hoy la venta depende de un diálogo dinámico. Prever información comercial en HTML y un contacto confirmado si existe. En su defecto, explicar la indisponibilidad sin botón inerte. |
+
+En cada alternativa comprobar problema, solución, pedido de ejemplo,
+recepción, despacho, viaje, invitación opcional al comercio, entrega,
+resolución y elección. El usuario debe poder ir al producto antes de
+cualquier animación. Preservar la propuesta de venta incluso si el
+formulario no está disponible.
+
+## 13.2. Entrega visual desde 08 al inicio de sesión
+
+**Flujo localizado por lectura de código.** `SceneClosing` enlaza directamente
+a `LOGIN_PATH` (`/login`). La salida con portal `lx-leaving` pertenece a
+«Pedir ahora» hacia `APP_ENTRY_PATH` (`/mapa`). Con JS espera hoy 460 ms
+o 120 ms con movimiento reducido. `src/proxy.ts` redirige a `/login` si
+falta la cookie en la ruta protegida. La landing permanece pública.
+`LoginForm` dirige a `/mapa` tras el éxito o al reconocer sesión autenticada.
+No tomar decisiones de sesión desde la landing. Conservar las reglas de
+[autenticación](./AUTHENTICATION.md).
+
+En `src/app/(auth)/layout.tsx`, `MagneticBackground` envuelve el contenido
+en `AuthBackground`. `(auth)/login/page.tsx` monta `LoginForm`. El campo
+es Canvas 2D con limaduras orientadas por un dipolo que sigue puntero o
+dedo y deriva en reposo. Un toque en el fondo produce pulso e inversión.
+El formulario usa `AuthFieldContext` para comunicar reposo, correo cian,
+contraseña magenta, error, carga púrpura y éxito. Con movimiento reducido
+o si falla el motor se conserva el fondo base sin simulación magnética.
+
+**Dirección de continuidad para 08.** El último plano de la landing debe
+funcionar como antesala del primero de acceso, también si el mapa redirige.
+
+1. Al disiparse el reflejo del faro, llevar las partículas a una deriva
+   suave alrededor del centro de la futura tarjeta. Conservar dirección
+   y profundidad aparente. Mantener libres pregunta y acciones.
+2. Aproximar fondo y densidad al reposo del login antes del clic. Su campo
+   usa azul noche `#070d1d` → `#0b1226` → `#060a16`, acento cian y una
+   separación nominal de 30 px, 36 px con puntero grueso. `GateField`
+   usa 22 o 27 px según ancho. Ajustar en el encuadre final la transición
+   de escala y distancia aparente, sin duplicar motores ni cambiar el login.
+3. Al activar el enlace, navegar sin añadir esperas. Mantener una base
+   oscura compatible con el fondo previo al canvas. Evitar blanco, cambio
+   abrupto de luminosidad, salto de escala o reinicio perceptible. El
+   formulario toma el control de los estados. No anticipar éxito ni carga.
+4. Comparar en navegador el último cuadro, el primer fondo y el campo
+   activo tanto por enlace directo como por redirección. Incluir red lenta,
+   regreso, acceso con sesión y movimiento reducido. Son dos entornos
+   separados. La continuidad es un objetivo perceptivo pendiente de prueba.
+
 ---
 
 # 14. PLAN DE TRABAJO OBLIGATORIO
@@ -1292,19 +1495,274 @@ ESPERA MI APROBACIÓN.
 
 ---
 
+## FASE 0.5.5 — DIRECCIÓN NARRATIVA, EDITORIAL Y TIPOGRÁFICA
+
+**17 de diciembre de 2026 · Documentación preparada para revisión.**
+Se integraron las decisiones del propietario en §§3–4, el mapa técnico en
+§6.2 y el guion 00–08 en §9. La §10 sustituye la secuencia de ocho ventajas
+por acciones y contexto. Las §§11–13 fijan dependencias de producción,
+encuadres, accesibilidad y continuidad con el login.
+
+El alcance fue lectura del repositorio y edición exclusiva de este plan.
+Sin implementación, ejecución de Blender, recursos, pruebas de navegador
+ni cambios en el producto. Las paradas, encuadres, alternativas comerciales
+y nombres accesibles propuestos esperan validación. Criterios en §15.
+
+**Punto de parada.** Revisión del propietario. Esperar un prompt
+independiente antes de iniciar cualquier fase posterior.
+
+---
+
+## FASE 0.5.6 — PRODUCCIÓN DEL AUTOMÓVIL B
+
+**Etapa propuesta por el propietario el 17 de diciembre de 2026. No ha
+empezado.** Convierte la dirección B de la §4 en un recurso maestro
+reutilizable en 01, en el ascenso de 02 y en 07, antes de integrarlo
+en la landing en la Fase 1.
+
+| Subfase | Objetivo | Entregable principal |
+|---|---|---|
+| 0.5.6-A | Diseño industrial y definición visual del automóvil | Brief de diseño, firma lumínica y anclaje óptico aprobados |
+| 0.5.6-B | Vistas maestras y referencias geométricas | Planos ortogonales acotados y hoja de puntos de referencia |
+| 0.5.6-C | Arquitectura del modelo 3D y presupuesto geométrico | Formato de entrega, jerarquía, capas y presupuestos aprobados |
+| 0.5.6-D | Construcción inicial en Blender | Modelo de volúmenes con cámaras y renders de arcilla |
+| 0.5.6-E | Carrocería, iluminación y materiales | Modelo maestro con superficies, luces y materiales finales |
+| 0.5.6-F | Validación cinematográfica en móvil y escritorio | Fotogramas de 01 y 07 por formato, con el titular encima |
+| 0.5.6-G | Optimización y exportación web | Recursos optimizados dentro del presupuesto y su manifiesto |
+
+### Reglas comunes de la etapa
+
+- Cada subfase es una fase de la §2. Al terminarla, detenerse, entregar
+  con el formato de la §17 y esperar la aprobación de la letra siguiente.
+- **Sin cambios en `src/`.** La etapa produce diseño, geometría y recursos.
+  La integración en `SceneStranded`, la animación del fallo y la retirada
+  de la linterna corresponden a la Fase 1.
+- Blender solo según la [regla de Blender GPU](../AGENTS.md#blender-gpu):
+  ejecutable oficial, Cycles en la RTX 5050 con OptiX y comprobación de
+  `Path tracing on:` en el log de cada render que se entregue.
+- Diseño original sin marcas de fabricante, emblemas, parrillas ni firmas
+  lumínicas reconocibles. No descargar modelos, texturas ni HDRI sin
+  licencia compatible y registrada.
+- Todo placeholder lleva la palabra «provisional» en su nombre de archivo.
+  No se aprueba una subfase cuya evaluación dependa de uno.
+- Las cifras de esta sección (dimensiones, polígonos, pesos) son
+  **propuestas para medir**, no resultados.
+- **Ubicación propuesta, por confirmar en 0.5.6-C.** Fuentes no servidas
+  (bocetos, `.blend`, planos) en `front-user/design/landing/automovil/`.
+  Exportaciones web en `front-user/public/landing/automovil/`, sin
+  consumidores hasta la Fase 1.
+
+### 0.5.6-A — Diseño industrial y definición visual del automóvil
+
+**Objetivo.** Fijar qué es el automóvil B antes de dibujar planos.
+
+**Trabajo.**
+
+- Localizar la referencia B aprobada. Si no está disponible, resolver su
+  identificación con el propietario sin inventar detalles (§18).
+- Definir proporciones de hatchback urbano compacto de cinco puertas
+  plausible en Colombia: relación entre capó, habitáculo y cola, voladizos,
+  altura libre y diámetro de rueda.
+- Definir el lenguaje de superficies: líneas de carácter, hombros,
+  esculpido lateral y transición del techo a la cola. Evolución visual
+  del 10–15 % sobre la silueta aprobada, sin cambiar su escala (§4).
+- Diseñar la firma lumínica delantera y trasera, el tablero visible desde
+  fuera y los rines de cinco aspas.
+- **Elegir el punto del conjunto óptico frontal** que une 00, 01 y 07
+  (§4, continuidad 01 ↔ 07). Describirlo con palabras y en boceto.
+- Fijar la paleta de materiales: azul grafito oscuro satinado, cristales
+  ahumados, caucho, metal de rines y plásticos técnicos (§4.1).
+
+**Entregables.** Brief de diseño de una o dos páginas, bocetos o
+fotogramas conceptuales del tres cuartos delantero y del perfil, estudio
+de la firma lumínica encendida y apagada, y lista de lo que se descarta
+(lujo ostentoso, superdeportivo, prototipo extremo).
+
+**Aceptación.** El propietario reconoce la silueta B. La firma lumínica
+y el punto óptico están elegidos. El carro no recuerda a un modelo
+comercial concreto. Si un boceto requiere una herramienta externa, se
+entrega su prompt profesional (§11) y se indica el origen del resultado.
+
+### 0.5.6-B — Vistas maestras y referencias geométricas
+
+**Objetivo.** Traducir el diseño aprobado en geometría verificable.
+
+**Trabajo.**
+
+- Planos ortogonales de perfil, frente, posterior y planta a la misma
+  escala, con cotas coherentes entre vistas.
+- Tabla de dimensiones: largo, ancho, alto, distancia entre ejes, vías,
+  voladizos, diámetro de rueda y altura libre, en metros.
+- Hoja de puntos de referencia (hardpoints): centros de rueda, línea de
+  cintura, techo, faros, pilotos, tablero y el **anclaje óptico**, con
+  coordenadas en el espacio del vehículo (origen en el suelo, centro del
+  eje delantero o del vehículo, a decidir y registrar).
+- Definir las cámaras de referencia: 01 horizontal, 01 vertical, inicio
+  del ascenso de 02 y 07 horizontal y vertical. Registrar posición,
+  objetivo, distancia focal y altura respecto al suelo.
+
+**Entregables.** Planos en SVG o PDF vectorial y la hoja de referencia
+en un archivo de texto legible (por ejemplo, JSON comentado en Markdown).
+
+**Aceptación.** Las cotas cuadran entre las cuatro vistas. Las cámaras
+de 01 y 07 ven el anclaje óptico en la misma relación con el carro.
+Las proporciones siguen la silueta aprobada en 0.5.6-A.
+
+### 0.5.6-C — Arquitectura del modelo 3D y presupuesto geométrico
+
+**Objetivo.** Decidir cómo llega el carro a la web antes de modelarlo,
+porque el formato de entrega fija la topología y el presupuesto.
+
+**Trabajo.**
+
+- **Decisión de formato**, comparando con criterios de §11 y §13:
+  1. Renders prerenderizados por capas (AVIF/WebP) y la composición CSS
+     actual. Sin dependencia nueva.
+  2. GLB en tiempo real. Exige WebGL y una librería, que §11 no permite
+     por defecto.
+  3. Híbrido: renders para 01 y 07, con el modelo como fuente única de
+     las vistas de 02.
+  Recomendar una opción con argumentos. Hasta esta decisión no se
+  asume ninguna.
+- Jerarquía y nombres de objetos: carrocería, cristales, ruedas (para
+  girarlas por separado), interior mínimo visible, luces como mallas
+  emisivas separadas (luz diurna, faro, tablero, pilotos) y un objeto
+  vacío `anchor_optico` en la posición registrada en 0.5.6-B.
+- Convenciones: metros, origen en el suelo, ejes de exportación glTF,
+  colecciones, materiales PBR y nombres en inglés técnico o español,
+  pero un solo idioma.
+- Capas de render necesarias para animar por separado en la Fase 1:
+  carro base apagado, faros, tablero, pilotos, reflejos en el pavimento
+  húmedo y sombra de contacto. Definir transparencia y modo de mezcla.
+- Presupuestos propuestos, para medir en 0.5.6-G: triángulos de la
+  fuente maestra y de la versión web, resolución de texturas, peso por
+  escena dentro de los 300–800 KB de §13 y efecto en la carga inicial
+  de 800 KB.
+- Versionado de fuentes: tamaño esperado de los `.blend`, Git LFS o
+  almacenamiento fuera del repositorio. Lo decide el propietario.
+
+**Entregables.** Documento de arquitectura del modelo con la decisión de
+formato, el árbol de objetos, la lista de capas y la tabla de presupuestos.
+
+**Aceptación.** El propietario aprueba el formato y el versionado.
+Cada capa corresponde a un acontecimiento del guion (01 fallo, 07
+encendido). El presupuesto es compatible con §13.
+
+### 0.5.6-D — Construcción inicial en Blender
+
+**Objetivo.** Validar volumen y proporción antes de invertir en detalle.
+
+**Trabajo.**
+
+- Modelo de volúmenes sobre los planos de 0.5.6-B: carrocería, ruedas,
+  cristales y pasos de rueda, con la jerarquía de 0.5.6-C.
+- Colocar `anchor_optico` y las cámaras de referencia.
+- Suelo y bordillo provisionales para leer escala y contacto.
+- Renders de arcilla (material gris, una luz) en Cycles con GPU desde
+  cada cámara de referencia.
+
+**Entregables.** Archivo `.blend` de volúmenes, renders de arcilla por
+cámara y el log de Cycles con el dispositivo usado.
+
+**Aceptación.** La silueta coincide con la referencia B en el tres
+cuartos delantero y en perfil. Las ruedas apoyan en el suelo y no se
+cortan en ningún encuadre. El anclaje queda visible y libre en 01 y 07.
+
+### 0.5.6-E — Carrocería, iluminación y materiales
+
+**Objetivo.** Llevar el modelo a la calidad de referencia del proyecto.
+
+**Trabajo.**
+
+- Refinar superficies: líneas de carácter, juntas de paneles, faros y
+  pilotos modelados, rines de cinco aspas y neumáticos con flanco.
+- Materiales de §4.1: pintura azul grafito satinada, cristal ahumado,
+  caucho, metal satinado y plásticos técnicos, legibles con poca luz.
+- Iluminación nocturna de estudio para el desarrollo visual: luz
+  principal, contorno y ambiente indirecto. Pavimento húmedo provisional
+  para revisar reflejos.
+- Estados lumínicos como capas: apagado, intento fallido (tablero y faros
+  insinúan y se apagan), encendido de 07 con la luz sostenida.
+
+**Entregables.** Archivo `.blend` maestro, renders de desarrollo visual
+del tres cuartos delantero, perfil y detalle óptico, y una hoja de
+materiales con sus parámetros.
+
+**Aceptación.** El carro tiene identidad y presencia. Los materiales se
+reconocen en penumbra. No aparecen marcas. La firma lumínica y el anclaje
+coinciden con 0.5.6-A. El resultado deja atrás el carro SVG actual.
+
+### 0.5.6-F — Validación cinematográfica en móvil y escritorio
+
+**Objetivo.** Comprobar que el carro funciona como plano de la historia
+y no solo como objeto aislado.
+
+**Trabajo.**
+
+- Renders de 01 en los encuadres de §12.2 con entorno nocturno mínimo:
+  bordillo, pavimento húmedo y arquitectura distante.
+- Formatos mínimos: 320 × 568, 390 × 844, 430 × 932, 844 × 390,
+  1440 × 900, 1920 × 1080 y 21:9 (§12.1).
+- Superponer el titular real «¿Se te apagó el carro?» en HTML sobre cada
+  fotograma, en una página de prueba fuera de la aplicación, e
+  inspeccionarla con Playwright. Comprobar área de lectura, contraste
+  (§13.1) y zonas reservadas a sonido, salto y medidor.
+- Comparar 01 con 07 (misma escala, ángulo reconocible y anclaje) y el
+  inicio del ascenso de 02.
+
+**Entregables.** Hoja de contactos por formato y escena, capturas con el
+titular superpuesto y una lista de problemas detectados con su corrección.
+
+**Aceptación.** Se cumplen los criterios de la escena 01 de §9 y los de
+la Fase 1 que dependen del recurso: perspectiva coherente, volumen,
+profundidad, titular legible junto a la silueta y faro libre. Se
+distingue lo revisado en imagen de lo deducido. No se afirma una revisión
+visual que no se hizo (§15.3).
+
+### 0.5.6-G — Optimización y exportación web
+
+**Objetivo.** Dejar el recurso aprobado listo para integrarlo en la
+Fase 1 sin tocar todavía la landing.
+
+**Trabajo.**
+
+- Exportar según el formato elegido en 0.5.6-C: imágenes por capa en
+  AVIF y WebP con los tamaños por formato que necesite `srcset`, o GLB
+  comprimido con texturas reducidas si se aprobó tiempo real.
+- Revisar bordes con transparencia, banding en los degradados nocturnos
+  y nitidez del anclaje óptico.
+- Medir los pesos contra el presupuesto de §13 y la memoria de las
+  imágenes decodificadas.
+- Manifiesto del recurso: archivos, dimensiones, pesos y la proyección
+  del anclaje óptico en pantalla para cada cámara y formato, listo para
+  que la Fase 1 lo lleve a `landingWorld.ts`.
+- Registrar licencias y origen de cada recurso.
+
+**Entregables.** Recursos optimizados en la ubicación aprobada, el
+manifiesto y la tabla de pesos medidos.
+
+**Aceptación.** Todo cabe en el presupuesto aprobado o la desviación
+está justificada y aceptada. No hay artefactos visibles en los formatos
+de 0.5.6-F. Ningún archivo de `src/` cambia y ninguna ruta descarga
+todavía los recursos.
+
+DETENTE AL TERMINAR CADA SUBFASE Y ESPERA APROBACIÓN.
+
+---
+
 ## FASE 1 — DEFINICIÓN VISUAL Y PROTOTIPO DEL AUTOMÓVIL
 
-**Propuesta de partida pendiente de aprobación.** Explorar un automóvil
-original en tres cuartos delantero, con pintura grafito satinada, cristales
-ahumados y reflejos cian sobre pavimento húmedo. En escritorio, situarlo a
-la derecha con el titular a la izquierda. En móvil, acercar el plano y
-componer el titular junto al vehículo. Probar Anybody con mayor peso y
-menor condensación.
+**Dirección B aprobada (§4). Requiere 0.5.6-G aprobada.** El diseño,
+el modelo, los materiales y los recursos del automóvil salen de la etapa
+0.5.6. Esta fase los integra en la escena 01 desde tres cuartos delantero
+con reflejos cian sobre pavimento húmedo. Usar las composiciones de §12.2
+y probar la jerarquía de §10.3. Reservar el anclaje óptico que enlaza
+00, 01 y 07, con la proyección registrada en el manifiesto de 0.5.6-G.
 
-Evaluar primero dos fotogramas estáticos, uno por formato. Para el intento
-de encendido, probar renders originales con capas independientes de faros,
-tablero y reflejos. Si el ascenso posterior exige vistas que no mantienen
-la geometría del automóvil, evaluar un modelo 3D antes de producir la serie.
+Animar el intento de encendido con las capas independientes de faros,
+tablero y reflejos preparadas en 0.5.6-E y 0.5.6-G. Si al integrar
+aparece un problema del recurso, corregirlo en la subfase que lo produjo
+antes de compensarlo en CSS.
 
 El componente `Car` también aparece en `ScenePin`. Aislar el prototipo en
 `SceneStranded` para conservar la escena de pedido hasta la Fase 3.
@@ -1318,10 +1776,8 @@ No reconstruyas todavía el resto de la landing.
 
 Trabaja exclusivamente en:
 
-- Diseño del automóvil.
-- Materiales.
-- Iluminación.
-- Entorno nocturno.
+- Integración del automóvil producido en 0.5.6.
+- Entorno nocturno de la escena.
 - Composición de cámara.
 - Titular.
 - Adaptación móvil.
@@ -1402,7 +1858,7 @@ Trabaja en:
 - Selección y representación de la batería.
 - Compatibilidad.
 - Disponibilidad.
-- Confirmación del pedido.
+- Confirmación ilustrativa del pedido según §9, escena 02.
 - Primeras transiciones narrativas de mensajes.
 
 Define aquí la base reutilizable para el nuevo tratamiento de textos
@@ -1430,10 +1886,10 @@ Trabaja en:
 - Movimiento de cámara.
 - Selección del producto.
 - Preparación.
-- Despacho.
+- Recogida y preparación del despacho.
 - Continuidad visual de la batería.
-- Mensajes para comercios.
-- Transición hacia la motocicleta.
+- Notificación contextual en HTML, sin titular ni lista de ventajas.
+- Entrega a la motocicleta, reservando el cierre de la cajuela para la Fase 5.
 
 El establecimiento debe pertenecer al mismo universo artístico aprobado
 en la Fase 1.
@@ -1444,7 +1900,7 @@ DETENTE Y ESPERA APROBACIÓN.
 
 ---
 
-## FASE 5 — MOTOCICLETA, RUTA Y SEGUIMIENTO
+## FASE 5 — DESPACHO, MOTOCICLETA Y RUTA ILUSTRATIVA
 
 Objetivo:
 
@@ -1454,14 +1910,14 @@ secuencia con verdadera profundidad.
 Trabaja en:
 
 - Calidad visual de la motocicleta.
-- Continuidad desde el despacho.
-- Perspectivas de seguimiento.
+- Cierre de cajuela y lectura de 04 antes de acelerar.
+- Perspectivas de seguimiento de cámara.
 - Movimiento de cámara.
 - Geometría de ruta.
 - Iluminación del recorrido.
 - Línea magenta.
 - Cambios de perspectiva.
-- Mensajes de seguimiento.
+- Silencio narrativo de 05, con identificación de ejemplo cuando corresponda.
 - Rendimiento de la ciudad durante el movimiento.
 
 Conserva los elementos existentes que ya funcionen correctamente.
@@ -1488,22 +1944,22 @@ Trabaja en:
 - Composición de nombres.
 - Resolución de superposiciones.
 - Controles interactivos.
-- Presentación de información comercial.
-- Puntos de registro para comercios.
+- Invitación comercial voluntaria desde un único punto disponible.
+- Apertura del formulario únicamente mediante «Vender con Repu».
 
 Retira `CityPicker`, el estado de ciudad de `landingStore`, `data-city`,
 `LANDING_CITIES` y las reglas de estilo exclusivas de las dos variantes.
-Conserva `CityStores`, la proyección del automóvil, los puntos «¿Tu local?»
-y la apertura del formulario. El campo de ciudad del formulario usa
+Conserva `CityStores`, la proyección del automóvil y el acceso al formulario
+mediante «¿Tu local?» y la invitación de 06. El campo de ciudad del formulario usa
 `LEAD_CITY_OPTIONS` y conserva sus opciones y validación.
 
 ### Criterios de aceptación de la escena y su respaldo
 
 - Al alejar la cámara se reconocen el origen, el trayecto y el destino.
 - Las etiquetas caben en el área visible y respetan las zonas reservadas
-  al titular, la información comercial, el medidor y los controles.
+  al punto, la invitación comercial, el medidor y los controles.
   Cuando falte espacio, reduce la cantidad de nombres simultáneos.
-- Los puntos de registro solo reciben foco o pulsaciones cuando son
+- El punto y la invitación solo reciben foco o pulsaciones cuando son
   visibles y utilizables. Al cerrar el formulario, el foco vuelve al
   elemento que lo abrió.
 - Verifica especialmente 320 × 568, 390 × 844, 844 × 390 y 1280 × 720,
@@ -1530,8 +1986,10 @@ Trabaja en:
 - Arranque.
 - Sincronización del indicador al 100 %.
 - Resolución del sonido.
+- Lectura de «Ya prendió.» después del 100 %, también en el respaldo.
 - Transición al cierre.
-- Presentación de las dos acciones principales.
+- Presentación de la marca, la pregunta y las dos acciones principales.
+- Acceso «Iniciar sesión» y continuidad visual según §13.2.
 
 Verifica la continuidad narrativa desde el primer fotograma hasta el último.
 
@@ -1575,18 +2033,17 @@ Evalúa:
 
 Recorre la experiencia completa hacia adelante y hacia atrás.
 
-Define y documenta qué ocurre al volver al inicio después del arranque
-o de usar «Saltar». La propuesta es que el estado visual siga al scroll
-y que el sonido, la vibración y los anuncios se disparen una sola vez
-por visita. Comprueba también que el controlador quede en reposo cuando
-el visitante deje de desplazarse.
+Verifica la reversibilidad de §13.1 tras el arranque y el salto. Probar
+la propuesta de limitar sonido, vibración y anuncios a una vez por visita.
+Comprobar que el controlador quede en reposo cuando el visitante se detenga.
+Validar la redistribución de §10.5 con rueda, trackpad, teclado y tacto.
 
 Corrige los problemas descubiertos sin introducir nuevas escenas
 o funcionalidades innecesarias.
 
-Evalúa si sobra alguna escena, movimiento o mensaje.
-
-Simplifica donde sea necesario.
+Evalúa si sobra algún movimiento o repetición. Si hace falta cambiar
+una escena o un literal aprobado, presentar el motivo al propietario
+antes de modificar el guion.
 
 DETENTE Y ESPERA APROBACIÓN.
 
@@ -1646,6 +2103,39 @@ DETENTE AL TERMINAR.
 ---
 
 # 15. PROTOCOLO DE VALIDACIÓN VISUAL
+
+## 15.1. Criterios documentales de la Fase 0.5.5
+
+| Qué revisar en el plan | Evidencia documental |
+|---|---|
+| Continuidad del mismo pedido y del protagonista | El carro de 01 vuelve en 07. La batería elegida en 02 pasa por 03 y 04. La moto une las dos escalas de la ciudad. |
+| Utilidad para los dos públicos | Acceso desde el origen por salto, rama voluntaria en 06 y elección en 08. No se exige adoptar la perspectiva del comercio. |
+| Voz, información y silencio | Literales en §9, ocho beneficios trazables en §10.1, inventario auxiliar en §10.2. Sin titular en 03 ni interrupciones comerciales en 05. |
+| Motivo de cada entrada y salida | Evento, estabilidad, pausa y transición diferenciados en §§10.3–10.5, con alternativas de encuadre en §12. |
+| Honestidad funcional | Conflictos, alternativas pendientes y condición de publicación en §10.6. Separación entre demostración y controles reales. |
+| Producción incremental | Mapa técnico de §6.2, dependencias por escena, presupuesto de §13, equivalencia de lectura y enlace al login. Cada fase conserva su límite. |
+
+## 15.2. Pruebas pendientes de implementación
+
+- Comparar los planos 01 y 07 con la referencia aprobada. Comprobar anclaje,
+  escala, firma lumínica, legibilidad y orden de llegada. Revisar el mismo
+  producto en 02–04 y la ubicación exclusiva del logo posterior.
+- Comprobar que la historia se entiende con cámara detenida, sin sonido,
+  sin JS y sin aceleración 3D. Recorrerla también sin abrir la invitación.
+- Verificar las ventanas de lectura, el silencio de 05 y el control de la
+  ruta al invertir el gesto. Medir la pausa del desenlace y probar salto
+  desde el primer cuadro, durante una transición y al regresar.
+- Revisar todas las dimensiones de §12, giro, barras móviles, fuente de
+  respaldo, zoom, contraste, foco, teclado y lector de pantalla. Probar
+  errores, cierre y retorno del formulario, sin enviar datos reales.
+- Contrastar los dos accesos al login con §13.2 y la promesa del contenido
+  compartido con §10.6. Medir carga, memoria y fluidez en móviles medios
+  y limitados. Comparar modos completo y reducido antes de aceptar la fase.
+
+Estas comprobaciones quedan abiertas. La revisión documental no acredita
+un resultado visual, una métrica de rendimiento ni una capacidad comercial.
+
+## 15.3. Protocolo por fase
 
 Durante cada fase de implementación, cuando el entorno lo permita,
 ejecuta la landing e inspecciona visualmente el resultado.
@@ -1788,13 +2278,33 @@ defiendas la solución que consideres de mayor calidad.
 
 # 18. CÓMO RETOMAR EL PLAN
 
-La siguiente fase pendiente es la **Fase 1, prototipo del automóvil**.
-Espera autorización explícita para iniciarla. La actualización del plan
-no autoriza cambios de código ni la producción de recursos visuales.
+**Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
+La siguiente fase prevista es la **0.5.6-A, diseño industrial y
+definición visual del automóvil**, primera de las siete subfases de
+producción del automóvil (§14). Después de 0.5.6-G viene la Fase 1.
+Esperar el prompt independiente de 0.5.6-A. Este documento no autoriza
+código, producción artística ni ejecución de Blender.
 
-Una vez autorizada, verifica la rama `echava` y los cambios locales.
-Revisa la auditoría de la §6 y trabaja únicamente en el alcance de la
-Fase 1 descrito en la §14. Evalúa la silueta, la iluminación y la relación
+**Decisiones abiertas por momento de trabajo.**
+
+- En 0.5.6-A, cotejar la referencia B y elegir el punto óptico. Si la
+  referencia visual no está disponible, resolver su identificación con
+  el propietario sin inventar detalles.
+- En 0.5.6-C, decidir el formato de entrega (renders por capas, GLB o
+  híbrido), el versionado de los `.blend` y la ubicación de fuentes y
+  exportaciones, con el presupuesto de §§11–13.
+- Al prototipar, validar particiones de línea, indicación de inicio,
+  nombre del medidor, siete reposos propuestos, intervalo de 07, entrega
+  al login y equivalencia sin animación. Los porcentajes de lectura son
+  orientativos. Se mantienen el 0 % inicial y el 100 % al arrancar.
+- Antes de publicar, resolver con producto y operaciones las afirmaciones
+  de §10.6, el canal comercial y la política de privacidad. Mantener las
+  alternativas diferenciadas hasta su aprobación.
+
+Una vez autorizada cada subfase, verifica la rama `echava` y los cambios
+locales, y trabaja únicamente en el alcance de esa letra descrito en la
+§14. Al terminar, actualiza el estado al inicio del documento y esta
+sección. En la Fase 1, revisa la auditoría de la §6 y evalúa la relación
 entre titular y automóvil en móvil y escritorio antes de animar el fallo.
 
 La composición debe permitir que el impulso de la portada alcance el
