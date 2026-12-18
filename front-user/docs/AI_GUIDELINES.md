@@ -64,6 +64,11 @@ Cuando un agente de IA o desarrollador sea instruido para actualizar, complement
     - Un commit local **no** autoriza publicar. Un “ok”, un “listo” o una aprobación genérica tampoco autorizan un push; debe existir una instrucción clara como “haz push”, “súbelo” o “publícalo”.
     - Si consideras necesario publicar para completar una tarea, **propónlo y espera confirmación** antes de ejecutarlo. No lo asumas por dejar el repositorio limpio ni por haber actualizado documentación.
 
+11. **Nombres en inglés, documentación en español:**
+    - Los archivos y carpetas nuevos se nombran en inglés. Esto incluye recursos de diseño, archivos de Blender, sus objetos, colecciones, materiales y capas de render, y las exportaciones web.
+    - El contenido de la documentación se escribe en español.
+    - Los nombres existentes en español (por ejemplo, `PLAN-REDISEÑO_LANDING.md`) no se renombran sin una solicitud explícita, porque romperían enlaces.
+
 ---
 
 ## 2. Regla de Oro de Abstracción en Frontend (Zero-Coupling Contract)

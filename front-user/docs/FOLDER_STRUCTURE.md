@@ -28,6 +28,8 @@ Repu/
 
 `front-user/` also holds its own `Dockerfile` and `docker-compose.yml` for deploying the front alone.
 
+`front-user/design/` holds design sources that are not served or bundled: `landing/automobile/references/` contains the approved car B references (`automobile-B-views.png`, `automobile-B-concept.png`). Their use is defined in [PLAN-REDISEÑO_LANDING.md](./PLAN-REDISEÑO_LANDING.md) §14 (phase 0.5.6). File and folder names are in English ([AI_GUIDELINES.md](./AI_GUIDELINES.md) §1, rule 11).
+
 > What each service does: [BACKEND.md](./BACKEND.md). What each module does: [ARCHITECTURE.md](./ARCHITECTURE.md).
 
 ## 1. Frontend (`front-user/src`)

@@ -5,6 +5,25 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-17 — Landing: fase 0.5.6-C, arquitectura del automóvil B
+
+- Nuevos documentos en `front-user/design/landing/automobile/documentation/`:
+  - `AUTOMOBILE-B-DESIGN.md`: brief, dimensiones de trabajo, discrepancias entre las vistas de referencia, anclaje óptico y puntos de referencia.
+  - `AUTOMOBILE-B-ARCHITECTURE.md`: comparación de prerenders, GLB e híbrido (recomienda el híbrido con condiciones), jerarquía de objetos, triángulos por nivel de detalle, materiales, capas, compresión, presupuestos de transferencia y memoria, niveles adaptativos y almacenamiento.
+- Nuevos planos en `blueprints/`: `automobile-B-orthographic.svg` (perfil, planta, frente y posterior a la misma escala) y tres JSON de dimensiones, puntos de referencia y cámaras.
+- Correcciones y hallazgos:
+  - Se corrige el lado del sistema de coordenadas: con +Z arriba y frente en −Y, la izquierda del conductor es +X.
+  - Las vistas de referencia no son coherentes entre sí; las cotas del JSON gobiernan.
+- El [plan](./PLAN-REDISEÑO_LANDING.md) §14 y §18 registran el estado.
+- Todo es propuesta pendiente de aprobación: no hubo Blender, modelos, renders ni mediciones de rendimiento. Sin cambios en `src/` ni `public/`.
+
+## 2026-12-17 — Nombres en inglés y referencias del automóvil B
+
+- Nueva regla en [AI_GUIDELINES.md](./AI_GUIDELINES.md) §1 (regla 11): archivos, carpetas y recursos nuevos con nombre en inglés; la documentación sigue en español. Los nombres existentes no se renombran sin solicitud.
+- El [plan](./PLAN-REDISEÑO_LANDING.md) §14 apunta a la carpeta real `front-user/design/landing/automobile/` (antes `automovil`, propuesta), registra las referencias del propietario en `references/` y usa `public/landing/automobile/` para las exportaciones. El objeto de anclaje de Blender pasa a llamarse `optical_anchor`.
+- `FOLDER_STRUCTURE` documenta `front-user/design/`.
+- Solo documentación.
+
 ## 2026-12-17 — Landing: producción del automóvil en siete subfases
 
 - El [plan](./PLAN-REDISEÑO_LANDING.md) §14 agrega la etapa 0.5.6, dividida en las subfases A–G: diseño industrial, vistas maestras, arquitectura y presupuesto del modelo, construcción en Blender, carrocería y materiales, validación cinematográfica y exportación web. Cada subfase tiene trabajo, entregables y criterios de aceptación, y requiere aprobación propia.

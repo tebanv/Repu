@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "asset": "automobile-B",
+  "unit": "meter",
+  "coordinateSystem": {
+    "application": "Blender",
+    "unit": "meter",
+    "handedness": "right",
+    "up": "+Z",
+    "forward": "-Y",
+    "left": "+X",
+    "right": "-X",
+    "origin": "Suelo (z = 0), centro del largo total (y = 0) y del ancho de carrocería (x = 0).",
+    "sideConvention": "Izquierda y derecha del conductor mirando hacia el frente (-Y). Con Z arriba y frente en -Y, la izquierda del conductor es +X. Proponer derecha = +X con frente en -Y obligaría a un sistema reflejado.",
+    "driverSide": "left",
+    "gltfExport": {
+      "gltfAxes": {
+        "up": "+Y",
+        "forward": "+Z",
+        "left": "+X",
+        "right": "-X"
+      },
+      "mapping": "gltf(x, y, z) = blender(x, z, -y)",
+      "exporterSetting": "Exportador glTF de Blender con \"+Y Up\" activado. La conversión la hace el exportador.",
+      "rule": "No rotar ni reflejar el modelo a mano antes de exportar: se aplicaría la conversión dos veces.",
+      "check": "opticalAnchor (0,42, -1,97, 0,72) en Blender debe leerse (0,42, 0,72, 1,97) en el GLB."
+    }
+  },
+  "statusLegend": {
+    "derived": "Calculado a partir de automobile-B-dimensions.json.",
+    "estimatedFromReference": "Medido en las referencias y normalizado a las dimensiones de trabajo; tolerance da el error estimado en metros.",
+    "pendingValidation3d": "Sin evidencia visual suficiente; se fija al modelar en 0.5.6-D."
+  },
+  "references": {
+    "views": "../references/automobile-B-views.png",
+    "concept": "../references/automobile-B-concept.png"
+  },
+  "points": {
+    "origin": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "status": "derived",
+      "note": "Suelo, centro del largo total y del ancho de carrocería."
+    },
+    "frontLeftWheelCenter": {
+      "x": 0.78,
+      "y": -1.23,
+      "z": 0.325,
+      "status": "derived",
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+    },
+    "frontRightWheelCenter": {
+      "x": -0.78,
+      "y": -1.23,
+      "z": 0.325,
+      "status": "derived",
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+    },
+    "rearLeftWheelCenter": {
+      "x": 0.77,
+      "y": 1.39,
+      "z": 0.325,
+      "status": "derived",
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+    },
+    "rearRightWheelCenter": {
+      "x": -0.77,
+      "y": 1.39,
+      "z": 0.325,
+      "status": "derived",
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+    },
+    "frontLeftHeadlight": {
+      "x": 0.57,
+      "y": -1.9,
+      "z": 0.76,
+      "status": "estimatedFromReference",
+      "tolerance": 0.06,
+      "note": "Centro del conjunto óptico izquierdo (vista frontal y lateral)."
+    },
+    "frontRightHeadlight": {
+      "x": -0.57,
+      "y": -1.9,
+      "z": 0.76,
+      "status": "estimatedFromReference",
+      "tolerance": 0.06,
+      "note": "Simétrico de frontLeftHeadlight."
+    },
+    "leftRunningLightInnerTip": {
+      "x": 0.42,
+      "y": -1.97,
+      "z": 0.72,
+      "status": "estimatedFromReference",
+      "tolerance": 0.04,
+      "note": "Extremo interior de la luz diurna izquierda, al final del quiebre hacia abajo."
+    },
+    "rightRunningLightInnerTip": {
+      "x": -0.42,
+      "y": -1.97,
+      "z": 0.72,
+      "status": "estimatedFromReference",
+      "tolerance": 0.04,
+      "note": "Simétrico. No es un anclaje funcional."
+    },
+    "rearLeftTaillight": {
+      "x": 0.58,
+      "y": 1.9,
+      "z": 0.95,
+      "status": "estimatedFromReference",
+      "tolerance": 0.08,
+      "note": "Centro del piloto izquierdo (vista posterior y lateral)."
+    },
+    "rearRightTaillight": {
+      "x": -0.58,
+      "y": 1.9,
+      "z": 0.95,
+      "status": "estimatedFromReference",
+      "tolerance": 0.08,
+      "note": "Simétrico de rearLeftTaillight."
+    },
+    "dashboardCenter": {
+      "x": 0.0,
+      "y": -0.7,
+      "z": 0.95,
+      "status": "pendingValidation3d",
+      "tolerance": 0.1,
+      "note": "Centro del tablero; el cuadro de instrumentos queda del lado del conductor (+X, volante a la izquierda). No es visible en las referencias."
+    },
+    "roofPeak": {
+      "x": 0.0,
+      "y": 0.34,
+      "z": 1.46,
+      "status": "estimatedFromReference",
+      "tolerance": 0.1,
+      "note": "Punto más alto del techo; z = altura total."
+    },
+    "hoodStart": {
+      "x": 0.0,
+      "y": -1.97,
+      "z": 0.79,
+      "status": "estimatedFromReference",
+      "tolerance": 0.05,
+      "note": "Borde delantero del capó en el eje."
+    },
+    "hoodEnd": {
+      "x": 0.0,
+      "y": -0.96,
+      "z": 1.04,
+      "status": "estimatedFromReference",
+      "tolerance": 0.06,
+      "note": "Base del parabrisas en el eje."
+    },
+    "frontBumperCenter": {
+      "x": 0.0,
+      "y": -2.09,
+      "z": 0.4,
+      "status": "estimatedFromReference",
+      "tolerance": 0.05,
+      "note": "Punto más adelantado; y derivado del largo, z estimado."
+    },
+    "rearBumperCenter": {
+      "x": 0.0,
+      "y": 2.09,
+      "z": 0.53,
+      "status": "estimatedFromReference",
+      "tolerance": 0.05,
+      "note": "Punto más atrasado; y derivado del largo, z estimado."
+    },
+    "leftMirror": {
+      "x": 0.87,
+      "y": -0.72,
+      "z": 1.07,
+      "status": "estimatedFromReference",
+      "tolerance": 0.05,
+      "note": "Centro de la carcasa del espejo izquierdo; borde exterior en |x| ≈ 0,96."
+    },
+    "rightMirror": {
+      "x": -0.87,
+      "y": -0.72,
+      "z": 1.07,
+      "status": "estimatedFromReference",
+      "tolerance": 0.05,
+      "note": "Simétrico de leftMirror."
+    },
+    "windshieldTop": {
+      "x": 0.0,
+      "y": -0.19,
+      "z": 1.42,
+      "status": "estimatedFromReference",
+      "tolerance": 0.08,
+      "note": "Unión del parabrisas con el techo."
+    },
+    "spoilerTip": {
+      "x": 0.0,
+      "y": 1.57,
+      "z": 1.37,
+      "status": "estimatedFromReference",
+      "tolerance": 0.06,
+      "note": "Extremo posterior del alerón."
+    },
+    "opticalAnchor": {
+      "x": 0.42,
+      "y": -1.97,
+      "z": 0.72,
+      "status": "estimatedFromReference",
+      "tolerance": 0.04,
+      "note": "Anclaje magnético funcional (objeto optical_anchor). Coincide con leftRunningLightInnerTip; es el único anclaje funcional.",
+      "side": "left",
+      "functional": true,
+      "coincidesWith": "leftRunningLightInnerTip"
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "asset": "automobile-B",
+  "unit": "meter",
+  "coordinateSystem": "automobile-B-hardpoints.json#/coordinateSystem",
+  "statusLegend": {
+    "approved": "Aprobado por el propietario.",
+    "proposed": "Propuesta inicial del propietario o de esta fase; requiere aprobación.",
+    "derived": "Calculado a partir de otros valores; cambia si cambian sus fuentes.",
+    "estimatedFromReference": "Estimado visualmente en las referencias; precisión de centímetros, no de milímetros.",
+    "pendingValidation": "Debe confirmarse en Blender (renders de arcilla, Fase 0.5.6-D) o con el propietario."
+  },
+  "references": {
+    "views": "../references/automobile-B-views.png",
+    "concept": "../references/automobile-B-concept.png"
+  },
+  "workingSet": {
+    "overallLength": {
+      "value": 4.18,
+      "status": "proposed"
+    },
+    "bodyWidth": {
+      "value": 1.8,
+      "status": "proposed",
+      "note": "Sin espejos."
+    },
+    "overallHeight": {
+      "value": 1.46,
+      "status": "proposed",
+      "note": "Sin antena."
+    },
+    "wheelbase": {
+      "value": 2.62,
+      "status": "proposed"
+    },
+    "frontOverhang": {
+      "value": 0.86,
+      "status": "proposed"
+    },
+    "rearOverhang": {
+      "value": 0.7,
+      "status": "proposed"
+    },
+    "frontTrackWidth": {
+      "value": 1.55,
+      "status": "proposed",
+      "note": "Entre centros de huella."
+    },
+    "rearTrackWidth": {
+      "value": 1.54,
+      "status": "proposed",
+      "note": "Entre centros de huella."
+    },
+    "wheelDiameter": {
+      "value": 0.65,
+      "status": "proposed",
+      "note": "Diámetro exterior del neumático."
+    },
+    "groundClearance": {
+      "value": 0.15,
+      "status": "proposed",
+      "note": "Punto más bajo del bajo carro, sin carga. El estribo lateral queda más alto (≈0,19)."
+    },
+    "rimDiameterInches": {
+      "value": 18,
+      "status": "proposed"
+    }
+  },
+  "derived": {
+    "halfLength": {
+      "value": 2.09,
+      "formula": "overallLength / 2"
+    },
+    "lengthCheck": {
+      "value": 4.18,
+      "formula": "frontOverhang + wheelbase + rearOverhang",
+      "expected": 4.18,
+      "pass": true
+    },
+    "frontAxleY": {
+      "value": -1.23,
+      "formula": "-overallLength / 2 + frontOverhang"
+    },
+    "rearAxleY": {
+      "value": 1.39,
+      "formula": "frontAxleY + wheelbase"
+    },
+    "wheelbaseCenterY": {
+      "value": 0.08,
+      "note": "El origen está en el centro del largo total, no del ejes; diferencia de 8 cm."
+    },
+    "wheelRadius": {
+      "value": 0.325,
+      "formula": "wheelDiameter / 2"
+    },
+    "wheelCenterHeight": {
+      "value": 0.325,
+      "formula": "wheelRadius (neumático apoyado, sin deflexión)"
+    },
+    "rimDiameter": {
+      "value": 0.457,
+      "formula": "rimDiameterInches × 0,0254"
+    },
+    "tireSidewallHeight": {
+      "value": 0.096,
+      "formula": "(wheelDiameter − rimDiameter) / 2"
+    },
+    "tireSizeSuggestion": {
+      "value": "215/45 R18",
+      "computedDiameter": 0.651,
+      "note": "Medida comercial cuyo diámetro (0,652) coincide con wheelDiameter."
+    },
+    "tireWidth": {
+      "value": 0.215,
+      "status": "proposed"
+    },
+    "frontTireOuterHalfWidth": {
+      "value": 0.883,
+      "limit": 0.9,
+      "pass": true
+    },
+    "rearTireOuterHalfWidth": {
+      "value": 0.878,
+      "limit": 0.9,
+      "pass": true
+    },
+    "wheelArchRadius": {
+      "value": 0.428,
+      "formula": "wheelRadius × 125/95 (proporción arco/neumático medida en el perfil)"
+    },
+    "wheelArchTopHeight": {
+      "value": 0.753
+    }
+  },
+  "estimatedFromReference": {
+    "mirrorSpan": {
+      "value": 1.93,
+      "tolerance": 0.05,
+      "note": "Vista frontal: 1,069 × ancho. La planta da 2,11; se descarta por exagerada."
+    },
+    "beltlineHeightFront": {
+      "value": 1.05,
+      "note": "Borde inferior del cristal en la puerta delantera."
+    },
+    "beltlineHeightRear": {
+      "value": 1.11,
+      "note": "La cintura sube hacia atrás."
+    },
+    "shoulderLineHeight": {
+      "value": 0.92,
+      "note": "Línea de carácter superior, a la altura de las manijas."
+    },
+    "sillHeight": {
+      "value": 0.19,
+      "note": "Borde inferior del estribo entre ruedas."
+    },
+    "frontLipHeight": {
+      "value": 0.18
+    },
+    "hoodLeadingEdgeHeight": {
+      "value": 0.79
+    },
+    "cowlHeight": {
+      "value": 1.04
+    },
+    "roofTopY": {
+      "value": 0.34
+    },
+    "headlightInnerTipSpacing": {
+      "value": 0.84
+    },
+    "roofWidthAtTop": {
+      "value": 1.04,
+      "tolerance": 0.06,
+      "note": "Vista frontal, fila superior del techo."
+    }
+  },
+  "referenceComparison": {
+    "method": "Cajas medidas en px sobre automobile-B-views.png (fondo uniforme, umbral de diferencia 40). Cada vista tiene su propia escala; se comparan proporciones, no px.",
+    "pixelMeasurements": {
+      "side": {
+        "frontTipX": 59,
+        "rearTipX": 1068,
+        "frontHubX": 278,
+        "rearHubX": 940,
+        "groundY": 433,
+        "roofY": 38,
+        "hubY": 338,
+        "tireRadius": 95
+      },
+      "top": {
+        "frontTipX": 65,
+        "rearTipX": 1055,
+        "bodyHalfWidth": 209.0,
+        "mirrorSpan": 488
+      },
+      "front": {
+        "bodyWidth": 449.0,
+        "height": 372,
+        "mirrorSpan": 481
+      },
+      "rear": {
+        "bodyWidth": 446.0,
+        "height": 373
+      }
+    },
+    "ratios": [
+      {
+        "ratio": "lengthToHeight",
+        "view": "side",
+        "reference": 2.554,
+        "workingSet": 2.863,
+        "deviationPercent": -10.8
+      },
+      {
+        "ratio": "wheelbaseToLength",
+        "view": "side",
+        "reference": 0.656,
+        "workingSet": 0.627,
+        "deviationPercent": 4.7
+      },
+      {
+        "ratio": "frontOverhangToLength",
+        "view": "side",
+        "reference": 0.217,
+        "workingSet": 0.206,
+        "deviationPercent": 5.5
+      },
+      {
+        "ratio": "rearOverhangToLength",
+        "view": "side",
+        "reference": 0.127,
+        "workingSet": 0.167,
+        "deviationPercent": -24.2
+      },
+      {
+        "ratio": "wheelDiameterToLength",
+        "view": "side",
+        "reference": 0.188,
+        "workingSet": 0.156,
+        "deviationPercent": 21.1
+      },
+      {
+        "ratio": "wheelDiameterToHeight",
+        "view": "side",
+        "reference": 0.481,
+        "workingSet": 0.445,
+        "deviationPercent": 8.0
+      },
+      {
+        "ratio": "lengthToBodyWidth",
+        "view": "top",
+        "reference": 2.368,
+        "workingSet": 2.322,
+        "deviationPercent": 2.0
+      },
+      {
+        "ratio": "bodyWidthToHeight",
+        "view": "front",
+        "reference": 1.207,
+        "workingSet": 1.233,
+        "deviationPercent": -2.1
+      },
+      {
+        "ratio": "bodyWidthToHeight",
+        "view": "rear",
+        "reference": 1.196,
+        "workingSet": 1.233,
+        "deviationPercent": -3.0
+      },
+      {
+        "ratio": "mirrorSpanToBodyWidth",
+        "view": "front",
+        "reference": 1.071,
+        "workingSet": 1.072,
+        "deviationPercent": -0.1
+      },
+      {
+        "ratio": "mirrorSpanToBodyWidth",
+        "view": "top",
+        "reference": 1.167,
+        "workingSet": 1.072,
+        "deviationPercent": 8.9
+      }
+    ],
+    "impliedLengthToHeightFromTopAndFront": 2.859,
+    "finding": "Las vistas no son coherentes entre sí. Planta y frente implican largo/alto = 2.86, igual al conjunto de trabajo (2.86); el perfil da 2.55, un 11 % más alto. Ruedas, distancia entre ejes y voladizo posterior del perfil también se apartan."
+  },
+  "recommendedAdjustments": [
+    {
+      "id": "keepGlobalBox",
+      "status": "proposed",
+      "decision": "Mantener 4,18 × 1,80 × 1,46.",
+      "reason": "Planta y frente lo confirman (2–3 %). La altura que sugiere el perfil (≈1,60 con 4,18 de largo) sería de SUV, contraria al brief."
+    },
+    {
+      "id": "wheelbaseAndRearOverhang",
+      "status": "pendingOwnerDecision",
+      "decision": "Evaluar en arcilla wheelbase 2,68 y rearOverhang 0,64 (frontOverhang 0,86). Suma 4,18.",
+      "reason": "El perfil pone las ruedas más hacia las esquinas (entre ejes 0,655 L, voladizo posterior 0,127 L). 2,68/0,64 recupera parte de esa postura sin bajar de un voladizo plausible para un baúl útil."
+    },
+    {
+      "id": "wheelDiameter",
+      "status": "pendingOwnerDecision",
+      "decision": "Mantener 0,65 m y rines de 18\". Alternativa si la arcilla pierde postura: 225/40 R19 (≈0,663 m).",
+      "reason": "El perfil dibuja ruedas de ≈0,75 m con aspecto de 21\", poco plausible en un compacto en Colombia."
+    },
+    {
+      "id": "mirrorSpan",
+      "status": "pendingValidation",
+      "decision": "1,93 m, a confirmar con el espejo modelado.",
+      "reason": "Frente y planta discrepan (1,93 frente a 2,11)."
+    }
+  ]
+}

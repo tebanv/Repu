@@ -3,10 +3,12 @@
 
 > **Estado al 17 de diciembre de 2026.** Fase 0 completada el 14 de diciembre.
 > Fase 0.5.5 documentada y en revisión del propietario. El rediseño sigue
-> sin implementar. La siguiente etapa es la producción del automóvil,
-> dividida en las subfases 0.5.6-A a 0.5.6-G (§14). Ninguna ha empezado
-> y cada una requiere autorización expresa. La Fase 1 integra después
-> el resultado en la escena 01.
+> sin implementar. La producción del automóvil está dividida en las
+> subfases 0.5.6-A a 0.5.6-G (§14). La 0.5.6-C (arquitectura y presupuesto
+> geométrico) está documentada y en revisión del propietario. Consolida el
+> brief y los planos que pedían A y B a partir de las referencias. No hay
+> modelo 3D ni renders. Cada subfase requiere autorización expresa. La
+> Fase 1 integra después el resultado en la escena 01.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
 > y la opción B para el automóvil. El guion de la §9 sustituye el storyboard
@@ -1515,9 +1517,9 @@ independiente antes de iniciar cualquier fase posterior.
 
 ## FASE 0.5.6 — PRODUCCIÓN DEL AUTOMÓVIL B
 
-**Etapa propuesta por el propietario el 17 de diciembre de 2026. No ha
-empezado.** Convierte la dirección B de la §4 en un recurso maestro
-reutilizable en 01, en el ascenso de 02 y en 07, antes de integrarlo
+**Etapa propuesta por el propietario el 17 de diciembre de 2026. En
+curso: 0.5.6-C documentada y pendiente de aprobación.** Convierte la
+dirección B de la §4 en un recurso maestro reutilizable en 01, en el ascenso de 02 y en 07, antes de integrarlo
 en la landing en la Fase 1.
 
 | Subfase | Objetivo | Entregable principal |
@@ -1547,10 +1549,19 @@ en la landing en la Fase 1.
   No se aprueba una subfase cuya evaluación dependa de uno.
 - Las cifras de esta sección (dimensiones, polígonos, pesos) son
   **propuestas para medir**, no resultados.
-- **Ubicación propuesta, por confirmar en 0.5.6-C.** Fuentes no servidas
-  (bocetos, `.blend`, planos) en `front-user/design/landing/automovil/`.
-  Exportaciones web en `front-user/public/landing/automovil/`, sin
-  consumidores hasta la Fase 1.
+- **Nombres en inglés.** Archivos, carpetas, objetos y colecciones de
+  Blender, capas de render y recursos exportados se nombran en inglés.
+  El contenido de la documentación sigue en español
+  ([AI_GUIDELINES.md](./AI_GUIDELINES.md) §1, regla 11).
+- **Ubicación.** Fuentes no servidas en `front-user/design/landing/automobile/`.
+  Las referencias aprobadas por el propietario ya están en `references/`:
+  `automobile-B-views.png` (perfil, planta, frente y posterior) y
+  `automobile-B-concept.png` (tres cuartos delantero nocturno y estados
+  apagado y encendido del faro). Planos y documentación están en
+  `blueprints/` y `documentation/` desde 0.5.6-C. Las demás subcarpetas
+  (`blender/`, `scripts/`, `materials/`, `validation/`) se crean en su
+  subfase. Exportaciones web en `front-user/public/landing/automobile/`,
+  sin consumidores hasta la Fase 1 y sin crear todavía.
 
 ### 0.5.6-A — Diseño industrial y definición visual del automóvil
 
@@ -1610,6 +1621,26 @@ Las proporciones siguen la silueta aprobada en 0.5.6-A.
 
 ### 0.5.6-C — Arquitectura del modelo 3D y presupuesto geométrico
 
+> **Estado: documentada el 17 de diciembre de 2026, pendiente de
+> aprobación.** Las referencias del propietario ya existían. Por eso
+> esta subfase consolida también el brief de A y los planos de B, como
+> propuesta, para tener una base medible. Entregables:
+>
+> - [AUTOMOBILE-B-DESIGN.md](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md):
+>   brief, dimensiones, discrepancias entre vistas, anclaje y puntos.
+> - [AUTOMOBILE-B-ARCHITECTURE.md](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md):
+>   formato (recomienda C con condiciones), jerarquía, LOD, materiales,
+>   capas, compresión, presupuestos, niveles y almacenamiento.
+> - En `design/landing/automobile/blueprints/`: `automobile-B-orthographic.svg`,
+>   `automobile-B-dimensions.json`, `automobile-B-hardpoints.json` y
+>   `automobile-B-cameras.json`.
+>
+> Todas las cifras son propuestas o estimaciones. No hay modelo, renders
+> ni mediciones de rendimiento. El lado izquierdo del conductor es +X
+> (corrección del sistema propuesto); el anclaje es la punta interior de
+> la luz diurna izquierda. Las decisiones abiertas están al final de cada
+> documento.
+
 **Objetivo.** Decidir cómo llega el carro a la web antes de modelarlo,
 porque el formato de entrega fija la topología y el presupuesto.
 
@@ -1627,10 +1658,10 @@ porque el formato de entrega fija la topología y el presupuesto.
 - Jerarquía y nombres de objetos: carrocería, cristales, ruedas (para
   girarlas por separado), interior mínimo visible, luces como mallas
   emisivas separadas (luz diurna, faro, tablero, pilotos) y un objeto
-  vacío `anchor_optico` en la posición registrada en 0.5.6-B.
+  vacío `optical_anchor` en la posición registrada en 0.5.6-B.
 - Convenciones: metros, origen en el suelo, ejes de exportación glTF,
-  colecciones, materiales PBR y nombres en inglés técnico o español,
-  pero un solo idioma.
+  colecciones, materiales PBR y nombres en inglés para objetos,
+  colecciones, materiales, capas y archivos.
 - Capas de render necesarias para animar por separado en la Fase 1:
   carro base apagado, faros, tablero, pilotos, reflejos en el pavimento
   húmedo y sombra de contacto. Definir transparencia y modo de mezcla.
@@ -1656,7 +1687,7 @@ encendido). El presupuesto es compatible con §13.
 
 - Modelo de volúmenes sobre los planos de 0.5.6-B: carrocería, ruedas,
   cristales y pasos de rueda, con la jerarquía de 0.5.6-C.
-- Colocar `anchor_optico` y las cámaras de referencia.
+- Colocar `optical_anchor` y las cámaras de referencia.
 - Suelo y bordillo provisionales para leer escala y contacto.
 - Renders de arcilla (material gris, una luz) en Cycles con GPU desde
   cada cámara de referencia.
@@ -2279,20 +2310,24 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La siguiente fase prevista es la **0.5.6-A, diseño industrial y
-definición visual del automóvil**, primera de las siete subfases de
-producción del automóvil (§14). Después de 0.5.6-G viene la Fase 1.
-Esperar el prompt independiente de 0.5.6-A. Este documento no autoriza
-código, producción artística ni ejecución de Blender.
+La 0.5.6-C está documentada y espera aprobación. Incluye la consolidación
+de A y B a partir de las referencias (§14). La siguiente subfase prevista
+es la **0.5.6-D, construcción inicial en Blender**, que solo empieza con
+un prompt independiente y después de aprobar las decisiones de 0.5.6-C.
+Después de 0.5.6-G viene la Fase 1. Este documento no autoriza código,
+producción artística ni ejecución de Blender.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- En 0.5.6-A, cotejar la referencia B y elegir el punto óptico. Si la
-  referencia visual no está disponible, resolver su identificación con
-  el propietario sin inventar detalles.
-- En 0.5.6-C, decidir el formato de entrega (renders por capas, GLB o
-  híbrido), el versionado de los `.blend` y la ubicación de fuentes y
-  exportaciones, con el presupuesto de §§11–13.
+- Aprobar o corregir lo propuesto en 0.5.6-C:
+  - Sistema de coordenadas: izquierda del conductor = +X.
+  - Dimensiones y resolución de las discrepancias entre vistas.
+  - Distancia entre ejes 2,62 o 2,68 y rin de 18" o 19".
+  - Anclaje en la luz diurna izquierda.
+  - Formato C con sus condiciones.
+  - Encuadres maestros 21:9 y 9:21, y variante de tablet vertical.
+  - Presupuestos.
+  - Versionado de los `.blend`: almacenamiento externo o Git LFS.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega
   al login y equivalencia sin animación. Los porcentajes de lectura son
