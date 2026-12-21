@@ -1,38 +1,13 @@
-# automobile-B — Brief de diseño y geometría de referencia
+# automobile-B — Diseño y contrato geométrico
 
-**Fase 0.5.6-C · 17 de diciembre de 2026 · Propuesta pendiente de aprobación.**
-Este documento consolida lo que pedían 0.5.6-A (brief) y 0.5.6-B (planos y
-puntos de referencia) para que 0.5.6-C tenga una base medible. No describe
-un modelo 3D construido, porque todavía no existe ninguno. Los valores son
-de trabajo, no mediciones de un objeto real.
+**0.5.6-C.1 · 21 de diciembre de 2026 · Para revisión.** La dirección B está aprobada. La geometría es de trabajo para la futura prueba de arcilla. La [revisión técnica](./AUTOMOBILE-B-TECHNICAL-REVIEW.md) conserva evidencia, discrepancias y decisiones pendientes. Véanse también la [arquitectura](./AUTOMOBILE-B-ARCHITECTURE.md) y el [plan maestro](../../../../docs/PLAN-REDISEÑO_LANDING.md) §14.
 
-Documentos relacionados:
+## 1. Autoridad de los datos
 
-- Arquitectura, presupuestos y almacenamiento: [AUTOMOBILE-B-ARCHITECTURE.md](./AUTOMOBILE-B-ARCHITECTURE.md).
-- Plan de la landing, etapa 0.5.6: [PLAN-REDISEÑO_LANDING.md](../../../../docs/PLAN-REDISEÑO_LANDING.md) §14.
-- Datos (la fuente de verdad son los JSON; este documento los explica):
-  - [automobile-B-dimensions.json](../blueprints/automobile-B-dimensions.json)
-  - [automobile-B-hardpoints.json](../blueprints/automobile-B-hardpoints.json)
-  - [automobile-B-cameras.json](../blueprints/automobile-B-cameras.json)
-  - [automobile-B-orthographic.svg](../blueprints/automobile-B-orthographic.svg)
-
----
-
-## 1. Referencias inspeccionadas
-
-| Archivo | Tamaño | Contenido | SHA-256 |
-|---|---|---|---|
-| [automobile-B-views.png](../references/automobile-B-views.png) | 1122 × 1402 px | Perfil izquierdo, planta, frente y posterior sobre fondo claro | `ee1fa527…ecc4f57` |
-| [automobile-B-concept.png](../references/automobile-B-concept.png) | 1536 × 1024 px | Tres cuartos delantero nocturno y detalles del faro apagado y encendido | `cbabe40e…ee09846` |
-
-Las referencias son del propietario. No se modificaron, recortaron ni
-recomprimieron. Las ampliaciones para medir se hicieron en una carpeta
-temporal fuera del repositorio. Los hashes completos están en el informe
-de la fase. No se usan como recursos de la landing ni se copian a `public/`.
-
-Qué se midió: cajas y perfiles de silueta por vista, en píxeles, con un
-umbral contra el fondo uniforme. Cada vista tiene su propia escala, así
-que se comparan **proporciones**, no píxeles.
+- [Concepto](../references/automobile-B-concept.png) y [lámina](../references/automobile-B-views.png) del propietario. El primero dirige personalidad, reflejos y firma. La segunda orienta proporciones locales. Cada vista tiene escala propia.
+- [Dimensiones](../blueprints/automobile-B-dimensions.json) v2. `workingSet` reúne entradas comunes. `variants[id]` reemplaza la antigua batalla única. Solo se elige `wheelbase`. Voladizo posterior, eje y punto medio son resultados comprobables. `referenceComparison` conserva observaciones históricas, excluidas del modelado.
+- [Puntos](../blueprints/automobile-B-hardpoints.json) v2. Los 22 puntos se expresan en coordenadas del vehículo. Los dos centros posteriores muestran la variante de dibujo. Al elegir otra, resolver siempre su `ySource` antes de colocar ruedas, pivotes y pasos. Las luces dependen de este mismo archivo.
+- [Plano](../blueprints/automobile-B-orthographic.svg) y [cámaras](../blueprints/automobile-B-cameras.json) v2. Toda modificación exige sincronizar las proyecciones y ejecutar los [validadores](../validation/README.md). No existe regeneración automática del plano.
 
 ## 2. Brief de diseño
 
@@ -48,291 +23,70 @@ comercial concreto.
 | Rasgo | Decisión de diseño |
 |---|---|
 | Volumen | Capó corto, habitáculo amplio y cola corta. Caída moderada del techo hacia un portón casi vertical. |
-| Color | Azul grafito oscuro satinado (§6 de la arquitectura). Se lee en penumbra por sus reflejos, no por su color. |
+| Color | Azul grafito oscuro satinado (§4 de la arquitectura). Se lee en penumbra por sus reflejos, no por su color. |
 | Cristales | Ahumados y continuos, con el pilar B oscurecido y sin cromados. |
 | Techo y cola | Alerón discreto que prolonga el techo. No sobresale de la silueta lateral. |
 | Laterales | Línea de hombro continua del faro al piloto, una segunda línea baja que sube hacia atrás y pasos de rueda integrados, sin molduras añadidas. |
 | Ruedas | Rines de cinco aspas, 18" (§4). Neumático visible, sin perfil bajo extremo. |
 | Espejos y manijas | Espejos convencionales sobre la puerta. Manijas discretas, enrasadas o casi enrasadas. |
-| Firma delantera | Luz diurna (DRL) escalonada: tramo exterior alto que baja en un escalón hacia el centro. Su punta interior es el anclaje óptico (§7). |
+| Firma delantera | Luz diurna (DRL) escalonada: tramo exterior alto que baja en un escalón hacia el centro. Su punta interior es el anclaje óptico (§6). |
 | Firma posterior | Pilotos horizontales que repiten el escalón del frente, para que delante y detrás se lean como una familia. |
 | Interior | Solo lo que se ve desde fuera: tablero, volante y asientos como volúmenes oscuros. El tablero tiene un estado encendido (07). |
 
-## 3. Sistema de coordenadas
+## 3. Base y precisión
 
-Coordenadas de Blender, en metros:
+Blender, metros, mano derecha, origen en el suelo y centro de largo y ancho sin espejos. Frente −Y, posterior +Y, arriba +Z. Mirando al frente, izquierda = arriba × frente = +X. Derecha = frente × arriba = −X. La configuración queda provisionalmente aceptada.
 
-- Mano derecha, **+Z arriba** y **frente hacia −Y**.
-- Origen en el suelo (z = 0), en el centro del largo total (y = 0) y del ancho de carrocería (x = 0).
-- **Izquierda del conductor = +X** y derecha = −X. Izquierda y derecha se cuentan mirando hacia el frente, desde el asiento.
+La matriz de filas `[[1,0,0],[0,0,1],[0,-1,0]]` rota −90° alrededor de X. Se obtiene (x,z,−y), con arriba +Y y frente +Z. Su transpuesta es su inversa y el determinante vale +1. Preserva longitud, producto vectorial, orden de caras, normales y simetría lateral. Rodadura alrededor de X y dirección alrededor de Z pasan a X e Y. Aplicar la conversión una sola vez en el exportador con +Y Up. Comparar coordenadas **mundiales** tras recuperar la jerarquía. En cámaras, transformar posición, objetivo y base mundial. Los ejes locales siguen siendo −Z de visión, +Y arriba y +X a la derecha de imagen.
 
-> **Corrección al planteamiento inicial.** El prompt de la fase proponía
-> derecha = +X con el frente en −Y y Z arriba. Esa combinación describe un
-> sistema reflejado (de mano izquierda). Con Blender (mano derecha), si el
-> frente es −Y, la derecha del conductor queda en −X. Se mantiene el frente
-> en −Y, que es la convención de vehículos en Blender, y se corrige el lado.
-> El propietario debe aprobar esta corrección.
+Conservar los decimales de entrada y toda la precisión de cálculo. Las cifras de presentación se redondean solo al escribir etiquetas. Las tolerancias artísticas del JSON representan libertad para reconsiderar una estación en D. Nunca autorizan discrepancias entre copias, dimensiones derivadas o vistas. En puntos mixtos se bloquean los ejes derivados, por ejemplo la altura de la corona y el extremo longitudinal de cada parachoques.
 
-**Exportación glTF.** glTF usa +Y arriba y +Z hacia el frente del modelo.
-El exportador de Blender con «+Y Up» aplica `gltf(x, y, z) = blender(x, z, −y)`:
+## 4. Modelo común y comparación controlada
 
-| Eje | Blender | glTF |
+| Cota en m | Valor de trabajo | Naturaleza |
 |---|---|---|
-| Arriba | +Z | +Y |
-| Frente | −Y | +Z |
-| Izquierda del carro | +X | +X |
+| Largo × ancho × alto | 4,18 × 1,80 × 1,46 | Caja para ambas pruebas |
+| Voladizo delantero, vías delantera y trasera | 0,86 · 1,55 · 1,54 | Nominales |
+| Rueda, ancho, rin | Ø0,65 · 0,215 · 18″ = 0,4572 | Nominales y conversión exacta |
+| Radio de neumático y altura del centro | 0,325 | Sin carga ni deflexión |
+| Cara exterior delantera y posterior | 0,8825 · 0,8775 | Semivía + 0,1075 |
+| Holgura lateral frente al semiancho máximo | 0,0175 · 0,0225 | Comprobar sección local y giro |
+| Altura libre mínima | 0,15 | Bajo central. Labios delantero y trasero estimados a 0,180 y 0,215. Estribo a 0,190 |
+| Abertura y relieve exterior | R0,360 · R0,415 | Propuesta estática. Coronas a 0,685 y 0,740 |
+| Espejos | 1,93 total | Centros a ±0,87. Extremos a ±0,965. Validar contra planta, que sugiere más de 2,1 |
 
-No se rota ni se refleja el modelo a mano antes de exportar, porque la
-conversión se aplicaría dos veces. Comprobación prevista para 0.5.6-G:
-`opticalAnchor` (0,42, −1,97, 0,72) en Blender debe leerse
-(0,42, 0,72, 1,97) en el GLB.
+**215/45 R18.** El flanco teórico mide 0,215 × 0,45 = 0,09675. El diámetro comercial calculado es 0,4572 + 2 × 0,09675 = 0,6507. Modelar Ø0,650, con flanco radial de 0,0964. La diferencia de 0,7 mm de diámetro queda explícita. La cota de rin describe el asiento nominal. El reborde visible se evalúa después. Reservar 19″ para otro estudio.
 
-## 4. Dimensiones de trabajo
-
-Estado de cada valor: **aprobado** (ninguno todavía), **propuesto**,
-**derivado** (calculado a partir de otros) o **pendiente**.
-
-| Dimensión | Valor | Estado |
-|---|---|---|
-| Largo total | 4,18 m | propuesto |
-| Ancho sin espejos | 1,80 m | propuesto |
-| Alto total | 1,46 m | propuesto |
-| Distancia entre ejes | 2,62 m | propuesto (ver §5.2) |
-| Voladizo delantero | 0,86 m | propuesto |
-| Voladizo posterior | 0,70 m | propuesto (ver §5.2) |
-| Vía delantera | 1,55 m | propuesto |
-| Vía posterior | 1,54 m | propuesto |
-| Diámetro de rueda | 0,65 m | propuesto (ver §5.3) |
-| Rin | 18" (0,457 m) | propuesto |
-| Altura libre mínima | 0,15 m | propuesto |
-| Ancho de neumático | 0,215 m | derivado de la medida sugerida |
-| Medida de neumático sugerida | 215/45 R18 (Ø ≈ 0,652 m) | derivado |
-| Ancho con espejos | ≈ 1,93 m | pendiente de validar (ver §5.4) |
-| Línea de cintura | ≈ 1,05 m delante, ≈ 1,11 m atrás | estimado de la referencia |
-
-Comprobaciones:
-
-- 0,86 + 2,62 + 0,70 = 4,18 m.
-- El centro de rueda queda a 0,325 m, que es el radio: los neumáticos tocan el suelo.
-- Cara exterior del neumático delantero: 1,55/2 + 0,215/2 = 0,8825 m, que no pasa de la mitad del ancho (0,90 m). Posterior: 0,8775 m. No sobresale de la carrocería.
-
-Ejes en y: frente −2,09, eje delantero −1,23, eje trasero +1,39 y cola +2,09.
-
-## 5. Discrepancias entre las vistas
-
-Las cuatro vistas de `automobile-B-views.png` **no son coherentes entre sí**.
-Se tratan como referencia de diseño, no como plano.
-
-| Proporción | Vista | Referencia | Conjunto de trabajo | Desvío |
-|---|---|---|---|---|
-| Largo / alto | Perfil | 2,554 | 2,863 | −10,8 % |
-| Entre ejes / largo | Perfil | 0,656 | 0,627 | +4,7 % |
-| Voladizo delantero / largo | Perfil | 0,217 | 0,206 | +5,5 % |
-| Voladizo posterior / largo | Perfil | 0,127 | 0,167 | −24,2 % |
-| Diámetro de rueda / largo | Perfil | 0,188 | 0,156 | +21,1 % |
-| Diámetro de rueda / alto | Perfil | 0,481 | 0,445 | +8,0 % |
-| Largo / ancho | Planta | 2,368 | 2,322 | +2,0 % |
-| Ancho / alto | Frente | 1,207 | 1,233 | −2,1 % |
-| Ancho / alto | Posterior | 1,196 | 1,233 | −3,0 % |
-| Espejos / ancho | Frente | 1,071 | 1,072 | −0,1 % |
-| Espejos / ancho | Planta | 1,167 | 1,072 | +8,9 % |
-
-El desvío es el de la referencia respecto al conjunto de trabajo.
-
-### 5.1. Alto total
-
-Planta y frente juntos implican largo/alto = 2,859, prácticamente igual
-al conjunto de trabajo (2,863). El perfil da 2,554: con 4,18 m de largo,
-el carro mediría unos 1,64 m de alto, que es altura de crossover y
-contradice el brief.
-
-**Resolución propuesta:** mantener la caja global de 4,18 × 1,80 × 1,46 m.
-
-### 5.2. Distancia entre ejes y voladizo posterior
-
-El perfil lleva las ruedas hacia las esquinas: el voladizo posterior es
-24 % más corto y la distancia entre ejes 5 % más larga.
-
-**Resolución propuesta:** conservar 2,62 / 0,70 como base y probar en los
-renders de arcilla de 0.5.6-D una variante de 2,68 / 0,64 (la suma sigue
-siendo 4,18). Decide el propietario.
-
-### 5.3. Diámetro de rueda
-
-El perfil dibuja ruedas de unos 0,75 m con aspecto de rin de 21".
-En un compacto colombiano eso sería poco plausible.
-
-**Resolución propuesta:** mantener 0,65 m con rin de 18". Si la arcilla
-pierde postura, la alternativa es 225/40 R19 (≈ 0,663 m). Decide el
-propietario.
-
-### 5.4. Espejos
-
-El frente da 1,93 m de ancho con espejos y la planta 2,11 m.
-
-**Resolución propuesta:** usar 1,93 m, que coincide con la proporción
-habitual, y confirmarlo con el espejo modelado en 0.5.6-D.
-
-### 5.5. Posición del parabrisas
-
-En la planta, la base del parabrisas queda unos 0,3 m más adelante que en
-el perfil. El plano usa el perfil para el capó (`hoodEnd` y ≈ −0,96 m)
-y registra la planta a esa estación.
-
-### Cómo se resuelven
-
-Las discrepancias se resuelven de forma **paramétrica**. Las cotas del
-JSON gobiernan y los contornos de referencia se normalizan a ellas:
-
-- Perfil: escala longitudinal por tramos (punta, eje, eje, punta) y escala vertical a 1,46 m.
-- Frente y posterior: escala a 1,80 m de ancho.
-- Planta: registrada al parabrisas del perfil.
-
-Si el propietario aprueba otra resolución, se cambia el JSON y se
-regeneran el SVG y las proyecciones de cámara.
-
-## 6. Planos ortogonales
-
-[automobile-B-orthographic.svg](../blueprints/automobile-B-orthographic.svg)
-reúne las cuatro vistas a la misma escala (1 unidad = 1 mm):
-
-- Fila superior, sobre una línea de suelo común: frente a la izquierda,
-  perfil al centro (frente a la izquierda) y posterior a la derecha.
-- Debajo: la planta, alineada con el perfil y con la izquierda del carro
-  (+X) hacia abajo.
-
-**Qué es trazado y qué es estimado.**
-
-- Trazado: el contorno de cada vista (línea continua), normalizado como en §5.
-- Estimado (línea discontinua): cristales, líneas de carácter, lámparas y espejos.
-
-**Grupos del SVG.** Los identificadores van en inglés:
-
-- Un grupo por vista: `side_view`, `front_view`, `rear_view` y `top_view`.
-- Dentro de cada vista, grupos con prefijo, porque SVG no admite identificadores repetidos: `side_body_outline`, `front_reference_axes`, `top_wheel_centers`, `side_dimension_lines`, `front_optical_anchor` y similares.
-- Cada grupo lleva además la clase sin prefijo (`body_outline`, `reference_axes`, `wheel_centers`, `dimension_lines`, `optical_anchor`) para seleccionarlo en todas las vistas.
-- Los grupos estimados llevan `data-source="estimated"`.
-
-Las anotaciones visibles están en español.
-
-**No es:**
-
-- Una ilustración comercial ni una superficie de ingeniería.
-- Una medición de un objeto real.
-
-Las superficies se definen al modelar.
-
-## 7. Anclaje óptico
-
-**Definición.** El anclaje es la **punta interior de la luz diurna
-izquierda del carro** (+X): el extremo de la firma más cercano al centro,
-en la base del escalón descendente.
-
-| Campo | Valor |
-|---|---|
-| Objeto de Blender | `optical_anchor` (vacío, sin geometría) |
-| Clave JSON | `opticalAnchor` |
-| Coincide con | `leftRunningLightInnerTip` |
-| Posición | x 0,42 · y −1,97 · z 0,72 m |
-| Tolerancia | ± 0,04 m |
-| Estado | estimado de la referencia; se valida en el render de arcilla de 0.5.6-D |
-
-**Por qué este lado.** En los detalles de `automobile-B-concept.png`, la
-punta interior está a la izquierda de la lámpara y el tramo exterior sube
-hacia la derecha bajo la línea del capó. Esa es la lámpara izquierda del
-carro vista de frente. También es la lámpara cercana en el tres cuartos
-delantero izquierdo, que es el ángulo de las cámaras de 01 y 07.
-
-**Ambigüedad registrada.** En el concepto, las dos lámparas muestran
-puntos cian. Solo la izquierda es funcional. La derecha
-(`rightRunningLightInnerTip`, x −0,42) se modela igual por simetría, pero
-no lleva el anclaje.
-
-**Por qué es útil.**
-
-- Está en la cara del carro que ven las dos cámaras.
-- No lo tapan el espejo ni la rueda.
-- Queda a una altura (0,72 m) en la que el impulso de 00 puede llegar sin cruzar el titular.
-- Es el mismo punto apagado en 01 y encendido en 07.
-
-Solo existe **un** anclaje funcional. La estrategia de proyección a
-pantalla está en la arquitectura, §8.
-
-## 8. Puntos de referencia (hardpoints)
-
-[automobile-B-hardpoints.json](../blueprints/automobile-B-hardpoints.json)
-registra 22 puntos: los 20 obligatorios más `windshieldTop` y `spoilerTip`.
-
-Cada punto tiene uno de tres estados:
-
-- **derivado**: se calcula de las dimensiones (ruedas, origen).
-- **estimado**: se lee de la referencia, con su tolerancia.
-- **pendiente de validación 3D**: `dashboardCenter`.
-
-Los valores se redondean al centímetro. Con estas referencias no hay base
-para una precisión milimétrica.
-
-| Punto | x | y | z | Estado | ± m |
+| Configuración | Batalla | Voladizo trasero | Centro delantero XYZ | Centro trasero XYZ | Centro de batalla Y |
 |---|---|---|---|---|---|
-| `origin` | 0 | 0 | 0 | derivado | — |
-| `frontLeftWheelCenter` / `frontRightWheelCenter` | ±0,78 | −1,23 | 0,325 | derivado | — |
-| `rearLeftWheelCenter` / `rearRightWheelCenter` | ±0,77 | 1,39 | 0,325 | derivado | — |
-| `frontLeftHeadlight` / `frontRightHeadlight` | ±0,57 | −1,90 | 0,76 | estimado | 0,06 |
-| `leftRunningLightInnerTip` / `rightRunningLightInnerTip` | ±0,42 | −1,97 | 0,72 | estimado | 0,04 |
-| `rearLeftTaillight` / `rearRightTaillight` | ±0,58 | 1,90 | 0,95 | estimado | 0,08 |
-| `dashboardCenter` | 0 | −0,70 | 0,95 | pendiente 3D | 0,10 |
-| `roofPeak` | 0 | 0,34 | 1,46 | estimado | 0,10 |
-| `hoodStart` | 0 | −1,97 | 0,79 | estimado | 0,05 |
-| `hoodEnd` | 0 | −0,96 | 1,04 | estimado | 0,06 |
-| `frontBumperCenter` | 0 | −2,09 | 0,40 | estimado | 0,05 |
-| `rearBumperCenter` | 0 | 2,09 | 0,53 | estimado | 0,05 |
-| `leftMirror` / `rightMirror` | ±0,87 | −0,72 | 1,07 | estimado | 0,05 |
-| `windshieldTop` | 0 | −0,19 | 1,42 | estimado | 0,08 |
-| `spoilerTip` | 0 | 1,57 | 1,37 | estimado | 0,06 |
-| `opticalAnchor` | 0,42 | −1,97 | 0,72 | estimado | 0,04 |
+| `standardWheelbase` | 2,62 | 0,70 | ±0,775 / −1,23 / 0,325 | ±0,770 / 1,39 / 0,325 | 0,08 |
+| `extendedWheelbase` | 2,68 | 0,64 | igual | ±0,770 / 1,45 / 0,325 | 0,11 |
 
-Las vías se redondean a ±0,78 y ±0,77 m; los valores exactos son
-±0,775 y ±0,770 m. La simetría se comprobó en todos los pares
-izquierdo/derecho.
+Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y trasero = Y delantero + batalla. Voladizo trasero = L/2 − Y trasero. Cada arco se centra en su rueda. El límite anterior del arco posterior pasa de Y 1,03 a 1,09 y el posterior de 1,75 a 1,81. Quedan 340 o 280 mm hasta la cola, 285 o 225 mm hasta ella desde el relieve. Revisar paso interno, caja del piloto y parachoques. El desplazamiento aumenta el espacio junto a la puerta trasera. En la corta, el relieve se acerca 60 mm a la junta y puede cruzarla. Congelar pilares, junta de referencia, cristales, línea de hombro, faldón, luz y cámara durante la comparación. Recortar el faldón en función del hueco. Después de elegir, resolver la junta y la continuidad bajo luz rasante.
 
-## 9. Cámaras de referencia
+La larga es la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás. Decidir al comparar perfil, planta y tres cuartos a igual escala y exposición.
 
-[automobile-B-cameras.json](../blueprints/automobile-B-cameras.json)
-define `cam_01_desktop`, `cam_01_mobile`, `cam_02_start` (con su variante
-vertical), `cam_07_desktop` y `cam_07_mobile`.
+## 5. Lectura del plano
 
-- Todas miran el tres cuartos delantero izquierdo.
-- Escritorio: 50 mm y sensor horizontal de 36 mm.
-- Móvil: composición propia, con 35 mm y sensor vertical.
-- 07 se acerca un poco respecto a 01 sin cambiar el ángulo. Así el anclaje casi no se mueve en pantalla: 0,001 del cuadro en escritorio y 0,003 en móvil, con un objetivo de < 0,05.
+Cuatro proyecciones reconstruidas a mano a partir de la lámina y las cotas. Se retiró el trazado automático. Contorno continuo para la envolvente de trabajo, gris azulado para el vidrio estimado, discontinuo para juntas y neumáticos ocultos. Las líneas interiores, pilares, tomas, manijas, espesor del alerón y aristas son guías artísticas. Los trazos se miden por su eje. La lámina principal muestra `extendedWheelbase`. El recuadro compara la posición de las aperturas con la cola fija.
 
-Las proyecciones son **cálculos estenopeicos**, no renders. Todas las
-cámaras están en estado `proposedPendingClayRender` hasta los renders de
-arcilla de 0.5.6-D. Las áreas de texto, los viewports comprobados y los
-casos que fallan se explican en la arquitectura, §8.
+| Vista | Coordenadas SVG de un punto (x,y,z) en m |
+|---|---|
+| Perfil izquierdo | (5490 + 1000y, 2900 − 1000z) |
+| Planta | (5490 + 1000y, 5150 + 1000x) |
+| Frente | (1500 + 1000x, 2900 − 1000z) |
+| Posterior | (9480 − 1000x, 2900 − 1000z) |
 
-## 10. Convención de nombres
+El capó avanza 1,01 m en proyección entre Y −1,97 y −0,96. El parabrisas central sube 0,38 en 0,77 m, cuerda a 26,3° respecto a la horizontal. La curvatura real y el espesor del pilar A afectan esa lectura. Mantener la corona en (0, 0,34, 1,46) y la punta del alerón en (0, 1,57, 1,37). Probar la caída hasta el portón en tres cuartos trasero. El canto del alerón debe seguir siendo fino.
 
-- Los identificadores técnicos van en **inglés**.
-- La documentación, los informes y el texto visible de la landing van en **español**.
+Aperturas estimadas en `glassGuides`. Parabrisas de ancho 1,40 abajo y 1,04 arriba. Luneta de 1,34 a 1,04 con 0,31 de altura proyectada. Ventanas de puertas inscritas en 1,025 × 0,355 y 0,995 × 0,325. Pilar B oscuro con 80 mm entre límites de cajas y cintura a 1,05–1,11. El pilar C debe retener suficiente superficie pintada para conectar hombro y techo. No extruir cajas de vidrio. Revisar en sección el espesor del techo, juntas, alineación de espejos y el tablero en (0, −0,70, 0,95). Volante a +X y asientos como masas oscuras. Confirmar que el cuadro se distingue al activarlo.
 
-| Elemento | Convención | Ejemplo |
-|---|---|---|
-| Directorios | minúsculas o kebab-case | `blueprints`, `documentation` |
-| Recursos | kebab-case con la letra B en mayúscula | `automobile-B-orthographic.svg` |
-| Documentos de especificación | UPPER-KEBAB-CASE.md | `AUTOMOBILE-B-DESIGN.md` |
-| Objetos, cámaras y materiales de Blender | snake_case | `optical_anchor`, `cam_07_mobile`, `mat_body_graphite_blue` |
-| Propiedades JSON | camelCase | `opticalAnchorProjection`, `wheelbase` |
-| Variante | letra mayúscula | `B` |
+## 6. Conexión óptica
 
-Se usa `automobile`, el nombre aprobado por el propietario. Los archivos
-existentes no se renombran (por ejemplo, `docs/PLAN-REDISEÑO_LANDING.md`).
+`runningLight.startPoint` apunta a `leftRunningLightInnerTip`. El único vacío funcional `optical_anchor` se coloca allí. `opticalAnchor` registra esa igualdad. La polilínea continúa por los otros tres puntos XYZ de la firma. El escalón se lee bajo el capó, con tramo exterior más alto. Reflejar X para la firma opuesta y los pilotos. Solo la izquierda recibe partículas. No copiar los dos destellos funcionalmente.
 
-## 11. Decisiones pendientes del propietario
+Posición exacta de trabajo (0,42, −1,97, 0,72) → (0,42, 0,72, 1,97) en glTF. En D comprobar profundidad de la lente, línea de visión, llegada sobre pavimento y posible oclusión por el borde del faro. Una UV interior al cuadro no demuestra visibilidad. En 01 la conexión falla y en 07 se sostiene. La [arquitectura](./AUTOMOBILE-B-ARCHITECTURE.md) §7 define las cámaras.
 
-1. Corrección del lado: izquierda del conductor = +X (§3).
-2. Caja global de 4,18 × 1,80 × 1,46 m (§5.1).
-3. Distancia entre ejes y voladizo posterior: 2,62/0,70 o 2,68/0,64, tras la arcilla (§5.2).
-4. Diámetro de rueda: 18" o 19" (§5.3).
-5. Ancho con espejos: 1,93 m (§5.4).
-6. Anclaje en la luz diurna izquierda (§7).
+## 7. Nombres
+
+Identificadores en inglés, documentación y mensajes en español. Mantener `automobile-B` en los nombres existentes. Nuevos recursos y carpetas en kebab-case, documentos especializados en UPPER-KEBAB-CASE.md, objetos, colecciones, materiales, cámaras y pases en snake_case, propiedades JSON en camelCase. La B artística es independiente de las configuraciones geométricas.

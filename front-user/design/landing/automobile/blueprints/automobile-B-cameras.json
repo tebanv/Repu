@@ -1,1682 +1,447 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "asset": "automobile-B",
   "unit": "meter",
   "coordinateSystem": "automobile-B-hardpoints.json#/coordinateSystem",
+  "anchorPoint": "opticalAnchor",
+  "status": "pendingClayAndHtml",
+  "pixelAspect": 1,
+  "rollDeg": 0,
+  "objectFit": "cover",
+  "clipMeters": [
+    0.1,
+    100
+  ],
   "conventions": {
-    "normalizedCoordinates": "u = 0 izquierda, 1 derecha; v = 0 arriba, 1 abajo (como CSS).",
-    "shift": "Fracción de la dimensión mayor del cuadro, como en Blender.",
-    "sensorFit": "HORIZONTAL: sensorWidth es el ancho del cuadro. VERTICAL: sensorHeight es el alto.",
-    "projectionToViewport": "Imagen maestra con object-fit: cover y object-position (px, py): s = max(vw/iw, vh/ih); x = (vw − iw·s)·px + u·iw·s; y = (vh − ih·s)·py + v·ih·s.",
-    "masterFrames": "Escritorio: núcleo 16:9 con margen lateral hasta 21:9. Móvil: núcleo 9:19.5 con margen vertical hasta 9:21. Tablet vertical: pendiente (ver AUTOMOBILE-B-ARCHITECTURE.md).",
-    "headlinePlacement": "El titular se ubica junto a la caja visible de la silueta (§12.2 del plan), no en un área fija. textSafeArea es la zona de diseño del cuadro núcleo; en cada viewport cuenta headlineFitsNextToCar (mínimo estimado 340 px de ancho a la izquierda en escritorio, 110 px de alto sobre el carro en móvil, descontando controles y margen).",
-    "objectPositionPolicy": "Valores calculados por viewport para dejar la silueta dentro: escritorio con el borde derecho del carro cerca de 0,93; móvil con el reflejo terminando cerca de 0,86."
+    "units": "Metros en escena, milímetros de sensor y focal, píxeles CSS en la composición.",
+    "projection": "Estenopeica, -Z local hacia el objetivo, +Y local arriba. Shift referido al eje sensorFit. UV desde arriba a la izquierda.",
+    "policy": "El núcleo conserva el centro del maestro. Usar el mismo recorte para imagen, máscaras y punto. Resultados completos con validate_cameras.py --report.",
+    "continuity": "Distancia euclídea de las UV del viewport entre 01 y 07. 02 es la primera pose elevada, el instante inicial hereda 01.",
+    "reference": "Valores testigo del maestro por escena, solo para validación. No alimentan el cálculo."
   },
-  "opticalAnchor": {
-    "hardpoint": "opticalAnchor",
-    "position": {
-      "x": 0.42,
-      "y": -1.97,
-      "z": 0.72
+  "maxAnchorShift": 0.05,
+  "layout": {
+    "topPx": 64,
+    "bottomPx": 60,
+    "minMarginPx": 14,
+    "marginRatio": 0.04,
+    "gapRatio": 0.04,
+    "minGapPx": 12,
+    "maxGapPx": 32,
+    "lineHeight": 1.12,
+    "reflectionPx": 8,
+    "headlineEm": {
+      "01": [
+        7.2,
+        2
+      ],
+      "02": [
+        9.5,
+        3
+      ],
+      "07": [
+        6.4,
+        1
+      ]
+    },
+    "note": "Hipótesis de ancho máximo en em y número de líneas. En 02 se prueba la reserva para la aparición posterior. Sin ficha en la pose elevada."
+  },
+  "families": {
+    "desktop": {
+      "pose": "desktop",
+      "sensorFit": "HORIZONTAL",
+      "focalLengthMm": 50,
+      "coreAspect": [
+        16,
+        9
+      ],
+      "masterPixels": [
+        2240,
+        960
+      ],
+      "coreSensorMm": 36,
+      "coreShift": [
+        -0.15,
+        0.03
+      ],
+      "initialArea": [
+        0.06,
+        0.3,
+        0.34,
+        0.62
+      ],
+      "viewports": [
+        [
+          1280,
+          720
+        ],
+        [
+          1366,
+          768
+        ],
+        [
+          1440,
+          900
+        ],
+        [
+          1920,
+          1080
+        ],
+        [
+          2560,
+          1080
+        ]
+      ],
+      "reference": {
+        "01": {
+          "anchorUV": [
+            0.5056544,
+            0.5365029
+          ],
+          "nominalFovDeg": [
+            50.5814688,
+            22.8951925
+          ]
+        },
+        "02": {
+          "anchorUV": [
+            0.5184658,
+            0.5363845
+          ],
+          "nominalFovDeg": [
+            50.5814688,
+            22.8951925
+          ]
+        },
+        "07": {
+          "anchorUV": [
+            0.5061809,
+            0.5368905
+          ],
+          "nominalFovDeg": [
+            50.5814688,
+            22.8951925
+          ]
+        }
+      }
+    },
+    "mobilePortrait": {
+      "pose": "mobile",
+      "sensorFit": "VERTICAL",
+      "focalLengthMm": 35,
+      "coreAspect": [
+        9,
+        19.5
+      ],
+      "masterPixels": [
+        828,
+        1932
+      ],
+      "coreSensorMm": 38,
+      "coreShift": [
+        -0.012,
+        0.11
+      ],
+      "initialArea": [
+        0.07,
+        0.14,
+        0.93,
+        0.46
+      ],
+      "viewports": [
+        [
+          320,
+          568
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          360,
+          800
+        ],
+        [
+          375,
+          667
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          412,
+          915
+        ],
+        [
+          430,
+          932
+        ]
+      ],
+      "reference": {
+        "01": {
+          "anchorUV": [
+            0.4150252,
+            0.5982724
+          ],
+          "nominalFovDeg": [
+            28.131738,
+            60.6224265
+          ]
+        },
+        "02": {
+          "anchorUV": [
+            0.4305273,
+            0.601344
+          ],
+          "nominalFovDeg": [
+            28.131738,
+            60.6224265
+          ]
+        },
+        "07": {
+          "anchorUV": [
+            0.4177945,
+            0.5986368
+          ],
+          "nominalFovDeg": [
+            28.131738,
+            60.6224265
+          ]
+        }
+      }
+    },
+    "tabletPortrait": {
+      "pose": "mobile",
+      "sensorFit": "VERTICAL",
+      "focalLengthMm": 35,
+      "coreAspect": [
+        3,
+        4
+      ],
+      "masterPixels": [
+        1152,
+        1536
+      ],
+      "coreSensorMm": 26,
+      "coreShift": [
+        0,
+        0.09
+      ],
+      "initialArea": [
+        0.07,
+        0.14,
+        0.93,
+        0.46
+      ],
+      "viewports": [
+        [
+          768,
+          1024
+        ],
+        [
+          820,
+          1180
+        ]
+      ],
+      "reference": {
+        "01": {
+          "anchorUV": [
+            0.4001884,
+            0.583908
+          ],
+          "nominalFovDeg": [
+            31.1326356,
+            40.7528704
+          ]
+        },
+        "02": {
+          "anchorUV": [
+            0.4141311,
+            0.5887427
+          ],
+          "nominalFovDeg": [
+            31.1326356,
+            40.7528704
+          ]
+        },
+        "07": {
+          "anchorUV": [
+            0.4026791,
+            0.5844815
+          ],
+          "nominalFovDeg": [
+            31.1326356,
+            40.7528704
+          ]
+        }
+      }
+    },
+    "compactLandscape": {
+      "pose": "desktop",
+      "sensorFit": "HORIZONTAL",
+      "focalLengthMm": 50,
+      "coreAspect": [
+        16,
+        9
+      ],
+      "masterPixels": [
+        1600,
+        720
+      ],
+      "coreSensorMm": 46,
+      "coreShift": [
+        -0.15,
+        0.005
+      ],
+      "initialArea": [
+        0.06,
+        0.3,
+        0.34,
+        0.62
+      ],
+      "viewports": [
+        [
+          568,
+          320
+        ],
+        [
+          667,
+          375
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          1024,
+          768
+        ]
+      ],
+      "reference": {
+        "01": {
+          "anchorUV": [
+            0.5307334,
+            0.4957173
+          ],
+          "nominalFovDeg": [
+            59.7978037,
+            29.014222
+          ]
+        },
+        "02": {
+          "anchorUV": [
+            0.541261,
+            0.4956246
+          ],
+          "nominalFovDeg": [
+            59.7978037,
+            29.014222
+          ]
+        },
+        "07": {
+          "anchorUV": [
+            0.531166,
+            0.4960206
+          ],
+          "nominalFovDeg": [
+            59.7978037,
+            29.014222
+          ]
+        }
+      }
     }
   },
   "cameras": [
     {
       "cameraId": "cam_01_desktop",
       "scene": "01",
-      "format": "desktop",
-      "validationStatus": "proposedPendingClayRender",
-      "position": {
-        "x": 4.9,
-        "y": -6.97,
-        "z": 0.95
-      },
-      "target": {
-        "x": 0.2,
-        "y": -0.5,
-        "z": 0.62
-      },
-      "cameraHeight": 0.95,
-      "distanceToTarget": 8.01,
-      "azimuthFromFrontDeg": 36,
-      "pitchDeg": -2.4,
-      "focalLength": 50,
-      "sensorFit": "HORIZONTAL",
-      "sensorWidth": 36,
-      "sensorHeight": 20.25,
-      "aspectRatio": "16:9",
-      "fieldOfView": {
-        "horizontalDeg": 39.6,
-        "verticalDeg": 22.9
-      },
-      "shiftX": -0.15,
-      "shiftY": 0.03,
-      "master": {
-        "aspectRatio": "21:9",
-        "sensorFit": "HORIZONTAL",
-        "sensorWidth": 47.25,
-        "sensorHeight": 20.25,
-        "shiftX": -0.1143,
-        "shiftY": 0.0229,
-        "overscanAxis": "horizontal",
-        "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-      },
-      "horizonV": 0.451,
-      "silhouetteBounds": {
-        "u0": 0.371,
-        "v0": 0.302,
-        "u1": 0.926,
-        "v1": 0.785,
-        "units": "normalizedCoreFrame",
-        "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-      },
-      "opticalAnchorProjection": {
-        "u": 0.507,
-        "v": 0.537,
-        "masterU": 0.506,
-        "masterV": 0.537,
-        "depthMeters": 6.69,
-        "inFrame": true,
-        "facesCamera": true,
-        "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-      },
-      "textSafeArea": {
-        "x0": 0.06,
-        "y0": 0.3,
-        "x1": 0.34,
-        "y1": 0.62,
-        "units": "normalizedViewport"
-      },
-      "textOverlapsSilhouette": false,
-      "reservedAreas": {
-        "topCorners": {
-          "y0": 0.0,
-          "y1": 0.1
-        },
-        "meterStrip": {
-          "y0": 0.9,
-          "y1": 1.0
-        }
-      },
-      "wheelVisibility": {
-        "frontLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "frontRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-      },
-      "viewportProjections": [
-        {
-          "viewport": "1280x720",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            654,
-            386
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.374,
-            0.302,
-            0.929,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 479,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1366x768",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            697,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.374,
-            0.302,
-            0.929,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 511,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1440x900",
-          "objectPosition": [
-            0.59,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            673,
-            483
-          ],
-          "opticalAnchorNormalized": [
-            0.467,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.315,
-            0.302,
-            0.932,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": true,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 454,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1920x1080",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            980,
-            579
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.374,
-            0.302,
-            0.929,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 718,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "2560x1080",
-          "objectPosition": [
-            0.5,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            1295,
-            580
-          ],
-          "opticalAnchorNormalized": [
-            0.506,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.402,
-            0.298,
-            0.825,
-            0.789
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 1028,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "844x390",
-          "objectPosition": [
-            0.0,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            460,
-            209
-          ],
-          "opticalAnchorNormalized": [
-            0.545,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.433,
-            0.302,
-            0.889,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 366,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1024x768",
-          "objectPosition": [
-            0.68,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            384,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.375,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.193,
-            0.302,
-            0.933,
-            0.785
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": true,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 198,
-          "freeHeightAboveCarPx": null
-        }
+      "pose": "desktop",
+      "position": [
+        4.9,
+        -6.97,
+        0.95
       ],
-      "framing": "Tres cuartos delantero desde la izquierda del carro, cámara baja (0,95 m) y teleobjetivo moderado. El carro ocupa la mitad derecha con el frente hacia el titular.",
-      "negativeSpace": "Izquierda y cielo: penumbra limpia para «¿Se te apagó el carro?». Suelo mojado bajo el carro para el reflejo cian.",
-      "groundPlaneRelation": "Cámara por debajo del techo y por encima de los faros: el suelo ocupa el tercio inferior y refleja la óptica."
+      "target": [
+        0.2,
+        -0.5,
+        0.62
+      ]
     },
     {
       "cameraId": "cam_01_mobile",
       "scene": "01",
-      "format": "mobile",
-      "validationStatus": "proposedPendingClayRender",
-      "position": {
-        "x": 3.17,
-        "y": -6.89,
-        "z": 1.0
-      },
-      "target": {
-        "x": 0.1,
-        "y": -0.6,
-        "z": 0.62
-      },
-      "cameraHeight": 1.0,
-      "distanceToTarget": 7.01,
-      "azimuthFromFrontDeg": 26,
-      "pitchDeg": -3.1,
-      "focalLength": 35,
-      "sensorFit": "VERTICAL",
-      "sensorWidth": 16.62,
-      "sensorHeight": 36,
-      "aspectRatio": "9:19.5",
-      "fieldOfView": {
-        "horizontalDeg": 26.7,
-        "verticalDeg": 54.4
-      },
-      "shiftX": 0.0,
-      "shiftY": 0.11,
-      "master": {
-        "aspectRatio": "9:21",
-        "sensorFit": "VERTICAL",
-        "sensorWidth": 16.62,
-        "sensorHeight": 38.77,
-        "shiftX": 0.0,
-        "shiftY": 0.1021,
-        "overscanAxis": "vertical",
-        "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-      },
-      "horizonV": 0.557,
-      "silhouetteBounds": {
-        "u0": 0.078,
-        "v0": 0.498,
-        "u1": 0.915,
-        "v1": 0.716,
-        "units": "normalizedCoreFrame",
-        "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-      },
-      "opticalAnchorProjection": {
-        "u": 0.383,
-        "v": 0.606,
-        "masterU": 0.383,
-        "masterV": 0.598,
-        "depthMeters": 5.64,
-        "inFrame": true,
-        "facesCamera": true,
-        "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-      },
-      "textSafeArea": {
-        "x0": 0.07,
-        "y0": 0.14,
-        "x1": 0.93,
-        "y1": 0.46,
-        "units": "normalizedViewport"
-      },
-      "textOverlapsSilhouette": false,
-      "reservedAreas": {
-        "topCorners": {
-          "y0": 0.0,
-          "y1": 0.09
-        },
-        "meterStrip": {
-          "y0": 0.9,
-          "y1": 1.0
-        }
-      },
-      "wheelVisibility": {
-        "frontLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "frontRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-      },
-      "viewportProjections": [
-        {
-          "viewport": "320x568",
-          "objectPosition": [
-            0.5,
-            0.38
-          ],
-          "opticalAnchorPx": [
-            123,
-            379
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.667
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.535,
-            0.915,
-            0.802
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 304
-        },
-        {
-          "viewport": "375x667",
-          "objectPosition": [
-            0.5,
-            0.38
-          ],
-          "opticalAnchorPx": [
-            144,
-            444
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.666
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.535,
-            0.915,
-            0.801
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 357
-        },
-        {
-          "viewport": "360x800",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            138,
-            502
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.628
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.523,
-            0.915,
-            0.736
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 418
-        },
-        {
-          "viewport": "390x844",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            149,
-            544
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.645
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.537,
-            0.915,
-            0.755
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 453
-        },
-        {
-          "viewport": "412x915",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            158,
-            575
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.628
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.523,
-            0.915,
-            0.736
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 479
-        },
-        {
-          "viewport": "430x932",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            165,
-            600
-          ],
-          "opticalAnchorNormalized": [
-            0.383,
-            0.644
-          ],
-          "silhouetteBoundsNormalized": [
-            0.078,
-            0.536,
-            0.915,
-            0.754
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 499
-        }
+      "pose": "mobile",
+      "position": [
+        3.17,
+        -6.89,
+        1.0
       ],
-      "framing": "Composición vertical propia: ángulo más frontal (26°) y gran angular corto (35 mm) para que el carro entero quepa a lo ancho. Titular arriba, carro en el tercio inferior.",
-      "negativeSpace": "Cielo y arquitectura lejana arriba para las dos líneas del titular; suelo mojado debajo del carro.",
-      "groundPlaneRelation": "Cámara a 1,0 m, ligeramente picada; el horizonte cae a la altura del techo."
+      "target": [
+        0.1,
+        -0.6,
+        0.62
+      ]
     },
     {
       "cameraId": "cam_02_start",
       "scene": "02",
-      "format": "desktop",
-      "validationStatus": "proposedPendingClayRender",
-      "position": {
-        "x": 5.37,
-        "y": -7.62,
-        "z": 1.9
-      },
-      "target": {
-        "x": 0.2,
-        "y": -0.5,
-        "z": 0.45
-      },
-      "cameraHeight": 1.9,
-      "distanceToTarget": 8.92,
-      "azimuthFromFrontDeg": 36,
-      "pitchDeg": -9.4,
-      "focalLength": 50,
-      "sensorFit": "HORIZONTAL",
-      "sensorWidth": 36,
-      "sensorHeight": 20.25,
-      "aspectRatio": "16:9",
-      "fieldOfView": {
-        "horizontalDeg": 39.6,
-        "verticalDeg": 22.9
-      },
-      "shiftX": -0.15,
-      "shiftY": 0.03,
-      "master": {
-        "aspectRatio": "21:9",
-        "sensorFit": "HORIZONTAL",
-        "sensorWidth": 47.25,
-        "sensorHeight": 20.25,
-        "shiftX": -0.1143,
-        "shiftY": 0.0229,
-        "overscanAxis": "horizontal",
-        "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-      },
-      "horizonV": 0.146,
-      "silhouetteBounds": {
-        "u0": 0.4,
-        "v0": 0.258,
-        "u1": 0.903,
-        "v1": 0.741,
-        "units": "normalizedCoreFrame",
-        "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-      },
-      "opticalAnchorProjection": {
-        "u": 0.524,
-        "v": 0.536,
-        "masterU": 0.518,
-        "masterV": 0.536,
-        "depthMeters": 7.57,
-        "inFrame": true,
-        "facesCamera": true,
-        "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-      },
-      "textSafeArea": {
-        "x0": 0.06,
-        "y0": 0.3,
-        "x1": 0.34,
-        "y1": 0.62,
-        "units": "normalizedViewport"
-      },
-      "textOverlapsSilhouette": false,
-      "reservedAreas": {
-        "topCorners": {
-          "y0": 0.0,
-          "y1": 0.1
-        },
-        "meterStrip": {
-          "y0": 0.9,
-          "y1": 1.0
-        }
-      },
-      "wheelVisibility": {
-        "frontLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "frontRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-      },
-      "viewportProjections": [
-        {
-          "viewport": "1280x720",
-          "objectPosition": [
-            0.42,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            703,
-            386
-          ],
-          "opticalAnchorNormalized": [
-            0.549,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.425,
-            0.258,
-            0.928,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 544,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1366x768",
-          "objectPosition": [
-            0.41,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            754,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.552,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.428,
-            0.258,
-            0.931,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 585,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1440x900",
-          "objectPosition": [
-            0.54,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            732,
-            483
-          ],
-          "opticalAnchorNormalized": [
-            0.509,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.371,
-            0.258,
-            0.93,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 534,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1920x1080",
-          "objectPosition": [
-            0.42,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            1054,
-            579
-          ],
-          "opticalAnchorNormalized": [
-            0.549,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.425,
-            0.258,
-            0.928,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 816,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "2560x1080",
-          "objectPosition": [
-            0.5,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            1327,
-            580
-          ],
-          "opticalAnchorNormalized": [
-            0.518,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.424,
-            0.254,
-            0.807,
-            0.745
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 1085,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "844x390",
-          "objectPosition": [
-            0.0,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            472,
-            209
-          ],
-          "opticalAnchorNormalized": [
-            0.559,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.457,
-            0.258,
-            0.871,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 386,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1024x768",
-          "objectPosition": [
-            0.64,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            438,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.427,
-            0.536
-          ],
-          "silhouetteBoundsNormalized": [
-            0.262,
-            0.258,
-            0.933,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": true,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 268,
-          "freeHeightAboveCarPx": null
-        }
+      "pose": "desktop",
+      "position": [
+        5.37,
+        -7.62,
+        1.9
       ],
-      "framing": "Primer cuadro del ascenso de 02: misma dirección que cam_01_desktop, cámara a 1,9 m y algo más lejos. El carro conserva su lugar en pantalla mientras aparece la calle.",
-      "negativeSpace": "Arriba, la trama urbana empieza a entrar. La ficha de 02 se ubicará en el hueco contiguo al carro.",
-      "groundPlaneRelation": "Cámara picada; la calle y el bordillo ganan área.",
-      "continuityFrom": "cam_01_desktop",
-      "mobileVariant": {
-        "cameraId": "cam_02_start_mobileVariant",
-        "scene": "02",
-        "format": "mobile",
-        "validationStatus": "proposedPendingClayRender",
-        "position": {
-          "x": 3.52,
-          "y": -7.61,
-          "z": 1.95
-        },
-        "target": {
-          "x": 0.1,
-          "y": -0.6,
-          "z": 0.45
-        },
-        "cameraHeight": 1.95,
-        "distanceToTarget": 7.94,
-        "azimuthFromFrontDeg": 26,
-        "pitchDeg": -10.9,
-        "focalLength": 35,
-        "sensorFit": "VERTICAL",
-        "sensorWidth": 16.62,
-        "sensorHeight": 36,
-        "aspectRatio": "9:19.5",
-        "fieldOfView": {
-          "horizontalDeg": 26.7,
-          "verticalDeg": 54.4
-        },
-        "shiftX": 0.0,
-        "shiftY": 0.11,
-        "master": {
-          "aspectRatio": "9:21",
-          "sensorFit": "VERTICAL",
-          "sensorWidth": 16.62,
-          "sensorHeight": 38.77,
-          "shiftX": 0.0,
-          "shiftY": 0.1021,
-          "overscanAxis": "vertical",
-          "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-        },
-        "horizonV": 0.423,
-        "silhouetteBounds": {
-          "u0": 0.129,
-          "v0": 0.477,
-          "u1": 0.878,
-          "v1": 0.695,
-          "units": "normalizedCoreFrame",
-          "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-        },
-        "opticalAnchorProjection": {
-          "u": 0.399,
-          "v": 0.609,
-          "masterU": 0.399,
-          "masterV": 0.601,
-          "depthMeters": 6.54,
-          "inFrame": true,
-          "facesCamera": true,
-          "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-        },
-        "textSafeArea": {
-          "x0": 0.07,
-          "y0": 0.14,
-          "x1": 0.93,
-          "y1": 0.46,
-          "units": "normalizedViewport"
-        },
-        "textOverlapsSilhouette": false,
-        "reservedAreas": {
-          "topCorners": {
-            "y0": 0.0,
-            "y1": 0.09
-          },
-          "meterStrip": {
-            "y0": 0.9,
-            "y1": 1.0
-          }
-        },
-        "wheelVisibility": {
-          "frontLeftWheelCenter": {
-            "inFrameIgnoringOcclusion": true
-          },
-          "rearLeftWheelCenter": {
-            "inFrameIgnoringOcclusion": true
-          },
-          "frontRightWheelCenter": {
-            "inFrameIgnoringOcclusion": true
-          },
-          "rearRightWheelCenter": {
-            "inFrameIgnoringOcclusion": true
-          },
-          "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-        },
-        "viewportProjections": [
-          {
-            "viewport": "320x568",
-            "objectPosition": [
-              0.5,
-              0.3
-            ],
-            "opticalAnchorPx": [
-              128,
-              395
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.696
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.535,
-              0.878,
-              0.801
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 304
-          },
-          {
-            "viewport": "375x667",
-            "objectPosition": [
-              0.5,
-              0.3
-            ],
-            "opticalAnchorPx": [
-              150,
-              464
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.695
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.534,
-              0.878,
-              0.8
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 356
-          },
-          {
-            "viewport": "360x800",
-            "objectPosition": [
-              0.5,
-              0.0
-            ],
-            "opticalAnchorPx": [
-              144,
-              505
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.631
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.503,
-              0.878,
-              0.715
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 402
-          },
-          {
-            "viewport": "390x844",
-            "objectPosition": [
-              0.5,
-              0.0
-            ],
-            "opticalAnchorPx": [
-              156,
-              547
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.648
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.516,
-              0.878,
-              0.734
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 436
-          },
-          {
-            "viewport": "412x915",
-            "objectPosition": [
-              0.5,
-              0.0
-            ],
-            "opticalAnchorPx": [
-              165,
-              578
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.632
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.503,
-              0.878,
-              0.716
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 460
-          },
-          {
-            "viewport": "430x932",
-            "objectPosition": [
-              0.5,
-              0.0
-            ],
-            "opticalAnchorPx": [
-              172,
-              603
-            ],
-            "opticalAnchorNormalized": [
-              0.399,
-              0.647
-            ],
-            "silhouetteBoundsNormalized": [
-              0.129,
-              0.515,
-              0.878,
-              0.733
-            ],
-            "silhouetteInside": true,
-            "textOverlapsSilhouette": false,
-            "headlineFitsNextToCar": true,
-            "anchorInsideTextArea": false,
-            "freeWidthLeftOfCarPx": null,
-            "freeHeightAboveCarPx": 480
-          }
-        ],
-        "framing": "Variante vertical del primer cuadro del ascenso, desde cam_01_mobile.",
-        "continuityFrom": "cam_01_mobile"
-      }
+      "target": [
+        0.2,
+        -0.5,
+        0.45
+      ]
+    },
+    {
+      "cameraId": "cam_02_start_mobile_variant",
+      "scene": "02",
+      "pose": "mobile",
+      "position": [
+        3.52,
+        -7.61,
+        1.95
+      ],
+      "target": [
+        0.1,
+        -0.6,
+        0.45
+      ]
     },
     {
       "cameraId": "cam_07_desktop",
       "scene": "07",
-      "format": "desktop",
-      "validationStatus": "proposedPendingClayRender",
-      "position": {
-        "x": 4.45,
-        "y": -6.8,
-        "z": 0.95
-      },
-      "target": {
-        "x": 0.2,
-        "y": -0.5,
-        "z": 0.62
-      },
-      "cameraHeight": 0.95,
-      "distanceToTarget": 7.61,
-      "azimuthFromFrontDeg": 34,
-      "pitchDeg": -2.5,
-      "focalLength": 50,
-      "sensorFit": "HORIZONTAL",
-      "sensorWidth": 36,
-      "sensorHeight": 20.25,
-      "aspectRatio": "16:9",
-      "fieldOfView": {
-        "horizontalDeg": 39.6,
-        "verticalDeg": 22.9
-      },
-      "shiftX": -0.15,
-      "shiftY": 0.03,
-      "master": {
-        "aspectRatio": "21:9",
-        "sensorFit": "HORIZONTAL",
-        "sensorWidth": 47.25,
-        "sensorHeight": 20.25,
-        "shiftX": -0.1143,
-        "shiftY": 0.0229,
-        "overscanAxis": "horizontal",
-        "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-      },
-      "horizonV": 0.446,
-      "silhouetteBounds": {
-        "u0": 0.357,
-        "v0": 0.289,
-        "u1": 0.928,
-        "v1": 0.799,
-        "units": "normalizedCoreFrame",
-        "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-      },
-      "opticalAnchorProjection": {
-        "u": 0.508,
-        "v": 0.537,
-        "masterU": 0.506,
-        "masterV": 0.537,
-        "depthMeters": 6.26,
-        "inFrame": true,
-        "facesCamera": true,
-        "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-      },
-      "textSafeArea": {
-        "x0": 0.06,
-        "y0": 0.3,
-        "x1": 0.34,
-        "y1": 0.62,
-        "units": "normalizedViewport"
-      },
-      "textOverlapsSilhouette": false,
-      "reservedAreas": {
-        "topCorners": {
-          "y0": 0.0,
-          "y1": 0.1
-        },
-        "meterStrip": {
-          "y0": 0.9,
-          "y1": 1.0
-        }
-      },
-      "wheelVisibility": {
-        "frontLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "frontRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-      },
-      "viewportProjections": [
-        {
-          "viewport": "1280x720",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            654,
-            387
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.36,
-            0.289,
-            0.931,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 461,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1366x768",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            698,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.36,
-            0.289,
-            0.931,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 492,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1440x900",
-          "objectPosition": [
-            0.6,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            667,
-            483
-          ],
-          "opticalAnchorNormalized": [
-            0.463,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.295,
-            0.289,
-            0.93,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": true,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 425,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1920x1080",
-          "objectPosition": [
-            0.49,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            982,
-            580
-          ],
-          "opticalAnchorNormalized": [
-            0.511,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.36,
-            0.289,
-            0.931,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 692,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "2560x1080",
-          "objectPosition": [
-            0.5,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            1296,
-            580
-          ],
-          "opticalAnchorNormalized": [
-            0.506,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.391,
-            0.286,
-            0.826,
-            0.804
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 1001,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "844x390",
-          "objectPosition": [
-            0.0,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            461,
-            209
-          ],
-          "opticalAnchorNormalized": [
-            0.546,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.422,
-            0.289,
-            0.891,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 356,
-          "freeHeightAboveCarPx": null
-        },
-        {
-          "viewport": "1024x768",
-          "objectPosition": [
-            0.69,
-            0.5
-          ],
-          "opticalAnchorPx": [
-            377,
-            412
-          ],
-          "opticalAnchorNormalized": [
-            0.368,
-            0.537
-          ],
-          "silhouetteBoundsNormalized": [
-            0.167,
-            0.289,
-            0.929,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": true,
-          "headlineFitsNextToCar": false,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": 171,
-          "freeHeightAboveCarPx": null
-        }
+      "pose": "desktop",
+      "position": [
+        4.45,
+        -6.8,
+        0.95
       ],
-      "framing": "Regreso a la calle de 01: mismo eje, 5 % más cerca y 2° más frontal. Se reconoce el plano de 01 con una variación mínima de escala.",
-      "negativeSpace": "La misma zona izquierda de 01, ahora para «Ya prendió.».",
-      "groundPlaneRelation": "Igual que cam_01_desktop: el reflejo de los faros encendidos cruza el suelo hacia la cámara.",
-      "continuityFrom": "cam_01_desktop"
+      "target": [
+        0.2,
+        -0.5,
+        0.62
+      ]
     },
     {
       "cameraId": "cam_07_mobile",
       "scene": "07",
-      "format": "mobile",
-      "validationStatus": "proposedPendingClayRender",
-      "position": {
-        "x": 2.93,
-        "y": -6.67,
-        "z": 1.0
-      },
-      "target": {
-        "x": 0.1,
-        "y": -0.6,
-        "z": 0.62
-      },
-      "cameraHeight": 1.0,
-      "distanceToTarget": 6.71,
-      "azimuthFromFrontDeg": 25,
-      "pitchDeg": -3.2,
-      "focalLength": 35,
-      "sensorFit": "VERTICAL",
-      "sensorWidth": 16.62,
-      "sensorHeight": 36,
-      "aspectRatio": "9:19.5",
-      "fieldOfView": {
-        "horizontalDeg": 26.7,
-        "verticalDeg": 54.4
-      },
-      "shiftX": 0.0,
-      "shiftY": 0.11,
-      "master": {
-        "aspectRatio": "9:21",
-        "sensorFit": "VERTICAL",
-        "sensorWidth": 16.62,
-        "sensorHeight": 38.77,
-        "shiftX": 0.0,
-        "shiftY": 0.1021,
-        "overscanAxis": "vertical",
-        "note": "Mismo objetivo y misma posición; el cuadro núcleo queda centrado dentro del maestro. shift se reescala porque Blender lo mide sobre la dimensión mayor."
-      },
-      "horizonV": 0.555,
-      "silhouetteBounds": {
-        "u0": 0.059,
-        "v0": 0.493,
-        "u1": 0.92,
-        "v1": 0.722,
-        "units": "normalizedCoreFrame",
-        "method": "Nube de puntos aproximada de la silueta (geometría de trabajo)."
-      },
-      "opticalAnchorProjection": {
-        "u": 0.386,
-        "v": 0.606,
-        "masterU": 0.386,
-        "masterV": 0.598,
-        "depthMeters": 5.33,
-        "inFrame": true,
-        "facesCamera": true,
-        "method": "Proyección estenopeica calculada; pendiente de comprobar en render de arcilla."
-      },
-      "textSafeArea": {
-        "x0": 0.07,
-        "y0": 0.14,
-        "x1": 0.93,
-        "y1": 0.46,
-        "units": "normalizedViewport"
-      },
-      "textOverlapsSilhouette": false,
-      "reservedAreas": {
-        "topCorners": {
-          "y0": 0.0,
-          "y1": 0.09
-        },
-        "meterStrip": {
-          "y0": 0.9,
-          "y1": 1.0
-        }
-      },
-      "wheelVisibility": {
-        "frontLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearLeftWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "frontRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "rearRightWheelCenter": {
-          "inFrameIgnoringOcclusion": true
-        },
-        "note": "Calculado solo contra los bordes del cuadro. Las ruedas derechas (-X) quedan parcialmente ocultas por la carrocería; se confirma en arcilla."
-      },
-      "viewportProjections": [
-        {
-          "viewport": "320x568",
-          "objectPosition": [
-            0.5,
-            0.41
-          ],
-          "opticalAnchorPx": [
-            123,
-            374
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.658
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.52,
-            0.92,
-            0.799
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 295
-        },
-        {
-          "viewport": "375x667",
-          "objectPosition": [
-            0.5,
-            0.4
-          ],
-          "opticalAnchorPx": [
-            145,
-            440
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.66
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.522,
-            0.92,
-            0.801
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 349
-        },
-        {
-          "viewport": "360x800",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            139,
-            503
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.628
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.518,
-            0.92,
-            0.741
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 414
-        },
-        {
-          "viewport": "390x844",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            150,
-            545
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.645
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.532,
-            0.92,
-            0.761
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 449
-        },
-        {
-          "viewport": "412x915",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            159,
-            575
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.629
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.518,
-            0.92,
-            0.742
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 474
-        },
-        {
-          "viewport": "430x932",
-          "objectPosition": [
-            0.5,
-            0.0
-          ],
-          "opticalAnchorPx": [
-            166,
-            600
-          ],
-          "opticalAnchorNormalized": [
-            0.386,
-            0.644
-          ],
-          "silhouetteBoundsNormalized": [
-            0.059,
-            0.531,
-            0.92,
-            0.76
-          ],
-          "silhouetteInside": true,
-          "textOverlapsSilhouette": false,
-          "headlineFitsNextToCar": true,
-          "anchorInsideTextArea": false,
-          "freeWidthLeftOfCarPx": null,
-          "freeHeightAboveCarPx": 495
-        }
+      "pose": "mobile",
+      "position": [
+        2.93,
+        -6.67,
+        1.0
       ],
-      "framing": "Regreso a la composición de cam_01_mobile, 4 % más cerca.",
-      "negativeSpace": "La zona del titular de 01, para «Ya prendió.».",
-      "groundPlaneRelation": "Igual que cam_01_mobile.",
-      "continuityFrom": "cam_01_mobile"
-    }
-  ],
-  "continuity": [
-    {
-      "from": "cam_01_desktop",
-      "to": "cam_07_desktop",
-      "anchorShift": 0.001,
-      "note": "Desplazamiento del anclaje en pantalla (fracción del cuadro). Objetivo: < 0,05 para reconocer el mismo plano."
-    },
-    {
-      "from": "cam_01_mobile",
-      "to": "cam_07_mobile",
-      "anchorShift": 0.003,
-      "note": "Desplazamiento del anclaje en pantalla (fracción del cuadro). Objetivo: < 0,05 para reconocer el mismo plano."
+      "target": [
+        0.1,
+        -0.6,
+        0.62
+      ]
     }
   ]
 }

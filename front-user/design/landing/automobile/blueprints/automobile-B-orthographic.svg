@@ -1,368 +1,235 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10980 7550" width="1372" height="943" font-family="Inter, Arial, Helvetica, sans-serif">
-<title>automobile-B · Planos ortogonales de referencia</title>
-<desc>Perfil, planta, frente y posterior del automóvil B a la misma escala (1 unidad = 1 mm). Contornos trazados de automobile-B-views.png y normalizados a las dimensiones de trabajo de automobile-B-dimensions.json. No son superficies de ingeniería.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2196" height="1400" viewBox="0 0 10980 7000" role="img" aria-labelledby="title description" data-variant="extendedWheelbase">
+<title id="title">Repu · automobile-B · Geometría de referencia</title>
+<desc id="description">Vehículo de cinco puertas en cuatro proyecciones. Batalla larga de 2680 mm. El único anclaje corresponde al extremo interior de la luz diurna izquierda. Una unidad del plano equivale a un milímetro.</desc>
 <defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 Z" fill="#1d4ed8"/></marker>
-<style>
-.sheet{fill:#f8fafc}
-.frame{fill:none;stroke:#334155;stroke-width:6}
-.body_outline{fill:#e2e8f0;stroke:#0f172a;stroke-width:9;stroke-linejoin:round}
-.glass_outline{fill:#cbd5e1;stroke:#334155;stroke-width:5;stroke-dasharray:24 10}
-.character_line{fill:none;stroke:#475569;stroke-width:5;stroke-dasharray:30 14}
-.tire{fill:#94a3b8;fill-opacity:.35;stroke:#0f172a;stroke-width:7}
-.tire_hidden{fill:none;stroke:#64748b;stroke-width:5;stroke-dasharray:18 12}
-.rim{fill:none;stroke:#334155;stroke-width:5}
-.arch{fill:none;stroke:#0f172a;stroke-width:6;stroke-dasharray:4 0}
-.mirror{fill:#e2e8f0;stroke:#0f172a;stroke-width:7}
-.lamp_housing{fill:#cbd5e1;stroke:#334155;stroke-width:5}
-.drl{fill:none;stroke:#0ea5e9;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
-.taillight{fill:none;stroke:#dc2626;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
-.ground_line{stroke:#0f172a;stroke-width:8}
-.axis_line{stroke:#7c3aed;stroke-width:4;stroke-dasharray:60 16 8 16}
-.reference_line{stroke:#0d9488;stroke-width:4;stroke-dasharray:40 20}
-.center_mark{stroke:#7c3aed;stroke-width:6}
-.extension_line{stroke:#1d4ed8;stroke-width:3}
-.dimension_line{stroke:#1d4ed8;stroke-width:4}
-.dimension_text{fill:#1d4ed8;font-size:64px}
-.label{fill:#0f172a;font-size:58px}
-.small{fill:#334155;font-size:48px}
-.view_title{fill:#0f172a;font-size:96px;font-weight:700}
-.sheet_title{fill:#0f172a;font-size:150px;font-weight:700}
-.note{fill:#334155;font-size:50px}
-.reference_text{fill:#0d9488;font-size:52px}
-.anchor_ring{fill:none;stroke:#06b6d4;stroke-width:10}
-.anchor_dot{fill:#06b6d4}
-.anchor_tick{stroke:#06b6d4;stroke-width:8}
-.anchor_text{fill:#0e7490;font-size:60px;font-weight:700}
-.leader_line{stroke:#0e7490;stroke-width:4}
-.estimated{stroke-dasharray:24 12}
-</style>
+  <style>
+    text{font-family:Arial,sans-serif;font-size:74px;fill:#273853}
+    .title{font-size:151px;font-weight:bold;fill:#102039}
+    .heading{font-size:95px;font-weight:bold;fill:#102039}
+    .index{font-size:74px;font-weight:bold;fill:#006971;letter-spacing:5px}
+    .body,.bumper,.mirror,.underbody,.glass,.housing,.tire,.rim{stroke:#152c44;stroke-width:8;stroke-linejoin:round;fill:#e3ebf2}
+    .bumper{fill:#ccd9e5}
+    .underbody{fill:#657b90}
+    .mirror{fill:#b1c6d6}
+    .glass{fill:#9bb1c3;stroke-width:6}
+    .housing{fill:#253b53;stroke-width:5}
+    .tire{fill:#8699ac}
+    .rim{fill:#dce7ed;stroke-width:6}
+    .blade{fill:#526d86;stroke:none}
+    .detail,.seam,.hidden,.axis,.dim,.guide,.ground,.drl,.tail,.anchor{fill:none;stroke-linejoin:round}
+    .detail{stroke:#496880;stroke-width:6}
+    .seam{stroke:#496880;stroke-width:5;stroke-dasharray:28 12}
+    .hidden{stroke:#46627a;stroke-width:5;stroke-dasharray:15 13}
+    .axis{stroke:#8657ba;stroke-width:4;stroke-dasharray:45 12 7 12}
+    .ground{stroke:#152c44;stroke-width:7}
+    .guide{stroke:#5477ac;stroke-width:3}
+    .dim{stroke:#234fb2;stroke-width:5;marker-start:url(#tick);marker-end:url(#tick)}
+    .number{fill:#214eaa;font-weight:bold}
+    .drl,.tail{stroke:#73efff;stroke-width:13}
+    .tail{stroke:#ff867c}
+    .anchor{stroke:#007582;stroke-width:10}
+    .label{font-size:67px}
+  </style>
+  <marker id="tick" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+    <path d="M2 10 L10 2" stroke="#234fb2" stroke-width="2"/>
+  </marker>
+  <g id="spokes">
+    <path id="blade" class="blade" d="M-24 -41 C-55 -135 -16 -199 45 -217 L102 -196 C42 -162 14 -88 24 -41 Z"/>
+    <use xlink:href="#blade" transform="rotate(72)"/>
+    <use xlink:href="#blade" transform="rotate(144)"/>
+    <use xlink:href="#blade" transform="rotate(216)"/>
+    <use xlink:href="#blade" transform="rotate(288)"/>
+    <circle r="48" class="rim"/>
+  </g>
 </defs>
-<rect class="sheet" x="0" y="0" width="10980" height="7550"/>
-<rect class="frame" x="100" y="100" width="10780" height="7350"/>
-<g id="title_block" class="title_block">
-<text x="250" y="340" class="sheet_title" text-anchor="start">REPU · automobile-B · Planos ortogonales de referencia</text>
-<text x="250" y="470" class="note" text-anchor="start">Fase 0.5.6-C · Conjunto de trabajo v1 (propuesta inicial, pendiente de aprobación) · 1 unidad = 1 mm · Cotas en metros</text>
-<text x="250" y="560" class="note" text-anchor="start">Contornos trazados de ../references/automobile-B-views.png y normalizados a 4,18 × 1,80 × 1,46 m. No son superficies de ingeniería ni mediciones reales.</text>
+<rect width="10980" height="7000" fill="#f8fbfe"/>
+<rect x="90" y="90" width="10800" height="6820" stroke="#7a92a8" stroke-width="5" fill="none"/>
+<text x="310" y="360" class="title">REPU   /   automobile-B</text>
+<text x="310" y="520">Planos de referencia   ·   Hatchback de cinco puertas   ·   1 unidad = 1 mm</text>
+<text x="10670" y="340" text-anchor="end" class="index">MAGNETIC WORLD    /    0.5.6-C.1</text>
+<text x="10670" y="520" text-anchor="end">extendedWheelbase   ·   Cotas en mm</text>
+<path d="M310 675 L10670 675 M310 3650 L10670 3650 M310 6370 L10670 6370" class="guide"/>
+<g id="side_view" data-source="reconstructed">
+  <text x="3400" y="995" class="heading" text-anchor="start">02   /   Perfil izquierdo</text>
+  <text x="3400" y="1110" class="label" text-anchor="start">Frente −Y hacia la izquierda</text>
+  <line id="side_ground" class="ground" x1="3260" y1="2900" x2="7760" y2="2900"/>
+  <path id="side_underbody" class="underbody" d="M4680 2680 L6490 2680 L6410 2750 L4760 2750 Z"/>
+  <path id="side_body_outline" class="body" d="M3400 2500 C3400 2360 3440 2240 3520 2110 C3600 1980 3890 1910 4240 1878 C4415 1862 4460 1874 4530 1860 C4600 1846 4990 1542 5300 1480 C5450 1450 5630 1440 5830 1440 C6310 1440 6730 1475 7060 1530 L7030 1600 C7120 1680 7310 1780 7430 1850 C7500 1890 7470 2030 7540 2220 C7575 2315 7580 2340 7580 2370 C7580 2500 7560 2630 7510 2655 C7470 2675 7390 2685 7300 2685 L7300 2575 A360 360 0 0 0 6580 2575 L6580 2710 L4620 2710 L4620 2575 A360 360 0 0 0 3900 2575 L3900 2720 C3660 2720 3490 2705 3430 2680 C3410 2670 3400 2600 3400 2500 Z"/>
+  <path id="side_front_bumper" class="bumper" d="M3410 2560 L3530 2560 L3650 2650 L3900 2650 L3900 2720 C3660 2720 3490 2705 3430 2680 Z"/>
+  <path id="side_rear_bumper" class="bumper" d="M7300 2590 L7548 2550 L7510 2655 C7470 2675 7390 2685 7300 2685 Z"/>
+  <path id="side_spoiler" class="detail" d="M6740 1515 L7030 1600 L7390 1830"/>
+  <path id="side_front_window" class="glass" d="M4700 1850 C4980 1630 5270 1495 5600 1495 L5725 1495 L5700 1820 Z"/>
+  <path id="side_rear_window" class="glass" d="M5830 1495 C6130 1495 6380 1510 6530 1530 C6640 1600 6740 1700 6800 1790 L5805 1820 Z"/>
+  <path id="side_pillar_b" class="housing" d="M5725 1495 L5830 1495 L5805 1820 L5700 1820 Z"/>
+  <path id="side_quarter" class="detail" d="M6510 1530 L6590 1796 M6590 1540 C6870 1600 6960 1790 7220 1790"/>
+  <path id="side_doors" class="seam" d="M4700 1850 C4610 2090 4740 2420 4730 2650 M5750 1820 C5700 2060 5710 2390 5715 2620 M6800 1790 C6940 1990 6650 2170 6500 2460 C6440 2580 6430 2600 6290 2605"/>
+  <path id="side_shoulder" class="detail" d="M3790 2070 C4250 1970 5500 1930 7240 1920 M4650 2630 C4890 2380 5100 2450 6490 2320 M4620 2660 L6290 2605 L6580 2650"/>
+  <path id="side_handles" class="housing" d="M5480 1995 L5660 1988 L5660 2014 L5480 2021 Z M6420 1965 L6600 1962 L6600 1988 L6420 1991 Z"/>
+  <path id="side_mirror" class="mirror" d="M4650 1860 C4650 1790 4740 1760 4810 1760 C4900 1760 4930 1860 4810 1880 L4680 1900 Z"/>
+  <path id="side_headlight" class="housing" d="M3480 2210 L3520 2135 L3920 2075 C3820 2185 3660 2200 3480 2210 Z"/>
+  <path id="side_taillight" class="housing" d="M7210 1905 L7460 1910 L7470 2000 C7390 1990 7290 1990 7210 1905 Z"/>
+  <path id="side_left_drl" class="drl" d="M3520 2180 L3550 2173 L3570 2148 L3800 2110"/>
+  <path id="side_left_tail" class="tail" d="M7430 1965 L7410 1965 L7400 1950 L7290 1935"/>
+  <circle id="side_optical_anchor" data-hardpoint="opticalAnchor" cx="3520" cy="2180" r="48" class="anchor"/>
+  <circle cx="3520" cy="2180" r="12" fill="#00bacc"/>
+  <path id="side_front_fender" class="detail" d="M3845 2575 A415 415 0 0 1 4675 2575"/>
+  <circle id="side_front_tire" class="tire" cx="4260" cy="2575" r="325"/>
+  <circle id="side_front_rim" class="rim" cx="4260" cy="2575" r="228.6"/>
+  <use xlink:href="#spokes" x="4260" y="2575"/>
+  <line id="side_front_axis" class="axis" x1="4260" y1="1270" x2="4260" y2="3050"/>
+  <path id="side_rear_fender" class="detail" d="M6525 2575 A415 415 0 0 1 7355 2575"/>
+  <circle id="side_rear_tire" class="tire" cx="6940" cy="2575" r="325"/>
+  <circle id="side_rear_rim" class="rim" cx="6940" cy="2575" r="228.6"/>
+  <use xlink:href="#spokes" x="6940" y="2575"/>
+  <line id="side_rear_axis" class="axis" x1="6940" y1="1270" x2="6940" y2="3050"/>
+  <line id="side_origin" class="axis" x1="5490" y1="1270" x2="5490" y2="2900"/>
+  <text x="5530" y="1320" class="label" text-anchor="start">y = 0</text>
+  <path id="side_extensions" class="guide" d="M3400 2900 L3400 3480 M4260 2900 L4260 3180 M6940 2900 L6940 3180 M7580 2900 L7580 3480 M5830 1440 L7900 1440 M7580 2900 L7900 2900"/>
+  <line id="dim_front_overhang" class="dim" x1="3400" y1="3170" x2="4260" y2="3170"/>
+  <text x="3830" y="3122" class="number" text-anchor="middle">860</text>
+  <line id="dim_wheelbase" class="dim" x1="4260" y1="3170" x2="6940" y2="3170"/>
+  <text x="5600" y="3122" class="number" text-anchor="middle">2680</text>
+  <line id="dim_rear_overhang" class="dim" x1="6940" y1="3170" x2="7580" y2="3170"/>
+  <text x="7260" y="3122" class="number" text-anchor="middle">640</text>
+  <line id="dim_length" class="dim" x1="3400" y1="3450" x2="7580" y2="3450"/>
+  <text x="5490" y="3402" class="number" text-anchor="middle">4180</text>
+  <line id="dim_height" class="dim" x1="7870" y1="1440" x2="7870" y2="2900"/>
+  <text x="7955" y="2170" class="number" text-anchor="middle" transform="rotate(-90 7955 2170)">1460</text>
+  <line id="dim_clearance" class="dim" x1="5180" y1="2750" x2="5180" y2="2900"/>
+  <text x="5130" y="2850" class="number" text-anchor="end">150</text>
 </g>
-<g id="side_view" class="view" data-view="side" data-visible-side="left">
-<text x="3400" y="1020" class="view_title" text-anchor="start">PERFIL · lado izquierdo (+X) · frente a la izquierda (−Y)</text>
-<g id="side_reference_axes" class="reference_axes">
-<line x1="2950" y1="2900" x2="8030" y2="2900" class="ground_line"/>
-<text x="8030" y="2875" class="small" text-anchor="end">suelo z = 0</text>
-<line x1="5490" y1="3020" x2="5490" y2="1290" class="axis_line"/>
-<text x="5510" y="1270" class="small" text-anchor="start">y = 0 (origen)</text>
-<line x1="4260" y1="3020" x2="4260" y2="1290" class="axis_line"/>
-<text x="4280" y="1270" class="small" text-anchor="start">eje delantero</text>
-<line x1="6880" y1="3020" x2="6880" y2="1290" class="axis_line"/>
-<text x="6900" y="1270" class="small" text-anchor="start">eje trasero</text>
-<line x1="3050" y1="1440" x2="7930" y2="1440" class="reference_line"/>
-<text x="3050" y="1420" class="reference_text" text-anchor="start">línea de techo 1,46</text>
-<line x1="3050" y1="1846.6" x2="7930" y2="1846.6" class="reference_line"/>
-<text x="3050" y="1826.6" class="reference_text" text-anchor="start">línea de cintura ≈1,05 (sube a ≈1,11 atrás)</text>
+<g id="front_view" data-source="reconstructed">
+  <text x="575" y="995" class="heading" text-anchor="start">01   /   Frente</text>
+  <text x="575" y="1110" class="label" text-anchor="start">+X a la derecha</text>
+  <line id="front_ground" class="ground" x1="435" y1="2900" x2="2595" y2="2900"/>
+  <rect id="front_right_tire" class="tire" x="617.5" y="2250" width="215" height="650" rx="38"/>
+  <rect id="front_left_tire" class="tire" x="2167.5" y="2250" width="215" height="650" rx="38"/>
+  <path id="front_underbody" class="underbody" d="M870 2650 L2130 2650 L2080 2750 L920 2750 Z"/>
+  <path id="front_mirror_a" class="mirror" d="M2210 1950 L2280 1850 C2260 1770 2310 1760 2370 1760 C2440 1760 2465 1795 2465 1830 C2465 1890 2410 1900 2320 1900 L2260 1980 Z"/>
+  <path id="front_mirror_b" class="mirror" d="M790 1950 L720 1850 C740 1770 690 1760 630 1760 C560 1760 535 1795 535 1830 C535 1890 590 1900 680 1900 L740 1980 Z"/>
+  <path id="front_body_outline" class="body" d="M600 2340 C600 2170 610 2100 740 1920 C805 1830 880 1550 980 1495 C1040 1462 1290 1440 1500 1440 C1710 1440 1960 1462 2020 1495 C2120 1550 2195 1830 2260 1920 C2390 2100 2400 2170 2400 2340 L2390 2450 L610 2450 Z"/>
+  <path id="front_glass" class="glass" d="M800 1860 L980 1520 C1100 1490 1360 1480 1500 1480 C1640 1480 1900 1490 2020 1520 L2200 1860 Z"/>
+  <path id="front_hood" class="detail" d="M800 1860 C1010 1870 1990 1870 2200 1860 M840 1900 L1080 2110 M2160 1900 L1920 2110"/>
+  <path id="front_bumper" class="bumper" d="M610 2450 L600 2340 C710 2410 2290 2410 2400 2340 L2390 2450 C2380 2590 2360 2710 2290 2720 L710 2720 C640 2710 620 2590 610 2450 Z"/>
+  <path id="front_intake" class="housing" d="M840 2670 L1020 2520 L1980 2520 L2160 2670 Z M660 2460 L820 2470 L740 2650 L690 2650 Z M2340 2460 L2180 2470 L2260 2650 L2310 2650 Z"/>
+  <path id="front_intake_ribs" class="detail" d="M970 2570 L2030 2570 M910 2620 L2090 2620"/>
+  <path id="front_bridge" class="housing" d="M1080 2110 L1920 2110 L1880 2220 L1120 2220 Z"/>
+  <path id="front_headlight_a" class="housing" d="M1880 2220 L1920 2110 L2310 2060 C2300 2190 2270 2195 1880 2220 Z"/>
+  <path id="front_headlight_b" class="housing" d="M1120 2220 L1080 2110 L690 2060 C700 2190 730 2195 1120 2220 Z"/>
+  <path id="front_left_drl" class="drl" d="M1920 2180 L2000 2173 L2035 2148 L2270 2110"/>
+  <path id="front_right_drl" class="drl" d="M1080 2180 L1000 2173 L965 2148 L730 2110"/>
+  <circle id="front_optical_anchor" data-hardpoint="opticalAnchor" cx="1920" cy="2180" r="48" class="anchor"/>
+  <circle cx="1920" cy="2180" r="12" fill="#00bacc"/>
+  <line id="front_axis" class="axis" x1="1500" y1="1260" x2="1500" y2="2980"/>
+  <path id="front_negative_guides" class="guide" d="M725 2900 L725 3180 M600 2900 L600 3480"/>
+  <path id="front_positive_guides" class="guide" d="M2275 2900 L2275 3180 M2400 2900 L2400 3480"/>
+  <line id="dim_front_track" class="dim" x1="725" y1="3170" x2="2275" y2="3170"/>
+  <text x="1500" y="3122" class="number" text-anchor="middle">Vía   1550</text>
+  <line id="dim_front_width" class="dim" x1="600" y1="3450" x2="2400" y2="3450"/>
+  <text x="1500" y="3402" class="number" text-anchor="middle">1800</text>
 </g>
-<g id="side_body_outline" class="body_outline" data-source="traced-normalized">
-<path id="side_body_outline_path" d="M3400,2500 C3400.7,2473.6 3390.2,2394.6 3403.9,2341.9 C3417.7,2289.2 3456.3,2227.4 3482.5,2183.7 C3508.6,2139.9 3534.8,2105.1 3561,2079.4 C3587.2,2053.8 3613.4,2044.5 3639.5,2029.9 C3665.7,2015.4 3691.9,2002.9 3718.1,1992.2 C3744.3,1981.5 3770.4,1973.1 3796.6,1965.6 C3822.8,1958.1 3849,1952.8 3875.2,1947.1 C3901.3,1941.5 3927.5,1936.4 3953.7,1931.6 C3979.9,1926.8 4006.1,1922 4032.2,1918.3 C4058.4,1914.6 4084.6,1912.3 4110.8,1909.4 C4137,1906.6 4163.1,1903.8 4189.3,1901.3 C4215.5,1898.8 4241.6,1897 4267.9,1894.6 C4294.2,1892.3 4320.7,1890.1 4347.1,1887.2 C4373.5,1884.4 4399.8,1883.2 4426.2,1877.6 C4452.6,1872.1 4479,1864.7 4505.4,1854 C4531.8,1843.3 4558.1,1828.6 4584.5,1813.3 C4610.9,1798 4637.3,1778.9 4663.7,1762.3 C4690.1,1745.7 4716.5,1729.2 4742.8,1713.5 C4769.2,1697.9 4795.6,1683.2 4822,1668.4 C4848.4,1653.6 4874.8,1638.7 4901.1,1624.8 C4927.5,1610.9 4953.9,1597.5 4980.3,1584.9 C5006.7,1572.3 5033.1,1560.7 5059.5,1549.4 C5085.8,1538.1 5112.2,1526.2 5138.6,1516.9 C5165,1507.5 5191.4,1500 5217.8,1493.2 C5244.1,1486.4 5270.5,1481 5296.9,1476.2 C5323.3,1471.4 5349.7,1467.6 5376.1,1464.4 C5402.5,1461.2 5428.8,1459.5 5455.2,1457 C5481.6,1454.5 5508,1451.7 5534.4,1449.6 C5560.8,1447.5 5587.2,1445.8 5613.5,1444.4 C5639.9,1443.1 5666.3,1442.2 5692.7,1441.5 C5719.1,1440.7 5745.5,1440.2 5771.8,1440 C5798.2,1439.8 5824.6,1439.8 5851,1440 C5877.4,1440.2 5903.8,1440.9 5930.2,1441.5 C5956.5,1442.1 5982.9,1442.7 6009.3,1443.7 C6035.7,1444.7 6062.1,1446.5 6088.5,1447.4 C6114.8,1448.3 6141.2,1448 6167.6,1448.9 C6194,1449.7 6220.4,1451.2 6246.8,1452.6 C6273.2,1453.9 6299.5,1455.5 6325.9,1457 C6352.3,1458.5 6378.7,1459.7 6405.1,1461.4 C6431.5,1463.2 6457.8,1465 6484.2,1467.4 C6510.6,1469.7 6537,1473 6563.4,1475.5 C6589.8,1477.9 6616.2,1479.5 6642.5,1482.1 C6668.9,1484.7 6695.3,1487.8 6721.7,1491 C6748.1,1494.2 6774.5,1498 6800.8,1501.4 C6827.2,1504.7 6848.6,1503.3 6880,1511 C6911.4,1518.6 6952.9,1528.2 6989.4,1547.2 C7025.8,1566.2 7062.3,1594.6 7098.8,1624.8 C7135.2,1655 7171.7,1698.6 7208.1,1728.3 C7244.6,1758 7281,1771.3 7317.5,1803 C7354,1834.6 7390.4,1860.5 7426.9,1918.3 C7463.3,1976.1 7518,2111.1 7536.2,2149.7 C7554.5,2188.2 7529,2112.9 7536.2,2149.7 C7543.5,2186.4 7572.7,2333.3 7580,2370 L7560,2574.7 L7542.6,2574.7 L7525.3,2586.6 L7507.9,2605.4 L7490.5,2624.2 L7473.2,2636.1 L7455.8,2640.8 L7438.5,2645.5 L7421.1,2648.7 L7403.7,2648.7 L7386.4,2648.7 L7369,2648.7 L7351.6,2648.7 L7334.3,2648.7 L7316.9,2648.7 L7299.5,2648.7 L7282.2,2429.7 L7264.8,2388.5 L7247.4,2356.3 L7230.1,2329.4 L7212.7,2306.4 L7195.4,2286.2 L7178,2268.3 L7160.6,2252.3 L7143.3,2238 L7125.9,2225.1 L7108.5,2213.6 L7091.2,2203.1 L7073.8,2193.8 L7056.4,2185.5 L7039.1,2178.1 L7021.7,2171.5 L7004.4,2165.8 L6987,2161 L6969.6,2156.9 L6952.3,2153.5 L6934.9,2150.9 L6917.5,2149 L6900.2,2147.8 L6882.8,2147.4 L6865.4,2147.6 L6848.1,2148.6 L6830.7,2150.2 L6813.3,2152.6 L6796,2155.7 L6778.6,2159.6 L6761.3,2164.2 L6743.9,2169.6 L6726.5,2175.9 L6709.2,2183 L6691.8,2191 L6674.4,2200 L6657.1,2210.1 L6639.7,2221.3 L6622.3,2233.7 L6605,2247.5 L6587.6,2262.9 L6570.3,2280.2 L6552.9,2299.6 L6535.5,2321.6 L6518.2,2347.1 L6500.8,2377.3 L6483.4,2415 L6466.1,2467.6 L6448.7,2710 L6431.3,2710 L6414,2710 L6396.6,2710 L6379.2,2710 L6361.9,2710 L6344.5,2710 L6327.2,2710 L6309.8,2710 L6292.4,2710 L6275.1,2710 L6257.7,2710 L6240.3,2710 L6223,2710 L6205.6,2710 L6188.2,2710 L6170.9,2710 L6153.5,2710 L6136.2,2710 L6118.8,2710 L6101.4,2710 L6084.1,2710 L6066.7,2710 L6049.3,2710 L6032,2710 L6014.6,2710 L5997.2,2710 L5979.9,2710 L5962.5,2710 L5945.1,2710 L5927.8,2710 L5910.4,2710 L5893.1,2710 L5875.7,2710 L5858.3,2710 L5841,2710 L5823.6,2710 L5806.2,2710 L5788.9,2710 L5771.5,2710 L5754.1,2710 L5736.8,2710 L5719.4,2710 L5702.1,2710 L5684.7,2710 L5667.3,2710 L5650,2710 L5632.6,2710 L5615.2,2710 L5597.9,2710 L5580.5,2710 L5563.1,2710 L5545.8,2710 L5528.4,2710 L5511,2710 L5493.7,2710 L5476.3,2710 L5459,2710 L5441.6,2710 L5424.2,2710 L5406.9,2710 L5389.5,2710 L5372.1,2710 L5354.8,2710 L5337.4,2710 L5320,2710 L5302.7,2710 L5285.3,2710 L5267.9,2710 L5250.6,2710 L5233.2,2710 L5215.9,2710 L5198.5,2710 L5181.1,2710 L5163.8,2710 L5146.4,2710 L5129,2710 L5111.7,2710 L5094.3,2710 L5076.9,2710 L5059.6,2710 L5042.2,2710 L5024.9,2710 L5007.5,2710 L4990.1,2710 L4972.8,2710 L4955.4,2710 L4938,2710 L4920.7,2710 L4903.3,2710 L4885.9,2710 L4868.6,2710 L4851.2,2710 L4833.8,2710 L4816.5,2710 L4799.1,2710 L4781.8,2710 L4764.4,2710 L4747,2710 L4729.7,2710 L4712.3,2710 L4694.9,2710 L4677.6,2482.8 L4660.2,2424.3 L4642.8,2384.5 L4625.5,2353 L4608.1,2326.6 L4590.8,2303.9 L4573.4,2284 L4556,2266.4 L4538.7,2250.6 L4521.3,2236.5 L4503.9,2223.8 L4486.6,2212.3 L4469.2,2202 L4451.8,2192.8 L4434.5,2184.6 L4417.1,2177.3 L4399.7,2170.8 L4382.4,2165.3 L4365,2160.5 L4347.7,2156.4 L4330.3,2153.2 L4312.9,2150.7 L4295.6,2148.8 L4278.2,2147.8 L4260.8,2147.4 L4243.5,2147.7 L4226.1,2148.7 L4208.7,2150.5 L4191.4,2152.9 L4174,2156.1 L4156.7,2160 L4139.3,2164.8 L4121.9,2170.3 L4104.6,2176.6 L4087.2,2183.8 L4069.8,2192 L4052.5,2201.1 L4035.1,2211.3 L4017.7,2222.6 L4000.4,2235.2 L3983,2249.2 L3965.6,2264.8 L3948.3,2282.3 L3930.9,2301.9 L3913.6,2324.3 L3896.2,2350.2 L3878.8,2381.2 L3861.5,2420 L3844.1,2727.1 L3826.7,2725.4 L3809.4,2723.8 L3792,2723 L3774.6,2724.7 L3757.3,2726.3 L3739.9,2723 L3722.6,2719.7 L3705.2,2718.9 L3687.8,2718.9 L3670.5,2718.9 L3653.1,2718.9 L3635.7,2718.5 L3618.4,2716.9 L3601,2715.3 L3583.6,2713.6 L3566.3,2712 L3548.9,2710.4 L3531.5,2708.7 L3514.2,2707.1 L3496.8,2705.5 L3479.5,2703.5 L3462.1,2700.3 L3444.7,2697 L3427.4,2680.3 L3410,2662.3 Z" class="body_outline"/>
+<g id="rear_view" data-source="reconstructed">
+  <text x="8555" y="995" class="heading" text-anchor="start">03   /   Posterior</text>
+  <text x="8555" y="1110" class="label" text-anchor="start">+X a la izquierda</text>
+  <line id="rear_ground" class="ground" x1="8415" y1="2900" x2="10575" y2="2900"/>
+  <rect id="rear_left_tire" class="tire" x="8602.5" y="2250" width="215" height="650" rx="38"/>
+  <rect id="rear_right_tire" class="tire" x="10142.5" y="2250" width="215" height="650" rx="38"/>
+  <path id="rear_underbody" class="underbody" d="M8850 2650 L10110 2650 L10060 2750 L8900 2750 Z"/>
+  <path id="rear_mirror_a" class="mirror" d="M10190 1950 L10260 1850 C10240 1770 10290 1760 10350 1760 C10420 1760 10445 1795 10445 1830 C10445 1890 10390 1900 10300 1900 L10240 1980 Z"/>
+  <path id="rear_mirror_b" class="mirror" d="M8770 1950 L8700 1850 C8720 1770 8670 1760 8610 1760 C8540 1760 8515 1795 8515 1830 C8515 1890 8570 1900 8660 1900 L8720 1980 Z"/>
+  <path id="rear_body_outline" class="body" d="M8580 2340 C8580 2170 8590 2100 8720 1920 C8785 1830 8860 1550 8960 1495 C9020 1462 9270 1440 9480 1440 C9690 1440 9940 1462 10000 1495 C10100 1550 10175 1830 10240 1920 C10370 2100 10380 2170 10380 2340 L10370 2450 L8590 2450 Z"/>
+  <path id="rear_glass" class="glass" d="M8810 1870 L8960 1560 L10000 1560 L10150 1870 C9880 1860 9080 1860 8810 1870 Z"/>
+  <path id="rear_spoiler" class="detail" d="M8920 1530 C9190 1510 9770 1510 10040 1530"/>
+  <path id="rear_taillight_a" class="housing" d="M9820 1920 L10280 1900 C10280 1980 10220 1990 9890 1990 L9850 1980 Z"/>
+  <path id="rear_taillight_b" class="housing" d="M9140 1920 L8680 1900 C8680 1980 8740 1990 9070 1990 L9110 1980 Z"/>
+  <path id="rear_hatch" class="seam" d="M8810 1870 C8660 2110 8720 2230 8840 2280 L10120 2280 C10240 2230 10300 2110 10150 1870"/>
+  <path id="rear_bumper" class="bumper" d="M8590 2450 L8580 2340 C8720 2350 10240 2350 10380 2340 L10370 2450 C10350 2600 10290 2685 10200 2685 L8760 2685 C8670 2685 8610 2600 8590 2450 Z"/>
+  <path id="rear_diffuser" class="housing" d="M8710 2640 L8850 2560 L9100 2560 L9210 2440 L9750 2440 L9860 2560 L10110 2560 L10250 2640 Z"/>
+  <rect class="rim" x="9245" y="2465" width="470" height="105" rx="12"/>
+  <path id="rear_left_tail" class="tail" d="M9080 1965 L8960 1965 L8920 1950 L8710 1935"/>
+  <path id="rear_right_tail" class="tail" d="M9880 1965 L10000 1965 L10040 1950 L10250 1935"/>
+  <line id="rear_axis" class="axis" x1="9480" y1="1260" x2="9480" y2="2980"/>
+  <path id="rear_negative_guides" class="guide" d="M8710 2900 L8710 3180 M8580 2900 L8580 3480"/>
+  <path id="rear_positive_guides" class="guide" d="M10250 2900 L10250 3180 M10380 2900 L10380 3480"/>
+  <line id="dim_rear_track" class="dim" x1="8710" y1="3170" x2="10250" y2="3170"/>
+  <text x="9480" y="3122" class="number" text-anchor="middle">Vía   1540</text>
+  <line id="dim_rear_width" class="dim" x1="8580" y1="3450" x2="10380" y2="3450"/>
+  <text x="9480" y="3402" class="number" text-anchor="middle">1800</text>
 </g>
-<g id="side_glass" class="glass_outline_group" data-source="estimated">
-<path d="M4663.7,1846.6 C4564.7,1809.6 4901.1,1651.9 5019.9,1595.2 C5138.6,1538.6 5224.4,1523.8 5376.1,1506.5 C5527.8,1489.3 5732.3,1491.7 5930.2,1491.7 C6128,1491.7 6396,1499.1 6563.4,1506.5 C6730.8,1513.9 6831.8,1495.4 6934.7,1536.1 C7037.6,1576.8 7158,1704.9 7180.8,1750.5 C7203.6,1796.1 7180.9,1802.8 7071.4,1809.6 C6961.9,1816.4 6766.8,1789.9 6523.8,1791.1 C6280.8,1792.4 5923.6,1807.8 5613.5,1817 C5303.5,1826.3 4762.6,1883.5 4663.7,1846.6 Z" class="glass_outline"/>
-<line x1="5803.5" y1="1499.1" x2="5803.5" y2="1824.4" class="character_line"/>
+<g id="top_view" data-source="reconstructed">
+  <text x="3400" y="4000" class="heading" text-anchor="start">04   /   Planta</text>
+  <text x="3400" y="4115" class="label" text-anchor="start">Frente −Y hacia la izquierda   ·   +X abajo</text>
+  <path id="top_body_outline" class="body" d="M3400 5150 C3400 4490 3610 4250 4140 4250 L6940 4250 C7480 4250 7580 4290 7580 5150 C7580 6010 7480 6050 6940 6050 L4140 6050 C3610 6050 3400 5810 3400 5150 Z"/>
+  <rect id="top_front_left_tire" class="hidden" x="3935" y="5817.5" width="650" height="215"/>
+  <rect id="top_front_right_tire" class="hidden" x="3935" y="4267.5" width="650" height="215"/>
+  <line id="top_front_axis" class="axis" x1="4260" y1="4160" x2="4260" y2="6180"/>
+  <rect id="top_rear_left_tire" class="hidden" x="6615" y="5812.5" width="650" height="215"/>
+  <rect id="top_rear_right_tire" class="hidden" x="6615" y="4272.5" width="650" height="215"/>
+  <line id="top_rear_axis" class="axis" x1="6940" y1="4160" x2="6940" y2="6180"/>
+  <path id="top_windshield" class="glass" d="M4530 5150 C4530 4820 4560 4450 4700 4450 L5300 4630 L5300 5670 L4700 5850 C4560 5850 4530 5480 4530 5150 Z"/>
+  <path id="top_rear_window" class="glass" d="M7010 4630 L7310 4480 C7420 4730 7420 5570 7310 5820 L7010 5670 Z"/>
+  <path id="top_roof" class="body" d="M5300 4630 C5750 4600 6650 4610 7060 4630 L7060 5670 C6650 5690 5750 5700 5300 5670 Z"/>
+  <path id="top_side_window_a" class="glass" d="M4700 5880 C5310 5640 6040 5740 6800 5730 L7080 5870 Z"/>
+  <path id="top_side_window_b" class="glass" d="M4700 4420 C5310 4660 6040 4560 6800 4570 L7080 4430 Z"/>
+  <path id="top_pillar_a" class="housing" d="M5700 5730 L5805 5730 L5805 5875 L5700 5875 Z"/>
+  <path id="top_pillar_b" class="housing" d="M5700 4570 L5805 4570 L5805 4425 L5700 4425 Z"/>
+  <path id="top_mirror_a" class="mirror" d="M4690 5870 C4630 5950 4680 6115 4780 6115 C4820 6115 4850 6070 4830 5970 L4760 5870 Z"/>
+  <path id="top_mirror_b" class="mirror" d="M4690 4430 C4630 4350 4680 4185 4780 4185 C4820 4185 4850 4230 4830 4330 L4760 4430 Z"/>
+  <path id="top_headlight_a" class="housing" d="M3500 5530 C3530 5710 3670 5890 3850 5960 L3770 5830 L3550 5530 Z"/>
+  <path id="top_headlight_b" class="housing" d="M3500 4770 C3530 4590 3670 4410 3850 4340 L3770 4470 L3550 4770 Z"/>
+  <path id="top_taillight_a" class="housing" d="M7460 5510 C7450 5740 7410 5860 7210 5980 L7310 5810 L7390 5510 Z"/>
+  <path id="top_taillight_b" class="housing" d="M7460 4790 C7450 4560 7410 4440 7210 4320 L7310 4490 L7390 4790 Z"/>
+  <path id="top_hood_a" class="detail" d="M3540 5540 C3780 5650 4240 5660 4590 5750"/>
+  <path id="top_hood_b" class="detail" d="M3540 4760 C3780 4650 4240 4640 4590 4550"/>
+  <line id="top_center" class="axis" x1="3200" y1="5150" x2="7750" y2="5150"/>
+  <line id="top_origin" class="axis" x1="5490" y1="4150" x2="5490" y2="6200"/>
+  <path id="top_left_drl" class="drl" d="M3520 5570 L3550 5650 L3570 5685 L3800 5920"/>
+  <path id="top_left_tail" class="tail" d="M7430 5550 L7410 5670 L7400 5710 L7290 5920"/>
+  <path id="top_right_drl" class="drl" d="M3520 4730 L3550 4650 L3570 4615 L3800 4380"/>
+  <path id="top_right_tail" class="tail" d="M7430 4750 L7410 4630 L7400 4590 L7290 4380"/>
+  <circle id="top_optical_anchor" data-hardpoint="opticalAnchor" cx="3520" cy="5570" r="48" class="anchor"/>
+  <circle cx="3520" cy="5570" r="12" fill="#00bacc"/>
+  <path id="top_extensions" class="guide" d="M4780 4185 L3110 4185 M4780 6115 L3110 6115 M6940 4250 L7900 4250 M6940 6050 L7900 6050"/>
+  <line id="dim_span" class="dim" x1="3120" y1="4185" x2="3120" y2="6115"/>
+  <text x="3072" y="5150" class="number" text-anchor="middle" transform="rotate(-90 3072 5150)">1930</text>
+  <line id="dim_width" class="dim" x1="7870" y1="4250" x2="7870" y2="6050"/>
+  <text x="7955" y="5150" class="number" text-anchor="middle" transform="rotate(-90 7955 5150)">1800</text>
 </g>
-<g id="side_character_lines" class="character_lines" data-source="estimated">
-<path d="M3619.9,2031.4 C3741.1,2026.5 4028,2011.1 4347.1,2001.8 C4666.1,1992.6 5171.6,1984.6 5534.4,1975.9 C5897.2,1967.3 6235.7,1959.3 6523.8,1950.1 C6811.9,1940.8 7139.6,1925.4 7262.8,1920.5" class="character_line"/>
-<path d="M4485.6,2489.7 C4594.4,2479.2 4897.8,2449.7 5138.6,2426.9 C5379.4,2404.1 5699.3,2375.8 5930.2,2353 C6161,2330.2 6424.9,2300.6 6523.8,2290.1" class="character_line"/>
-<text x="5376.1" y="1920.1" class="small" text-anchor="start">línea de hombro (estimada)</text>
-</g>
-<g id="side_wheels" class="wheels">
-<circle cx="4260" cy="2575" r="325" class="tire"/>
-<circle cx="4260" cy="2575" r="228.6" class="rim"/>
-<line x1="4260" y1="2505" x2="4311.6" y2="2372.9" class="rim"/>
-<line x1="4193.4" y1="2553.4" x2="4083.7" y2="2463.5" class="rim"/>
-<line x1="4218.9" y1="2631.6" x2="4099.4" y2="2708.2" class="rim"/>
-<line x1="4301.1" y1="2631.6" x2="4337" y2="2768.8" class="rim"/>
-<line x1="4326.6" y1="2553.4" x2="4468.2" y2="2561.6" class="rim"/>
-<circle cx="6880" cy="2575" r="325" class="tire"/>
-<circle cx="6880" cy="2575" r="228.6" class="rim"/>
-<line x1="6880" y1="2505" x2="6931.6" y2="2372.9" class="rim"/>
-<line x1="6813.4" y1="2553.4" x2="6703.7" y2="2463.5" class="rim"/>
-<line x1="6838.9" y1="2631.6" x2="6719.4" y2="2708.2" class="rim"/>
-<line x1="6921.1" y1="2631.6" x2="6957" y2="2768.8" class="rim"/>
-<line x1="6946.6" y1="2553.4" x2="7088.2" y2="2561.6" class="rim"/>
-</g>
-<g id="side_wheel_centers" class="wheel_centers">
-<line x1="4200" y1="2575" x2="4320" y2="2575" class="center_mark"/>
-<line x1="4260" y1="2515" x2="4260" y2="2635" class="center_mark"/>
-<text x="4260" y="3020" class="small" text-anchor="middle">frontLeftWheelCenter · y -1,23 m · z 0,33 m</text>
-<line x1="6820" y1="2575" x2="6940" y2="2575" class="center_mark"/>
-<line x1="6880" y1="2515" x2="6880" y2="2635" class="center_mark"/>
-<text x="6880" y="3020" class="small" text-anchor="middle">rearLeftWheelCenter · y 1,39 m · z 0,33 m</text>
-</g>
-<g id="side_lighting" class="lighting" data-source="estimated">
-<path d="M3458.9,2171.8 C3462.2,2154 3485.1,2131.8 3561,2116.4 C3636.9,2101 3863.4,2072.7 3914.4,2079.4 C3965.5,2086.2 3929.5,2133 3867.3,2157.1 C3805.1,2181.1 3609.4,2221.1 3541.4,2223.6 C3473.3,2226.1 3455.6,2189.7 3458.9,2171.8 Z" class="lamp_housing"/>
-<path d="M3529.6,2197.7 L3639.5,2171.8 L3883,2120.1" class="drl"/>
-<path d="M7224.5,1883.5 C7262.8,1876.2 7440.5,1887.2 7481.6,1898.3 C7522.6,1909.4 7508.9,1942.7 7470.6,1950.1 C7432.3,1957.5 7292.9,1953.8 7251.9,1942.7 C7210.9,1931.6 7186.2,1890.9 7224.5,1883.5 Z" class="lamp_housing"/>
-<path d="M7251.9,1916.8 L7459.7,1927.9" class="taillight"/>
-</g>
-<g id="side_mirror" class="mirrors">
-<path d="M4655.8,1854 C4655.8,1826.3 4688.8,1766.5 4723.1,1743.1 C4757.4,1719.7 4830.6,1708.6 4861.6,1713.5 C4892.6,1718.4 4909.1,1744.3 4909.1,1772.7 C4909.1,1801 4892.6,1860.8 4861.6,1883.5 C4830.6,1906.3 4757.4,1914.3 4723.1,1909.4 C4688.8,1904.5 4655.8,1881.7 4655.8,1854 Z" class="mirror"/>
-</g>
-<g id="side_optical_anchor" class="optical_anchor" data-hardpoint="opticalAnchor">
-<circle cx="3520" cy="2180" r="70" class="anchor_ring"/>
-<circle cx="3520" cy="2180" r="18" class="anchor_dot"/>
-<line x1="3400" y1="2180" x2="3440" y2="2180" class="anchor_tick"/>
-<line x1="3600" y1="2180" x2="3640" y2="2180" class="anchor_tick"/>
-<line x1="3520" y1="2060" x2="3520" y2="2100" class="anchor_tick"/>
-<line x1="3520" y1="2260" x2="3520" y2="2300" class="anchor_tick"/>
-<line x1="3520" y1="2180" x2="3190" y2="2560" class="leader_line"/>
-<text x="3170" y="2580" class="anchor_text" text-anchor="end">optical_anchor</text>
-<text x="3170" y="2650" class="small" text-anchor="end">y −1,97 · z 0,72</text>
-</g>
-<g id="side_dimension_lines" class="dimension_lines">
-<line x1="3400" y1="2900" x2="3400" y2="3500" class="extension_line"/>
-<line x1="7580" y1="2900" x2="7580" y2="3500" class="extension_line"/>
-<line x1="3400" y1="3460" x2="7580" y2="3460" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="5490" y="3430" class="dimension_text" text-anchor="middle">largo total 4,18 m</text>
-<line x1="3400" y1="2900" x2="3400" y2="3270" class="extension_line"/>
-<line x1="4260" y1="2900" x2="4260" y2="3270" class="extension_line"/>
-<line x1="3400" y1="3230" x2="4260" y2="3230" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="3830" y="3200" class="dimension_text" text-anchor="middle">voladizo del. 0,86 m</text>
-<line x1="4260" y1="2900" x2="4260" y2="3270" class="extension_line"/>
-<line x1="6880" y1="2900" x2="6880" y2="3270" class="extension_line"/>
-<line x1="4260" y1="3230" x2="6880" y2="3230" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="5570" y="3200" class="dimension_text" text-anchor="middle">distancia entre ejes 2,62 m</text>
-<line x1="6880" y1="2900" x2="6880" y2="3270" class="extension_line"/>
-<line x1="7580" y1="2900" x2="7580" y2="3270" class="extension_line"/>
-<line x1="6880" y1="3230" x2="7580" y2="3230" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="7230" y="3200" class="dimension_text" text-anchor="middle">voladizo post. 0,70 m</text>
-<line x1="7580" y1="2900" x2="7960" y2="2900" class="extension_line"/>
-<line x1="5830" y1="1440" x2="7960" y2="1440" class="extension_line"/>
-<line x1="7920" y1="2900" x2="7920" y2="1440" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="7960" y="2170" class="dimension_text" text-anchor="middle" transform="rotate(-90 7960 2170)">alto total 1,46 m</text>
-<line x1="6880" y1="2900" x2="7385" y2="2900" class="extension_line"/>
-<line x1="6880" y1="2250" x2="7385" y2="2250" class="extension_line"/>
-<line x1="7345" y1="2900" x2="7345" y2="2250" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="7385" y="2575" class="dimension_text" text-anchor="middle" transform="rotate(-90 7385 2575)">Ø 0,65 m</text>
-<line x1="5590" y1="2900" x2="5490" y2="2900" class="extension_line"/>
-<line x1="5590" y1="2750" x2="5490" y2="2750" class="extension_line"/>
-<line x1="5530" y1="2900" x2="5530" y2="2750" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="5490" y="2825" class="dimension_text" text-anchor="middle" transform="rotate(-90 5490 2825)">0,15 m</text>
-<text x="5630" y="2850" class="small" text-anchor="start">altura libre mínima (bajo carro)</text>
-</g>
-</g>
-<g id="top_view" class="view" data-view="top">
-<text x="3400" y="3850" class="view_title" text-anchor="start">PLANTA · frente a la izquierda (−Y) · izquierda del carro (+X) abajo</text>
-<g id="top_reference_axes" class="reference_axes">
-<line x1="2950" y1="5150" x2="8030" y2="5150" class="axis_line"/>
-<text x="8030" y="5125" class="small" text-anchor="end">x = 0</text>
-<line x1="5490" y1="4000" x2="5490" y2="6300" class="axis_line"/>
-<line x1="4260" y1="4000" x2="4260" y2="6300" class="axis_line"/>
-<line x1="6880" y1="4000" x2="6880" y2="6300" class="axis_line"/>
-</g>
-<g id="top_body_outline" class="body_outline" data-source="traced-normalized">
-<path id="top_body_outline_path" d="M3400,5150 C3400,5051 3414.1,4929.3 3428.1,4852.9 C3442.2,4776.4 3465.6,4731.6 3484.4,4691.4 C3503.1,4651.2 3521.9,4637.2 3540.6,4611.7 C3559.4,4586.2 3578.2,4561.1 3596.9,4538.5 C3615.7,4515.9 3634.4,4495.5 3653.2,4476.1 C3671.9,4456.7 3690.7,4438.4 3709.4,4422.2 C3728.2,4406.1 3746.9,4391.7 3765.7,4379.2 C3784.4,4366.6 3803.2,4356.9 3821.9,4346.9 C3840.7,4336.8 3859.4,4326.8 3878.2,4318.9 C3896.9,4311 3915.7,4305.6 3934.5,4299.5 C3953.2,4293.4 3972,4286.6 3990.7,4282.3 C4009.5,4278 4028.2,4276.6 4047,4273.7 C4065.7,4270.8 4084.5,4267.6 4103.2,4265.1 C4122,4262.6 4140.7,4260.4 4159.5,4258.6 C4178.2,4256.8 4197,4255 4215.7,4254.3 C4234.5,4253.6 4253.3,4254.7 4272,4254.3 C4290.8,4253.9 4309.5,4252.9 4328.3,4252.2 C4347,4251.4 4365.8,4250.4 4384.5,4250 C4403.3,4249.6 4422,4250 4440.8,4250 C4459.5,4250 4479.8,4250 4497,4250 C4514.3,4250 4530.1,4250 4544.5,4250 C4558.9,4250 4570.3,4250 4583.2,4250 C4596.1,4250 4608.9,4250 4621.8,4250 C4634.7,4250 4647.6,4249.3 4660.5,4250 C4673.4,4250.7 4686.3,4253.2 4699.2,4254.3 C4712.1,4255.4 4725,4256.1 4737.8,4256.5 C4750.7,4256.8 4763.6,4256.5 4776.5,4256.5 C4789.4,4256.5 4802.3,4254.3 4815.2,4256.5 C4828.1,4258.6 4841,4266.9 4853.9,4269.4 C4866.7,4271.9 4879.6,4271.2 4892.5,4271.5 C4905.4,4271.9 4918.3,4271.5 4931.2,4271.5 C4944.1,4271.5 4957,4271.5 4969.9,4271.5 C4982.7,4271.5 4944.1,4273 5008.5,4271.5 C5073,4270.1 5292.1,4264.4 5356.5,4262.9 C5421,4261.5 5382.3,4262.9 5395.2,4262.9 C5408.1,4262.9 5421,4262.9 5433.9,4262.9 C5446.8,4262.9 5459.7,4262.9 5472.6,4262.9 C5485.4,4262.9 5498.3,4262.6 5511.2,4262.9 C5524.1,4263.3 5537,4264.7 5549.9,4265.1 C5562.8,4265.4 5575.7,4265.1 5588.6,4265.1 C5601.4,4265.1 5614.3,4265.1 5627.2,4265.1 C5640.1,4265.1 5653,4265.4 5665.9,4265.1 C5678.8,4264.7 5691.7,4266.1 5704.6,4262.9 C5717.5,4259.7 5730.3,4250 5743.2,4245.7 C5756.1,4241.4 5769,4238.5 5781.9,4237.1 C5794.8,4235.6 5807.7,4237.1 5820.6,4237.1 C5833.5,4237.1 5846.3,4237.1 5859.2,4237.1 C5872.1,4237.1 5885,4235.6 5897.9,4237.1 C5910.8,4238.5 5923.7,4241.7 5936.6,4245.7 C5949.5,4249.6 5962.4,4258.3 5975.2,4260.8 C5988.1,4263.3 6001,4260.4 6013.9,4260.8 C6026.8,4261.1 6039.7,4262.6 6052.6,4262.9 C6065.5,4263.3 6078.4,4262.6 6091.3,4262.9 C6104.1,4263.3 6117,4264.7 6129.9,4265.1 C6142.8,4265.4 6155.7,4264.7 6168.6,4265.1 C6181.5,4265.4 6194.4,4266.9 6207.3,4267.2 C6220.1,4267.6 6233,4267.2 6245.9,4267.2 C6258.8,4267.2 6271.7,4267.2 6284.6,4267.2 C6297.5,4267.2 6310.4,4267.2 6323.3,4267.2 C6336.2,4267.2 6349,4267.2 6361.9,4267.2 C6374.8,4267.2 6387.7,4267.2 6400.6,4267.2 C6413.5,4267.2 6426.4,4267.2 6439.3,4267.2 C6452.2,4267.2 6465.1,4267.2 6477.9,4267.2 C6490.8,4267.2 6503.7,4267.2 6516.6,4267.2 C6529.5,4267.2 6542.4,4269 6555.3,4267.2 C6568.2,4265.4 6581.1,4260.8 6593.9,4256.5 C6606.8,4252.2 6619.7,4243.9 6632.6,4241.4 C6645.5,4238.9 6658.4,4241.4 6671.3,4241.4 C6684.2,4241.4 6697.1,4241.4 6710,4241.4 C6722.8,4241.4 6735.7,4241 6748.6,4241.4 C6761.5,4241.7 6774.4,4240 6787.3,4243.5 C6800.2,4247.1 6813.1,4259.7 6826,4262.9 C6838.8,4266.1 6851.7,4262.9 6864.6,4262.9 C6877.5,4262.9 6890.4,4262.9 6903.3,4262.9 C6916.2,4262.9 6929.1,4262.9 6942,4262.9 C6954.9,4262.9 6967.7,4262.9 6980.6,4262.9 C6993.5,4262.9 7006.4,4262.6 7019.3,4262.9 C7032.2,4263.3 7045.1,4264.7 7058,4265.1 C7070.9,4265.4 7083.8,4265.1 7096.6,4265.1 C7109.5,4265.1 7122.4,4265.1 7135.3,4265.1 C7148.2,4265.1 7161.1,4264.7 7174,4265.1 C7186.9,4265.4 7199.8,4265.4 7212.6,4267.2 C7225.5,4269 7238.4,4271.9 7251.3,4275.8 C7264.2,4279.8 7277.1,4285.2 7290,4290.9 C7302.9,4296.7 7315.8,4302 7328.7,4310.3 C7341.5,4318.5 7354.4,4328.2 7367.3,4340.4 C7380.2,4352.6 7393.1,4367.7 7406,4383.5 C7418.9,4399.3 7431.8,4414.4 7444.7,4435.2 C7457.5,4456 7470.4,4476.8 7483.3,4508.4 C7496.2,4540 7509.1,4570.8 7522,4624.6 C7534.9,4678.5 7551,4743.8 7560.7,4831.3 C7570.3,4918.9 7580,5043.8 7580,5150 C7580,5256.2 7570.3,5381.1 7560.7,5468.7 C7551,5556.2 7534.9,5621.5 7522,5675.4 C7509.1,5729.2 7496.2,5760 7483.3,5791.6 C7470.4,5823.2 7457.5,5844 7444.7,5864.8 C7431.8,5885.6 7418.9,5900.7 7406,5916.5 C7393.1,5932.3 7380.2,5947.4 7367.3,5959.6 C7354.4,5971.8 7341.5,5981.5 7328.7,5989.7 C7315.8,5998 7302.9,6003.3 7290,6009.1 C7277.1,6014.8 7264.2,6020.2 7251.3,6024.2 C7238.4,6028.1 7225.5,6031 7212.6,6032.8 C7199.8,6034.6 7186.9,6034.6 7174,6034.9 C7161.1,6035.3 7148.2,6034.9 7135.3,6034.9 C7122.4,6034.9 7109.5,6034.9 7096.6,6034.9 C7083.8,6034.9 7070.9,6034.6 7058,6034.9 C7045.1,6035.3 7032.2,6036.7 7019.3,6037.1 C7006.4,6037.4 6993.5,6037.1 6980.6,6037.1 C6967.7,6037.1 6954.9,6037.1 6942,6037.1 C6929.1,6037.1 6916.2,6037.1 6903.3,6037.1 C6890.4,6037.1 6877.5,6037.1 6864.6,6037.1 C6851.7,6037.1 6838.8,6033.9 6826,6037.1 C6813.1,6040.3 6800.2,6052.9 6787.3,6056.5 C6774.4,6060 6761.5,6058.3 6748.6,6058.6 C6735.7,6059 6722.8,6058.6 6710,6058.6 C6697.1,6058.6 6684.2,6058.6 6671.3,6058.6 C6658.4,6058.6 6645.5,6061.1 6632.6,6058.6 C6619.7,6056.1 6606.8,6047.8 6593.9,6043.5 C6581.1,6039.2 6568.2,6034.6 6555.3,6032.8 C6542.4,6031 6529.5,6032.8 6516.6,6032.8 C6503.7,6032.8 6490.8,6032.8 6477.9,6032.8 C6465.1,6032.8 6452.2,6032.8 6439.3,6032.8 C6426.4,6032.8 6413.5,6032.8 6400.6,6032.8 C6387.7,6032.8 6374.8,6032.8 6361.9,6032.8 C6349,6032.8 6336.2,6032.8 6323.3,6032.8 C6310.4,6032.8 6297.5,6032.8 6284.6,6032.8 C6271.7,6032.8 6258.8,6032.8 6245.9,6032.8 C6233,6032.8 6220.1,6032.4 6207.3,6032.8 C6194.4,6033.1 6181.5,6034.6 6168.6,6034.9 C6155.7,6035.3 6142.8,6034.6 6129.9,6034.9 C6117,6035.3 6104.1,6036.7 6091.3,6037.1 C6078.4,6037.4 6065.5,6036.7 6052.6,6037.1 C6039.7,6037.4 6026.8,6038.9 6013.9,6039.2 C6001,6039.6 5988.1,6036.7 5975.2,6039.2 C5962.4,6041.7 5949.5,6050.4 5936.6,6054.3 C5923.7,6058.3 5910.8,6061.5 5897.9,6062.9 C5885,6064.4 5872.1,6062.9 5859.2,6062.9 C5846.3,6062.9 5833.5,6062.9 5820.6,6062.9 C5807.7,6062.9 5794.8,6064.4 5781.9,6062.9 C5769,6061.5 5756.1,6058.6 5743.2,6054.3 C5730.3,6050 5717.5,6040.3 5704.6,6037.1 C5691.7,6033.9 5678.8,6035.3 5665.9,6034.9 C5653,6034.6 5640.1,6034.9 5627.2,6034.9 C5614.3,6034.9 5601.4,6034.9 5588.6,6034.9 C5575.7,6034.9 5562.8,6034.6 5549.9,6034.9 C5537,6035.3 5524.1,6036.7 5511.2,6037.1 C5498.3,6037.4 5485.4,6037.1 5472.6,6037.1 C5459.7,6037.1 5446.8,6037.1 5433.9,6037.1 C5421,6037.1 5408.1,6037.1 5395.2,6037.1 C5382.3,6037.1 5421,6038.5 5356.5,6037.1 C5292.1,6035.6 5073,6029.9 5008.5,6028.5 C4944.1,6027 4982.7,6028.5 4969.9,6028.5 C4957,6028.5 4944.1,6028.5 4931.2,6028.5 C4918.3,6028.5 4905.4,6028.1 4892.5,6028.5 C4879.6,6028.8 4866.7,6028.1 4853.9,6030.6 C4841,6033.1 4828.1,6041.4 4815.2,6043.5 C4802.3,6045.7 4789.4,6043.5 4776.5,6043.5 C4763.6,6043.5 4750.7,6043.2 4737.8,6043.5 C4725,6043.9 4712.1,6044.6 4699.2,6045.7 C4686.3,6046.8 4673.4,6049.3 4660.5,6050 C4647.6,6050.7 4634.7,6050 4621.8,6050 C4608.9,6050 4596.1,6050 4583.2,6050 C4570.3,6050 4558.9,6050 4544.5,6050 C4530.1,6050 4514.3,6050 4497,6050 C4479.8,6050 4459.5,6050 4440.8,6050 C4422,6050 4403.3,6050.4 4384.5,6050 C4365.8,6049.6 4347,6048.6 4328.3,6047.8 C4309.5,6047.1 4290.8,6046.1 4272,6045.7 C4253.3,6045.3 4234.5,6046.4 4215.7,6045.7 C4197,6045 4178.2,6043.2 4159.5,6041.4 C4140.7,6039.6 4122,6037.4 4103.2,6034.9 C4084.5,6032.4 4065.7,6029.2 4047,6026.3 C4028.2,6023.4 4009.5,6022 3990.7,6017.7 C3972,6013.4 3953.2,6006.6 3934.5,6000.5 C3915.7,5994.4 3896.9,5989 3878.2,5981.1 C3859.4,5973.2 3840.7,5963.2 3821.9,5953.1 C3803.2,5943.1 3784.4,5933.4 3765.7,5920.8 C3746.9,5908.3 3728.2,5893.9 3709.4,5877.8 C3690.7,5861.6 3671.9,5843.3 3653.2,5823.9 C3634.4,5804.5 3615.7,5784.1 3596.9,5761.5 C3578.2,5738.9 3559.4,5713.8 3540.6,5688.3 C3521.9,5662.8 3503.1,5648.8 3484.4,5608.6 C3465.6,5568.4 3442.2,5523.6 3428.1,5447.1 C3414.1,5370.7 3400,5249 3400,5150 Z" class="body_outline"/>
-</g>
-<g id="top_glass" class="glass_outline_group" data-source="estimated">
-<path d="M4525.2,4490 C4388.7,4510.8 4493.9,4600 4481.4,4655 C4468.9,4710 4458.5,4765 4450.2,4820 C4441.8,4875 4435.6,4930 4431.4,4985 C4427.2,5040 4425.2,5095 4425.2,5150 C4425.2,5205 4427.2,5260 4431.4,5315 C4435.6,5370 4441.8,5425 4450.2,5480 C4458.5,5535 4468.9,5590 4481.4,5645 C4493.9,5700 4388.7,5789.2 4525.2,5810 C4661.6,5830.8 4889.2,5783.3 5300,5770 C5710.8,5756.7 6633.3,5746.7 6990,5730 C7346.7,5713.3 7365,5853.3 7440,5670 C7515,5486.7 7515,4813.3 7440,4630 C7365,4446.7 7346.7,4586.7 6990,4570 C6633.3,4553.3 5710.8,4543.3 5300,4530 C4889.2,4516.7 4661.6,4469.2 4525.2,4490 Z" class="glass_outline"/>
-<rect id="top_roof_panel" x="5350" y="4590" width="1590" height="1120" rx="160" class="body_outline"/>
-<text x="6040" y="5150" class="small" text-anchor="middle">techo</text>
-<text x="4040" y="5200" class="small" text-anchor="middle">capó</text>
-</g>
-<g id="top_wheels" class="wheels">
-<rect x="3935" y="5817.5" width="650" height="215" class="tire_hidden"/>
-<rect x="3935" y="4267.5" width="650" height="215" class="tire_hidden"/>
-<rect x="6555" y="5812.5" width="650" height="215" class="tire_hidden"/>
-<rect x="6555" y="4272.5" width="650" height="215" class="tire_hidden"/>
-</g>
-<g id="top_wheel_centers" class="wheel_centers">
-<line x1="4210" y1="5925" x2="4310" y2="5925" class="center_mark"/>
-<line x1="4260" y1="5875" x2="4260" y2="5975" class="center_mark"/>
-<line x1="4210" y1="4375" x2="4310" y2="4375" class="center_mark"/>
-<line x1="4260" y1="4325" x2="4260" y2="4425" class="center_mark"/>
-<line x1="6830" y1="5920" x2="6930" y2="5920" class="center_mark"/>
-<line x1="6880" y1="5870" x2="6880" y2="5970" class="center_mark"/>
-<line x1="6830" y1="4380" x2="6930" y2="4380" class="center_mark"/>
-<line x1="6880" y1="4330" x2="6880" y2="4430" class="center_mark"/>
-</g>
-<g id="top_mirrors" class="mirrors">
-<path d="M4720,5950 C4695,5971.7 4675,6052.5 4680,6080 C4685,6107.5 4723.3,6120 4750,6115 C4776.7,6110 4826.7,6077.5 4840,6050 C4853.3,6022.5 4850,5966.7 4830,5950 C4810,5933.3 4745,5928.3 4720,5950 Z" class="mirror"/>
-<path d="M4720,4350 C4695,4328.3 4675,4247.5 4680,4220 C4685,4192.5 4723.3,4180 4750,4185 C4776.7,4190 4826.7,4222.5 4840,4250 C4853.3,4277.5 4850,4333.3 4830,4350 C4810,4366.7 4745,4371.7 4720,4350 Z" class="mirror"/>
-</g>
-<g id="top_lighting" class="lighting" data-source="estimated">
-<path d="M3450,5550 C3451.7,5586.7 3476.7,5703.3 3510,5770 C3543.3,5836.7 3620,5926.7 3650,5950 C3680,5973.3 3705,5951.7 3690,5910 C3675,5868.3 3591.7,5760 3560,5700 C3528.3,5640 3518.3,5575 3500,5550 C3481.7,5525 3448.3,5513.3 3450,5550 Z" class="lamp_housing"/>
-<path d="M3520,5570 L3540,5700 L3650,5920" class="drl"/>
-<path d="M7290,5990 C7323.3,5973.3 7433.3,5923.3 7470,5850 C7506.7,5776.7 7511.7,5600 7510,5550 C7508.3,5500 7475,5506.7 7460,5550 C7445,5593.3 7451.7,5743.3 7420,5810 C7388.3,5876.7 7291.7,5920 7270,5950 C7248.3,5980 7256.7,6006.7 7290,5990 Z" class="lamp_housing"/>
-<path d="M7310,5950 L7450,5810 L7490,5570" class="taillight"/>
-<path d="M3450,4750 C3451.7,4713.3 3476.7,4596.7 3510,4530 C3543.3,4463.3 3620,4373.3 3650,4350 C3680,4326.7 3705,4348.3 3690,4390 C3675,4431.7 3591.7,4540 3560,4600 C3528.3,4660 3518.3,4725 3500,4750 C3481.7,4775 3448.3,4786.7 3450,4750 Z" class="lamp_housing"/>
-<path d="M3520,4730 L3540,4600 L3650,4380" class="drl"/>
-<path d="M7290,4310 C7323.3,4326.7 7433.3,4376.7 7470,4450 C7506.7,4523.3 7511.7,4700 7510,4750 C7508.3,4800 7475,4793.3 7460,4750 C7445,4706.7 7451.7,4556.7 7420,4490 C7388.3,4423.3 7291.7,4380 7270,4350 C7248.3,4320 7256.7,4293.3 7290,4310 Z" class="lamp_housing"/>
-<path d="M7310,4350 L7450,4490 L7490,4730" class="taillight"/>
-</g>
-<g id="top_optical_anchor" class="optical_anchor" data-hardpoint="opticalAnchor">
-<circle cx="3520" cy="5570" r="70" class="anchor_ring"/>
-<circle cx="3520" cy="5570" r="18" class="anchor_dot"/>
-<line x1="3400" y1="5570" x2="3440" y2="5570" class="anchor_tick"/>
-<line x1="3600" y1="5570" x2="3640" y2="5570" class="anchor_tick"/>
-<line x1="3520" y1="5450" x2="3520" y2="5490" class="anchor_tick"/>
-<line x1="3520" y1="5650" x2="3520" y2="5690" class="anchor_tick"/>
-<line x1="3520" y1="5570" x2="3220" y2="6270" class="leader_line"/>
-<text x="3200" y="6290" class="anchor_text" text-anchor="end">optical_anchor</text>
-<text x="3200" y="6360" class="small" text-anchor="end">x +0,42 = lado izquierdo</text>
-</g>
-<g id="top_dimension_lines" class="dimension_lines">
-<line x1="6690" y1="4250" x2="8140" y2="4250" class="extension_line"/>
-<line x1="6690" y1="6050" x2="8140" y2="6050" class="extension_line"/>
-<line x1="8100" y1="4250" x2="8100" y2="6050" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="8140" y="5150" class="dimension_text" text-anchor="middle" transform="rotate(-90 8140 5150)">ancho 1,80 m</text>
-<line x1="4770" y1="4185" x2="3060" y2="4185" class="extension_line"/>
-<line x1="4770" y1="6115" x2="3060" y2="6115" class="extension_line"/>
-<line x1="3100" y1="4185" x2="3100" y2="6115" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="3060" y="5150" class="dimension_text" text-anchor="middle" transform="rotate(-90 3060 5150)">espejos ≈1,93 m (est.)</text>
-</g>
-</g>
-<g id="front_view" class="view" data-view="front">
-<text x="450" y="1020" class="view_title" text-anchor="start">FRENTE · izquierda del carro (+X) a la derecha</text>
-<g id="front_reference_axes" class="reference_axes">
-<line x1="350" y1="2900" x2="2650" y2="2900" class="ground_line"/>
-<line x1="1500" y1="3020" x2="1500" y2="1290" class="axis_line"/>
-<text x="1520" y="1270" class="small" text-anchor="start">x = 0</text>
-</g>
-<g id="front_body_outline" class="body_outline" data-source="traced-normalized">
-<path id="front_body_outline_path" d="M616,2868.6 C555.8,2863.4 610,2847.7 608,2837.2 C606,2826.7 604.7,2816.3 604,2805.8 C603.3,2795.3 604.7,2784.9 604,2774.4 C603.3,2763.9 600.7,2753.5 600,2743 C599.3,2732.5 600,2722.1 600,2711.6 C600,2701.1 599.7,2690.7 600,2680.2 C600.3,2669.7 602,2659.3 602,2648.8 C602,2638.4 600,2627.9 600,2617.4 C600,2607 601.7,2596.5 602,2586 C602.3,2575.6 602.3,2565.1 602,2554.6 C601.7,2544.2 600.3,2533.7 600,2523.2 C599.7,2512.8 599.7,2502.3 600,2491.8 C600.3,2481.4 602,2470.9 602,2460.4 C602,2450 600,2439.5 600,2429 C600,2418.6 601,2408.1 602,2397.6 C603,2387.2 605,2376.7 606,2366.2 C607,2355.8 608,2345.3 608,2334.8 C608,2324.4 606.7,2313.9 606,2303.4 C605.3,2293 604,2282.5 604,2272 C604,2261.6 605.3,2251.1 606,2240.6 C606.7,2230.2 607.7,2219.7 608,2209.2 C608.4,2198.8 607.7,2188.3 608,2177.8 C608.4,2167.4 609,2156.9 610,2146.5 C611,2136 611.7,2125.5 614,2115.1 C616.4,2104.6 618.7,2094.1 624.1,2083.7 C629.4,2073.2 639.1,2062.7 646.1,2052.3 C653.1,2041.8 658.1,2031.3 666.1,2020.9 C674.2,2010.4 688.2,1999.9 694.2,1989.5 C700.2,1979 679.5,1999.9 702.2,1958.1 C724.9,1916.2 807.1,1780.1 830.5,1738.3 C853.9,1696.4 837.9,1717.3 842.5,1706.9 C847.2,1696.4 853.2,1685.9 858.6,1675.5 C863.9,1665 869.3,1654.6 874.6,1644.1 C880,1633.6 885,1623.2 890.6,1612.7 C896.3,1602.2 902.3,1591.8 908.7,1581.3 C915,1570.8 921.7,1560.4 928.7,1549.9 C935.7,1539.4 942.1,1529 950.8,1518.5 C959.5,1508 951.1,1497.6 980.8,1487.1 C1010.6,1476.6 980.8,1460.9 1129.2,1455.7 C1277.5,1450.5 1722.5,1450.5 1870.8,1455.7 C2019.2,1460.9 1989.4,1476.6 2019.2,1487.1 C2048.9,1497.6 2040.5,1508 2049.2,1518.5 C2057.9,1529 2064.3,1539.4 2071.3,1549.9 C2078.3,1560.4 2085,1570.8 2091.3,1581.3 C2097.7,1591.8 2103.7,1602.2 2109.4,1612.7 C2115,1623.2 2120,1633.6 2125.4,1644.1 C2130.7,1654.6 2136.1,1665 2141.4,1675.5 C2146.8,1685.9 2152.8,1696.4 2157.5,1706.9 C2162.1,1717.3 2146.1,1696.4 2169.5,1738.3 C2192.9,1780.1 2275.1,1916.2 2297.8,1958.1 C2320.5,1999.9 2299.8,1979 2305.8,1989.5 C2311.8,1999.9 2325.8,2010.4 2333.9,2020.9 C2341.9,2031.3 2346.9,2041.8 2353.9,2052.3 C2360.9,2062.7 2370.6,2073.2 2375.9,2083.7 C2381.3,2094.1 2383.6,2104.6 2386,2115.1 C2388.3,2125.5 2389,2136 2390,2146.5 C2391,2156.9 2391.6,2167.4 2392,2177.8 C2392.3,2188.3 2391.6,2198.8 2392,2209.2 C2392.3,2219.7 2393.3,2230.2 2394,2240.6 C2394.7,2251.1 2396,2261.6 2396,2272 C2396,2282.5 2394.7,2293 2394,2303.4 C2393.3,2313.9 2392,2324.4 2392,2334.8 C2392,2345.3 2393,2355.8 2394,2366.2 C2395,2376.7 2397,2387.2 2398,2397.6 C2399,2408.1 2400,2418.6 2400,2429 C2400,2439.5 2398,2450 2398,2460.4 C2398,2470.9 2399.7,2481.4 2400,2491.8 C2400.3,2502.3 2400.3,2512.8 2400,2523.2 C2399.7,2533.7 2398.3,2544.2 2398,2554.6 C2397.7,2565.1 2397.7,2575.6 2398,2586 C2398.3,2596.5 2400,2607 2400,2617.4 C2400,2627.9 2398,2638.4 2398,2648.8 C2398,2659.3 2399.7,2669.7 2400,2680.2 C2400.3,2690.7 2400,2701.1 2400,2711.6 C2400,2722.1 2400.7,2732.5 2400,2743 C2399.3,2753.5 2396.7,2763.9 2396,2774.4 C2395.3,2784.9 2396.7,2795.3 2396,2805.8 C2395.3,2816.3 2394,2826.7 2392,2837.2 C2390,2847.7 2444.2,2863.4 2384,2868.6 C2323.7,2873.8 2133.5,2868.6 2030.4,2868.6 C1927.2,2868.6 1853.6,2868.6 1765.2,2868.6 C1676.8,2868.6 1588.4,2868.6 1500,2868.6 C1411.6,2868.6 1323.2,2868.6 1234.8,2868.6 C1146.4,2868.6 1072.8,2868.6 969.6,2868.6 C866.5,2868.6 676.3,2873.8 616,2868.6 Z" class="body_outline"/>
-</g>
-<g id="front_glass" class="glass_outline_group" data-source="estimated">
-<path d="M816.5,1816.8 L996.9,1502.8 L2019.2,1502.8 L2199.6,1816.8 Z" class="glass_outline"/>
-</g>
-<g id="front_mirrors" class="mirrors">
-<path d="M2280,1880 C2260,1860 2275,1798.3 2300,1780 C2325,1761.7 2402.5,1760 2430,1770 C2457.5,1780 2466.7,1818.3 2465,1840 C2463.3,1861.7 2450.8,1893.3 2420,1900 C2389.2,1906.7 2300,1900 2280,1880 Z" class="mirror"/>
-<path d="M720,1880 C740,1860 725,1798.3 700,1780 C675,1761.7 597.5,1760 570,1770 C542.5,1780 533.3,1818.3 535,1840 C536.7,1861.7 549.2,1893.3 580,1900 C610.8,1906.7 700,1900 720,1880 Z" class="mirror"/>
-</g>
-<g id="front_wheels" class="wheels">
-<rect x="2167.5" y="2250" width="215" height="650" class="tire_hidden"/>
-<rect x="2167.5" y="2730" width="215" height="170" class="tire"/>
-<rect x="617.5" y="2250" width="215" height="650" class="tire_hidden"/>
-<rect x="617.5" y="2730" width="215" height="170" class="tire"/>
-</g>
-<g id="front_wheel_centers" class="wheel_centers">
-<line x1="2225" y1="2575" x2="2325" y2="2575" class="center_mark"/>
-<line x1="2275" y1="2525" x2="2275" y2="2625" class="center_mark"/>
-<line x1="675" y1="2575" x2="775" y2="2575" class="center_mark"/>
-<line x1="725" y1="2525" x2="725" y2="2625" class="center_mark"/>
-</g>
-<g id="front_lighting" class="lighting" data-source="estimated">
-<path d="M1870,2200 C1945,2208.3 2268.3,2181.7 2350,2160 C2431.7,2138.3 2435,2078.3 2360,2070 C2285,2061.7 1981.7,2088.3 1900,2110 C1818.3,2131.7 1795,2191.7 1870,2200 Z" class="lamp_housing"/>
-<path d="M1920,2180 L2020,2154 L2270,2123" class="drl"/>
-<path d="M1130,2200 C1055,2208.3 731.7,2181.7 650,2160 C568.3,2138.3 565,2078.3 640,2070 C715,2061.7 1018.3,2088.3 1100,2110 C1181.7,2131.7 1205,2191.7 1130,2200 Z" class="lamp_housing"/>
-<path d="M1080,2180 L980,2154 L730,2123" class="drl"/>
-</g>
-<g id="front_optical_anchor" class="optical_anchor" data-hardpoint="opticalAnchor">
-<circle cx="1920" cy="2180" r="70" class="anchor_ring"/>
-<circle cx="1920" cy="2180" r="18" class="anchor_dot"/>
-<line x1="1800" y1="2180" x2="1840" y2="2180" class="anchor_tick"/>
-<line x1="2000" y1="2180" x2="2040" y2="2180" class="anchor_tick"/>
-<line x1="1920" y1="2060" x2="1920" y2="2100" class="anchor_tick"/>
-<line x1="1920" y1="2260" x2="1920" y2="2300" class="anchor_tick"/>
-<line x1="1920" y1="2180" x2="2300" y2="1560" class="leader_line"/>
-<text x="2320" y="1580" class="anchor_text" text-anchor="start">optical_anchor</text>
-<text x="2320" y="1650" class="small" text-anchor="start">x +0,42 · z 0,72</text>
-</g>
-<g id="front_dimension_lines" class="dimension_lines">
-<line x1="600" y1="2900" x2="600" y2="3460" class="extension_line"/>
-<line x1="2400" y1="2900" x2="2400" y2="3460" class="extension_line"/>
-<line x1="600" y1="3420" x2="2400" y2="3420" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="1500" y="3390" class="dimension_text" text-anchor="middle">ancho de carrocería 1,80 m</text>
-<line x1="725" y1="2900" x2="725" y2="3200" class="extension_line"/>
-<line x1="2275" y1="2900" x2="2275" y2="3200" class="extension_line"/>
-<line x1="725" y1="3160" x2="2275" y2="3160" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="1500" y="3130" class="dimension_text" text-anchor="middle">vía delantera 1,55 m</text>
-<line x1="600" y1="2900" x2="300" y2="2900" class="extension_line"/>
-<line x1="1200" y1="1440" x2="300" y2="1440" class="extension_line"/>
-<line x1="340" y1="2900" x2="340" y2="1440" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="300" y="2170" class="dimension_text" text-anchor="middle" transform="rotate(-90 300 2170)">alto 1,46 m</text>
-<line x1="1920" y1="2900" x2="2700" y2="2900" class="extension_line"/>
-<line x1="2400" y1="2180" x2="2700" y2="2180" class="extension_line"/>
-<line x1="2660" y1="2900" x2="2660" y2="2180" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="2700" y="2540" class="dimension_text" text-anchor="middle" transform="rotate(-90 2700 2540)">z 0,72</text>
-<line x1="1080" y1="2180" x2="1080" y2="2640" class="extension_line"/>
-<line x1="1920" y1="2180" x2="1920" y2="2640" class="extension_line"/>
-<line x1="1080" y1="2600" x2="1920" y2="2600" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="1500" y="2570" class="dimension_text" text-anchor="middle">puntas interiores 0,84</text>
-</g>
-</g>
-<g id="rear_view" class="view" data-view="rear">
-<text x="8430" y="1020" class="view_title" text-anchor="start">POSTERIOR · izquierda del carro (+X) a la izquierda</text>
-<g id="rear_reference_axes" class="reference_axes">
-<line x1="8330" y1="2900" x2="10630" y2="2900" class="ground_line"/>
-<line x1="9480" y1="3020" x2="9480" y2="1290" class="axis_line"/>
-</g>
-<g id="rear_body_outline" class="body_outline" data-source="traced-normalized">
-<path id="rear_body_outline_path" d="M8594.1,2868.7 C8533.7,2863.5 8588.1,2847.8 8586.1,2837.4 C8584,2826.9 8582.7,2816.5 8582,2806.1 C8581.3,2795.6 8582,2785.2 8582,2774.7 C8582,2764.3 8582.4,2753.9 8582,2743.4 C8581.7,2733 8580.3,2722.6 8580,2712.1 C8579.7,2701.7 8580,2691.2 8580,2680.8 C8580,2670.4 8580,2659.9 8580,2649.5 C8580,2639.1 8580,2628.6 8580,2618.2 C8580,2607.7 8580,2597.3 8580,2586.9 C8580,2576.4 8579.7,2566 8580,2555.5 C8580.3,2545.1 8581.7,2534.7 8582,2524.2 C8582.4,2513.8 8581.7,2503.4 8582,2492.9 C8582.4,2482.5 8584,2472 8584,2461.6 C8584,2451.2 8582.7,2440.7 8582,2430.3 C8581.3,2419.9 8579.7,2409.4 8580,2399 C8580.3,2388.5 8582.7,2378.1 8584,2367.7 C8585.4,2357.2 8588.1,2346.8 8588.1,2336.4 C8588.1,2325.9 8584.7,2315.5 8584,2305 C8583.4,2294.6 8583.7,2284.2 8584,2273.7 C8584.4,2263.3 8585.4,2252.9 8586.1,2242.4 C8586.7,2232 8587.7,2221.5 8588.1,2211.1 C8588.4,2200.7 8587.7,2190.2 8588.1,2179.8 C8588.4,2169.3 8589.1,2158.9 8590.1,2148.5 C8591.1,2138 8591.8,2127.6 8594.1,2117.2 C8596.5,2106.7 8599.8,2096.3 8604.2,2085.8 C8608.6,2075.4 8615,2065 8620.4,2054.5 C8625.7,2044.1 8632.1,2033.7 8636.5,2023.2 C8640.9,2012.8 8643.9,2002.3 8646.6,1991.9 C8649.3,1981.5 8628.4,2002.3 8652.6,1960.6 C8676.9,1918.8 8767,1783.1 8791.9,1741.4 C8816.8,1699.6 8796.9,1720.5 8802,1710.1 C8807,1699.6 8816.8,1689.2 8822.2,1678.8 C8827.5,1668.3 8829.6,1657.9 8834.3,1647.5 C8839,1637 8844.7,1626.6 8850.4,1616.1 C8856.1,1605.7 8863.2,1595.3 8868.6,1584.8 C8873.9,1574.4 8877.3,1563.9 8882.7,1553.5 C8888.1,1543.1 8892.1,1532.6 8900.9,1522.2 C8909.6,1511.8 8907.9,1501.3 8935.2,1490.9 C8962.4,1480.4 8904.2,1464.8 9064.3,1459.6 C9224.4,1454.4 9735.6,1454.4 9895.7,1459.6 C10055.8,1464.8 9997.6,1480.4 10024.8,1490.9 C10052.1,1501.3 10050.4,1511.8 10059.1,1522.2 C10067.9,1532.6 10071.9,1543.1 10077.3,1553.5 C10082.7,1563.9 10086.1,1574.4 10091.4,1584.8 C10096.8,1595.3 10103.9,1605.7 10109.6,1616.1 C10115.3,1626.6 10121,1637 10125.7,1647.5 C10130.4,1657.9 10132.5,1668.3 10137.8,1678.8 C10143.2,1689.2 10153,1699.6 10158,1710.1 C10163.1,1720.5 10143.2,1699.6 10168.1,1741.4 C10193,1783.1 10283.1,1918.8 10307.4,1960.6 C10331.6,2002.3 10310.7,1981.5 10313.4,1991.9 C10316.1,2002.3 10319.1,2012.8 10323.5,2023.2 C10327.9,2033.7 10334.3,2044.1 10339.6,2054.5 C10345,2065 10351.4,2075.4 10355.8,2085.8 C10360.2,2096.3 10363.5,2106.7 10365.9,2117.2 C10368.2,2127.6 10368.9,2138 10369.9,2148.5 C10370.9,2158.9 10371.6,2169.3 10371.9,2179.8 C10372.3,2190.2 10371.6,2200.7 10371.9,2211.1 C10372.3,2221.5 10373.3,2232 10373.9,2242.4 C10374.6,2252.9 10375.6,2263.3 10376,2273.7 C10376.3,2284.2 10376.6,2294.6 10376,2305 C10375.3,2315.5 10371.9,2325.9 10371.9,2336.4 C10371.9,2346.8 10374.6,2357.2 10376,2367.7 C10377.3,2378.1 10379.7,2388.5 10380,2399 C10380.3,2409.4 10378.7,2419.9 10378,2430.3 C10377.3,2440.7 10376,2451.2 10376,2461.6 C10376,2472 10377.6,2482.5 10378,2492.9 C10378.3,2503.4 10377.6,2513.8 10378,2524.2 C10378.3,2534.7 10379.7,2545.1 10380,2555.5 C10380.3,2566 10380,2576.4 10380,2586.9 C10380,2597.3 10380,2607.7 10380,2618.2 C10380,2628.6 10380,2639.1 10380,2649.5 C10380,2659.9 10380,2670.4 10380,2680.8 C10380,2691.2 10380.3,2701.7 10380,2712.1 C10379.7,2722.6 10378.3,2733 10378,2743.4 C10377.6,2753.9 10378,2764.3 10378,2774.7 C10378,2785.2 10378.7,2795.6 10378,2806.1 C10377.3,2816.5 10376,2826.9 10373.9,2837.4 C10371.9,2847.8 10426.3,2863.5 10365.9,2868.7 C10305.5,2873.9 10114.9,2868.7 10011.5,2868.7 C9908.2,2868.7 9834.3,2868.7 9745.8,2868.7 C9657.2,2868.7 9568.6,2868.7 9480,2868.7 C9391.4,2868.7 9302.8,2868.7 9214.2,2868.7 C9125.7,2868.7 9051.8,2868.7 8948.5,2868.7 C8845.1,2868.7 8654.5,2873.9 8594.1,2868.7 Z" class="body_outline"/>
-</g>
-<g id="rear_glass" class="glass_outline_group" data-source="estimated">
-<path d="M8781.8,1851 L8963.4,1514.4 L9992.6,1514.4 L10174.2,1851 Z" class="glass_outline"/>
-<path d="M9165.2,2348.1 L9790.8,2348.1 L9790.8,2492.9 L9165.2,2492.9 Z" class="lamp_housing"/>
-<text x="9480" y="2444.4" class="small" text-anchor="middle">placa</text>
-</g>
-<g id="rear_mirrors" class="mirrors">
-<path d="M8700,1880 C8720,1860 8705,1798.3 8680,1780 C8655,1761.7 8577.5,1760 8550,1770 C8522.5,1780 8513.3,1818.3 8515,1840 C8516.7,1861.7 8529.2,1893.3 8560,1900 C8590.8,1906.7 8680,1900 8700,1880 Z" class="mirror"/>
-<path d="M10260,1880 C10240,1860 10255,1798.3 10280,1780 C10305,1761.7 10382.5,1760 10410,1770 C10437.5,1780 10446.7,1818.3 10445,1840 C10443.3,1861.7 10430.8,1893.3 10400,1900 C10369.2,1906.7 10280,1900 10260,1880 Z" class="mirror"/>
-</g>
-<g id="rear_wheels" class="wheels">
-<rect x="8602.5" y="2250" width="215" height="650" class="tire_hidden"/>
-<rect x="8602.5" y="2700" width="215" height="200" class="tire"/>
-<rect x="10142.5" y="2250" width="215" height="650" class="tire_hidden"/>
-<rect x="10142.5" y="2700" width="215" height="200" class="tire"/>
-</g>
-<g id="rear_wheel_centers" class="wheel_centers">
-<line x1="8660" y1="2575" x2="8760" y2="2575" class="center_mark"/>
-<line x1="8710" y1="2525" x2="8710" y2="2625" class="center_mark"/>
-<line x1="10200" y1="2575" x2="10300" y2="2575" class="center_mark"/>
-<line x1="10250" y1="2525" x2="10250" y2="2625" class="center_mark"/>
-</g>
-<g id="rear_lighting" class="lighting" data-source="estimated">
-<path d="M9120,2000 C9050,2003.3 8751.7,1975 8680,1960 C8608.3,1945 8620,1913.3 8690,1910 C8760,1906.7 9028.3,1925 9100,1940 C9171.7,1955 9190,1996.7 9120,2000 Z" class="lamp_housing"/>
-<path d="M8710,1935 L8950,1945 L9020,1970 L9100,1970" class="taillight"/>
-<path d="M9840,2000 C9910,2003.3 10208.3,1975 10280,1960 C10351.7,1945 10340,1913.3 10270,1910 C10200,1906.7 9931.7,1925 9860,1940 C9788.3,1955 9770,1996.7 9840,2000 Z" class="lamp_housing"/>
-<path d="M10250,1935 L10010,1945 L9940,1970 L9860,1970" class="taillight"/>
-</g>
-<g id="rear_dimension_lines" class="dimension_lines">
-<line x1="8580" y1="2900" x2="8580" y2="3460" class="extension_line"/>
-<line x1="10380" y1="2900" x2="10380" y2="3460" class="extension_line"/>
-<line x1="8580" y1="3420" x2="10380" y2="3420" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="9480" y="3390" class="dimension_text" text-anchor="middle">ancho de carrocería 1,80 m</text>
-<line x1="8710" y1="2900" x2="8710" y2="3200" class="extension_line"/>
-<line x1="10250" y1="2900" x2="10250" y2="3200" class="extension_line"/>
-<line x1="8710" y1="3160" x2="10250" y2="3160" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="9480" y="3130" class="dimension_text" text-anchor="middle">vía posterior 1,54 m</text>
-<line x1="8900" y1="2900" x2="8520" y2="2900" class="extension_line"/>
-<line x1="8900" y1="1950" x2="8520" y2="1950" class="extension_line"/>
-<line x1="8560" y1="2900" x2="8560" y2="1950" class="dimension_line" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-<text x="8520" y="2425" class="dimension_text" text-anchor="middle" transform="rotate(-90 8520 2425)">pilotos z ≈0,95</text>
-</g>
-</g>
-<g id="legend" class="legend">
-<text x="250" y="4250" class="view_title" text-anchor="start">Leyenda</text>
-<rect x="250" y="4335" width="180" height="60" class="body_outline"/>
-<text x="480" y="4380" class="label" text-anchor="start">Contorno trazado de la referencia y normalizado</text>
-<rect x="250" y="4445" width="180" height="60" class="glass_outline"/>
-<text x="480" y="4490" class="label" text-anchor="start">Cristales (estimados)</text>
-<line x1="250" y1="4585" x2="430" y2="4585" class="character_line"/>
-<text x="480" y="4600" class="label" text-anchor="start">Líneas de carácter (estimadas)</text>
-<line x1="250" y1="4695" x2="430" y2="4695" class="tire_hidden"/>
-<text x="480" y="4710" class="label" text-anchor="start">Neumático oculto</text>
-<line x1="250" y1="4805" x2="430" y2="4805" class="axis_line"/>
-<text x="480" y="4820" class="label" text-anchor="start">Ejes y estaciones</text>
-<line x1="250" y1="4915" x2="430" y2="4915" class="reference_line"/>
-<text x="480" y="4930" class="label" text-anchor="start">Techo y cintura</text>
-<line x1="250" y1="5025" x2="430" y2="5025" class="drl"/>
-<text x="480" y="5040" class="label" text-anchor="start">Luz diurna delantera</text>
-<line x1="250" y1="5135" x2="430" y2="5135" class="taillight"/>
-<text x="480" y="5150" class="label" text-anchor="start">Piloto posterior</text>
-<circle cx="340" cy="5245" r="45" class="anchor_ring"/>
-<circle cx="340" cy="5245" r="14" class="anchor_dot"/>
-<text x="480" y="5260" class="label" text-anchor="start">optical_anchor: punta interior de la luz diurna IZQUIERDA del carro (+X)</text>
-<text x="250" y="5420" class="note" text-anchor="start">Sistema: Blender, metros, +Z arriba, frente −Y, izquierda del conductor +X, derecha −X.</text>
-<text x="250" y="5505" class="note" text-anchor="start">Origen: suelo, centro del largo total y del ancho. glTF: (x, y, z) → (x, z, −y) solo por el exportador.</text>
-<text x="250" y="5590" class="note" text-anchor="start">Valores en automobile-B-dimensions.json y automobile-B-hardpoints.json (fuente de verdad).</text>
-<text x="250" y="5675" class="note" text-anchor="start">Las vistas de la referencia no coinciden entre sí; ver AUTOMOBILE-B-DESIGN.md.</text>
-</g>
+  <text x="340" y="4000" class="heading" text-anchor="start">Lectura del plano</text>
+  <rect class="body" x="350" y="4230" width="210" height="75"/>
+  <text x="650" y="4290" class="label" text-anchor="start">Contorno reconstruido</text>
+  <rect class="glass" x="350" y="4410" width="210" height="75"/>
+  <text x="650" y="4470" class="label" text-anchor="start">Apertura estimada</text>
+  <line id="key_seam" class="seam" x1="350" y1="4625" x2="560" y2="4625"/>
+  <text x="650" y="4650" class="label" text-anchor="start">Junta propuesta</text>
+  <line id="key_hidden" class="hidden" x1="350" y1="4805" x2="560" y2="4805"/>
+  <text x="650" y="4830" class="label" text-anchor="start">Neumático oculto</text>
+  <line id="key_axis" class="axis" x1="350" y1="4985" x2="560" y2="4985"/>
+  <text x="650" y="5010" class="label" text-anchor="start">Eje de referencia</text>
+  <rect class="underbody" x="350" y="5130" width="210" height="75"/>
+  <text x="650" y="5190" class="label" text-anchor="start">Bajos · mínimo 150</text>
+  <circle cx="455" cy="5520" r="48" class="anchor"/>
+  <text x="650" y="5545" class="index" text-anchor="start">optical_anchor</text>
+  <text x="350" y="5735" class="label" text-anchor="start">Extremo interior de la luz diurna</text>
+  <text x="350" y="5840" class="label" text-anchor="start">izquierda · único punto funcional</text>
+  <text x="350" y="6040" class="number" text-anchor="start">XYZ    +420   /   −1970   /   +720</text>
+  <text x="8340" y="4000" class="heading" text-anchor="start">Batalla en estudio</text>
+  <text x="8340" y="4210" class="label" text-anchor="start">Mismo frente y cola fija</text>
+  <text x="8340" y="4580" class="number" text-anchor="start">extendedWheelbase</text>
+  <line id="extendedWheelbase_end" class="guide" x1="10400" y1="4660" x2="10400" y2="5135"/>
+  <line id="extendedWheelbase_axis" class="axis" x1="9760" y1="4645" x2="9760" y2="5135"/>
+  <path id="extendedWheelbase_arch" class="detail" d="M9400 5045 A360 360 0 0 1 10120 5045"/>
+  <line id="dim_extendedWheelbase" class="dim" x1="9760" y1="5140" x2="10400" y2="5140"/>
+  <text x="10080" y="5120" class="number" text-anchor="middle">640</text>
+  <text x="8340" y="4930" class="label" text-anchor="start">2680 mm</text>
+  <text x="8340" y="5345" class="number" text-anchor="start">standardWheelbase</text>
+  <line id="standardWheelbase_end" class="guide" x1="10400" y1="5425" x2="10400" y2="5900"/>
+  <line id="standardWheelbase_axis" class="axis" x1="9700" y1="5410" x2="9700" y2="5900"/>
+  <path id="standardWheelbase_arch" class="detail" d="M9340 5810 A360 360 0 0 1 10060 5810"/>
+  <line id="dim_standardWheelbase" class="dim" x1="9700" y1="5905" x2="10400" y2="5905"/>
+  <text x="10050" y="5885" class="number" text-anchor="middle">700</text>
+  <text x="8340" y="5695" class="label" text-anchor="start">2620 mm</text>
+  <text x="8340" y="6200" class="label" text-anchor="start">Desplazamiento del eje   +60</text>
+  <text x="350" y="6640" class="label" text-anchor="start">Rueda Ø650   /   Rin Ø457,2   /   Centro z 325   /   Abertura R360   /   Relieve R415</text>
+  <text x="10600" y="6640" class="index" text-anchor="end">Guía para arcilla   ·   Revisión 02</text>
 </svg>

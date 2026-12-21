@@ -1,14 +1,12 @@
 # REPU — MAGNETIC WORLD
 ## Dirección creativa, experiencia inmersiva e implementación por fases
 
-> **Estado al 17 de diciembre de 2026.** Fase 0 completada el 14 de diciembre.
-> Fase 0.5.5 documentada y en revisión del propietario. El rediseño sigue
-> sin implementar. La producción del automóvil está dividida en las
-> subfases 0.5.6-A a 0.5.6-G (§14). La 0.5.6-C (arquitectura y presupuesto
-> geométrico) está documentada y en revisión del propietario. Consolida el
-> brief y los planos que pedían A y B a partir de las referencias. No hay
-> modelo 3D ni renders. Cada subfase requiere autorización expresa. La
-> Fase 1 integra después el resultado en la escena 01.
+> **Estado al 21 de diciembre de 2026.** Fase 0 completada. La 0.5.5
+> sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
+> propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
+> **Pausa antes de D**. Arquitectura pendiente de aprobación. Sin modelo,
+> renders, medición del rediseño ni implementación. D exige autorización
+> explícita en un prompt independiente. La Fase 1 requiere G aprobada.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
 > y la opción B para el automóvil. El guion de la §9 sustituye el storyboard
@@ -123,8 +121,8 @@ Al finalizar cada fase:
 
 Una aprobación de una fase autoriza únicamente la siguiente fase indicada.
 Las subfases 0.5.6-A a 0.5.6-G cuentan como fases independientes: aprobar
-una autoriza solo la siguiente letra. En la pausa de 0.5.5, la autorización
-de 0.5.6-A llegará mediante un prompt independiente.
+una autoriza solo la siguiente letra, salvo pausa expresa. La revisión
+C.1 no autoriza D. El arranque de D requiere un prompt independiente.
 
 No interpretes una pregunta, observación o solicitud de explicación como
 autorización para avanzar.
@@ -1184,13 +1182,13 @@ No te limites a reducir proporcionalmente una composición de escritorio.
 
 | Formato | Referencias mínimas | Prioridad de composición |
 |---|---|---|
-| Móvil pequeño | 320 × 568, 375 × 667 | Un protagonista, texto próximo, menos etiquetas y espacio para controles. Permitir mayor altura de contenido. |
+| Móvil pequeño | 320 × 568, 360 × 640, 375 × 667 | Un protagonista, texto próximo, menos etiquetas y espacio para controles. Permitir mayor altura de contenido. |
 | Móvil convencional | 360 × 800, 390 × 844 | Lectura vertical conjunta con el objeto, sin huecos dependientes del alto del navegador. |
 | Móvil grande | 412 × 915, 430 × 932 | Aprovechar el alto para relieve y suelo, sin separar el titular de la acción. |
-| Tablet | 768 × 1024 y giro | Mantener unidad vertical o repartir en dos áreas si cabe el texto real. Comprobar tacto. |
+| Tablet | 768 × 1024, 820 × 1180 y giro a 1024 × 768 | Mantener unidad vertical o repartir en dos áreas si cabe el texto real. Comprobar tacto. |
 | Escritorio | 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080 | Composición asimétrica con eje de cámara, espacio negativo y profundidad lateral. |
-| Ultrapanorámica | Probar también 21:9 | Extender entorno lateral. Conservar la pareja objeto y mensaje en el centro útil, sin estirar el vehículo. |
-| Horizontal baja | 844 × 390 y giro de móviles pequeños | Distribuir en paralelo antes de reducir letra. Si no cabe, permitir flujo vertical y retirar ornamentos. |
+| Ultrapanorámica | 21:9 y 2560 × 1080 | Extender entorno lateral. Conservar la pareja objeto y mensaje en el centro útil, sin estirar el vehículo. |
+| Horizontal baja | 568 × 320, 667 × 375, 844 × 390 | Distribuir en paralelo antes de reducir letra. Si no cabe, permitir flujo vertical y retirar ornamentos. |
 
 ## 12.2. Matriz de encuadres y áreas de lectura
 
@@ -1518,7 +1516,7 @@ independiente antes de iniciar cualquier fase posterior.
 ## FASE 0.5.6 — PRODUCCIÓN DEL AUTOMÓVIL B
 
 **Etapa propuesta por el propietario el 17 de diciembre de 2026. En
-curso: 0.5.6-C documentada y pendiente de aprobación.** Convierte la
+revisión tras la auditoría 0.5.6-C.1.** Convierte la
 dirección B de la §4 en un recurso maestro reutilizable en 01, en el ascenso de 02 y en 07, antes de integrarlo
 en la landing en la Fase 1.
 
@@ -1527,6 +1525,7 @@ en la landing en la Fase 1.
 | 0.5.6-A | Diseño industrial y definición visual del automóvil | Brief de diseño, firma lumínica y anclaje óptico aprobados |
 | 0.5.6-B | Vistas maestras y referencias geométricas | Planos ortogonales acotados y hoja de puntos de referencia |
 | 0.5.6-C | Arquitectura del modelo 3D y presupuesto geométrico | Formato de entrega, jerarquía, capas y presupuestos aprobados |
+| 0.5.6-C.1 | Auditoría independiente y refinamiento | Planos v2, pruebas matemáticas y condiciones para D |
 | 0.5.6-D | Construcción inicial en Blender | Modelo de volúmenes con cámaras y renders de arcilla |
 | 0.5.6-E | Carrocería, iluminación y materiales | Modelo maestro con superficies, luces y materiales finales |
 | 0.5.6-F | Validación cinematográfica en móvil y escritorio | Fotogramas de 01 y 07 por formato, con el titular encima |
@@ -1558,9 +1557,9 @@ en la landing en la Fase 1.
   `automobile-B-views.png` (perfil, planta, frente y posterior) y
   `automobile-B-concept.png` (tres cuartos delantero nocturno y estados
   apagado y encendido del faro). Planos y documentación están en
-  `blueprints/` y `documentation/` desde 0.5.6-C. Las demás subcarpetas
-  (`blender/`, `scripts/`, `materials/`, `validation/`) se crean en su
-  subfase. Exportaciones web en `front-user/public/landing/automobile/`,
+  `blueprints/` y `documentation/` desde 0.5.6-C. C.1 incorpora
+  `validation/` para pruebas ligeras. En D se prevé `scripts/` y una raíz
+  externa para fuentes pesadas según la arquitectura §10. Exportaciones web en `front-user/public/landing/automobile/`,
   sin consumidores hasta la Fase 1 y sin crear todavía.
 
 ### 0.5.6-A — Diseño industrial y definición visual del automóvil
@@ -1621,8 +1620,7 @@ Las proporciones siguen la silueta aprobada en 0.5.6-A.
 
 ### 0.5.6-C — Arquitectura del modelo 3D y presupuesto geométrico
 
-> **Estado: documentada el 17 de diciembre de 2026, pendiente de
-> aprobación.** Las referencias del propietario ya existían. Por eso
+> **Registro del 17 de diciembre de 2026. C.1 actualiza las propuestas.** Las referencias del propietario ya existían. Por eso
 > esta subfase consolida también el brief de A y los planos de B, como
 > propuesta, para tener una base medible. Entregables:
 >
@@ -1638,8 +1636,7 @@ Las proporciones siguen la silueta aprobada en 0.5.6-A.
 > Todas las cifras son propuestas o estimaciones. No hay modelo, renders
 > ni mediciones de rendimiento. El lado izquierdo del conductor es +X
 > (corrección del sistema propuesto); el anclaje es la punta interior de
-> la luz diurna izquierda. Las decisiones abiertas están al final de cada
-> documento.
+> la luz diurna izquierda. Para decisiones vigentes consultar C.1 y §18.
 
 **Objetivo.** Decidir cómo llega el carro a la web antes de modelarlo,
 porque el formato de entrega fija la topología y el presupuesto.
@@ -1679,7 +1676,34 @@ formato, el árbol de objetos, la lista de capas y la tabla de presupuestos.
 Cada capa corresponde a un acontecimiento del guion (01 fallo, 07
 encendido). El presupuesto es compatible con §13.
 
+### 0.5.6-C.1 — Auditoría y preparación geométrica
+
+**21 de diciembre de 2026 · READY WITH CONDITIONS.** Revisar la
+[matriz de hallazgos](../design/landing/automobile/documentation/AUTOMOBILE-B-TECHNICAL-REVIEW.md)
+y ejecutar las [validaciones](../design/landing/automobile/validation/README.md).
+Las referencias se conservan. Se corrigen vía delantera, flanco, bajos,
+pasos, contornos y registro de la firma. Una sola conexión en
+`optical_anchor`, izquierda +X, conversión a glTF una vez.
+El diseño §§3–6 gobierna los puntos y las dos pruebas de batalla con
+rin de 18″. El plano muestra primero `extendedWheelbase`.
+
+La arquitectura §§1–10 propone un maestro, placas y estados para 01 y 07,
+continuidad de cámara en 02, partículas independientes y GLB opcional
+sujeto a mejora demostrable. Cuatro familias, seis poses y 18 tamaños
+se simularon sin Blender. Con reservas ampliadas, 568 × 320 necesita
+flujo normal. Presupuestar 680 KB de arranque dentro del
+techo de §13. Probar en F/G tipografía HTML, perspectiva, oclusión,
+color, transferencia y picos de memoria. Las fuentes pesadas se proponen
+fuera de Git, con `REPU_ASSETS_ROOT` futura, manifiesto y respaldo.
+
+**Condición de paso.** El propietario debe aprobar la estrategia de
+entrega y almacenamiento y autorizar D por separado. Hasta entonces,
+detener la producción. La elección de batalla se reserva a la arcilla.
+
 ### 0.5.6-D — Construcción inicial en Blender
+
+**Sin iniciar.** Una vez autorizada, partir de los datos v2 de C.1 y
+comparar ambas batallas sin variar ruedas, materiales, luz ni cámaras.
 
 **Objetivo.** Validar volumen y proporción antes de invertir en detalle.
 
@@ -1690,7 +1714,8 @@ encendido). El presupuesto es compatible con §13.
 - Colocar `optical_anchor` y las cámaras de referencia.
 - Suelo y bordillo provisionales para leer escala y contacto.
 - Renders de arcilla (material gris, una luz) en Cycles con GPU desde
-  cada cámara de referencia.
+  cada cámara de referencia y las cuatro familias. Comprobar juntas,
+  pasos y registro óptico antes de escoger la batalla.
 
 **Entregables.** Archivo `.blend` de volúmenes, renders de arcilla por
 cámara y el log de Cycles con el dispositivo usado.
@@ -1732,8 +1757,7 @@ y no solo como objeto aislado.
 
 - Renders de 01 en los encuadres de §12.2 con entorno nocturno mínimo:
   bordillo, pavimento húmedo y arquitectura distante.
-- Formatos mínimos: 320 × 568, 390 × 844, 430 × 932, 844 × 390,
-  1440 × 900, 1920 × 1080 y 21:9 (§12.1).
+- Formatos mínimos de §12.1 y matriz completa de 18 tamaños de C.1.
 - Superponer el titular real «¿Se te apagó el carro?» en HTML sobre cada
   fotograma, en una página de prueba fuera de la aplicación, e
   inspeccionarla con Playwright. Comprobar área de lectura, contraste
@@ -1790,8 +1814,8 @@ con reflejos cian sobre pavimento húmedo. Usar las composiciones de §12.2
 y probar la jerarquía de §10.3. Reservar el anclaje óptico que enlaza
 00, 01 y 07, con la proyección registrada en el manifiesto de 0.5.6-G.
 
-Animar el intento de encendido con las capas independientes de faros,
-tablero y reflejos preparadas en 0.5.6-E y 0.5.6-G. Si al integrar
+Animar el intento de encendido con los estados de faros,
+tablero y reflejos preparados en 0.5.6-E y 0.5.6-G. Si al integrar
 aparece un problema del recurso, corregirlo en la subfase que lo produjo
 antes de compensarlo en CSS.
 
@@ -2310,24 +2334,19 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La 0.5.6-C está documentada y espera aprobación. Incluye la consolidación
-de A y B a partir de las referencias (§14). La siguiente subfase prevista
-es la **0.5.6-D, construcción inicial en Blender**, que solo empieza con
-un prompt independiente y después de aprobar las decisiones de 0.5.6-C.
-Después de 0.5.6-G viene la Fase 1. Este documento no autoriza código,
-producción artística ni ejecución de Blender.
+La 0.5.6-C.1 deja la propuesta de C revisada. D no ha empezado.
+Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
+y ejecutar los dos validadores antes de usar los planos v2.
+No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Aprobar o corregir lo propuesto en 0.5.6-C:
-  - Sistema de coordenadas: izquierda del conductor = +X.
-  - Dimensiones y resolución de las discrepancias entre vistas.
-  - Distancia entre ejes 2,62 o 2,68 y rin de 18" o 19".
-  - Anclaje en la luz diurna izquierda.
-  - Formato C con sus condiciones.
-  - Encuadres maestros 21:9 y 9:21, y variante de tablet vertical.
-  - Presupuestos.
-  - Versionado de los `.blend`: almacenamiento externo o Git LFS.
+- Antes de D, aprobar o ajustar la estrategia híbrida condicionada y el
+  almacenamiento externo versionado. Exigir un prompt independiente.
+- En D comparar `extendedWheelbase` con `standardWheelbase`, validar
+  geometría y visibilidad del anclaje. Elegir la batalla por arcilla.
+  Reservar 19″ para un estudio posterior. En E evaluar pintura y luz.
+  F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega
   al login y equivalencia sin animación. Los porcentajes de lectura son

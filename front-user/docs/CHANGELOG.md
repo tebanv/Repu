@@ -5,6 +5,13 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-21 — Landing · Auditoría 0.5.6-C.1 del automóvil B
+
+- [Revisión independiente](../design/landing/automobile/documentation/AUTOMOBILE-B-TECHNICAL-REVIEW.md) de referencias, geometría, composición y presupuestos de C. Los PNG se conservan intactos.
+- Plano y JSON v2 con vía exacta, bajos separados, una firma anclada y dos batallas para comparar en arcilla. Seis poses reutilizadas en cuatro familias.
+- [Validación en Python estándar](../design/landing/automobile/validation/README.md) con pruebas negativas en memoria. Actualizados diseño, arquitectura propuesta y [plan](./PLAN-REDISEÑO_LANDING.md) §§14 y 18.
+- En revisión. D sin iniciar. Sin Blender, recursos de producción, cambios de configuración ni integración web.
+
 ## 2026-12-17 — Landing: fase 0.5.6-C, arquitectura del automóvil B
 
 - Nuevos documentos en `front-user/design/landing/automobile/documentation/`:

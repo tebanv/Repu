@@ -1,77 +1,22 @@
-# automobile-B — Arquitectura del modelo, presupuestos y entrega web
+# automobile-B — Arquitectura de producción y presupuestos
 
-**Fase 0.5.6-C · 17 de diciembre de 2026 · Propuesta pendiente de aprobación.**
-Este documento decide (como propuesta) cómo llega el automóvil B a la web
-antes de modelarlo. **Ninguna cifra de este documento es una medición.**
-Los presupuestos se validan en 0.5.6-D (arcilla), 0.5.6-F (encuadres) y
-0.5.6-G (pesos, memoria y fps reales).
+**0.5.6-C.1 · 21 de diciembre de 2026 · Propuesta pendiente del propietario.** Todas las cifras son parámetros, cálculos o metas. Todavía no existen modelo, fotogramas, artefactos comprimidos ni mediciones en dispositivos. El [diseño](./AUTOMOBILE-B-DESIGN.md) gobierna geometría, la [revisión](./AUTOMOBILE-B-TECHNICAL-REVIEW.md) registra la auditoría y el [plan](../../../../docs/PLAN-REDISEÑO_LANDING.md) §§9–15 gobierna narrativa y aceptación.
 
-Documentos relacionados:
+## 1. Entrega y continuidad
 
-- Brief, dimensiones, anclaje y puntos de referencia: [AUTOMOBILE-B-DESIGN.md](./AUTOMOBILE-B-DESIGN.md).
-- Plan de la landing: [PLAN-REDISEÑO_LANDING.md](../../../../docs/PLAN-REDISEÑO_LANDING.md). Tecnologías en §11, rendimiento en §13 y etapa 0.5.6 en §14.
-- Cámaras: [automobile-B-cameras.json](../blueprints/automobile-B-cameras.json).
+Recomiendo mantener la opción C condicionada. Un único maestro paramétrico de Blender, una configuración elegida tras D y Cycles para 01, las vistas de 02 y 07. La misma geometría, materiales, luces y anclaje se versionan juntos. La variante de dispositivo modifica cámara y recorte. Separar las partículas en Canvas 2D o CSS, conservar HTML, teatro sticky, control reversible del progreso y estados discretos del proyecto. Sin motor 3D inicial.
 
----
+| Estrategia | Aporta | Coste y límite |
+|---|---|---|
+| A · Imágenes por estados | Reflejos y pintura controlados, salida estática completa | Recortes y archivos por familia. La perspectiva queda fijada en cada toma |
+| B · GLB continuo | Órbita y paralaje físico | Dependencia, inicialización, iluminación alternativa, energía, pérdida de contexto y doble mantenimiento de materiales |
+| C · A más movimiento selectivo | Funciona de principio a fin sin GLB. Permite comparar un tramo real si mejora la lectura | Exige igualar la transición de color, escala, cámara y profundidad antes de admitir otra salida |
 
-## 1. Opciones de entrega
+**01 → 02.** El primer instante de 02 hereda exactamente imagen, recorte, cámara y UV de 01. Las poses llamadas `cam_02_start` y `cam_02_start_mobile_variant` son el siguiente hito elevado. Saltar directamente a ellas desplazaría el punto. Dos o tres imágenes permiten un corte motivado por el impulso, con el suelo oculto brevemente por un reflejo o la trama de ubicación. Limitar el movimiento plano a traslaciones y escala pequeñas dentro de la misma perspectiva. Al aparecer techo, caras nuevas o separaciones en profundidad, una deformación CSS falsearía el ascenso.
 
-| Opción | Descripción |
-|---|---|
-| **A** | **Prerenders por capas.** Cycles produce imágenes AVIF/WebP por capa (carro apagado, luces, sombras, reflejos, máscaras). El navegador las superpone con CSS (opacidad y modos de mezcla) dentro del teatro sticky actual. |
-| **B** | **GLB en tiempo real.** Modelo glTF binario dibujado con WebGL y una librería (Three.js o similar), con luces y materiales en el navegador. |
-| **C** | **Híbrido.** Prerenders por capas para 01 y 07, que son planos fijos con acontecimientos de luz. El mismo `.blend` maestro es la fuente única de todo lo demás. Para 02 (inicio del ascenso) se usa un movimiento resuelto con prerenders y, solo si se aprueba y se mide, un GLB ligero en el nivel avanzado. |
+Para un vuelo continuo comparar una secuencia corta muestreada desde un recorrido real, vídeo con búsqueda y reversa medidos o GLB diferido. Interpolar posición y objetivo con arranque y salida suaves, recalcular la base ortonormal con vertical mundial, proyectar el anclaje y los contactos en cada muestra. Usar posiciones de imagen continuas y registrar tiempos y UV. Probar paradas intermedias, inversión y salto rápido. Si se ven dobles contornos, saltos de paralaje o retraso al buscar, conservar el corte por continuidad. Decidir en Fase 3 con coste completo. El respaldo muestra el mismo automóvil y después el mapa de ejemplo. La posición no pide GPS.
 
-### 1.1. Comparación
-
-La valoración es cualitativa: más estrellas, mejor. Las cifras son órdenes
-de magnitud por confirmar en 0.5.6-G.
-
-| Criterio | A · Prerenders | B · GLB en tiempo real | C · Híbrido |
-|---|---|---|---|
-| Fidelidad visual | ★★★ Cycles con trazado de rayos, reflejos y luz física | ★★ Depende del mapa de entorno; sin trazado de rayos, la pintura oscura pierde riqueza | ★★★ en 01 y 07; ★★ en el tramo GLB opcional |
-| Movimiento de cámara | ★ Solo parallax y recortes; un vuelo exige secuencias pesadas | ★★★ Libre | ★★ Libre solo donde se aprueba el GLB; en el resto, parallax |
-| Transferencia por escena | 400–740 KB en móvil (§9) | Librería ≈ 130–180 KB gz + GLB ≈ 70–300 KB + entorno ≈ 100–200 KB, más texturas | Como A en 01 y 07; el GLB se paga una vez, solo en el nivel avanzado |
-| Coste de JS | Casi nulo: CSS y el controlador actual | Alto: librería, cargador, bucle de render y gestión de contexto | Nulo en los niveles esencial y estándar; alto solo en el avanzado |
-| Decodificadores | Ninguno: AVIF y WebP nativos | Meshopt (≈ 5–10 KB) o Draco (cientos de KB sin comprimir); KTX2 exige un transcodificador WASM | Ninguno en 01 y 07; meshopt solo con GLB |
-| Tiempo de decodificación | Decodificación de imágenes, que el navegador hace fuera del hilo principal | Parseo del GLB, subida a GPU, compilación de shaders y PMREM: picos en el hilo principal | Como A, salvo el tramo GLB |
-| Memoria GPU | Una textura por capa compuesta (≈ 20–26 MiB por escena, §9.3) | Búferes (≈ 0,3–1,2 MiB) + texturas + entorno prefiltrado + destinos de render | Como A; GLB solo si está activo |
-| RAM | Imágenes decodificadas (igual que la GPU) | Librería, escena y copias de búfer | Como A |
-| Energía y calentamiento | Bajo: la composición CSS solo trabaja al cambiar | Alto: un bucle a 60 fps mantiene la GPU activa | Bajo; el GLB se pausa fuera de vista |
-| Compatibilidad móvil | ★★★ Toda imagen moderna | ★★ WebGL2 casi universal, con pérdidas de contexto y GPU débiles | ★★★ |
-| Tiempo de desarrollo | Medio: render, recorte y composición | Alto: escena, materiales PBR web, iluminación, rendimiento | Medio-alto, el tramo GLB es opcional |
-| Mantenimiento | Cada cambio de diseño obliga a volver a renderizar | Cambios en vivo, pero con una librería que actualizar | Dos salidas desde una sola fuente |
-| Accesibilidad | Imagen con `alt` y texto en HTML; con movimiento reducido basta un fotograma | `canvas` sin semántica; necesita alternativa | Como A; el GLB es decorativo y opcional |
-| Recuperación ante fallos | Una imagen que no llega deja el fondo y el texto | Pérdida de contexto, shaders que fallan o memoria agotada | Si falla el GLB, se cae al prerender |
-| Dependencia nueva | No | Sí: Three.js o similar, que la §11 no permite por defecto | Solo en el tramo opcional, con aprobación propia |
-
-### 1.2. Recomendación: C, con condiciones
-
-**Recomiendo C.** Coincide con la preferencia del propietario, pero la
-defiendo por estas razones:
-
-1. 01 y 07 son planos casi fijos. Su valor está en la luz: la luz diurna
-   que intenta encender en 01 y el encendido completo en 07. Eso es
-   justamente lo que Cycles hace mejor y lo que el tiempo real hace peor
-   con pintura oscura de noche.
-2. La parte de C que tiene costo (el GLB) queda **fuera del camino
-   crítico**. No entra en la carga inicial, no es necesaria para entender
-   la historia y puede no publicarse si no cumple el presupuesto.
-3. Una sola fuente, el `.blend` maestro, produce prerenders y GLB. Así
-   01, 02 y 07 muestran el mismo carro.
-
-**Condiciones de la recomendación:**
-
-- La Fase 1 integra solo prerenders (01). No se instala ninguna librería 3D.
-- El tramo GLB de 02 se decide en la Fase 3, con medición real. Exige
-  aprobar la dependencia, que la §11 no permite por defecto.
-- Hasta entonces, 02 se resuelve con dos o tres fotogramas prerenderizados
-  desde `cam_02_start` y su variante móvil, más parallax CSS. Eso es la
-  opción A aplicada a 02, sin secuencias de vídeo.
-- Si el GLB no cumple §9 en un móvil de gama media, se descarta sin
-  afectar el resto de la etapa.
-
-## 2. Jerarquía de objetos
+## 2. Maestro y derivado opcional
 
 ### 2.1. Fuente de autoría (`.blend` maestro)
 
@@ -87,10 +32,10 @@ automobile_b                       (vacío raíz, en el origen)
 │   ├── glass_side                 ventanas laterales y luneta
 │   └── glass_lamp_covers          tapas de faros y pilotos
 ├── wheels
-│   ├── wheel_front_left_pivot     vacío en frontLeftWheelCenter (gira y dobla)
-│   │   └── wheel_front_left       instancia de wheel_assembly
+│   ├── wheel_front_left_pivot     vacío en frontLeftWheelCenter (dirección)
+│   │   └── wheel_front_left       rodadura con rin izquierdo
 │   ├── wheel_front_right_pivot …  (lo mismo para las cuatro)
-│   └── wheel_assembly             fuente: tire + rim + brake_disc (colección instanciada)
+│   └── wheel_sources              referencias a tire, rim_left, rim_right y brake_disc
 ├── lighting
 │   ├── light_running_left / light_running_right   mallas emisivas de la luz diurna
 │   ├── light_head_left / light_head_right         proyectores
@@ -107,52 +52,30 @@ automobile_b                       (vacío raíz, en el origen)
 
 Colecciones aparte, **fuera** de `automobile_b`:
 
-- `cameras`: `cam_01_desktop`, `cam_01_mobile`, `cam_02_start`, `cam_07_desktop`, `cam_07_mobile`.
+- `cameras`: `cam_01_desktop`, `cam_01_mobile`, `cam_02_start`, `cam_02_start_mobile_variant`, `cam_07_desktop`, `cam_07_mobile`.
 - `environment`: suelo húmedo, iluminación y entorno.
 - `render_helpers`: capturadores de sombra y planos de reflejo.
 
-**Reglas.**
+La jerarquía expresa parentesco, las colecciones organizan fuentes. Excluir prototipos de rueda y ayudantes del render y la exportación. Aplicar escala positiva unitaria a mallas. Conservar las transformaciones de nodos y pivotes. Usar un pivote de dirección Z y un hijo que rueda sobre X común. Para velocidad hacia −Y, ω apunta a +X porque ω × (0,0,−R) cancela la velocidad de avance. Si la base local derecha apunta hacia fuera, invertir el signo de giro local.
 
-- **Pivotes de rueda.** Cada pivote es un vacío en el centro de rueda del
-  JSON, con +X hacia afuera del carro. La rueda gira sobre su eje local.
-  Las delanteras doblan sobre Z local del pivote.
-- **Reutilización.** `wheel_assembly` se modela una vez y se instancia
-  cuatro veces. Las ruedas derechas son la misma malla girada 180° sobre
-  Z, no reflejada, para no invertir normales.
-- **Luces separadas.** Cada luz es una malla emisiva con material propio,
-  para animarla y renderizarla como capa independiente.
-- **Escala aplicada** (1, 1, 1) y rotación aplicada en todas las mallas.
-  Los orígenes quedan en el suelo, salvo los pivotes de rueda.
+**Cinco aspas direccionales.** Girar una rueda 180° en Z expone la cara correcta pero invierte la relación del barrido con el avance. Para igual barrido físico, generar `rim_right` reflejando la forma izquierda en el plano central durante autoría, aplicar la transformación en vértices, invertir orden de caras y recalcular normales y tangentes con su signo tras UV. Verificar cara visible, sombreado y sentido en perfil de cada lado. Sin escala negativa en nodos exportados. Compartir el neumático si la banda es simétrica. Incluir freno en el cupo de rin o suprimirlo en LOD remoto.
 
-### 2.2. Exportación web (GLB, solo si se aprueba el tramo de 02)
+### 2.2. Primitivas y llamadas
 
-```text
-automobile_b
-├── body          (body_shell + body_trim + espejos + detalles fusionados por material)
-├── glass         (una malla, un material con alfa)
-├── wheel_fl / wheel_fr / wheel_rl / wheel_rr   (nodos que comparten una malla)
-├── lights        (una malla con primitivas por material emisivo)
-├── interior      (bloque oscuro simplificado; vacío en LOD de distancia)
-└── optical_anchor (nodo vacío; el GLB conserva su transformación)
-```
+Si se autoriza GLB, fusionar por material compatible manteniendo pivotes y `optical_anchor`. El conjunto aporta pintura y plástico (2), cristal (1), luces blanca, cian y roja (3), interior (1). Son **7 envíos** solo si cada grupo cabe en una primitiva y una pasada. Adoptar tablero apagado integrado para 02. El vidrio transparente, sombras y materiales extra pueden añadir pasadas.
 
-Draw calls previstos para el carro en HQ:
+| Cuatro ruedas HQ | Ruedas | Total por pasada |
+|---|---:|---:|
+| Cuatro nodos comparten recursos, tres primitivas por rueda | 12 | 19 |
+| Instanciación GPU con un solo rin, dos acabados y caucho | 3 | 10 |
+| Instanciación GPU, un lote de caucho y dos acabados por cada lateral | 5 | 12 |
+| Dos conjuntos completos por lateral que repiten el lote de caucho | 6 | 13 |
 
-| Elemento | Draw calls |
-|---|---|
-| Carrocería (pintura + plástico) | 2 |
-| Cristal | 1 |
-| Ruedas: neumático, rin grafito y rin mecanizado, instanciadas | 3 (12 sin instancias) |
-| Luces: blanca, cian y roja | 3 |
-| Interior | 1 |
-| **Total** | **10 (19 sin instancias)** |
+Objetivo ≤12 para el automóvil y ≤30 en escena. Las 10 requieren aceptar barrido distinto o reducir materiales. En móvil estudiar dos acabados en un material con atributos por vértice y rugosidad controlada, contabilizando atributo o shader extra. Verificar instanciación efectiva en el cargador y en el contador del renderer, por pasada y con sombras. [InstancedMesh de Three.js](https://threejs.org/docs/pages/InstancedMesh.html) exige agrupar geometrías y materiales compatibles. Compartir accesores ahorra memoria aunque se emitan cuatro órdenes.
 
-Presupuesto: **≤ 12 draw calls para el carro y ≤ 30 para toda la escena.**
+## 3. Presupuesto geométrico
 
-## 3. Presupuesto de triángulos por nivel de detalle
-
-Cuentas de triángulos tal como se dibujan, con las cuatro ruedas incluidas.
-Son **propuestas**. Se miden en 0.5.6-D y 0.5.6-G.
+Contar mallas trianguladas tras modificadores, subdivisión al nivel real de render y multiplicidad visible. Las cantidades incluyen las cuatro ruedas.
 
 | Componente | Maestro (Cycles) | HQ (web) | Móvil | Distancia |
 |---|---|---|---|---|
@@ -166,476 +89,140 @@ Son **propuestas**. Se miden en 0.5.6-D y 0.5.6-G.
 | Detalles | 10 000 | 1 800 | 500 | 0 |
 | **Total** | **280 000** | **34 000** | **14 400** | **4 120** |
 | Rango pedido | 150 000–350 000 | 25 000–40 000 | 10 000–18 000 | 3 000–6 000 |
-| Triángulos únicos en búfer (ruedas instanciadas) | 220 000 | 26 500 | 11 400 | 3 370 |
+| Únicos con un rin común | 220 000 | 26 500 | 11 400 | 3 370 |
+| Únicos con rin por lateral | 232 000 | 28 000 | 12 000 | 3 370 |
 
-Sumas comprobadas:
+Se conservan sumas y distribución como topes de diseño. Únicos = evaluados − 3 neumáticos − 2 rines individuales para dos laterales. Distancia presupone rueda genérica con rin integrado sin dirección legible. Si requiere dos mallas sumar 250 únicos. Sin instancias de datos se llega al total evaluado. Priorizar corona, nervios del capó, redondez de neumáticos y borde óptico. Transferir cuota desde frenos ocultos, reversos e interior antes de facetar los reflejos. Comprobar costuras y normales a contraluz. Solo generar LOD si se aprueba el GLB. Probar distancia por debajo del 15 % de ancho visible, con histéresis y comparación del salto.
 
-- Maestro: 120 000 + 32 000 + 48 000 + 30 000 + 8 000 + 8 000 + 24 000 + 10 000 = 280 000.
-- HQ: 14 000 + 4 000 + 6 000 + 3 500 + 1 200 + 1 000 + 2 500 + 1 800 = 34 000.
-- Móvil: 6 500 + 1 600 + 2 400 + 1 600 + 600 + 400 + 800 + 500 = 14 400.
-- Distancia: 2 400 + 1 000 + 0 + 400 + 200 + 120 + 0 + 0 = 4 120.
-- Triángulos únicos = total − 3 neumáticos − 3 rines (se guardan una vez y se dibujan cuatro).
+**Búferes.** Hipótesis de 0,6–0,8 vértices por triángulo único. Contar el índice final después de dividir UV, normales duras, tangentes y límites de material. En float32, 12 + 12 + 8 + 16 = 48 B. Ejemplo alineado con [KHR_mesh_quantization](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_mesh_quantization/README.md) de 8 B de posición int16 con relleno, 4 de normal int8 normalizada con relleno, 4 de UV uint16 y 4 de tangente int8 normalizada. Total 20 B. Verificar escala de decodificación, renormalización y precisión en aristas. Omitir tangentes sin normales mapeadas cuando proceda. Índices uint16, 6 B por triángulo si cada primitiva cabe, 12 B con uint32. Alinear vistas y sumar relleno final, matrices de instancias y atributos extra por separado.
 
-**Uso de cada nivel con la opción C.**
+| LOD | Vértices | MiB con 48 B + índices | MiB con 20 B + índices | MiB con 20 B y 1,2 vértices/triángulo |
+|---|---:|---:|---:|---:|
+| HQ | 16 800–22 400 | 0,929–1,186 | 0,481–0,588 | 0,801 |
+| Móvil | 7200–9600 | 0,398–0,508 | 0,206–0,252 | 0,343 |
+| Distancia | 2022–2696 | 0,112–0,143 | 0,058–0,071 | 0,096 |
 
-- El **maestro** solo existe en Cycles: subdivisión en render, sin límite web.
-- **HQ** es el GLB de escritorio del nivel avanzado.
-- **Móvil** es el GLB del nivel avanzado en teléfonos.
-- **Distancia** cubre el final del ascenso de 02, cuando el carro ocupa
-  menos del 15 % del cuadro.
-- Si no se aprueba el tramo GLB, solo se produce el maestro.
-
-**Vértices y memoria de búfer (estimación).**
-
-- **Vértices.** En la GPU, un vértice se duplica en cada costura de UV y
-  en cada arista dura. Para una superficie suave con pocas costuras se
-  estiman 0,6–0,8 vértices por triángulo único.
-- **Atributos.** Posición, normal, UV y tangente:
-  - Sin cuantizar: 48 bytes por vértice.
-  - Con `KHR_mesh_quantization`: 20 bytes por vértice.
-- **Índices.** 6 bytes por triángulo en `uint16`.
-
-| Nivel | Vértices estimados | Búfer sin cuantizar | Búfer cuantizado |
-|---|---|---|---|
-| HQ | 15 900–21 200 | ≈ 0,92–1,18 MB | ≈ 0,48–0,58 MB |
-| Móvil | 6 800–9 100 | ≈ 0,40–0,51 MB | ≈ 0,21–0,25 MB |
-| Distancia | 2 000–2 700 | ≈ 0,12–0,15 MB | ≈ 0,06–0,07 MB |
-
-**Transparencias.**
-
-- Solo el cristal se mezcla con alfa. Es una malla de una cara, se ordena
-  como un único objeto y no se superpone a sí misma.
-- Las tapas de faro son opacas en el GLB: su efecto se resuelve con la
-  emisión.
-- No hay vegetación ni partículas con alfa en el carro.
+Objetivos de búfer GPU 0,6 / 0,3 MiB en HQ / móvil. El caso de estrés excede ambos. Medir formato residente del cargador, duplicación CPU y GPU y memoria temporal por separado.
 
 ## 4. Materiales
 
-Valores iniciales para evaluar en arcilla y en 0.5.6-E.
-
-- **Base Color:** valor sRGB y su equivalente lineal (que es lo que se escribe en Blender y en `baseColorFactor`).
-- **Cycles:** Principled BSDF.
-- **glTF:** `pbrMetallicRoughness`, con extensiones solo donde se justifican.
+En E, Principled BSDF para Cycles. Tabla de arranque, sin medición fotométrica. Colores codificados en sRGB, factores en lineal. Por canal c = byte/255, usar c/12,92 si c ≤ 0,04045 y ((c+0,055)/1,055)^2,4 en otro caso. Valores presentados redondeados. IOR inicial 1,5 para dieléctricos y capa de barniz, comprobar contra entorno. En metal puro domina la respuesta conductora. Sin emisión, transmisión, normal adicional o barniz salvo indicación. Alfa 1 por defecto.
 
 | Material | Base Color sRGB → lineal | Metallic | Roughness | Emission (color · fuerza) | Normal | Coat (peso · rugosidad) | Alpha | Transmission |
 |---|---|---|---|---|---|---|---|---|
 | `mat_body_graphite_blue` | `#1C2633` → (0,012, 0,019, 0,033) | 0,60 | 0,38 | — | Cycles: ruido de escama a escala 0,2 mm, fuerza 0,05. glTF: ninguno | 0,6 · 0,22 | 1 | 0 |
 | `mat_glass_smoked` | `#0B0F14` → (0,003, 0,005, 0,007) | 0 | 0,04 | — | — | 0 | Cycles 1 · glTF 0,72 (BLEND) | Cycles 1,0 (IOR 1,5) · glTF 0 |
-| `mat_tire_rubber` | `#141516` → (0,007, 0,007, 0,008) | 0 | 0,85 | — | Flanco (opcional): 512 px Cycles · 256 px glTF | 0 | 1 | 0 |
+| `mat_tire_rubber` | `#141516` → (0,007, 0,0075, 0,008) | 0 | 0,85 | — | Flanco (opcional): 512 px Cycles · 256 px glTF | 0 | 1 | 0 |
 | `mat_rim_graphite` | `#2B3036` → (0,024, 0,030, 0,037) | 1,0 | 0,35 | — | — | 0 | 1 | 0 |
-| `mat_rim_machined` | `#B4B9BF` → (0,456, 0,485, 0,521) | 1,0 | 0,22 | — | Cycles: anisotropía 0,5. glTF: ninguna | 0 | 1 | 0 |
+| `mat_rim_machined` | `#B4B9BF` → (0,456, 0,485, 0,521) | 1,0 | 0,22 | — | — | 0 | 1 | 0 |
 | `mat_technical_plastic` | `#17191C` → (0,009, 0,010, 0,012) | 0 | 0,60 | — | Grano opcional de 256 px | 0 | 1 | 0 |
 | `mat_interior_dark` | `#0E1012` → (0,004, 0,005, 0,006) | 0 | 0,70 | — | — | 0 | 1 | 0 |
 | `mat_led_white` | `#E6EAEE` → (0,791, 0,823, 0,855) | 0 | 0,30 | `#EEF5FF` (0,855, 0,913, 1,0) · apagado 0, encendido 10–25 | — | 0 | 1 | 0 |
 | `mat_emission_cyan` | `#0B2A33` → (0,003, 0,023, 0,033) | 0 | 0,30 | `#22D3EE` (0,016, 0,651, 0,855) · apagado 0, intento 1–3, encendido 8–15 | — | 0 | 1 | 0 |
 | `mat_emission_red` | `#3A0A0C` → (0,042, 0,003, 0,004) | 0 | 0,35 | `#FF2B2B` (1,0, 0,024, 0,024) · apagado 0, encendido 4–10 | — | 0 | 1 | 0 |
 
-**Notas por material.**
+- **Pintura.** Conservar #1C2633, lineal (0,01161, 0,01938, 0,03310). Valor oscuro con margen de color reducido. Usar fuente grande rasante a lo largo del hombro, relleno neutro suficiente para mostrar capó y arco, borde cian del lado cercano y violeta más débil detrás. Comparar con fondo y suelo en gris y color a exposición fija. Evitar dos bandas de neón simétricas. Evaluar la rugosidad antes que el albedo si el coche desaparece. Probar una variable cada vez, rugosidad 0,32/0,38/0,44, barniz y escama con y sin ruido. Vigilar plasticidad, destellos y aliasing. Metallic 0,60 es una aproximación artística a la pintura multicapa.
+- **Cristal.** En Cycles ensayar espesor, absorción y reflejos con tablero apagado y encendido. Una base tan oscura puede ocultarlo. En glTF comparar BLEND 0,72 sin transmisión frente a vidrio opaco con reflejo horneado. Probar caras lejanas, orden de dibujo y tapas. El orden por objeto no garantiza orden de triángulos. Integrar tapas y emisores para evitar que una cubierta opaca los tape.
+- **Rines y entorno.** Anisotropía de mecanizado 0,5 solo en autoría, independiente de la normal. Asegurar que flanco, plástico e interior se distingan sin negros recortados. En web empezar con factores, opcionalmente dos mapas de normal de 256². Techo de estudio 1024² por textura. Probar `KHR_materials_clearcoat` en HQ, omitir en móvil y comparar rugosidad 0,32 sin prometer equivalencia.
+- **Luz.** Separar diurna, proyector, tablero y pilotos en autoría. Asignar blanco al proyector y tablero, cian al acento óptico y rojo a pilotos. Controlar intensidad del tablero aparte. En glTF usar `emissiveFactor` lineal y evaluar `KHR_materials_emissive_strength` solo si hace falta. No trasladar multiplicadores de Cycles al navegador. Texturas de color y emisión sRGB, máscaras y normales como datos. Evitar doble conversión.
 
-- **Pintura.** El azul grafito se aclara frente al `#0F172A` de la interfaz
-  (§4.2 del plan) para que la carrocería se lea de noche por sus reflejos.
-  En glTF:
-  - La capa transparente (coat) usa `KHR_materials_clearcoat`, solo en HQ.
-  - En móvil se omite y la rugosidad baja a 0,32 para compensar.
-- **Cristal.**
-  - Cycles: transmisión física.
-  - glTF: no usa `KHR_materials_transmission`, que exige una pasada extra de render. Usa alfa 0,72 y rugosidad baja.
-- **Emisiones.** La fuerza de emisión de Cycles es un multiplicador de la
-  escena, no una unidad física. Se calibra contra la exposición fija de §5.3.
-  En glTF:
-  - Se usa `emissiveFactor` y, si hace falta pasar de 1,0, `KHR_materials_emissive_strength` (valores iniciales de 2 a 6).
-  - El resplandor (bloom) no se hace en tiempo real. Viene de las capas prerenderizadas.
-- **Cian.** Es el `#22D3EE` de la paleta del plan, color de energía y
-  recuperación. Solo lo usa la luz diurna de la firma delantera.
-- **Texturas web.**
-  - Entre 256 y 1024 px, nunca 4K.
-  - La pintura, los rines y los plásticos se resuelven sin texturas, solo con factores.
-  - Las únicas texturas previstas son las normales del flanco y del grano: dos de 256 px.
-- **Espacio de color.**
-  - Base Color y emisión: sRGB.
-  - Normales y máscaras: «Non-Color» en Blender y datos lineales en glTF.
+## 5. Pases y reconstrucción de estados
 
-## 5. Capas cinematográficas
+Autoría externa en EXR multicapa lineal de media precisión, cámara y exposición bloqueadas. Conservar combinado, grupos de luz, identificadores y referencias completas apagada, intento, tablero y encendida. Resolver iluminación indirecta, oclusión y reflejos antes de una única transformación AgX hacia la salida sRGB por estado. Verificar el aspecto y la configuración de color en E.
 
-### 5.1. Pases de render y archivos del navegador
-
-| | Pases de render (Blender) | Archivos del navegador |
-|---|---|---|
-| Formato | EXR multicapa de 16 bits, en `design/landing/automobile/` o fuera del repositorio | AVIF o WebP de 8 bits, ya transformados a pantalla (sRGB) |
-| Contenido | Pases de la vista (combinado, emisión, sombra, AO, criptomate) y grupos de luz | Una imagen por capa animable, recortada a su caja útil |
-| Uso | Componer y derivar las capas | Superponer con CSS |
-| Repositorio | No van a `public/` | Van a `public/landing/automobile/` en 0.5.6-G |
-
-Las capas del navegador **se derivan** de los pases, no se renderizan por
-separado con otra exposición. Para eso se usan los grupos de luz de
-Cycles: `lg_base`, `lg_running`, `lg_head`, `lg_tail` y `lg_dash`.
-
-### 5.2. Inventario de capas
-
-- Las resoluciones corresponden al maestro: móvil 828 × 1932 (9:21) y escritorio 2240 × 960 (21:9).
-- La memoria es la de la imagen decodificada en RGBA: ancho × alto × 4 bytes.
-- El peso es la transferencia en AVIF para móvil (§9.1).
-
-| Capa | Función | Escena y acontecimiento | Resolución móvil / escritorio | Alfa | Mezcla | Color | Depende de | Grupo | Peso móvil | Memoria móvil / escritorio |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `car_base_off` | Carro apagado con suelo y entorno inmediato | 01 fondo, 02 inicio, 07 antes del encendido | 828 × 1932 / 2240 × 960 | No | normal | sRGB | — | base | 180–300 KB | 6,10 / 8,20 MiB |
-| `running_lights` | Luz diurna y su resplandor | 01 intento fallido (parpadeo), 07 encendido | 828 × 560 / 1024 × 512, recorte | No (fondo negro) | `plus-lighter` | sRGB | `car_base_off` | luces | 10–20 KB | 1,77 / 2,00 MiB |
-| `headlights` | Proyectores y haz | 07 encendido | 828 × 900 / 1280 × 640, recorte | No (fondo negro) | `plus-lighter` | sRGB | `car_base_off` | luces | 15–35 KB | 2,84 / 3,12 MiB |
-| `dashboard` | Tablero visible por el parabrisas | 01 intento, 07 encendido | 384 × 256 / 512 × 256, recorte | No (fondo negro) | `plus-lighter` | sRGB | `car_base_off` | luces | 5–10 KB | 0,38 / 0,50 MiB |
-| `taillights` | Pilotos (solo si se ven en el tres cuartos) | 07 encendido | 256 × 192 / 384 × 256, recorte | No (fondo negro) | `plus-lighter` | sRGB | `car_base_off` | luces | 3–8 KB | 0,19 / 0,38 MiB |
-| `contact_shadow` | Sombra de contacto que se puede separar | 02 ascenso (se aleja con el suelo) | 414 × 966 / 1120 × 480, media resolución | Sí, solo luminancia | `multiply` | sRGB | — | sombras | 10–20 KB | 1,53 / 2,05 MiB |
-| `wet_ground_reflection` | Reflejo del carro en el pavimento húmedo | 01 y 07, permanente; 02 se desvanece | 828 × 900 / 2240 × 480, recorte inferior | No (fondo negro) | `screen` | sRGB | `car_base_off` | reflejos | 15–30 KB | 2,84 / 4,10 MiB |
-| `light_reflection` | Reflejo de las luces encendidas en el suelo | 07 encendido | 828 × 700 / 1600 × 480, recorte | No (fondo negro) | `plus-lighter` | sRGB | `headlights` | reflejos | 15–30 KB | 2,21 / 2,93 MiB |
-| `occlusion_mask` | Máscara del carro para ocultar partículas y elementos que pasan detrás | 00→01 impulso, 06/07 | 414 × 966 / 1120 × 480 | Sí | `mask-image` | Non-Color | — | máscaras | 5–12 KB | 1,53 / 2,05 MiB |
-| `optical_mask` | Zona del anclaje: halo de llegada del impulso | 00→01, 07 | 256 × 256 / 256 × 256, recorte | Sí | `mask-image` o `screen` | Non-Color | posición del anclaje | máscaras | 2–5 KB | 0,25 / 0,25 MiB |
-
-Totales si todas las capas coinciden en pantalla: **19,6 MiB en móvil y
-25,6 MiB en escritorio**. Ver §9.3.
-
-Cada capa responde a un acontecimiento del guion:
-
-- **01:** intento fallido de la luz diurna y del tablero.
-- **02:** la sombra y el reflejo se separan en el ascenso.
-- **07:** encendido completo.
-
-### 5.3. Halos, alfa y exposición
-
-- **Las luces no llevan alfa.**
-  - Se renderizan sobre negro y se suman con `plus-lighter` (o `screen`, donde falte soporte).
-  - Así no hay bordes oscuros por alfa premultiplicado ni halos claros por alfa directo mal convertido.
-- **Capas con alfa** (sombra y máscaras):
-  - Se exportan con alfa directo (sin premultiplicar).
-  - La sombra se guarda como luminancia sobre blanco para `multiply`. No usa alfa.
-  - Las máscaras son de un solo canal y se usan como `mask-image`.
-- **Exposición única.**
-  - Todas las capas de un plano salen del mismo archivo, con la misma cámara, la misma transformación de vista (propuesta inicial: AgX con aspecto «Base Contrast», a confirmar en 0.5.6-E) y la misma exposición fija.
-  - No se ajusta la exposición por capa.
-- **Apagado y encendido coherentes.**
-  - La suma en el navegador ocurre en valores de pantalla, no lineales. Por eso «base + luces» no es exactamente el render encendido.
-  - En 0.5.6-E se renderiza además `car_full_on_reference` (no se publica) y se compara con la composición del navegador.
-  - La diferencia admitida es ΔE < 3 en las zonas iluminadas. Si se supera, la capa de luz se recalcula en Blender como diferencia en pantalla `on − off`, con el negativo recortado a 0.
-- **Partículas fuera de las texturas.**
-  - El impulso de 00 y los destellos se dibujan en vivo (CSS o Canvas 2D) hacia la posición proyectada del anclaje.
-  - Ninguna imagen las incluye, para que funcionen en cualquier encuadre y con movimiento reducido.
-
-## 6. Compresión
-
-### 6.1. Geometría (solo si hay GLB)
-
-| Método | Reducción esperada | Decodificador | Tiempo de decodificación | Recomendación |
-|---|---|---|---|---|
-| GLB sin comprimir | — | Ninguno | Mínimo | Solo como intermedio |
-| `KHR_mesh_quantization` | ≈ 50–60 % del búfer | Ninguno | Nulo | **Sí**, siempre |
-| `EXT_meshopt_compression` + cuantización (gltfpack) | Otro 40–70 % antes de Brotli o gzip, que siguen comprimiendo | ≈ 5–10 KB gz (estimado) | Muy bajo, sin WASM pesado | **Recomendado** |
-| Draco (`KHR_draco_mesh_compression`) | Mejor proporción en geometría pura | WASM de cientos de KB sin comprimir | Mayor, conviene un worker | No: el ahorro no compensa el decodificador con ≤ 34 000 triángulos |
-
-### 6.2. Texturas
-
-| Formato | Ventaja | Costo | Uso propuesto |
-|---|---|---|---|
-| KTX2 / Basis (ETC1S o UASTC) | Queda comprimido en la GPU (4–8 veces menos memoria) | Transcodificador WASM de cientos de KB | **No**, con solo dos texturas de 256 px no compensa |
-| AVIF | La mejor proporción en imágenes oscuras y con degradados; admite alfa | Decodificación más lenta; codificación costosa (offline) | **Principal** para los prerenders |
-| WebP | Decodificación rápida, alfa, soporte universal | 20–30 % más pesado que AVIF en estos casos (estimado) | Respaldo con `image-set()` o `<picture>`, y texturas del GLB con `EXT_texture_webp` |
-| PNG | Sin pérdidas | Pesado | Solo como intermedio, nunca publicado |
-
-### 6.3. Imágenes cinematográficas
-
-- **Capas de luz y reflejo** (casi todo negro): se comprimen muy bien en AVIF. Calidad inicial entre 45 y 60, a calibrar en G.
-- **Base:** AVIF con calidad de 55 a 65 y submuestreo 4:2:0, para no generar bandas en el cielo.
-- **Máscaras:** escala de grises.
-- **Comparación total en G.** Se mide el peso del conjunto (AVIF frente a WebP) y el tiempo de decodificación en un móvil de gama media.
-
-### 6.4. Costo total comparado
-
-Cálculo previo a la medición, para el carro en una escena móvil:
-
-| Opción | Transferencia del carro | Decodificadores | Memoria |
-|---|---|---|---|
-| A / C (prerenders) | 260–470 KB (base 180–300 + luces y máscaras 40–90 + sombras y reflejos 40–80, §9.1) | 0 KB | ≈ 20 MiB |
-| B (GLB móvil) | Librería ≈ 130–180 KB gz + GLB ≈ 70–150 KB + entorno ≈ 100–200 KB = **300–530 KB** | meshopt ≈ 5–10 KB | ≈ 8–16 MiB GPU, más el costo continuo de render |
-
-Los pesos se parecen. **La diferencia está en el JS, la energía, el riesgo
-y la fidelidad**, no en los kilobytes. La medición real queda para 0.5.6-G.
-
-## 7. Encuadres maestros y viewports
-
-- **Escritorio:** núcleo 16:9 con margen lateral hasta 21:9. La imagen
-  maestra mide 2240 × 960.
-- **Móvil:** núcleo 9:19,5 con margen vertical hasta 9:21. La imagen
-  maestra mide 828 × 1932.
-
-En los dos, el desplazamiento de óptica (shift) se reescala al maestro,
-porque Blender lo mide sobre la dimensión mayor. Los valores están en
-`master` de cada cámara.
-
-**Tablet vertical: pendiente.**
-
-- El maestro móvil se recorta demasiado en 3:4.
-- Se propone una tercera variante 3:4 en 0.5.6-F.
-- Mientras tanto, la tablet vertical usa el maestro móvil con `object-position` ajustado.
-
-**Viewports comprobados por proyección**, sin render:
-
-- Escritorio: 1280 × 720, 1366 × 768, 1440 × 900, 1920 × 1080, 2560 × 1080, 844 × 390 y 1024 × 768.
-- Móvil: 320 × 568, 375 × 667, 360 × 800, 390 × 844, 412 × 915 y 430 × 932.
-
-**Resultados:**
-
-- La silueta queda dentro del cuadro en todos.
-- El anclaje nunca cae en el área de texto.
-- El titular cabe encima del carro en todos los teléfonos.
-- El titular **no cabe al lado del carro** en estos casos:
-
-| Cámara | Viewport | Espacio libre a la izquierda del carro |
-|---|---|---|
-| `cam_01_desktop` | 844 × 390 | 366 px |
-| `cam_01_desktop` | 1024 × 768 | 198 px |
-| `cam_02_start` | 844 × 390 | 386 px |
-| `cam_02_start` | 1024 × 768 | 268 px |
-| `cam_07_desktop` | 1440 × 900 | 425 px |
-| `cam_07_desktop` | 844 × 390 | 356 px |
-| `cam_07_desktop` | 1024 × 768 | 171 px |
-
-En esos casos, el titular va encima del carro o se usa un encuadre propio
-(§12.2 del plan). Se valida en 0.5.6-F con fotogramas reales.
-
-## 8. Proyección del anclaje
-
-1. **Valores de diseño.** El JSON de cámaras guarda, por cámara, la
-   posición normalizada del anclaje en el cuadro núcleo y en el maestro
-   (`opticalAnchorProjection.masterU` y `masterV`).
-2. **Manifiesto.** En 0.5.6-G, cada imagen exportada lleva en el
-   manifiesto su `cameraId` y la posición del anclaje en esa imagen
-   (u, v), calculada desde el `optical_anchor` del `.blend`, no a mano.
-3. **Posición en pantalla.** La landing calcula la posición en píxeles con
-   la fórmula de `object-fit: cover` (`conventions.projectionToViewport`
-   en el JSON), a partir del tamaño del viewport y del `object-position`
-   vigente. Se recalcula con ResizeObserver, sin medir el DOM por fotograma.
-4. **Por formato.**
-   - Escritorio: maestro 21:9.
-   - Móvil: maestro 9:21.
-   - Tablet horizontal y horizontal baja: maestro de escritorio con texto encima (§7).
-   - Tablet vertical: pendiente (§7).
-   - Variantes `srcset`: comparten u y v porque son el mismo cuadro escalado.
-5. **GLB (nivel avanzado).** La posición sale de proyectar el nodo
-   `optical_anchor` con la cámara del navegador, en cada fotograma del
-   ascenso.
-6. **Partículas** fuera de las texturas, como en §5.3.
-
-## 9. Presupuesto de rendimiento
-
-Objetivos del plan (§13):
-
-- Carga inicial de 800 KB comprimidos y entre 300 y 800 KB por escena.
-- LCP < 2,5 s, CLS < 0,1 e INP < 200 ms.
-- 60 fps donde sea viable y 30 fps estables en equipos limitados.
-
-**No hay mediciones todavía.**
-
-### 9.1. Escena del carro en móvil
-
-| Parte | Mínimo | Máximo | Composición |
-|---|---|---|---|
-| Base | 180 KB | 300 KB | `car_base_off` |
-| Luces y máscaras | 40 KB | 90 KB | `running_lights` 10–20, `headlights` 15–35, `dashboard` 5–10, `taillights` 3–8, `occlusion_mask` 5–12, `optical_mask` 2–5 |
-| Sombras y reflejos | 40 KB | 80 KB | `contact_shadow` 10–20, `wet_ground_reflection` 15–30, `light_reflection` 15–30 |
-| Entorno | 120 KB | 220 KB | Fondo de calle y ciudad de la escena, no el carro |
-| Auxiliares | 20 KB | 50 KB | Marcadores de baja calidad (LQIP), manifiesto y fotograma para movimiento reducido |
-| **Total** | **400 KB** | **740 KB** | Dentro de 300–800 KB |
-
-Comprobación de las sumas:
-
-- Mínimo: 180 + 40 + 40 + 120 + 20 = 400.
-- Máximo: 300 + 90 + 80 + 220 + 50 = 740.
-- Luces y máscaras, mínimo: 10 + 15 + 5 + 3 + 5 + 2 = 40.
-- Luces y máscaras, máximo: 20 + 35 + 10 + 8 + 12 + 5 = 90.
-- Sombras y reflejos, mínimo: 10 + 15 + 15 = 40.
-- Sombras y reflejos, máximo: 20 + 30 + 30 = 80.
-
-### 9.2. Escena del carro en escritorio
-
-| Parte | Mínimo | Máximo |
-|---|---|---|
-| Base | 220 KB | 360 KB |
-| Luces y máscaras | 50 KB | 100 KB |
-| Sombras y reflejos | 50 KB | 90 KB |
-| Entorno | 120 KB | 200 KB |
-| Auxiliares | 20 KB | 50 KB |
-| **Total** | **460 KB** | **800 KB** |
-
-Con 2240 px de ancho, el escritorio llega justo al techo de 800 KB.
-
-- Para viewports de hasta 1440 px se propone una variante de 1600 × 686 en `srcset`.
-- La de 2240 px se reserva para pantallas anchas o con DPR alto.
-
-### 9.3. Carga inicial (≤ 800 KB)
-
-| Parte | Presupuesto propuesto |
+| Pase lógico | Tratamiento en entrega |
 |---|---|
-| HTML | ≤ 30 KB |
-| CSS | ≤ 40 KB |
-| JS (framework + landing) | ≤ 260 KB, a medir con `pnpm build` en 0.5.6-G (hoy no se midió) |
-| Fuentes (WOFF2 con subconjunto) | ≤ 90 KB |
-| Recursos visibles de 00 | ≤ 180 KB |
-| Reserva para 01 | ≤ 200 KB: marcador de baja calidad (≤ 10 KB) y precarga de `car_base_off` de baja prioridad, solo si cabe |
-| Decodificadores | 0 KB: ninguno en la carga inicial |
-| **Total** | **≤ 800 KB** |
+| `car_base_off` | Placa opaca completa por cámara con calle, entorno, carro y suelo. Compartir con el instante inicial de 02. Otra cámara en 07 exige otra placa |
+| `contact_shadow`, `wet_ground_reflection` | Integrar una vez en la placa. Solo separar en autoría si se recompone el suelo de 02 con perspectiva correcta |
+| `dashboard` | Control temporal propio antes de los faros en 07. Admitir recorte de sustitución si cambia una zona pequeña |
+| `running_lights`, `headlights`, `light_reflection` | Agrupar en cada estado sincronizado. Incluir el intento débil de 01 y el encendido sostenido de 07, cada uno con su rebote de luz |
+| `taillights` | Integrar en el estado si aportan señal directa o indirecta. Omitir descarga independiente si no se distinguen |
+| `occlusion_mask` | Solo si pasan partículas por detrás. Alfa explícito, media resolución inicial, revisar bordes |
+| `optical_mask` | Mantener en autoría. En web generar halo local desde la UV o integrar en el estado, sin duplicar la contribución |
 
-Comprobación: 30 + 40 + 260 + 90 + 180 + 200 = 800.
+Preferir reemplazo opaco de la región modificada y opacidad normal aislada. Conservar píxeles del fondo en el borde y ampliar la caja hasta cubrir todo el cambio. Si varias regiones se cruzan, componer el estado acumulado o usar placa completa. Probar el fundido intermedio contra una toma de intensidad parcial. Exportar alfa recto cuando haga falta transparencia, desasociar con cuidado antes de transformar color y extender RGB al borde para filtrar. Comprobar sobre claros y oscuros después de decodificar. Una máscara de luminancia requiere selección explícita de luminancia. Una imagen gris opaca usada por alfa revela todo.
 
-**Carga progresiva.**
+`plus-lighter` puede saturar y pierde diferencias negativas. `screen` depende del fondo y aclara de otra forma. `multiply` vuelve a oscurecer sombras ya horneadas. Reservarlos para ensayos aislados sobre un fondo conocido. Sumar componentes tras AgX no reproduce iluminación lineal. Evitar que la mezcla alcance el HTML.
 
-- Las capas de luz, sombra y reflejo de 01 se piden cuando la escena se acerca. Se usa IntersectionObserver con un margen de una pantalla.
-- Las de 07 se piden desde 06.
-- El GLB, la librería y meshopt (solo en el nivel avanzado) se piden al final de 01 y nunca bloquean la lectura.
-- Si `car_base_off` está en el primer viewport (enlace directo o scroll restaurado), cuenta como carga inicial y desplaza la reserva.
+**Prueba E → F → G.** Comparar `car_full_on_reference` y estados intermedios con captura del navegador al mismo tamaño físico, recorte, fondo y gestión de color, sin texto ni partículas. Registrar también una versión sin compresión. Convertir sRGB a RGB lineal, XYZ D65 y Lab D65, calcular CIEDE2000 (factores 1) por píxel registrado. Informar mediana, p95 y máximo por región fija de carrocería, óptica, tablero, halo, suelo y borde de recorte. Proponer p95 < 3 en cada región no saturada. Informar aparte, sin borrar del informe, píxeles con algún canal ≥250/255 en cualquiera de las imágenes. Comparar área saturada, centroide, pérdida de detalle y luminancia antes del mapeo en el EXR. Revisar franjas de dos píxeles, halos y cambios temporales visualmente al 100 % y ampliados. Si falla, aislar color, recorte y códec por etapas y volver a composición horneada si persiste. El umbral es una propuesta perceptiva pendiente.
 
-### 9.4. Memoria y composición
+## 6. Compresión y coste completo
 
-| Recurso | Móvil | Escritorio |
-|---|---|---|
-| Imágenes decodificadas simultáneas | ≤ 24 MiB (ejemplo 07: 19,6) | ≤ 32 MiB (ejemplo 07: 25,6) |
-| Capas visibles a la vez | ≤ 8 | ≤ 10 |
-| Capas promovidas (`will-change` u opacidad animada) | ≤ 6 | ≤ 8 |
-| DPR máximo servido | 2 (828 px cubre 414 px CSS) | 2 |
-| Texturas GPU del GLB, con mipmaps | ≤ 4 MiB | ≤ 8 MiB |
-| Búferes del GLB | ≤ 0,3 MiB | ≤ 0,6 MiB |
-| Draw calls del carro | ≤ 12 | ≤ 12 |
-| Partículas simultáneas, fuera de las texturas | ≤ 40 | ≤ 120 |
+Comparar AVIF y WebP a igual calidad visual y resolución. Medir bytes de red, solicitudes, tiempo a primera imagen, decodificación, memoria y energía con caché fría y caliente. Ensayar gradientes nocturnos, banda cian fina, transparencia y submuestreo 4:4:4 frente a 4:2:0. El submuestreo puede degradar color fino y no impide bandas. Considerar formato sin pérdida en máscaras si ahorra errores de borde. Una sola elección por familia, densidad y códec con `picture` y tamaños coherentes con el recorte. No iniciar precargas simultáneas de formatos alternativos.
 
-La memoria de imagen se estima a 4 bytes por píxel, que es lo que ocupa
-una imagen decodificada.
+Si procede GLB, comparar binario base, cuantización y Meshopt, luego Draco solo si compensa. Medir la suma de librería, cargador, decodificador JS/WASM, inicialización y compilación, worker, modelo comprimido por HTTP, entorno, texturas, subida GPU y primer fotograma útil. Comprobar UV, nodos vacíos, tangentes y materiales tras reimportar. Dos mapas RGBA8 de 256² son 0,5 MiB o ≈0,67 con mipmaps completos. Aplazar KTX2/Basis mientras su transcodificación no amortice arranque y mantenimiento. Reabrir con entorno grande o reutilización entre escenas. Presupuestar cubo y prefiltrado por separado. Un cubo de seis caras RGBA16F de 256² con mipmaps ronda 4 MiB él solo. Objetivos de texturas GPU 4 MiB móvil y 8 MiB HQ, reducir entorno si excede. Ninguna extensión es obligatoria.
 
-Al salir de una escena:
+## 7. Cámara y adaptación
 
-- Se liberan las capas de las escenas lejanas: se quita `src` o se sale del árbol de render.
-- No se mantiene en memoria 01 mientras se ve 07, salvo `car_base_off` si es la misma imagen.
+El [JSON v2](../blueprints/automobile-B-cameras.json) enlaza seis poses a cuatro familias. La clave antigua `cam_02_start_mobileVariant` se normaliza a `cam_02_start_mobile_variant`. Identificar cada toma por cámara **y** familia. Los dos formatos adicionales reutilizan poses. Probar móvil en vertical W/H < 0,64 y tablet en el resto vertical. En horizontal probar compacta si H < 500 o W/H < 1,55 y escritorio en los demás. Son umbrales iniciales. Verificar límites vecinos, orientación, barra dinámica e insets reales. Si la geometría o el texto no caben, pasar a flujo normal.
 
-## 10. Niveles adaptativos (concepto)
+| Familia | Maestro y núcleo | Focal | Sensor efectivo maestro mm | Shift maestro X / Y | FOV nominal H / V |
+|---|---|---:|---|---|---|
+| Escritorio | 2240 × 960, 21:9 y 16:9 | 50 | 47,25 × 20,25 | −0,114286 / 0,022857 | 50,58° / 22,90° |
+| Móvil vertical | 828 × 1932, 9:21 y 9:19,5 | 35 | 17,5385 × 40,9231 | −0,011143 / 0,102143 | 28,13° / 60,62° |
+| Tablet vertical | 1152 × 1536, 3:4 | 35 | 19,5 × 26 | 0 / 0,09 | 31,13° / 40,75° |
+| Horizontal compacta | 1600 × 720, 20:9 y 16:9 | 50 | 57,5 × 25,875 | −0,12 / 0,004 | 59,80° / 29,01° |
 
-El nivel se elige por capacidades y preferencias, **no por el user agent**.
-Es un concepto que se implementa en las fases de integración.
+Usar el valor calculado sin redondear. La compacta da margen vertical para barras y lateral para la pregunta sin apilarla en 320 px de alto. Tablet requiere menos cielo y más ancho útil. Cambiar `object-position` desplaza el recorte, sin reducir la silueta. Si ni desplazando cabe, cambiar la ventana del sensor antes de cambiar la perspectiva.
 
-| Nivel | Condición | Carro |
-|---|---|---|
-| **Esencial** | `prefers-reduced-motion`, `Save-Data`, sin soporte de imagen moderna, o memoria declarada ≤ 2 GB | Un fotograma compuesto por escena (01 apagado, 07 encendido), sin capas animadas. El texto y la historia completos. |
-| **Estándar** | Por defecto | Prerenders por capas con transiciones de opacidad. 02 con fotogramas prerenderizados y parallax. |
-| **Avanzado** | WebGL2 disponible, `hardwareConcurrency` ≥ 4, memoria ≥ 4 GB si se declara, sin `Save-Data`, y una prueba breve de tiempo por fotograma superada | Estándar + GLB en el ascenso de 02, si se aprueba. Vuelve a estándar ante una pérdida de contexto o una caída de fps sostenida. |
+Con píxel cuadrado y sin alabeo, F = normalizar(objetivo − posición), R = normalizar(F × arriba), U = R × F. Para el vector al punto V y profundidad D = F·V, sensor W × H, eje ajustado S (ancho en horizontal, alto en vertical) y focal f, calcular
 
-`navigator.deviceMemory` no existe en todos los navegadores. Si falta, el
-dato se considera desconocido y no sube de nivel.
+- u = 0,5 + (f R·V / D − shiftX S) / W
+- v = 0,5 + (shiftY S − f U·V / D) / H
+- Horizonte v = 0,5 + (shiftY S + f tan(inclinación)) / H
+- FOV nominal = 2 atan(dimensión / 2f). El ángulo real entre bordes desplazados se calcula por separado en `shiftedSpanDeg`.
 
-El nivel puede bajar durante la sesión, pero nunca subir.
+Al extender el núcleo se conserva el eje perpendicular y el desplazamiento físico. Usar [cálculo de plano de Blender](https://raw.githubusercontent.com/blender/blender/main/source/blender/blenkernel/intern/camera.cc) como referencia y contrastar en D. La [perspectiva básica de glTF](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#cameras) es simétrica. Exportar las extrínsecas con la conversión del diseño y conservar el desplazamiento en el manifiesto para reconstruir una proyección asimétrica en web. Comprobar puntos en esquinas y UV tras reimportar.
 
-## 11. Almacenamiento y versionado
+Para viewport w × h e imagen i × j, s = max(w/i,h/j). Aplicar (x,y) = ((w−is)px + uis, (h−js)py + vjs) con fracciones de `object-position`. En lateral intentar borde derecho al 94 %, en vertical centrar lateralmente la envolvente y situar la base al 77 % limitada por medidor y reserva de reflejo. Saturar fracciones entre 0 y 1. Si hay recortes de capas, registrar origen y tamaño en píxeles del maestro y aplicar la misma transformación. Recalcular al redimensionar, al resolver fuente o cambiar barras, sin leer el DOM en cada fotograma. En movimiento real proyectar el nodo en cada muestra. Resultados y limitaciones en la [revisión](./AUTOMOBILE-B-TECHNICAL-REVIEW.md).
 
-### 11.1. Fuentes (`design/landing/automobile/`)
+## 8. Carga progresiva y memoria
 
-| Carpeta | Contenido | Estado |
-|---|---|---|
-| `references/` | Referencias del propietario, intactas | Existe |
-| `blueprints/` | SVG ortogonal y JSON de dimensiones, puntos y cámaras | Existe (0.5.6-C) |
-| `documentation/` | `AUTOMOBILE-B-DESIGN.md`, `AUTOMOBILE-B-ARCHITECTURE.md` | Existe (0.5.6-C) |
-| `blender/` | `.blend` maestro | Propuesta para 0.5.6-D; no se crea vacía |
-| `scripts/` | Scripts de Blender (cámaras desde el JSON, exportación) | Propuesta para 0.5.6-D |
-| `materials/` | Texturas fuente y fichas de material | Propuesta para 0.5.6-E |
-| `validation/` | Renders de arcilla, fotogramas de 0.5.6-F, logs de Cycles | Propuesta para 0.5.6-D y F |
+Presupuestos de transferencia en KB decimales comprimidos, memoria en MiB. Objetivos LCP <2,5 s, CLS <0,1 e INP <200 ms. Probar p75 de campo cuando exista muestra y registrar perfiles de laboratorio por separado. Buscar 60 fps (16,7 ms) y 30 estables (33,3 ms) en limitados. Medir tiempos de cuadro, tareas largas, frames perdidos y calentamiento sostenido.
 
-### 11.2. Exportaciones web (`public/landing/automobile/`): propuesta, no creada
+| Arranque frío | HTML y datos | CSS | JS total | Fuentes | Visuales 00 | 01 anticipada | Otros | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Objetivo | 30 | 40 | 250 | 80 | 160 | 90 | 30 | 680 |
+| Techo global | | | | | | | | 800 |
 
-| Carpeta | Contenido |
-|---|---|
-| `mobile/` | Capas 9:21 |
-| `desktop/` | Capas 21:9 y su variante de 1600 px |
-| `shared/` | Máscaras y entorno compartidos, `automobile-B-manifest.json` |
-| `models/` | GLB, solo si se aprueba el tramo de 02 |
+Incluir runtime, hidratación, recursos compartidos, solicitudes especulativas y cualquier descarga temprana. El margen de 90 admite una vista previa, difícilmente una placa completa. Evitar duplicar esa transferencia si el campo y el HTML bastan. Con 430 KB comunes quedan 370 para una escena restaurada sin 00. Si supera, servir primero una placa esencial menor. Verificar en G e integración con cascada de red, bytes transferidos y tiempos de decodificación en dispositivo. Evitar desplazamiento reservando proporción y tipografía alternativa desde el HTML.
 
-### 11.3. Nombres de archivo
+| Meta por escena 01 o 07 | Placa con entorno | Estados recortados en conjunto | Máscara | Auxiliares | Total |
+|---|---:|---:|---:|---:|---:|
+| Móvil | 280–400 | 45–150 | 5–20 | 10–30 | 340–600 |
+| Escritorio | 340–500 | 60–180 | 5–25 | 10–35 | 415–740 |
 
-| Tipo | Patrón | Ejemplo |
-|---|---|---|
-| Archivo web | `automobile-B-{escena}-{capa}-{formato}-v{n}.{ext}` | `automobile-B-07-headlights-mobile-v1.avif` |
-| `.blend` | `automobile-B-master.blend` | Una sola fuente viva, sin copias numeradas en el repositorio |
+Asignar compacta al límite móvil y tablet al de escritorio. Intervalo general 300–800 KB, sin obligación de agotar el mínimo. Conservar excedente para bordes complejos. No sumar un póster alternativo si sustituye toda la versión animada. Cargar exclusivamente la familia elegida. Decidir por proximidad **de progreso**, red y destino, ya que las escenas superpuestas pueden intersectar desde la carga inicial. Priorizar primera vista, después la siguiente, retirar trabajo obsoleto ante salto o giro. En 06 anticipar 07 solo si hay margen. Al restaurar scroll resolver la escena activa antes de precargar. Al saltar a 08 no recorrer descargas intermedias ni anunciar hitos omitidos. Liberar referencias y bucles sin prometer desalojo inmediato de la caché.
 
-En los archivos web:
+### 8.1. Ejemplo de residencia y pico
 
-- Escena y capa van en kebab-case. La capa `car_base_off` de Blender se escribe `car-base-off`.
-- El sufijo `-v{n}` solo cambia cuando cambia el contenido. Los archivos de `public/` no llevan hash automático, y así se evita servir caché vieja.
+F = maestro RGBA8 (ancho × alto × 4 / 2²⁰). P = región de sustitución simultánea. D = F + P + F/4 por placa, región y máscara a media resolución lineal. Agrupar o limitar la suma de parches a P. Si la luz alcanza más suelo, medir de nuevo o sustituir la placa entera.
 
-### 11.4. `.blend`, respaldos y Git LFS
+| Familia | P en px | F | D decodificado | D + F con vecina | Sostenido ilustrativo | Pico ilustrativo |
+|---|---|---:|---:|---:|---:|---:|
+| Móvil | 828 × 900 | 6,10 | 10,47 | 16,57 | 40,77 | 65,18 |
+| Compacta | 960 × 480 | 4,39 | 7,25 | 11,65 | 28,78 | 46,36 |
+| Tablet | 1152 × 768 | 6,75 | 11,81 | 18,56 | 45,56 | 72,56 |
+| Escritorio | 1280 × 640 | 8,20 | 13,38 | 21,58 | 53,42 | 86,23 |
 
-**Archivos `.blend1`.** Blender guarda copias de respaldo (`.blend1`,
-`.blend2`) al lado del `.blend`. Son temporales y no van al repositorio.
-Se propone añadir `*.blend1` y `*.blend[0-9]` al `.gitignore`. En esta
-fase **no se modifica**: el cambio se hará en 0.5.6-D, con autorización.
+Hipótesis explícita de estrés. D de píxeles CPU + D de texturas GPU sin mipmaps + 2F de buffers de salida + F de composición + F/4 de canvas reducido = 2D + 3,25F. Añadir 4F por vecina decodificada y subida, superficie transitoria y temporal de decodificación. En 00/01 y 07/08 sustituir la vecina por el coste real del campo, en 06/07 contabilizar también canvas y captura de ciudad si coexisten. No mantener ambos motores a resolución completa. Secuenciar destinos si se supera el objetivo de imágenes de 24 MiB móvil o 32 MiB escritorio. Una segunda placa entera con tres maestros y máscara costaría 19,83 o 26,66 MiB solo en imágenes.
 
-**Tamaño esperado del `.blend` maestro.** Con 280 000 triángulos, sin
-texturas pesadas, se estiman de 20 a 80 MB, y crece con cada versión
-guardada. GitHub advierte desde 50 MB por archivo y rechaza desde 100 MB.
+El navegador puede compartir, promover o copiar superficies distintas. El ejemplo excluye proceso, DOM, JS, audio, caches previas, GLB y memoria interna del códec más allá de F. Una superficie física de 390 × 844 a DPR 3 ya cuesta 11,30 MiB, y 1920 × 1080 a DPR 2 cuesta 31,64. Sustituir F por los tamaños reales de cada buffer al medir. Limitar canvas por área de píxeles y DPR efectivo ≤2, incluso menos si hace falta. El DPR del compositor no lo controla la página. Las texturas WebGL con mipmaps completos añaden aproximadamente un tercio. Para WebGL sumar profundidad, multisampling, destinos intermedios, entorno, buffers y copias de carga. Iniciar con 40/120 partículas y ≤6/8 superficies promovidas en móvil/escritorio. Cuatro flotantes por partícula serían 640/1920 B, aparte de motor, sprites y superficie. Medir con y sin mezcla, limitar sobrepintado y detener al ocultar o quedar en reposo.
 
-| Opción | Ventajas | Inconvenientes |
-|---|---|---|
-| **1. Git LFS** | Historial de versiones junto al código | Hay que instalarlo (no está instalado), crear `.gitattributes` y vigilar la cuota de almacenamiento y transferencia de LFS de la cuenta |
-| **2. Almacenamiento externo** (unidad compartida o NAS con respaldo) | El repositorio no crece | Los cambios no quedan en Git |
-| **3. Git normal** | Nada que instalar | Cada guardado añade un blob completo e irreversible al historial |
+## 9. Accesibilidad y niveles
 
-En la opción 2:
+- Esencial con movimiento reducido, ahorro de datos, fallo o presión de memoria. Póster por escena, narración HTML completa, estados reconocibles y lectura lineal sin vuelos. Descripción accesible de las acciones silenciosas. Sin JS, mantener salto, privacidad y navegación.
+- Estándar con placas y regiones por estado. Foco visible, acciones ocultas fuera de tabulación, salto a la pregunta de 08, teclado y contraste del plan §13.1. El indicador deriva del hito de arranque, nunca del progreso de carga. No anticipar el 100 %. Revertir estado al volver sin repetir anuncios.
+- Avanzado solo si el movimiento real se aprueba y el presupuesto se confirma en dispositivos. No inferir capacidad de datos ausentes ni del agente de usuario. Degradar ante pérdida de contexto, calentamiento o tiempos sostenidos fuera de presupuesto.
+- En 08 aproximar densidad y color del campo al login. Terminar bucles al navegar. Enlaces directos a login y mapa, sin esperas ni decisiones de sesión. Probar salto, restauración, red lenta y regreso según §13.2 del plan.
 
-- El repositorio guarda un `automobile-B-sources.json` con nombre, versión, SHA-256, fecha y ubicación de cada `.blend`.
-- Los EXR multicapa se quedan fuera en cualquier opción.
+## 10. Fuentes y recuperación
 
-La opción 3 solo es admisible para hitos (D, E y G) y con archivos de
-menos de 50 MB.
+Preferencia por raíz externa configurable. En D proponer `REPU_ASSETS_ROOT` solo para herramientas locales. Ejemplo de raíz expandida por el operador, `~/Projects/Repu-Assets/`. Sin rutas personales en código ni variable pública. Si falta o apunta al repositorio, detener la generación y explicar cómo configurarla. Dentro de esa raíz usar `landing/automobile/` con `blender/`, `renders/`, `materials/`, `validation/` (capturas, logs, comparaciones pesadas) y `exports/`. No se aprovisiona en C.1.
 
-**Recomendación:** opción 2 durante D–F y opción 1 si el propietario
-quiere historial versionado del maestro. **Decide el propietario.**
+En Git bajo `design/landing/automobile/` conservar referencias, planos, documentación, validadores y en D los futuros `scripts/`. En G publicar solo derivados optimizados aprobados en `public/landing/automobile/`, con nombre como `automobile-b-07-headlights-mobile-v1.avif`. Cambiar versión al cambiar contenido. Sin LFS. Revisar en D si conviene una defensa adicional en Git. `*.blend[0-9]` ya incluye `*.blend1`. Si se necesitan sufijos de varias cifras, una sola regla `*.blend[0-9]*` los cubre, aunque acepta cualquier continuación tras el primer dígito.
 
-**Respaldo.** El maestro se copia a una segunda ubicación al cerrar cada
-subfase. Los EXR se pueden regenerar desde el `.blend` y no se respaldan.
-
-**Recursos derivados.** Los archivos de `public/` siempre se regeneran
-desde el `.blend` y los scripts. Nunca se editan a mano.
-
-**Registro de licencias.** Se propone
-`documentation/AUTOMOBILE-B-ASSET-REGISTER.md`, desde que entre el primer
-recurso de terceros (HDRI, textura o fuente). Registra:
-
-- Origen y licencia.
-- Fecha y responsable.
-- Archivos donde se usa.
-
-Hoy no hay recursos de terceros.
-
-**Manifiesto web.** Se propone `shared/automobile-B-manifest.json`, uno
-por exportación. Registra por archivo:
-
-- `file`, `scene`, `layer` y `format`.
-- `width`, `height`, `bytes` y `sha256`.
-- `cameraId` y `opticalAnchorUV`.
-- `blendFile` y `blendVersion`.
-- `renderDevice`: el `Path tracing on:` del log de Cycles.
-
-## 12. Riesgos y decisiones pendientes
-
-| Riesgo | Efecto | Mitigación |
-|---|---|---|
-| Las referencias no son coherentes entre vistas | Se modela otro carro | Cotas paramétricas en JSON; arcilla en D antes del detalle |
-| El escritorio llega justo a 800 KB por escena | Se sale del presupuesto | Variante de 1600 px y recortes estrictos; medición en G |
-| El titular no cabe junto al carro en tablet y horizontal baja | Texto sobre el carro | Texto encima o encuadre propio (§7); fotogramas en F |
-| Tablet vertical sin maestro propio | Recorte pobre | Variante 3:4 en F |
-| La suma en pantalla no reproduce el render encendido | Las luces cambian de tono | Referencia encendida y ΔE en E (§5.3) |
-| GLB con fidelidad inferior a Cycles | Salto visual entre 01 y 02 | Usar el GLB solo en el ascenso, cuando el carro se aleja; si no, prerenders |
-| Tamaño de los `.blend` | El repositorio crece | Opción 2 o LFS (§11.4) |
-
-**Decisiones que requieren aprobación del propietario:**
-
-1. Opción C con sus condiciones (§1.2).
-2. Árbol de objetos de autoría y de exportación (§2).
-3. Presupuesto de triángulos por nivel (§3).
-4. Valores iniciales de materiales y color de carrocería `#1C2633` (§4).
-5. Inventario de capas, mezclas y método de exposición (§5).
-6. Meshopt + cuantización; AVIF con respaldo WebP; sin KTX2 ni Draco (§6).
-7. Encuadres maestros 21:9 y 9:21, y variante de tablet vertical (§7).
-8. Presupuestos de transferencia, memoria y composición (§9).
-9. Niveles adaptativos (§10).
-10. Almacenamiento: estructura, nombres, `.blend1` y opción de versionado de los `.blend` (§11).
+1. Al cerrar cada hito congelar instantánea externa inmutable y registrar manifiesto ligero en Git cuando se autorice. Incluir versión y fecha, rutas relativas, localizador recuperable sin credenciales, tamaño, SHA-256 de fuentes y dependencias, licencias, revisión de scripts y de planos, variante, semilla, versión de Blender, color, ajuste del render y parámetros del codificador.
+2. Mantener dos copias independientes adicionales, una fuera del equipo. Sincronización sola no constituye respaldo. Probar restauración en otra raíz y verificar hashes antes de abrir. Guardar también referencias visuales decisivas y logs de GPU.
+3. En otro equipo autorizado recuperar instantánea, configurar la raíz, comprobar herramientas y política GPU de [AGENTS.md](../../../../AGENTS.md), ejecutar validaciones y regenerar con scripts de la revisión. Registrar el dispositivo real de cada render. Si cambian GPU o versiones comparar además visualmente y no exigir igualdad binaria ciega.
+4. El manifiesto de salida vinculará `sourceVersion`, `file`, `bytes`, `sha256`, `scene`, `family`, `cameraId`, `layer`, `width`, `height`, `cropRect`, `opticalAnchorUV` y `renderDevice`. Comparar contra referencias antes de sustituir exportaciones. Evitar edición manual de derivados.

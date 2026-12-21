@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "asset": "automobile-B",
   "unit": "meter",
   "coordinateSystem": {
@@ -20,15 +20,32 @@
         "left": "+X",
         "right": "-X"
       },
-      "mapping": "gltf(x, y, z) = blender(x, z, -y)",
+      "mapping": "(x, y, z) → (x, z, -y)",
       "exporterSetting": "Exportador glTF de Blender con \"+Y Up\" activado. La conversión la hace el exportador.",
       "rule": "No rotar ni reflejar el modelo a mano antes de exportar: se aplicaría la conversión dos veces.",
-      "check": "opticalAnchor (0,42, -1,97, 0,72) en Blender debe leerse (0,42, 0,72, 1,97) en el GLB."
+      "check": "opticalAnchor (0,42, -1,97, 0,72) en Blender debe leerse (0,42, 0,72, 1,97) en el GLB.",
+      "matrixRows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ]
     }
   },
   "statusLegend": {
-    "derived": "Calculado a partir de automobile-B-dimensions.json.",
-    "estimatedFromReference": "Medido en las referencias y normalizado a las dimensiones de trabajo; tolerance da el error estimado en metros.",
+    "derived": "Calculado con automobile-B-dimensions.json en la variante de dibujo. Sustituir y de ambos centros posteriores por variants[id].rearAxleY.",
+    "estimatedFromReference": "Guía artística. La tolerancia solo se usa al rediseñar la pieza, nunca al proyectar un punto.",
     "pendingValidation3d": "Sin evidencia visual suficiente; se fija al modelar en 0.5.6-D."
   },
   "references": {
@@ -44,14 +61,14 @@
       "note": "Suelo, centro del largo total y del ancho de carrocería."
     },
     "frontLeftWheelCenter": {
-      "x": 0.78,
+      "x": 0.775,
       "y": -1.23,
       "z": 0.325,
       "status": "derived",
       "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
     },
     "frontRightWheelCenter": {
-      "x": -0.78,
+      "x": -0.775,
       "y": -1.23,
       "z": 0.325,
       "status": "derived",
@@ -59,17 +76,19 @@
     },
     "rearLeftWheelCenter": {
       "x": 0.77,
-      "y": 1.39,
+      "y": 1.45,
       "z": 0.325,
       "status": "derived",
-      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión.",
+      "ySource": "variants[id].rearAxleY"
     },
     "rearRightWheelCenter": {
       "x": -0.77,
-      "y": 1.39,
+      "y": 1.45,
       "z": 0.325,
       "status": "derived",
-      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión."
+      "note": "Vía/2, voladizo y distancia entre ejes; altura = radio del neumático sin deflexión.",
+      "ySource": "variants[id].rearAxleY"
     },
     "frontLeftHeadlight": {
       "x": 0.57,
@@ -173,7 +192,7 @@
       "z": 1.07,
       "status": "estimatedFromReference",
       "tolerance": 0.05,
-      "note": "Centro de la carcasa del espejo izquierdo; borde exterior en |x| ≈ 0,96."
+      "note": "Centro de carcasa. Borde exterior en mirrorSpan / 2."
     },
     "rightMirror": {
       "x": -0.87,
@@ -203,12 +222,56 @@
       "x": 0.42,
       "y": -1.97,
       "z": 0.72,
-      "status": "estimatedFromReference",
-      "tolerance": 0.04,
+      "status": "derived",
       "note": "Anclaje magnético funcional (objeto optical_anchor). Coincide con leftRunningLightInnerTip; es el único anclaje funcional.",
       "side": "left",
       "functional": true,
       "coincidesWith": "leftRunningLightInnerTip"
     }
+  },
+  "runningLight": {
+    "startPoint": "leftRunningLightInnerTip",
+    "leftPathAfterTip": [
+      [
+        0.5,
+        -1.94,
+        0.727
+      ],
+      [
+        0.535,
+        -1.92,
+        0.752
+      ],
+      [
+        0.77,
+        -1.69,
+        0.79
+      ]
+    ],
+    "note": "Polilínea de trabajo en XYZ. Reflejar X para el otro lado."
+  },
+  "rearLight": {
+    "leftPath": [
+      [
+        0.4,
+        1.94,
+        0.935
+      ],
+      [
+        0.52,
+        1.92,
+        0.935
+      ],
+      [
+        0.56,
+        1.91,
+        0.95
+      ],
+      [
+        0.77,
+        1.8,
+        0.965
+      ]
+    ]
   }
 }
