@@ -76,7 +76,7 @@ Carrito y checkout: plan en [PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md) (pasos 1–9 he
 
 ### 4.1 Landing pública (`/`): antes de publicarla
 
-El [plan de rediseño de la landing](./PLAN-REDISEÑO_LANDING.md) recoge la auditoría completada en la Fase 0. La producción del automóvil se divide en siete subfases, de la 0.5.6-A a la 0.5.6-G (diseño, planos, arquitectura del modelo, construcción en Blender, materiales, validación y exportación web). Planos v2 y arquitectura híbrida aprobados. [D.1 en revisión artística](../design/landing/automobile/previews/README.md). Quedan D.2 (superficies), D.3 (comparación), D.4 (selección de batalla) y E–G. Después viene la integración en la escena 01 (Fase 1).
+El [plan de rediseño de la landing](./PLAN-REDISEÑO_LANDING.md) recoge la auditoría completada en la Fase 0. La producción del automóvil se divide en siete subfases, de la 0.5.6-A a la 0.5.6-G (diseño, planos, arquitectura del modelo, construcción en Blender, materiales, validación y exportación web). Planos v3, arquitectura híbrida y D.1–D.2 aprobados, con [galería v019](../design/landing/automobile/previews/README.md) y batalla de 2,68 m. Quedan D.3 (comparación cinematográfica), D.4 (validación) y E–G. Después viene la integración en la escena 01 (Fase 1).
 
 Los pendientes de publicación se encuentran en `src/lib/landingContent.ts` o en `src/services/leadService.ts`, marcados con `TODO`.
 

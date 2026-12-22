@@ -127,11 +127,12 @@ def gallery(manifest, images):
                 'top': 'Planta · estrechamiento de la cabina',
                 '07-mobile': 'Escena 07 · retorno al automóvil en móvil'}
     lines = ['# REPU · Automóvil B en arcilla', '',
-             f"**{manifest['phase']} · {manifest['sourceVersion']} · {manifest['wheelbaseVariant']} · Pendiente de aprobación artística.**",
+             f"**{manifest['phase']} · {manifest['sourceVersion']} · {manifest['wheelbaseVariant']}.** "
+             'Estado de aprobación en el [plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md).',
              '', 'Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, '
              'la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. '
-             'Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones, '
-             'los cristales de producción y la elección de batalla.', '',
+             'Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones '
+             'y los cristales de producción.', '',
              f"Blender {manifest['blenderVersion']} · Cycles · {manifest['renderDevice']} · {manifest['renderBackend']}. "
              'Diagnósticos de estudio fuera de la aplicación. Abrir cada imagen para ampliar.', '',
              '[Concepto](../references/automobile-B-concept.png) · [Vistas](../references/automobile-B-views.png) · '

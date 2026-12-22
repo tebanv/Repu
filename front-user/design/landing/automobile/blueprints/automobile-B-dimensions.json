@@ -206,6 +206,7 @@
       "wheelbaseCenterY": 0.11
     }
   },
+  "selectedVariant": "extendedWheelbase",
   "drawingVariant": "extendedWheelbase",
   "glassGuides": {
     "status": "pendingValidation",

@@ -76,7 +76,8 @@ CHANNEL = [(.752, .268, .010), (.812, .290, .012), (.786, .530, .014), (.706, .5
 TAIL = [(.388, .904, .010), (.62, .900, .2), (.800, .916, .03), (.858, .981, .004),
         (.60, .989, .4), (.336, .976, .006)]
 PLATE = both([(.505, .408, .018), (.350, .562, .035)])
-# La junta trasera está dibujada para la batalla extendida y sigue a su eje.
+# La junta trasera pertenece a la batalla extendida, la elegida. Al construir la
+# estándar se adapta 60 mm con el eje; no es una comparación con puerta fija.
 SHUT_AXLE = 1.45
 SHUT = {
     'front': [(-.742, 1.030), (-.800, .955), (-.812, .80), (-.800, .62), (-.765, .44), (-.725, .262)],
@@ -316,6 +317,8 @@ def details(skin, groups, cuts, w, e, p):
     for name, points in SHUT.items():
         shift = p['rearLeftWheelCenter'][1]-SHUT_AXLE if name == 'rear' else 0
         cuts.append(groove(skin, 'shut_'+name, 'left', [(y+shift, z) for y, z in points]))
+        # checks.py lo descuenta para medir también con la puerta fija.
+        cuts[-1]['axleShift'] = shift
     cuts.append(groove(skin, 'hood', 'top', [(-x, y) for x, y in HOOD_LINE[:0:-1]]+HOOD_LINE))
     for i, (y, z) in enumerate([(.088, .868), (1.150, .886)]):
         bar = rounded([(y-.098, z-.015, .012), (y+.098, z-.011, .012), (y+.098, z+.015, .012), (y-.098, z+.011, .012)], .01)

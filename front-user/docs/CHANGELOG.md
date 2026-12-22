@@ -13,7 +13,9 @@
 - Frente y costado aprobados. Cola rehecha y aprobada como base: pilotos empotrados, repisa, alerón, luneta, juntas y difusor.
 - v019 aprobada: reflejos continuos en el paso delantero, capó y repisa con más relieve, ópticas con fondo, tornillos, dibujo de neumático y limpialuneta.
 - Sin tope rígido de triángulos en el maestro. [Presupuesto orientativo y mediciones](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md#3-presupuesto-geométrico).
-- [Galería de Git](../design/landing/automobile/previews/README.md) renovada con v019. La cabecera generada conserva el texto fijo "Pendiente de aprobación artística"; la aprobación consta aquí y en el plan.
+- [Galería de Git](../design/landing/automobile/previews/README.md) renovada con v019. El estado de aprobación consta solo en el plan.
+- Batalla `extendedWheelbase` de 2,68 m elegida y registrada en el contrato (`selectedVariant`).
+- Corregida la comparación de batallas: la junta de la puerta trasera se mide también fija. La estándar invade el relieve 28,86 mm. [Método](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019).
 
 ## 2026-12-22 — Landing · Pasos de rueda del automóvil B, 0.5.6-D.1.1
 

@@ -64,7 +64,9 @@ Conservar los decimales de entrada y toda la precisión de cálculo. Las cifras 
 
 Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y trasero = Y delantero + batalla. Voladizo trasero = L/2 − Y trasero. Cada arco se centra en su rueda. El límite anterior del arco posterior pasa de Y 1,0125 a 1,0725 y el posterior de 1,7675 a 1,8275. Quedan 322,5 o 262,5 mm hasta la cola, 267,5 o 207,5 mm hasta ella desde el relieve. Revisar paso interno, caja del piloto y parachoques. El desplazamiento aumenta el espacio junto a la puerta trasera. En la corta, el relieve se acerca 60 mm a la junta y puede cruzarla. Congelar pilares, junta de referencia, cristales, línea de hombro, faldón, luz y cámara durante la comparación. Recortar el faldón en función del hueco. Después de elegir, resolver la junta y la continuidad bajo luz rasante.
 
-La larga es la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás. Decidir al comparar perfil, planta y tres cuartos a igual escala y exposición.
+**Elegida `extendedWheelbase`, 2,68 m, por el propietario el 2026-12-22.** Conserva la puerta dibujada con 12,12 mm hasta el relieve. En la estándar la misma junta entra 28,86 mm en él, y evitarlo acorta la puerta 60 mm ([mediciones](../scripts/README.md#d2--piel-nueva--v019)). La estándar queda como referencia de control.
+
+La larga era la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás.
 
 ## 5. Lectura del plano
 

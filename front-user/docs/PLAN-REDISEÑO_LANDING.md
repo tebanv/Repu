@@ -5,7 +5,7 @@
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
 > **D.1.1 y D.2 aprobadas.** Aprobados la arquitectura híbrida y el
-> almacenamiento externo. Planos v3 con rueda de 19″. Batalla pendiente. Sin implementación
+> almacenamiento externo. Planos v3 con rueda de 19″. Batalla extendida elegida. Sin implementación
 > ni mediciones web. La Fase 1 requiere G aprobada.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
@@ -1708,7 +1708,7 @@ descrita abajo cubre el conjunto de D.
 | D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | Aprobada el 2026-12-22. La galería v013 queda en el commit `6edc4aa` |
 | D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | Aprobada el 2026-12-22 en [v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019), con rueda de 19″. [Galería](../design/landing/automobile/previews/README.md) |
 | D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Sin iniciar |
-| D.4 | Validación técnica y artística y elección de batalla | Sin iniciar |
+| D.4 | Validación técnica y artística. La batalla de 2,68 m quedó [elegida](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md) el 2026-12-22 | Sin iniciar |
 
 [Procedimiento y límites de D.1](../design/landing/automobile/scripts/README.md).
 Las vistas WebP son para revisión en Git. El maestro, los PNG y las
@@ -2352,9 +2352,8 @@ No ejecutar Blender con este documento como única autorización.
 **Decisiones abiertas por momento de trabajo.**
 
 - Autorizar D.3, comparación cinematográfica con luz, cámaras y ruedas fijas.
-- En D comparar `extendedWheelbase` con `standardWheelbase`, validar
-  geometría y visibilidad del anclaje. Elegir la batalla por arcilla.
-  La rueda de 19″ quedó elegida en D.2. En E evaluar pintura y luz.
+- En D.3 y D.4 validar geometría y visibilidad del anclaje.
+  La rueda de 19″ y `extendedWheelbase` quedaron elegidas en D.2. En E evaluar pintura y luz.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

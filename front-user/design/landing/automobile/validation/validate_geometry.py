@@ -120,6 +120,7 @@ def geometry(d, h):
     near(ref['theoreticalDiameter'], rim+2*ref['theoreticalSidewallHeight'], 'Diámetro comercial')
     variants = d['variants']
     check(set(variants) == {'standardWheelbase', 'extendedWheelbase'}, 'Faltan variantes o sobran claves')
+    check(d['selectedVariant'] == d['drawingVariant'] == 'extendedWheelbase', 'Batalla elegida')
     for name, variant in variants.items():
         wb = variant['wheelbase']
         near(wb, 2.62 if name == 'standardWheelbase' else 2.68, name)

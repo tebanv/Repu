@@ -1,8 +1,8 @@
 # REPU · Automóvil B en arcilla
 
-**0.5.6-D.2 · v019 · extendedWheelbase · Pendiente de aprobación artística.**
+**0.5.6-D.2 · v019 · extendedWheelbase.** Estado de aprobación en el [plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md).
 
-Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones, los cristales de producción y la elección de batalla.
+Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones y los cristales de producción.
 
 Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnósticos de estudio fuera de la aplicación. Abrir cada imagen para ampliar.
 

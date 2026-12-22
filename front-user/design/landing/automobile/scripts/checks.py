@@ -187,6 +187,12 @@ def inspect(scene, d, h, data):
     rear_axis = np.array(centers['rear_left'])[1:]
     seam_clearance = np.linalg.norm(seam[:, 1:]-rear_axis, axis=1).min()-w['fenderCrownRadius']
     check(seam_clearance > 0, 'Junta trasera dentro del relieve')
+    # La comparación de batallas exige la misma puerta. Deshacer la adaptación.
+    shift = objects['cut_shut_rear']['axleShift']
+    fixed = np.linalg.norm(seam[:, 1:]-[shift, 0]-rear_axis, axis=1)-w['fenderCrownRadius']
+    fixed_seam = dict(axleShiftMm=shift*1000, marginMm=float(fixed.min()*1000),
+                      insideRelief=int((fixed < 0).sum()), samples=len(fixed))
+    check(variant != d['selectedVariant'] or abs(shift) < 1e-9, 'La batalla elegida no puede adaptar la puerta')
     for i, pt in enumerate([p['leftRunningLightInnerTip'], *h['runningLight']['leftPathAfterTip']]):
         measure('signature'+str(i), np.linalg.norm(geometry['light_running_left']-pt, axis=1).min(), 0)
     line = [p['leftRunningLightInnerTip'], *h['runningLight']['leftPathAfterTip']]
@@ -274,4 +280,4 @@ def inspect(scene, d, h, data):
                 measurements=measurements, cameras=cameras, anchor=list(anchor),
                 signature=embedding, rearSignature=rear_embedding,
                 bumperMargin=float(bumper_margin), valance=exposure,
-                rearSeamMargin=float(seam_clearance), arches=arches, negativeTests=regression)
+                rearSeamMargin=float(seam_clearance), rearSeamFixed=fixed_seam, arches=arches, negativeTests=regression)

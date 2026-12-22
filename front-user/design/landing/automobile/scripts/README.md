@@ -37,10 +37,14 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 
 **Cambio de construcción.** En D.1 la carrocería era una pila de secciones horizontales que capó, hombro y faros cruzaban en diagonal. Ahora las aristas siguen esas líneas y Catmull-Clark reparte la curvatura entre ellas. Parabrisas, luneta, ventanillas, faros, tomas, pilotos y placa son huecos reales en la chapa. Las juntas son surcos de 4,2 mm. El habitáculo queda vacío para el vidrio translúcido de E. El faldón oscuro termina en una arista de la malla.
 
-| Batalla | Margen de junta a R = 432,5 | Margen del remate al paso | Vértices | Caras | Triángulos |
-|---|---:|---:|---:|---:|---:|
-| Extendida | 12,12 mm | 115,06 mm | 215 318 | 220 008 | 429 980 |
-| Estándar | 12,16 mm | 151,44 mm | 215 714 | 220 364 | 430 772 |
+| Batalla | Junta construida a R = 432,5 | Misma puerta, junta fija | Margen del remate al paso | Vértices | Caras | Triángulos |
+|---|---:|---:|---:|---:|---:|---:|
+| Extendida, elegida | 12,12 mm | 12,12 mm | 115,06 mm | 215 318 | 220 008 | 429 980 |
+| Estándar | 12,16 mm | −28,86 mm | 151,44 mm | 215 714 | 220 364 | 430 772 |
+
+**Corrección del método, 2026-12-22.** El [diseño](../documentation/AUTOMOBILE-B-DESIGN.md) exige comparar las batallas con la misma junta. Desde D.2 `body.py` la desplazaba con el eje, y los 12 mm de la estándar eran consecuencia de acortar la puerta 60 mm. Con la puerta fija, 348 de los 680 vértices del negativo entran en el relieve. No llegan al hueco de la rueda, que queda a unos 26 mm. La estándar exigiría rediseñar la puerta. `checks.py` informa ambas medidas (`rearSeamMargin`, `rearSeamFixed`) y rechaza que la batalla elegida, `selectedVariant` del contrato, adapte la junta. La medición es de ensayo sobre la construcción en memoria. Entrará en `geometry.json` con la próxima versión.
+
+**Reproducir v019.** El maestro no cambia. Sus huellas corresponden al generador del commit `262788d`, y desde este ajuste `build_automobile.py` pide otra versión. La portada de la galería se regeneró desde su manifiesto para retirar un estado de aprobación fijo. Su huella ya no coincide con `production.json`. Las imágenes y los manifiestos sí.
 
 **Firma empotrada, v017.** En v016 la tira unía con rectas los puntos del plano y no consultaba la óptica, cuyo fondo estaba 54 mm bajo la piel. Flotaba entre 13 y 34 mm y, vista desde el centro, su punta exterior tapaba la carrocería. `signature` en `body.py` resuelve la capa paralela a la piel que pasa por el anclaje (19,84 mm) y apoya en ella lente, canal y tira. La tira es una lámina de 13 mm con canto de 0,7 mm y junta de 0,8 mm. Su cara queda entre 1,41 y 1,70 mm por debajo de la lente en 15 estaciones. Los proyectores usan la misma capa. La banda central baja 11 mm para acercarse a los faros.
 
