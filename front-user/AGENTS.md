@@ -1,6 +1,6 @@
 # OpenCode Agent Context & Guidelines
 
-Before analyzing, editing, or generating any code in this repository, you MUST index and follow the specifications inside `./docs/` and the project entry point `./README.md`:
+Read `./docs/AI_GUIDELINES.md` before changing code. Read the other documents below when the task touches their topic, and follow the ones that apply:
 
 - Backend decision: `./docs/ADR-002-BACKEND-MICROSERVICES.md` — the real backend is 7 Spring Boot microservices; Supabase is legacy.
 - Historical decision: `./docs/ADR-001-BACKEND-SPRING.md` — kept for context, superseded in scope by ADR-002.
@@ -19,13 +19,11 @@ Before analyzing, editing, or generating any code in this repository, you MUST i
 - **`ms-auth` is the only session authority.** Web uses the `HttpOnly` cookie; never read or persist `accessToken` in `localStorage`/`sessionStorage`/URLs/logs.
 - **Supabase is legacy.** Do not add new features on Supabase Auth, Realtime, Edge Functions, Storage, or schema changes. Auth and catalog already use the microservices; leftover Supabase code in the front has no consumers and is being removed (see `docs/ROADMAP.md` §2.2).
 - Keep one source of truth per domain (cart, auth, stores, orders). Use reactive selectors/hooks, not duplicated local state.
-- Backend contract comes from `Backend/` code + `Arq-Infra/Repo-DB-2.sql` + `Arq-Infra/Repu.postman_collection.json`; do not invent endpoints or schemas.
+- Backend contract comes from `../Backend/` code + `../Arq-Infra/Repo-DB-2.sql` + `../Arq-Infra/Repu.postman_collection.json`; do not invent endpoints or schemas.
 - Preserve the cut order: **auth → catalog → orders → tracking**, with no dual writes.
 - Do not change visual design, styles, or colors without explicit approval.
 - **Never run `git push` without an explicit user request.** A local commit does not authorize publishing; a generic “ok” does not either. Propose the push and wait for confirmation.
 - Update `docs/CHANGELOG.md` and the relevant docs (`AUTHENTICATION`, `BACKEND`, `ARCHITECTURE`, `ROADMAP`, `DATAFLOW`, etc.) for every relevant change. Each topic lives in one owner document; link to it instead of repeating it.
-
-Always maintain strict alignment with the patterns defined in these documents.
 
 ## Blender GPU
 
