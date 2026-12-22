@@ -4,7 +4,7 @@
 > **Estado al 22 de diciembre de 2026.** Fase 0 completada. La 0.5.5
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
-> **D.1.1 aprobada y D.2 en curso.** Aprobados la arquitectura híbrida y el
+> **D.1.1 y D.2 aprobadas.** Aprobados la arquitectura híbrida y el
 > almacenamiento externo. Planos v3 con rueda de 19″. Batalla pendiente. Sin implementación
 > ni mediciones web. La Fase 1 requiere G aprobada.
 >
@@ -1705,8 +1705,8 @@ descrita abajo cubre el conjunto de D.
 | Etapa | Trabajo | Estado |
 |---|---|---|
 | D.1 | Maestro paramétrico, medición de ambas batallas y ocho vistas de arcilla de `extendedWheelbase` | [Galería para revisión](../design/landing/automobile/previews/README.md) |
-| D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | [Comparación v010 y v013](../design/landing/automobile/previews/README.md#corrección-de-los-pasos-de-rueda). Aprobada el 2026-12-22 |
-| D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | En curso. Rueda de 19″ elegida. Frente, costado y cola aprobados como base. [Refinamientos v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019) en revisión |
+| D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | Aprobada el 2026-12-22. La galería v013 queda en el commit `6edc4aa` |
+| D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | Aprobada el 2026-12-22 en [v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019), con rueda de 19″. [Galería](../design/landing/automobile/previews/README.md) |
 | D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Sin iniciar |
 | D.4 | Validación técnica y artística y elección de batalla | Sin iniciar |
 
@@ -2344,15 +2344,14 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La 0.5.6-D.2 está autorizada y en curso. Frente, costado y cola están aprobados. Los
-refinamientos de v019 esperan revisión para cerrar la fase. D.3 exige autorización independiente.
+La 0.5.6-D.2 está aprobada en v019 y cerrada. D.3 exige autorización independiente.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Revisar v019 y renovar la galería de Git.
+- Autorizar D.3, comparación cinematográfica con luz, cámaras y ruedas fijas.
 - En D comparar `extendedWheelbase` con `standardWheelbase`, validar
   geometría y visibilidad del anclaje. Elegir la batalla por arcilla.
   La rueda de 19″ quedó elegida en D.2. En E evaluar pintura y luz.

@@ -1,6 +1,6 @@
 # REPU · Automóvil B en arcilla
 
-**0.5.6-D.1.1 · v013 · extendedWheelbase · Pendiente de aprobación artística.**
+**0.5.6-D.2 · v019 · extendedWheelbase · Pendiente de aprobación artística.**
 
 Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones, los cristales de producción y la elección de batalla.
 
@@ -10,7 +10,7 @@ Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnós
 
 ## Corrección de los pasos de rueda
 
-**Izquierda · v010. Derecha · v013.** Mismo encuadre, escala, exposición y luz en cada pareja. Revisar el retorno inferior, la unión con el parachoques y la continuidad del reflejo. [Manifiesto comparativo](wheel-arches/manifest.json).
+**Izquierda · v010. Derecha · v019.** Mismo encuadre, escala, exposición y luz en cada pareja. Revisar el retorno inferior, la unión con el parachoques y la continuidad del reflejo. [Manifiesto comparativo](wheel-arches/manifest.json).
 
 ### Tres cuartos trasero
 
@@ -76,11 +76,11 @@ Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnós
 
 | Vista | PNG original | WebP | KiB WebP |
 |---|---:|---:|---:|
-| Escena 01 · tres cuartos delantero en escritorio | 2240 × 960 | 1600 × 686 | 19.8 |
-| Escena 01 · composición vertical del frontal | 828 × 1932 | 686 × 1600 | 14.2 |
-| Perfil izquierdo · caída del techo y proporciones | 1960 × 1000 | 1600 × 816 | 25.9 |
-| Frontal · firma escalonada y tomas inferiores | 1100 × 1000 | 1100 × 1000 | 13.2 |
-| Tres cuartos trasero · hombro y pilar C | 1920 × 1080 | 1600 × 900 | 29.8 |
-| Posterior · pilotos y anchura de vías | 1100 × 1000 | 1100 × 1000 | 11.3 |
-| Planta · estrechamiento de la cabina | 1960 × 1000 | 1600 × 816 | 20.7 |
-| Escena 07 · retorno al automóvil en móvil | 828 × 1932 | 686 × 1600 | 14.5 |
+| Escena 01 · tres cuartos delantero en escritorio | 2240 × 960 | 1600 × 686 | 22.3 |
+| Escena 01 · composición vertical del frontal | 828 × 1932 | 686 × 1600 | 15.7 |
+| Perfil izquierdo · caída del techo y proporciones | 1960 × 1000 | 1600 × 816 | 30.1 |
+| Frontal · firma escalonada y tomas inferiores | 1100 × 1000 | 1100 × 1000 | 17.0 |
+| Tres cuartos trasero · hombro y pilar C | 1920 × 1080 | 1600 × 900 | 35.8 |
+| Posterior · pilotos y anchura de vías | 1100 × 1000 | 1100 × 1000 | 16.0 |
+| Planta · estrechamiento de la cabina | 1960 × 1000 | 1600 × 816 | 24.9 |
+| Escena 07 · retorno al automóvil en móvil | 828 × 1932 | 686 × 1600 | 16.3 |

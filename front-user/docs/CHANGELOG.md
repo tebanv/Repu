@@ -5,20 +5,20 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
-## 2026-12-22 — Landing · Piel nueva del automóvil B, 0.5.6-D.2 (en curso)
+## 2026-12-22 — Landing · Piel nueva del automóvil B, 0.5.6-D.2
 
 - D.1.1 aprobada. La carrocería se rehace con una jaula que sigue las líneas de carácter, huecos reales y piezas que heredan la curvatura. [Construcción, mediciones y límites](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019) de v019 en ambas batallas.
 - Rueda 225/45 R19 elegida por el propietario tras la prueba con `wheel_study.py`. Contrato geométrico v3 en JSON, plano y validadores.
 - Tira de luz diurna empotrada en el faro y paralela a su superficie, con control automático de hundimiento y visibilidad.
 - Frente y costado aprobados. Cola rehecha y aprobada como base: pilotos empotrados, repisa, alerón, luneta, juntas y difusor.
-- v019 en revisión: reflejos continuos en el paso delantero, capó y repisa con más relieve, ópticas con fondo, tornillos, dibujo de neumático y limpialuneta.
+- v019 aprobada: reflejos continuos en el paso delantero, capó y repisa con más relieve, ópticas con fondo, tornillos, dibujo de neumático y limpialuneta.
 - Sin tope rígido de triángulos en el maestro. [Presupuesto orientativo y mediciones](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md#3-presupuesto-geométrico).
-- Galería de Git pendiente, muestra v013.
+- [Galería de Git](../design/landing/automobile/previews/README.md) renovada con v019. La cabecera generada conserva el texto fijo "Pendiente de aprobación artística"; la aprobación consta aquí y en el plan.
 
 ## 2026-12-22 — Landing · Pasos de rueda del automóvil B, 0.5.6-D.1.1
 
 - Integrados los cuatro retornos y el faldón en la carrocería. Ajustado el remate inferior trasero. [Mediciones y regresiones](../design/landing/automobile/scripts/README.md) en ambas batallas con el contrato v2 intacto.
-- [Galería local v013](../design/landing/automobile/previews/README.md) con ocho vistas y siete comparaciones con v010. Maestros, originales y registros de Cycles externos. Revisión artística y selección de batalla pendientes.
+- Galería v013, en el commit `6edc4aa`, con ocho vistas y siete comparaciones con v010. Maestros, originales y registros de Cycles externos. Revisión artística y selección de batalla pendientes.
 
 ## 2026-12-22 — Carrito: `cartService` migrado a la API nueva de `ms-orders`
 

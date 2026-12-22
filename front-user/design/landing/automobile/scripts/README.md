@@ -33,7 +33,7 @@ python3 -B "$tool" previews --version "$v"
 
 ## D.2 · Piel nueva · v019
 
-Frente y costado aprobados en v017. Cola aprobada como base en v018. Los refinamientos de v019 esperan revisión. La galería de Git sigue mostrando v013. Las ocho vistas están en `renders/v019` de la raíz externa, el estudio de pasos en `validation/wheel-arches/v019` y las comparaciones entre versiones en `validation/comparisons`. Las imágenes traseras de esa carpeta añaden una luz posterior de diagnóstico, porque el estudio común deja la cola en sombra.
+Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto aprobado en v019 el 2026-12-22, que es la versión de la galería de Git. Las ocho vistas están en `renders/v019` de la raíz externa, el estudio de pasos en `validation/wheel-arches/v019` y las comparaciones entre versiones en `validation/comparisons`. Las imágenes traseras de esa carpeta añaden una luz posterior de diagnóstico, porque el estudio común deja la cola en sombra.
 
 **Cambio de construcción.** En D.1 la carrocería era una pila de secciones horizontales que capó, hombro y faros cruzaban en diagonal. Ahora las aristas siguen esas líneas y Catmull-Clark reparte la curvatura entre ellas. Parabrisas, luneta, ventanillas, faros, tomas, pilotos y placa son huecos reales en la chapa. Las juntas son surcos de 4,2 mm. El habitáculo queda vacío para el vidrio translúcido de E. El faldón oscuro termina en una arista de la malla.
 
@@ -68,7 +68,7 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Los refinam
 
 ## D.1.1 · Pasos de rueda · v013
 
-[Antes y después](../previews/README.md#corrección-de-los-pasos-de-rueda) · [Manifiesto](../previews/wheel-arches/manifest.json). Aprobada el 2026-12-22. Los scripts exactos se conservan en `validation/v013/source`. Se conserva la batalla extendida para aislar el cambio de superficie.
+Las imágenes y el manifiesto de v013 están en el commit `6edc4aa`. Aprobada el 2026-12-22. Los scripts exactos se conservan en `validation/v013/source`. Se conserva la batalla extendida para aislar el cambio de superficie.
 
 **Diagnóstico en v010.** Sobre el maestro reabierto se midieron 67 secciones por pieza después de evaluar modificadores. El perfil independiente mantenía su cara interior en |X| = 871 mm. A Z = 198 mm, el lateral posterior a 1 mm del corte (Y = 1811 mm) ya se recogía a 686,23 mm. Esa diferencia transversal de 184,77 mm corresponde a una distancia mínima de 70,35 mm desde el borde interior hasta la piel. En los arcos delanteros el borde penetraba en el lateral. Se localizaron 66 centros de cara por lado delante y 60 detrás a menos de 0,01 mm de otra superficie paralela (valor absoluto del producto de normales mayor que 0,99999). Es un riesgo de solapamiento, sin atribuir cada mancha a un fallo del búfer de profundidad.
 

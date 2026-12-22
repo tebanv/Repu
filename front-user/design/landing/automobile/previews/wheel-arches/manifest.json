@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "asset": "automobile-B",
-  "phase": "0.5.6-D.1.1",
-  "sourceVersion": "v013",
-  "generationDate": "2026-12-22T17:52:11.683627+00:00",
+  "phase": "0.5.6-D.2",
+  "sourceVersion": "v019",
+  "generationDate": "2026-12-22T21:55:06.868459+00:00",
   "sourceCommit": "704abc1ddfc10943a93d00d7770b2209dcdef5d9",
-  "generatorHash": "e506298b6647d22c8c304017badab1b78ef79c342147c8d42e8dfc1fad11c40f",
+  "generatorHash": "5cda94be0e85e8f06b1cd29ecfca940bb62cf303b2847fd3c57234fa606b3cbe",
   "blenderVersion": "5.3.0",
   "wheelbaseVariant": "extendedWheelbase",
   "renderEngine": "CYCLES",
@@ -13,7 +13,7 @@
   "renderBackend": "OPTIX",
   "previewFormat": "WebP",
   "encoder": "Pillow 12.3.0, libwebp 1.6.0",
-  "totalPreviewBytes": 270544,
+  "totalPreviewBytes": 305156,
   "imageCount": 7,
   "images": [
     {
@@ -27,9 +27,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-quarter.png",
-        "sha256": "2ddea31e0b1412e11ff5962dd92bccba8be1cdfbaa3f2bf856955f593f60edc0",
-        "bytes": 1105998,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/rear-quarter.png",
+        "sha256": "e1a918b69b23cfa43018c92839838005cdaa1db41705415aff00261024d45623",
+        "bytes": 1119164,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -39,10 +39,10 @@
       "sourceHeight": 1080,
       "previewWidth": 2000,
       "previewHeight": 562,
-      "previewBytes": 35518,
-      "previewSha256": "f27d3b86a5906b67796a3de0021496b8444212914609896fb197eed2496f1948",
+      "previewBytes": 38870,
+      "previewSha256": "a1dc5d0bad8749903e462523a0b74a3d22e30750fa17f12ce7682ba49ae5bb5e",
       "quality": 92,
-      "rmsRgb": 0.8971
+      "rmsRgb": 0.9235
     },
     {
       "file": "rear-arch-comparison.webp",
@@ -55,9 +55,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-arch.png",
-        "sha256": "d12c681786819ffde0748e90aa6b566146c7a3663af2b131f4d73690df5620db",
-        "bytes": 764736,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/rear-arch.png",
+        "sha256": "ba52a874a0b3981a6dfea79115ca4b9b05516a80898ac9185c91a7f55ca300b2",
+        "bytes": 795608,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -67,10 +67,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 38082,
-      "previewSha256": "91512f0e2333839b791c2aa2e24281f6af6a9bbe3608066b318ddd3bab6f9973",
+      "previewBytes": 43984,
+      "previewSha256": "d429cc9f28186e9f36bd827f71daa326657c8242ba85dbd6c145e379db6accfd",
       "quality": 92,
-      "rmsRgb": 0.9444
+      "rmsRgb": 0.9764
     },
     {
       "file": "rear-bumper-comparison.webp",
@@ -83,9 +83,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-bumper.png",
-        "sha256": "ed8a3a1b632d3d79cf93407c64822826b4ef566a7d5655e8cb272a163bf065f1",
-        "bytes": 752538,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/rear-bumper.png",
+        "sha256": "d2b0aec1d70a310f63806b14bba1b85a2d09af6d362c3f52f917d1a14bfb0b53",
+        "bytes": 772927,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -95,10 +95,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 33362,
-      "previewSha256": "12fe3125ecd1700b52d5efc3ceb907502294735ea45849f22903f50ff70f2e8e",
+      "previewBytes": 37472,
+      "previewSha256": "34751a4405bec2e598b40ab09aa61d64c670ca6cefb6d24853f7f5cab0f6ab7b",
       "quality": 92,
-      "rmsRgb": 0.8998
+      "rmsRgb": 0.9237
     },
     {
       "file": "rear-lower-comparison.webp",
@@ -111,9 +111,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-lower.png",
-        "sha256": "0b5ca27ce364330bdec3b3f5a2241a0b266e4e22c1e1e98dadcd639e07a0c334",
-        "bytes": 762981,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/rear-lower.png",
+        "sha256": "81242b6cc067db77d41534ea05f631c364735e9c698f89f138a827d25ddc8181",
+        "bytes": 790353,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -123,10 +123,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 40352,
-      "previewSha256": "05bbe54122a8b450643089db74ca1064d58105b4f825d9953de0a2d471738c0b",
+      "previewBytes": 45278,
+      "previewSha256": "3a75aac723d365654dabb71b43679c771aa346a1eee0ccc1f62916f90e5a7985",
       "quality": 92,
-      "rmsRgb": 0.891
+      "rmsRgb": 0.9681
     },
     {
       "file": "front-arch-comparison.webp",
@@ -139,9 +139,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/front-arch.png",
-        "sha256": "f13303d31892d413fd3387c689d30edb839b762a59307824ae8526b4eef063a5",
-        "bytes": 759572,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/front-arch.png",
+        "sha256": "c52f45936e38191988a0450126a60589ad908f39b0f1d13d115fa976ef8e55cf",
+        "bytes": 788141,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -151,10 +151,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 41950,
-      "previewSha256": "d319860d65a1b8e0ad948d1364ad250dd74c627ca37838b8d82e5102c2f69402",
+      "previewBytes": 47314,
+      "previewSha256": "a375667c799ef1ae466971f75d73de8d3b720c2e7467f00f0ab5ca8707d7bce4",
       "quality": 92,
-      "rmsRgb": 0.9377
+      "rmsRgb": 0.9844
     },
     {
       "file": "side-sill-comparison.webp",
@@ -167,9 +167,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/side-sill.png",
-        "sha256": "f51d5915e3f81392a937552f06c445ba456067370a44e22cc7a1b478a3593ef7",
-        "bytes": 754630,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/side-sill.png",
+        "sha256": "e3b2d523e92f94d19fa22b7cacedff71d52bcb412f878e9be2bd32bf1793bbd2",
+        "bytes": 769998,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -179,10 +179,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 34174,
-      "previewSha256": "a1004faf5eb601332897fcd68199bac920c520d02a061cfc8a1228b3cf7447b1",
+      "previewBytes": 38302,
+      "previewSha256": "8d198963788560681c7c27ea3d28da87902cf48546e854571e7e06680cfe2c74",
       "quality": 92,
-      "rmsRgb": 0.9224
+      "rmsRgb": 0.9593
     },
     {
       "file": "grazing-comparison.webp",
@@ -195,9 +195,9 @@
         ]
       },
       "after": {
-        "file": "landing/automobile/validation/wheel-arches/v013/optix/grazing.png",
-        "sha256": "3345307e03e217fad3d37408ac688cbe56ed5d8a568dcd2509f0e20c669763db",
-        "bytes": 790744,
+        "file": "landing/automobile/validation/wheel-arches/v019/optix/grazing.png",
+        "sha256": "a8cfe1a6c85b01bf744f388ac2f0faa86638e4ededf67529a8a24a5cfd8aca4a",
+        "bytes": 814049,
         "traces": [
           "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
         ]
@@ -207,10 +207,10 @@
       "sourceHeight": 960,
       "previewWidth": 2000,
       "previewHeight": 667,
-      "previewBytes": 47106,
-      "previewSha256": "66e3bc55bdf9e9084ee910269a6cc1dc9f34ea8c5b7e1430907037909f372b84",
+      "previewBytes": 53936,
+      "previewSha256": "146ba47ad2c6618d3a7c90f8dc1da1c50c5fdac6658d4f1ccbc06488f16eedf6",
       "quality": 92,
-      "rmsRgb": 0.9688
+      "rmsRgb": 0.9569
     }
   ],
   "beforeVersion": "v010",
@@ -221,9 +221,9 @@
       "sha256": "f51be6a15e1333efb3c77bb96e587a8505037736fe3870a38efc2662a7549044"
     },
     {
-      "file": "landing/automobile/validation/wheel-arches/v013/study.json",
-      "bytes": 13744,
-      "sha256": "66b70ecace0d3a2b39c9cf57aa3424827a8d12de77cfa92008a07b2884b85396"
+      "file": "landing/automobile/validation/wheel-arches/v019/study.json",
+      "bytes": 13746,
+      "sha256": "3879d05d19b58ca013763d9aa52ed0932c0b6cef58f545e93fd0a6b78cefb628"
     }
   ]
 }
