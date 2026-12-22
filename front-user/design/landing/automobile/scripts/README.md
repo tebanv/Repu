@@ -1,6 +1,6 @@
-# Automóvil B · Generador de arcilla D.1
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2
 
-Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v2](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v2.
+Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
 ```bash
 export REPU_ASSETS_ROOT="${REPU_ASSETS_ROOT:-$HOME/Projects/Repu-Assets}"
@@ -8,7 +8,7 @@ tool=design/landing/automobile/scripts/build_automobile.py
 python3 -B "$tool" build --variant extendedWheelbase
 ```
 
-El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v010` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
+El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v019` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
 
 ```bash
 read -r -p "Versión reservada (vNNN) " v
@@ -22,16 +22,76 @@ python3 -B "$tool" previews --version "$v"
 - Para iterar usar `render --version "$v" --views 01-desktop left rear-quarter`. Una versión parcial no puede sustituir la galería. Para completarla pasar solo los nombres pendientes. Conservar el registro de intentos fallidos.
 - `previews` no ejecuta Blender. Parte de PNG verificados, ya transformados por AgX a sRGB. Pillow permite leer esos píxeles sin otra transformación de vista, reducir con Lanczos, codificar y medir en el mismo proceso. Comprueba el códec en memoria y mide error cuadrático medio por canal RGB de 8 bits frente a la reducción previa, con raíz cuadrada máxima de 6 y error inferior al de la imagen invertida. Estos controles requieren además revisión humana de aristas y degradados.
 - El conjunto idéntico se conserva sin reescribir. Una actualización distinta exige que Git no indique cambios locales, archivos ignorados ni archivos sin seguimiento en la galería. El intercambio de directorios usa `renameat2` de Linux. Conservar cambios del propietario antes de actualizar.
-- El manifiesto externo `landing/automobile/validation/$v/production.json` vincula maestro, validación, registros, originales y derivados. Las rutas de producción parten de la raíz externa. El hash del generador cubre el mapa ordenado de hashes de Python y JSON v2. El commit identifica la base del árbol de trabajo. Conservar por separado la revisión exacta de los scripts. Los respaldos de [arquitectura §10](../documentation/AUTOMOBILE-B-ARCHITECTURE.md) siguen pendientes.
+- El manifiesto externo `landing/automobile/validation/$v/production.json` vincula maestro, validación, registros, originales y derivados. Las rutas de producción parten de la raíz externa. El hash del generador cubre el mapa ordenado de hashes de Python y JSON v3. El commit identifica la base del árbol de trabajo. Conservar por separado la revisión exacta de los scripts. Los respaldos de [arquitectura §10](../documentation/AUTOMOBILE-B-ARCHITECTURE.md) siguen pendientes.
 
 ## Superficies provisionales
 
-- `body.py` define estaciones transversales en metros, retrocesos de paragolpes, altura de nervaduras, vaciado de puerta, apoyos de cristal, pilares y envolventes ópticas. Son decisiones editables de forma entre puntos de referencia. Las guías de aperturas son aproximados. Las láminas de vidrio en arcilla son opacas. El tablero interior funciona como reserva de volumen.
+- `surface.py` define la jaula de la piel. Cada fila es una línea del diseño (hombro, repisa bajo faros, pliegue bajo, faldón) y la tapa superior reúne capó, parabrisas, techo y luneta. `panels.py` proyecta contornos sobre esa piel para abrir huecos, juntas y piezas enrasadas. `body.py` guarda los contornos en metros y arma el conjunto. Son decisiones editables de forma entre puntos de referencia. Las láminas de vidrio en arcilla son opacas. El tablero interior funciona como reserva de volumen.
 - `geometry.py` construye anillos, perfiles de neumático y cinco palas con giro coherente al reflejar la geometría en X sin escala negativa. Los pivotes permiten dirección y rodadura. El radio de contacto procede del diámetro nominal. Los cortes booleanos del paso son editables en `render_helpers`.
 - `studio.py` conserva la misma clave de área, mundo, suelo y bordillo. Las cámaras narrativas almacenan su resolución en `pixels`. Usar `activate` para cambiar cámara y formato juntos. La escena 02 hereda primero 01. Las cámaras elevadas corresponden al hito siguiente.
 - `checks.py` mide mallas evaluadas, topología, solapamientos BVH entre neumáticos y estructura, rayos hacia la firma y recortes de los vértices proyectados. Las cajas incluyen piezas ocultas. El informe no sustituye una prueba de tipografía HTML ni garantiza continuidad de curvatura. Se admiten 2 mm en envolventes suavizadas y 0,1 mm en ruedas y directrices, con error UV menor de 0,000002.
 
-## Registro técnico y artístico · 22 de diciembre de 2026
+## D.2 · Piel nueva · v019
+
+Frente y costado aprobados en v017. Cola aprobada como base en v018. Los refinamientos de v019 esperan revisión. La galería de Git sigue mostrando v013. Las ocho vistas están en `renders/v019` de la raíz externa, el estudio de pasos en `validation/wheel-arches/v019` y las comparaciones entre versiones en `validation/comparisons`. Las imágenes traseras de esa carpeta añaden una luz posterior de diagnóstico, porque el estudio común deja la cola en sombra.
+
+**Cambio de construcción.** En D.1 la carrocería era una pila de secciones horizontales que capó, hombro y faros cruzaban en diagonal. Ahora las aristas siguen esas líneas y Catmull-Clark reparte la curvatura entre ellas. Parabrisas, luneta, ventanillas, faros, tomas, pilotos y placa son huecos reales en la chapa. Las juntas son surcos de 4,2 mm. El habitáculo queda vacío para el vidrio translúcido de E. El faldón oscuro termina en una arista de la malla.
+
+| Batalla | Margen de junta a R = 432,5 | Margen del remate al paso | Vértices | Caras | Triángulos |
+|---|---:|---:|---:|---:|---:|
+| Extendida | 12,12 mm | 115,06 mm | 215 318 | 220 008 | 429 980 |
+| Estándar | 12,16 mm | 151,44 mm | 215 714 | 220 364 | 430 772 |
+
+**Firma empotrada, v017.** En v016 la tira unía con rectas los puntos del plano y no consultaba la óptica, cuyo fondo estaba 54 mm bajo la piel. Flotaba entre 13 y 34 mm y, vista desde el centro, su punta exterior tapaba la carrocería. `signature` en `body.py` resuelve la capa paralela a la piel que pasa por el anclaje (19,84 mm) y apoya en ella lente, canal y tira. La tira es una lámina de 13 mm con canto de 0,7 mm y junta de 0,8 mm. Su cara queda entre 1,41 y 1,70 mm por debajo de la lente en 15 estaciones. Los proyectores usan la misma capa. La banda central baja 11 mm para acercarse a los faros.
+
+**Cola, v018.** Los pilotos usan la construcción del faro con la tira a 12 mm bajo la piel y hundida 1,24–1,43 mm en su lente. Terminan en punta sobre el costado. La fila `face` de la jaula forma la repisa entre portón y parachoques. El alerón prolonga la sección del techo, se sumerge en el pilar y se cierra con dos derivas. La luneta gana ancho. Se añaden las juntas de portón y de aleta, el segundo plano del difusor y un hueco de placa mayor. `settle` escala también el negativo de los pasos, porque con el corte fijo la anchura no convergía. Las caras ocultas de las piezas enrasadas usan una malla más abierta, sin efecto visible.
+
+**Refinamientos, v019.**
+
+- Piel: la transición de los pasos crece de 12 a unos 22 cm y la esquina delantera gana entre 2 y 7 mm de cuerpo en la jaula. Desaparece el pliegue de reflejo entre faro y paso. Los nervios del capó y la repisa trasera ganan relieve. La repisa cae menos y la junta del portón corre por su raíz.
+- Sombreado: `reference` conserva una copia de la piel sin huecos y la chapa cortada recupera sus normales. Los bordes de las juntas ya no ensucian el reflejo.
+- Ópticas: dos módulos por reserva en el faro, con 34 mm de fondo. En el piloto, dos celdas de 19 mm con láminas verticales bajo la tira.
+- Rueda: cinco tornillos hexagonales entre los radios, tapa central y neumático con cuatro canales y 64 pasos de taco oblicuo.
+- Limpialuneta en `rear_wiper_*`. Es la única pieza asimétrica y queda fuera del control de simetría de piezas.
+
+**Controles.** `checks.py` mide el hundimiento de las firmas delantera y trasera (0,8–2,4 mm, variación menor que 0,8), exige que en las tomas 01, 02 y 07 se vean la tira y la lente que la rodea, y rechaza una tira adelantada 15 mm. Los demás umbrales de `checks.py` y `arch_checks.py` no cambian. Se actualizan el número esperado de booleanos, de 2 a 17, y el origen de la junta trasera, que ahora se mide en su negativo. La cantidad de triángulos es orientativa, hasta 500 000 en arcilla ([presupuesto](../documentation/AUTOMOBILE-B-ARCHITECTURE.md#3-presupuesto-geométrico)).
+
+**Rueda de 19″.** `python3 -B design/landing/automobile/scripts/wheel_study.py "$v"` construye ambas medidas en memoria con la misma piel, cámaras, luz y holgura de 35 mm. Repite el control de los cuatro pasos y del contacto del neumático. No guarda maestros ni modifica planos. Resultados en `validation/wheel-size/$v`.
+
+| Medida | Diámetro | Radio del paso | Diámetro / largo |
+|---|---:|---:|---:|
+| 215/45 R18, contrato v2 anterior | 0,650 m | 0,3600 m | 15,55 % |
+| 225/45 R19, elegida, contrato v3 | 0,685 m | 0,3775 m | 16,39 % |
+| Lámina de referencia | — | — | ≈ 18,8 % |
+
+**Límites.** La prueba con pintura es un diagnóstico de reflejos, no el material de E. El remate del labio de los pasos junto al estribo conserva un escalón de color de pocos milímetros, visible solo de muy cerca. Detrás de los radios hay un fondo oscuro, sin disco ni pinza de freno. v014 y v015 no superaron la validación de la batalla estándar (anchura y junta trasera) y se conservan como intentos.
+
+## D.1.1 · Pasos de rueda · v013
+
+[Antes y después](../previews/README.md#corrección-de-los-pasos-de-rueda) · [Manifiesto](../previews/wheel-arches/manifest.json). Aprobada el 2026-12-22. Los scripts exactos se conservan en `validation/v013/source`. Se conserva la batalla extendida para aislar el cambio de superficie.
+
+**Diagnóstico en v010.** Sobre el maestro reabierto se midieron 67 secciones por pieza después de evaluar modificadores. El perfil independiente mantenía su cara interior en |X| = 871 mm. A Z = 198 mm, el lateral posterior a 1 mm del corte (Y = 1811 mm) ya se recogía a 686,23 mm. Esa diferencia transversal de 184,77 mm corresponde a una distancia mínima de 70,35 mm desde el borde interior hasta la piel. En los arcos delanteros el borde penetraba en el lateral. Se localizaron 66 centros de cara por lado delante y 60 detrás a menos de 0,01 mm de otra superficie paralela (valor absoluto del producto de normales mayor que 0,99999). Es un riesgo de solapamiento, sin atribuir cada mancha a un fallo del búfer de profundidad.
+
+**Construcción.** La opción A elimina cuatro molduras y dos faldones separados. `wheel_arch.py` da forma al lateral, al hombro y al faldón en la jaula de `body_shell`. La transición quíntica recoge más la esquina trasera. Los negativos de 96 intervalos siguen la piel subdividida mediante rayos. Forman un borde de radio variable de 3 a 6 mm y el retorno hasta la pared en |X| = 605 mm. La unión de microaristas tiene umbral de 20 µm antes de reflejar. Los retornos comparten aristas con la piel, sin salto entre piezas ni necesidad de un revestimiento adicional. Se conserva el radio de referencia de 415 mm como estación del relieve. La subida lateral en corona desde esa estación hasta R = 369 mm es de 8,14–8,20 mm. Estas decisiones de superficie son provisionales.
+
+**Iteraciones.** En v011 la luz rasante reveló marcas en el labio y el remate trasero invadía el hueco. En v012 se ajustaron la salida tangencial y la profundidad del remate. Una cuerda del remate todavía atravesaba la esquina inferior. El barrido nuevo lo detectó en X = −690 mm y Z = 222 mm. En v013 se apoyaron también las secciones intermedias en la piel. La parte expuesta sobresale entre 7,99 y 9,26 mm en Y sobre 1046 muestras por batalla fuera del bisel, con al menos 2 mm exigidos a cada lado de la superficie de apoyo. La cara oculta se encastra intencionalmente. Las pruebas aisladas con límite de tiempo devolvieron resultados antes de agotarse al cerrar el audio. La ejecución oficial completa de v013 terminó con código cero.
+
+| Batalla | Margen de junta a R = 415 | Margen longitudinal del remate al paso | Vértices evaluados | Caras | Triángulos |
+|---|---:|---:|---:|---:|---:|
+| Extendida | 66,14 mm | 53,30 mm | 93 274 | 90 914 | 186 292 |
+| Estándar | 21,10 mm | 101,46 mm | 93 308 | 90 934 | 186 360 |
+
+**Controles.** 98 objetos y 80 mallas por vehículo, 40 978 vértices y 81 700 triángulos de base. `arch_checks.py` recorre las caras de la piel, comprueba conectividad, duplicación por coordenadas a 1 µm y cruces entre caras sin vértices comunes. Rechaza una isla estanca y una cara duplicada añadidas en memoria, además de los seis casos de separación o doble piel registrados en v010. Sin interferencias de neumáticos en las dos batallas, sin aristas abiertas ni errores de orientación detectados. Se conservaron los 108 controles de recorte y las comprobaciones del anclaje.
+
+- Por rueda se inspeccionan 129 secciones de arco y 24 por rama baja, en tres profundidades. En 4248 lecturas la desviación máxima frente a 360 mm fue de 0,0483 mm, consistente con la flecha de una cuerda de 1,875°. El límite de 0,1 mm admite la discretización y la unión de microaristas. Holgura superior de 35 mm. Profundidad lateral mínima de retorno de 162,99 mm detrás y 207,60 mm delante, superior a la reserva de 125 mm. Es profundidad del hueco, no espesor de chapa.
+- Máximas variaciones de X de 5,67 mm entre estaciones de arco separadas 8,84 mm y 8,09 mm por 4 mm longitudinales en el giro del parachoques. Los límites de 9 y 10 mm permiten la pendiente pronunciada de las esquinas y detectan saltos de escala centimétrica. No certifican continuidad G1 o G2.
+- A igualdad de estudio desaparecen las prolongaciones y las franjas oscuras repetidas. El faldón se integra con el labio. El relieve es más discreto que en la lámina artística B. En la vista inferior ampliada queda una pequeña marca triangular de sombreado en el pie trasero. Revisar ese punto y la tensión del hombro con el propietario. La estándar solo se evaluó geométricamente.
+
+**Reproducción.** Conservar `validation/wheel-arches/v010/study.json`, sus originales, `baseline.json`, registros y maestro bajo `$REPU_ASSETS_ROOT/landing/automobile/`. Si falta el estudio al restaurar una estación, recuperar el maestro y el manifiesto de producción v010 y ejecutar una sola vez `python3 -B design/landing/automobile/scripts/arch_study.py v010`. El diagnóstico usa el maestro guardado sin sobrescribirlo. Para una versión extendida nueva ejecutar `python3 -B "$tool" all --inspect-only`. Si se ejecutan las etapas por separado, después de los ocho renders ejecutar `python3 -B design/landing/automobile/scripts/arch_study.py "$v"` antes de `previews`. El estudio compara doce vistas por versión, incluida una derecha y otra rasante. Exige igualdad de ajustes y de hash del script. La galería comparativa requiere la extendida y el estudio anterior.
+
+Se comprobó dos veces `python3 -B "$tool" previews --version v013`. La segunda ejecución conservó también las fechas de modificación. La sustitución de ambas galerías, manifiestos y portada es conjunta. Se rechazaron cambios locales simulados, un archivo desconocido y una huella de estudio alterada. Las ocho vistas pesan 153 018 bytes y las siete parejas 270 544 bytes. Se revisaron los PNG y los WebP decodificados. Los registros de Cycles confirman RTX 5050 Laptop GPU con OptiX para las 12 vistas anteriores, las 12 corregidas y las ocho habituales. Los estudios completos y las versiones intermedias permanecen fuera de Git.
+
+## Registro histórico de D.1 · 22 de diciembre de 2026
 
 Se ejecutó el lote con `python3 -B "$tool" all --inspect-only`. Construye, reabre, valida, renderiza y calcula huellas de los derivados en memoria, sin sustituir la galería. Tras revisar los ocho PNG se ejecutó dos veces `python3 -B "$tool" previews --version v010`. La segunda ejecución reprodujo los hashes sin cambiar el contenido local. La [galería](../previews/README.md) y su [manifiesto](../previews/clay/manifest.json) son el inventario de imágenes. En la estación se usa `$HOME/Projects/Repu-Assets` como raíz.
 
@@ -53,4 +113,4 @@ El rayo exacto en el vértice límite puede no devolver cara en 01 escritorio y 
 
 **Lectura visual.** La línea de techo, el pilar C, las palas direccionales y la firma escalonada identifican B aun sin emisión. El frontal se distingue en móvil. La referencia tiene más tensión longitudinal en el capó y un corte de cintura más preciso. En arcilla quedan ondulaciones en la unión del faro al guardabarros y en la esquina del piloto. El volumen inferior del portón se lee pesado. Las ruedas parecen más pequeñas que en la lámina artística y la corona mantiene los 35 mm nominales. Conservar esa variable durante la comparación. D.2 deberá revisar continuidad, retornos de arcos, cristal con espesor y soportes de óptica. No se ha aprobado el aspecto final.
 
-**Trazabilidad.** Los intentos externos v001–v009 registran construcción, errores o pruebas parciales. Se corrigieron manijas fuera de envolvente, biseles asimétricos, lectura uniforme de la arcilla, interrupciones de firma y encuentro de faldón y junta posterior. La versión v010 es el único conjunto vigente. Los ensayos temporales con otra raíz comprobaron selección y reapertura de la estándar. El aislamiento impedía acceder a OptiX y completar el cierre de audio. La elección del denoiser se aplazó al render. Las pruebas temporales no sustituyen un respaldo verificado.
+**Trazabilidad.** Los intentos externos v001–v009 registran construcción, errores o pruebas parciales. Se corrigieron manijas fuera de envolvente, biseles asimétricos, lectura uniforme de la arcilla, interrupciones de firma y encuentro de faldón y junta posterior. La versión v010 se conserva como referencia anterior. Los ensayos temporales con otra raíz comprobaron selección y reapertura de la estándar. El aislamiento impedía acceder a OptiX y completar el cierre de audio. La elección del denoiser se aplazó al render. Las pruebas temporales no sustituyen un respaldo verificado.

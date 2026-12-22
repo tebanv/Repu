@@ -89,7 +89,7 @@ def main():
               for p in sorted((ASSET/k).glob(mask))}
     generator = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     if building:
-        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-D.1', sourceVersion=version,
+        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-D.2', sourceVersion=version,
                     generationDate=datetime.now(timezone.utc).isoformat(), sourceCommit=git('rev-parse', 'HEAD'),
                     generatorHash=generator, sources=inputs, wheelbaseVariant=args.variant or 'extendedWheelbase',
                     renderEngine='CYCLES', images={})
@@ -175,6 +175,15 @@ def main():
     if args.action in ('previews', 'all'):
         import previews
         require(set(info['images']) == set(VIEWS), 'Faltan PNG')
+        if info['wheelbaseVariant'] == 'extendedWheelbase':
+            archive = root/'validation/wheel-arches'
+            current = archive/version/'study.json'
+            if not current.exists() and args.action == 'all':
+                subprocess.run([sys.executable, '-B', HERE/'arch_study.py', version], check=True)
+            require(current.is_file(), 'Ejecuta arch_study.py para la versión de entrega')
+            studies = [record(archive/k/'study.json') for k in ('v010', version)]
+            require(info.get('studies', studies) == studies, 'Se modificaron los diagnósticos')
+            info['studies'] = studies
         if 'derivatives' not in info:
             require(os.access(reports, os.W_OK), 'El primer registro de derivados requiere escritura externa')
         info['derivatives'] = previews.publish(ASSET, root.parents[1], info, git, inspect_only=args.inspect_only)

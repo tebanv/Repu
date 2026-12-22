@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "asset": "automobile-B",
   "unit": "meter",
   "coordinateSystem": "automobile-B-hardpoints.json#/coordinateSystem",
@@ -44,8 +44,8 @@
       "note": "Entre centros de huella."
     },
     "wheelDiameter": {
-      "value": 0.65,
-      "status": "proposed",
+      "value": 0.685,
+      "status": "approved",
       "note": "Nominal para modelado estático en ambas variantes, sin deflexión."
     },
     "groundClearance": {
@@ -54,11 +54,11 @@
       "note": "Punto más bajo del bajo carro, sin carga. El estribo lateral queda más alto (≈0,19)."
     },
     "rimDiameterInches": {
-      "value": 18,
-      "status": "proposed"
+      "value": 19,
+      "status": "approved"
     },
     "tireWidth": {
-      "value": 0.215,
+      "value": 0.225,
       "status": "proposed"
     },
     "archRadialGap": {
@@ -67,7 +67,7 @@
       "note": "Hueco estático en corona. El relieve del guardabarros es independiente."
     },
     "fenderCrownRadius": {
-      "value": 0.415,
+      "value": 0.4325,
       "status": "proposed"
     }
   },
@@ -81,31 +81,31 @@
       "formula": "frontOverhang - halfLength"
     },
     "wheelRadius": {
-      "value": 0.325,
+      "value": 0.3425,
       "formula": "wheelDiameter / 2"
     },
     "rimDiameter": {
-      "value": 0.4572,
+      "value": 0.4826,
       "formula": "rimDiameterInches * 0.0254"
     },
     "tireSidewallHeight": {
-      "value": 0.0964,
+      "value": 0.1012,
       "formula": "(wheelDiameter - rimDiameter) / 2"
     },
     "frontTireOuterHalfWidth": {
-      "value": 0.8825,
+      "value": 0.8875,
       "formula": "(frontTrackWidth + tireWidth) / 2"
     },
     "rearTireOuterHalfWidth": {
-      "value": 0.8775,
+      "value": 0.8825,
       "formula": "(rearTrackWidth + tireWidth) / 2"
     },
     "wheelArchRadius": {
-      "value": 0.36,
+      "value": 0.3775,
       "formula": "wheelRadius + archRadialGap"
     },
     "wheelArchTopHeight": {
-      "value": 0.685,
+      "value": 0.72,
       "formula": "wheelRadius + wheelArchRadius"
     }
   },
@@ -186,10 +186,10 @@
     }
   },
   "tireReference": {
-    "size": "215/45 R18",
+    "size": "225/45 R19",
     "aspectRatio": 0.45,
-    "theoreticalSidewallHeight": 0.09675,
-    "theoreticalDiameter": 0.6507,
+    "theoreticalSidewallHeight": 0.10125,
+    "theoreticalDiameter": 0.6851,
     "useForGeometry": false
   },
   "variants": {

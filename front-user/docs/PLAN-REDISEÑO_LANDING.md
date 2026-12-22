@@ -4,8 +4,8 @@
 > **Estado al 22 de diciembre de 2026.** Fase 0 completada. La 0.5.5
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
-> **D.1 en revisión.** Aprobados los planos v2, la arquitectura híbrida
-> y el almacenamiento externo. Batalla pendiente. Sin implementación
+> **D.1.1 aprobada y D.2 en curso.** Aprobados la arquitectura híbrida y el
+> almacenamiento externo. Planos v3 con rueda de 19″. Batalla pendiente. Sin implementación
 > ni mediciones web. La Fase 1 requiere G aprobada.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
@@ -1685,7 +1685,7 @@ Las referencias se conservan. Se corrigen vía delantera, flanco, bajos,
 pasos, contornos y registro de la firma. Una sola conexión en
 `optical_anchor`, izquierda +X, conversión a glTF una vez.
 El diseño §§3–6 gobierna los puntos y las dos pruebas de batalla con
-rin de 18″. El plano muestra primero `extendedWheelbase`.
+rin de 19″, elegido en D.2 (contrato v3). El plano muestra primero `extendedWheelbase`.
 
 La arquitectura §§1–10 propone un maestro, placas y estados para 01 y 07,
 continuidad de cámara en 02, partículas independientes y GLB opcional
@@ -1698,13 +1698,15 @@ externas de [arquitectura §10](../design/landing/automobile/documentation/AUTOM
 
 ### 0.5.6-D — Construcción inicial en Blender
 
-Solo se autorizó D.1. La entrega local v010 queda en revisión con ambas batallas
-medidas y ocho PNG de la extendida. La aceptación descrita abajo cubre el conjunto de D.
+La corrección D.1.1 conserva v010 como referencia. La entrega local v013
+incluye ambas batallas medidas y vistas de la extendida. La aceptación
+descrita abajo cubre el conjunto de D.
 
 | Etapa | Trabajo | Estado |
 |---|---|---|
 | D.1 | Maestro paramétrico, medición de ambas batallas y ocho vistas de arcilla de `extendedWheelbase` | [Galería para revisión](../design/landing/automobile/previews/README.md) |
-| D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad | Sin iniciar |
+| D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | [Comparación v010 y v013](../design/landing/automobile/previews/README.md#corrección-de-los-pasos-de-rueda). Aprobada el 2026-12-22 |
+| D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | En curso. Rueda de 19″ elegida. Frente, costado y cola aprobados como base. [Refinamientos v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019) en revisión |
 | D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Sin iniciar |
 | D.4 | Validación técnica y artística y elección de batalla | Sin iniciar |
 
@@ -2342,17 +2344,18 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La 0.5.6-D.1 espera revisión artística. D.2 exige autorización independiente.
+La 0.5.6-D.2 está autorizada y en curso. Frente, costado y cola están aprobados. Los
+refinamientos de v019 esperan revisión para cerrar la fase. D.3 exige autorización independiente.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
-y ejecutar los dos validadores antes de usar los planos v2.
+y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Revisar la galería y las limitaciones de D.1 antes de autorizar D.2.
+- Revisar v019 y renovar la galería de Git.
 - En D comparar `extendedWheelbase` con `standardWheelbase`, validar
   geometría y visibilidad del anclaje. Elegir la batalla por arcilla.
-  Reservar 19″ para un estudio posterior. En E evaluar pintura y luz.
+  La rueda de 19″ quedó elegida en D.2. En E evaluar pintura y luz.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

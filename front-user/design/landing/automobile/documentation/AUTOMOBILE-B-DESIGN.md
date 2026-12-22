@@ -1,13 +1,13 @@
 # automobile-B — Diseño y contrato geométrico
 
-**0.5.6-C.1 · 21 de diciembre de 2026 · Para revisión.** La dirección B está aprobada. La geometría es de trabajo para la futura prueba de arcilla. La [revisión técnica](./AUTOMOBILE-B-TECHNICAL-REVIEW.md) conserva evidencia, discrepancias y decisiones pendientes. Véanse también la [arquitectura](./AUTOMOBILE-B-ARCHITECTURE.md) y el [plan maestro](../../../../docs/PLAN-REDISEÑO_LANDING.md) §14.
+**Contrato v3 · 22 de diciembre de 2026.** Rueda de 19″ elegida por el propietario y firma apoyada en el faro. El resto procede de 0.5.6-C.1. La dirección B está aprobada. La geometría es de trabajo para la futura prueba de arcilla. La [revisión técnica](./AUTOMOBILE-B-TECHNICAL-REVIEW.md) conserva evidencia, discrepancias y decisiones pendientes. Véanse también la [arquitectura](./AUTOMOBILE-B-ARCHITECTURE.md) y el [plan maestro](../../../../docs/PLAN-REDISEÑO_LANDING.md) §14.
 
 ## 1. Autoridad de los datos
 
 - [Concepto](../references/automobile-B-concept.png) y [lámina](../references/automobile-B-views.png) del propietario. El primero dirige personalidad, reflejos y firma. La segunda orienta proporciones locales. Cada vista tiene escala propia.
-- [Dimensiones](../blueprints/automobile-B-dimensions.json) v2. `workingSet` reúne entradas comunes. `variants[id]` reemplaza la antigua batalla única. Solo se elige `wheelbase`. Voladizo posterior, eje y punto medio son resultados comprobables. `referenceComparison` conserva observaciones históricas, excluidas del modelado.
-- [Puntos](../blueprints/automobile-B-hardpoints.json) v2. Los 22 puntos se expresan en coordenadas del vehículo. Los dos centros posteriores muestran la variante de dibujo. Al elegir otra, resolver siempre su `ySource` antes de colocar ruedas, pivotes y pasos. Las luces dependen de este mismo archivo.
-- [Plano](../blueprints/automobile-B-orthographic.svg) y [cámaras](../blueprints/automobile-B-cameras.json) v2. Toda modificación exige sincronizar las proyecciones y ejecutar los [validadores](../validation/README.md). No existe regeneración automática del plano.
+- [Dimensiones](../blueprints/automobile-B-dimensions.json) v3. `workingSet` reúne entradas comunes. `variants[id]` reemplaza la antigua batalla única. Solo se elige `wheelbase`. Voladizo posterior, eje y punto medio son resultados comprobables. `referenceComparison` conserva observaciones históricas, excluidas del modelado.
+- [Puntos](../blueprints/automobile-B-hardpoints.json) v3. Los 22 puntos se expresan en coordenadas del vehículo. Los dos centros posteriores muestran la variante de dibujo. Al elegir otra, resolver siempre su `ySource` antes de colocar ruedas, pivotes y pasos. Las luces dependen de este mismo archivo.
+- [Plano](../blueprints/automobile-B-orthographic.svg) y [cámaras](../blueprints/automobile-B-cameras.json) v3. Toda modificación exige sincronizar las proyecciones y ejecutar los [validadores](../validation/README.md). No existe regeneración automática del plano.
 
 ## 2. Brief de diseño
 
@@ -47,22 +47,22 @@ Conservar los decimales de entrada y toda la precisión de cálculo. Las cifras 
 |---|---|---|
 | Largo × ancho × alto | 4,18 × 1,80 × 1,46 | Caja para ambas pruebas |
 | Voladizo delantero, vías delantera y trasera | 0,86 · 1,55 · 1,54 | Nominales |
-| Rueda, ancho, rin | Ø0,65 · 0,215 · 18″ = 0,4572 | Nominales y conversión exacta |
-| Radio de neumático y altura del centro | 0,325 | Sin carga ni deflexión |
-| Cara exterior delantera y posterior | 0,8825 · 0,8775 | Semivía + 0,1075 |
-| Holgura lateral frente al semiancho máximo | 0,0175 · 0,0225 | Comprobar sección local y giro |
+| Rueda, ancho, rin | Ø0,685 · 0,225 · 19″ = 0,4826 | Nominales y conversión exacta |
+| Radio de neumático y altura del centro | 0,3425 | Sin carga ni deflexión |
+| Cara exterior delantera y posterior | 0,8875 · 0,8825 | Semivía + 0,1125 |
+| Holgura lateral frente al semiancho máximo | 0,0125 · 0,0175 | Comprobar sección local y giro |
 | Altura libre mínima | 0,15 | Bajo central. Labios delantero y trasero estimados a 0,180 y 0,215. Estribo a 0,190 |
-| Abertura y relieve exterior | R0,360 · R0,415 | Propuesta estática. Coronas a 0,685 y 0,740 |
+| Abertura y relieve exterior | R0,3775 · R0,4325 | Propuesta estática. Coronas a 0,720 y 0,775 |
 | Espejos | 1,93 total | Centros a ±0,87. Extremos a ±0,965. Validar contra planta, que sugiere más de 2,1 |
 
-**215/45 R18.** El flanco teórico mide 0,215 × 0,45 = 0,09675. El diámetro comercial calculado es 0,4572 + 2 × 0,09675 = 0,6507. Modelar Ø0,650, con flanco radial de 0,0964. La diferencia de 0,7 mm de diámetro queda explícita. La cota de rin describe el asiento nominal. El reborde visible se evalúa después. Reservar 19″ para otro estudio.
+**225/45 R19.** El flanco teórico mide 0,225 × 0,45 = 0,10125. El diámetro comercial calculado es 0,4826 + 2 × 0,10125 = 0,6851. Modelar Ø0,685, con flanco radial de 0,1012. La diferencia de 0,1 mm de diámetro queda explícita. La cota de rin describe el asiento nominal. El reborde visible se evalúa después. Sustituye a 215/45 R18 (Ø0,650) del contrato v2.
 
 | Configuración | Batalla | Voladizo trasero | Centro delantero XYZ | Centro trasero XYZ | Centro de batalla Y |
 |---|---|---|---|---|---|
-| `standardWheelbase` | 2,62 | 0,70 | ±0,775 / −1,23 / 0,325 | ±0,770 / 1,39 / 0,325 | 0,08 |
-| `extendedWheelbase` | 2,68 | 0,64 | igual | ±0,770 / 1,45 / 0,325 | 0,11 |
+| `standardWheelbase` | 2,62 | 0,70 | ±0,775 / −1,23 / 0,3425 | ±0,770 / 1,39 / 0,3425 | 0,08 |
+| `extendedWheelbase` | 2,68 | 0,64 | igual | ±0,770 / 1,45 / 0,3425 | 0,11 |
 
-Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y trasero = Y delantero + batalla. Voladizo trasero = L/2 − Y trasero. Cada arco se centra en su rueda. El límite anterior del arco posterior pasa de Y 1,03 a 1,09 y el posterior de 1,75 a 1,81. Quedan 340 o 280 mm hasta la cola, 285 o 225 mm hasta ella desde el relieve. Revisar paso interno, caja del piloto y parachoques. El desplazamiento aumenta el espacio junto a la puerta trasera. En la corta, el relieve se acerca 60 mm a la junta y puede cruzarla. Congelar pilares, junta de referencia, cristales, línea de hombro, faldón, luz y cámara durante la comparación. Recortar el faldón en función del hueco. Después de elegir, resolver la junta y la continuidad bajo luz rasante.
+Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y trasero = Y delantero + batalla. Voladizo trasero = L/2 − Y trasero. Cada arco se centra en su rueda. El límite anterior del arco posterior pasa de Y 1,0125 a 1,0725 y el posterior de 1,7675 a 1,8275. Quedan 322,5 o 262,5 mm hasta la cola, 267,5 o 207,5 mm hasta ella desde el relieve. Revisar paso interno, caja del piloto y parachoques. El desplazamiento aumenta el espacio junto a la puerta trasera. En la corta, el relieve se acerca 60 mm a la junta y puede cruzarla. Congelar pilares, junta de referencia, cristales, línea de hombro, faldón, luz y cámara durante la comparación. Recortar el faldón en función del hueco. Después de elegir, resolver la junta y la continuidad bajo luz rasante.
 
 La larga es la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás. Decidir al comparar perfil, planta y tres cuartos a igual escala y exposición.
 
@@ -83,7 +83,7 @@ Aperturas estimadas en `glassGuides`. Parabrisas de ancho 1,40 abajo y 1,04 arri
 
 ## 6. Conexión óptica
 
-`runningLight.startPoint` apunta a `leftRunningLightInnerTip`. El único vacío funcional `optical_anchor` se coloca allí. `opticalAnchor` registra esa igualdad. La polilínea continúa por los otros tres puntos XYZ de la firma. El escalón se lee bajo el capó, con tramo exterior más alto. Reflejar X para la firma opuesta y los pilotos. Solo la izquierda recibe partículas. No copiar los dos destellos funcionalmente.
+`runningLight.startPoint` apunta a `leftRunningLightInnerTip`. El único vacío funcional `optical_anchor` se coloca allí. `opticalAnchor` registra esa igualdad. La polilínea continúa por los otros tres puntos XYZ de la firma. X y Z fijan el dibujo angular de frente. Y es la cara de la tira sobre una superficie paralela a la piel que pasa por el anclaje, y entre puntos la tira sigue esa superficie. En v3 los tres puntos se mueven en Y −4,9, −1,2 y −8,3 mm. El anclaje no cambia. `rearLight` sigue la misma regla y sus cuatro puntos se mueven en Y −2,5, +1,0, −0,3 y +8,7 mm. El escalón se lee bajo el capó, con tramo exterior más alto. Reflejar X para la firma opuesta y los pilotos. Solo la izquierda recibe partículas. No copiar los dos destellos funcionalmente.
 
 Posición exacta de trabajo (0,42, −1,97, 0,72) → (0,42, 0,72, 1,97) en glTF. En D comprobar profundidad de la lente, línea de visión, llegada sobre pavimento y posible oclusión por el borde del faro. Una UV interior al cuadro no demuestra visibilidad. En 01 la conexión falla y en 07 se sostiene. La [arquitectura](./AUTOMOBILE-B-ARCHITECTURE.md) §7 define las cámaras.
 

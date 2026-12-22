@@ -12,13 +12,14 @@ import geometry
 import studio
 import validate_geometry as geo
 import checks
+import arch_checks
 
 action, version, root, variant, *extra = sys.argv[sys.argv.index('--')+1:]
 root = Path(root)
 master = root/'blender'/version/f'automobile-b-clay-{version}.blend'
 reports = root/'validation'/version
 d, h, c = (geo.read(key) for key in ('dimensions', 'hardpoints', 'cameras'))
-if any(item['schemaVersion'] != 2 for item in (d, h, c)):
+if any(item['schemaVersion'] != 3 for item in (d, h, c)):
     raise ValueError('Fuentes incompatibles')
 
 
@@ -37,10 +38,7 @@ def build(selected):
     groups = {key: geometry.link(key, parent=car)
               for key in ('body', 'glass', 'wheels', 'lighting', 'interior', 'anchors')}
     geometry.link('optical_anchor', None, groups['anchors'], p['opticalAnchor'])
-    body.shell(groups, w, v, e, p)
-    body.canopy(groups, d, p)
-    body.parting_lines(groups, d)
-    body.fascia(groups, h, p)
+    body.build(groups, h, w, v, e, p)
     geometry.wheels(groups, p, w, v)
     print('Evaluación', flush=True)
     studio.setup(scene, c)
@@ -64,6 +62,14 @@ elif action == 'validate':
         if scene['wheelbaseVariant'] != selected or scene['sourceVersion'] != version:
             raise ValueError('Versión de maestro incorrecta')
         result[selected] = checks.inspect(scene, d, h, c)
+    study = root/'validation/wheel-arches/v010/study.json'
+    if study.is_file():
+        reference = json.loads(study.read_text())
+        path = root.parents[1]/reference['log']
+        if path.resolve() != path or path.parent.parent != study.parent:
+            raise ValueError('Ruta de diagnóstico inválida')
+        baseline = json.loads(path.with_name('baseline.json').read_text())
+        result[variant]['baselineTests'] = arch_checks.regression(baseline)
     save(reports/extra[0], result)
 elif action == 'render':
     backend, name, camera, output = extra

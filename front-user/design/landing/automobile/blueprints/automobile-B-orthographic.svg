@@ -34,7 +34,7 @@
     <path d="M2 10 L10 2" stroke="#234fb2" stroke-width="2"/>
   </marker>
   <g id="spokes">
-    <path id="blade" class="blade" d="M-24 -41 C-55 -135 -16 -199 45 -217 L102 -196 C42 -162 14 -88 24 -41 Z"/>
+    <path id="blade" class="blade" d="M-25.3 -43.3 C-58.1 -142.5 -16.9 -210.1 47.5 -229.1 L107.7 -206.9 C44.3 -171 14.8 -92.9 25.3 -43.3 Z"/>
     <use xlink:href="#blade" transform="rotate(72)"/>
     <use xlink:href="#blade" transform="rotate(144)"/>
     <use xlink:href="#blade" transform="rotate(216)"/>
@@ -54,9 +54,9 @@
   <text x="3400" y="1110" class="label" text-anchor="start">Frente −Y hacia la izquierda</text>
   <line id="side_ground" class="ground" x1="3260" y1="2900" x2="7760" y2="2900"/>
   <path id="side_underbody" class="underbody" d="M4680 2680 L6490 2680 L6410 2750 L4760 2750 Z"/>
-  <path id="side_body_outline" class="body" d="M3400 2500 C3400 2360 3440 2240 3520 2110 C3600 1980 3890 1910 4240 1878 C4415 1862 4460 1874 4530 1860 C4600 1846 4990 1542 5300 1480 C5450 1450 5630 1440 5830 1440 C6310 1440 6730 1475 7060 1530 L7030 1600 C7120 1680 7310 1780 7430 1850 C7500 1890 7470 2030 7540 2220 C7575 2315 7580 2340 7580 2370 C7580 2500 7560 2630 7510 2655 C7470 2675 7390 2685 7300 2685 L7300 2575 A360 360 0 0 0 6580 2575 L6580 2710 L4620 2710 L4620 2575 A360 360 0 0 0 3900 2575 L3900 2720 C3660 2720 3490 2705 3430 2680 C3410 2670 3400 2600 3400 2500 Z"/>
-  <path id="side_front_bumper" class="bumper" d="M3410 2560 L3530 2560 L3650 2650 L3900 2650 L3900 2720 C3660 2720 3490 2705 3430 2680 Z"/>
-  <path id="side_rear_bumper" class="bumper" d="M7300 2590 L7548 2550 L7510 2655 C7470 2675 7390 2685 7300 2685 Z"/>
+  <path id="side_body_outline" class="body" d="M3400 2500 C3400 2360 3440 2240 3520 2110 C3600 1980 3890 1910 4240 1878 C4415 1862 4460 1874 4530 1860 C4600 1846 4990 1542 5300 1480 C5450 1450 5630 1440 5830 1440 C6310 1440 6730 1475 7060 1530 L7030 1600 C7120 1680 7310 1780 7430 1850 C7500 1890 7470 2030 7540 2220 C7575 2315 7580 2340 7580 2370 C7580 2500 7560 2630 7510 2655 C7470 2675 7390 2685 7317.5 2685 L7317.5 2557.5 A377.5 377.5 0 0 0 6562.5 2557.5 L6562.5 2710 L4637.5 2710 L4637.5 2557.5 A377.5 377.5 0 0 0 3882.5 2557.5 L3882.5 2720 C3660 2720 3490 2705 3430 2680 C3410 2670 3400 2600 3400 2500 Z"/>
+  <path id="side_front_bumper" class="bumper" d="M3410 2560 L3530 2560 L3650 2650 L3882.5 2650 L3882.5 2720 C3660 2720 3490 2705 3430 2680 Z"/>
+  <path id="side_rear_bumper" class="bumper" d="M7317.5 2590 L7548 2550 L7510 2655 C7470 2675 7390 2685 7317.5 2685 Z"/>
   <path id="side_spoiler" class="detail" d="M6740 1515 L7030 1600 L7390 1830"/>
   <path id="side_front_window" class="glass" d="M4700 1850 C4980 1630 5270 1495 5600 1495 L5725 1495 L5700 1820 Z"/>
   <path id="side_rear_window" class="glass" d="M5830 1495 C6130 1495 6380 1510 6530 1530 C6640 1600 6740 1700 6800 1790 L5805 1820 Z"/>
@@ -68,19 +68,19 @@
   <path id="side_mirror" class="mirror" d="M4650 1860 C4650 1790 4740 1760 4810 1760 C4900 1760 4930 1860 4810 1880 L4680 1900 Z"/>
   <path id="side_headlight" class="housing" d="M3480 2210 L3520 2135 L3920 2075 C3820 2185 3660 2200 3480 2210 Z"/>
   <path id="side_taillight" class="housing" d="M7210 1905 L7460 1910 L7470 2000 C7390 1990 7290 1990 7210 1905 Z"/>
-  <path id="side_left_drl" class="drl" d="M3520 2180 L3550 2173 L3570 2148 L3800 2110"/>
-  <path id="side_left_tail" class="tail" d="M7430 1965 L7410 1965 L7400 1950 L7290 1935"/>
+  <path id="side_left_drl" class="drl" d="M3520 2180 L3545.1 2173 L3568.8 2148 L3791.7 2110"/>
+  <path id="side_left_tail" class="tail" d="M7427.5 1965 L7411 1965 L7399.7 1950 L7298.7 1935"/>
   <circle id="side_optical_anchor" data-hardpoint="opticalAnchor" cx="3520" cy="2180" r="48" class="anchor"/>
   <circle cx="3520" cy="2180" r="12" fill="#00bacc"/>
-  <path id="side_front_fender" class="detail" d="M3845 2575 A415 415 0 0 1 4675 2575"/>
-  <circle id="side_front_tire" class="tire" cx="4260" cy="2575" r="325"/>
-  <circle id="side_front_rim" class="rim" cx="4260" cy="2575" r="228.6"/>
-  <use xlink:href="#spokes" x="4260" y="2575"/>
+  <path id="side_front_fender" class="detail" d="M3827.5 2557.5 A432.5 432.5 0 0 1 4692.5 2557.5"/>
+  <circle id="side_front_tire" class="tire" cx="4260" cy="2557.5" r="342.5"/>
+  <circle id="side_front_rim" class="rim" cx="4260" cy="2557.5" r="241.3"/>
+  <use xlink:href="#spokes" x="4260" y="2557.5"/>
   <line id="side_front_axis" class="axis" x1="4260" y1="1270" x2="4260" y2="3050"/>
-  <path id="side_rear_fender" class="detail" d="M6525 2575 A415 415 0 0 1 7355 2575"/>
-  <circle id="side_rear_tire" class="tire" cx="6940" cy="2575" r="325"/>
-  <circle id="side_rear_rim" class="rim" cx="6940" cy="2575" r="228.6"/>
-  <use xlink:href="#spokes" x="6940" y="2575"/>
+  <path id="side_rear_fender" class="detail" d="M6507.5 2557.5 A432.5 432.5 0 0 1 7372.5 2557.5"/>
+  <circle id="side_rear_tire" class="tire" cx="6940" cy="2557.5" r="342.5"/>
+  <circle id="side_rear_rim" class="rim" cx="6940" cy="2557.5" r="241.3"/>
+  <use xlink:href="#spokes" x="6940" y="2557.5"/>
   <line id="side_rear_axis" class="axis" x1="6940" y1="1270" x2="6940" y2="3050"/>
   <line id="side_origin" class="axis" x1="5490" y1="1270" x2="5490" y2="2900"/>
   <text x="5530" y="1320" class="label" text-anchor="start">y = 0</text>
@@ -102,8 +102,8 @@
   <text x="575" y="995" class="heading" text-anchor="start">01   /   Frente</text>
   <text x="575" y="1110" class="label" text-anchor="start">+X a la derecha</text>
   <line id="front_ground" class="ground" x1="435" y1="2900" x2="2595" y2="2900"/>
-  <rect id="front_right_tire" class="tire" x="617.5" y="2250" width="215" height="650" rx="38"/>
-  <rect id="front_left_tire" class="tire" x="2167.5" y="2250" width="215" height="650" rx="38"/>
+  <rect id="front_right_tire" class="tire" x="612.5" y="2215" width="225" height="685" rx="38"/>
+  <rect id="front_left_tire" class="tire" x="2162.5" y="2215" width="225" height="685" rx="38"/>
   <path id="front_underbody" class="underbody" d="M870 2650 L2130 2650 L2080 2750 L920 2750 Z"/>
   <path id="front_mirror_a" class="mirror" d="M2210 1950 L2280 1850 C2260 1770 2310 1760 2370 1760 C2440 1760 2465 1795 2465 1830 C2465 1890 2410 1900 2320 1900 L2260 1980 Z"/>
   <path id="front_mirror_b" class="mirror" d="M790 1950 L720 1850 C740 1770 690 1760 630 1760 C560 1760 535 1795 535 1830 C535 1890 590 1900 680 1900 L740 1980 Z"/>
@@ -132,8 +132,8 @@
   <text x="8555" y="995" class="heading" text-anchor="start">03   /   Posterior</text>
   <text x="8555" y="1110" class="label" text-anchor="start">+X a la izquierda</text>
   <line id="rear_ground" class="ground" x1="8415" y1="2900" x2="10575" y2="2900"/>
-  <rect id="rear_left_tire" class="tire" x="8602.5" y="2250" width="215" height="650" rx="38"/>
-  <rect id="rear_right_tire" class="tire" x="10142.5" y="2250" width="215" height="650" rx="38"/>
+  <rect id="rear_left_tire" class="tire" x="8597.5" y="2215" width="225" height="685" rx="38"/>
+  <rect id="rear_right_tire" class="tire" x="10137.5" y="2215" width="225" height="685" rx="38"/>
   <path id="rear_underbody" class="underbody" d="M8850 2650 L10110 2650 L10060 2750 L8900 2750 Z"/>
   <path id="rear_mirror_a" class="mirror" d="M10190 1950 L10260 1850 C10240 1770 10290 1760 10350 1760 C10420 1760 10445 1795 10445 1830 C10445 1890 10390 1900 10300 1900 L10240 1980 Z"/>
   <path id="rear_mirror_b" class="mirror" d="M8770 1950 L8700 1850 C8720 1770 8670 1760 8610 1760 C8540 1760 8515 1795 8515 1830 C8515 1890 8570 1900 8660 1900 L8720 1980 Z"/>
@@ -160,11 +160,11 @@
   <text x="3400" y="4000" class="heading" text-anchor="start">04   /   Planta</text>
   <text x="3400" y="4115" class="label" text-anchor="start">Frente −Y hacia la izquierda   ·   +X abajo</text>
   <path id="top_body_outline" class="body" d="M3400 5150 C3400 4490 3610 4250 4140 4250 L6940 4250 C7480 4250 7580 4290 7580 5150 C7580 6010 7480 6050 6940 6050 L4140 6050 C3610 6050 3400 5810 3400 5150 Z"/>
-  <rect id="top_front_left_tire" class="hidden" x="3935" y="5817.5" width="650" height="215"/>
-  <rect id="top_front_right_tire" class="hidden" x="3935" y="4267.5" width="650" height="215"/>
+  <rect id="top_front_left_tire" class="hidden" x="3917.5" y="5812.5" width="685" height="225"/>
+  <rect id="top_front_right_tire" class="hidden" x="3917.5" y="4262.5" width="685" height="225"/>
   <line id="top_front_axis" class="axis" x1="4260" y1="4160" x2="4260" y2="6180"/>
-  <rect id="top_rear_left_tire" class="hidden" x="6615" y="5812.5" width="650" height="215"/>
-  <rect id="top_rear_right_tire" class="hidden" x="6615" y="4272.5" width="650" height="215"/>
+  <rect id="top_rear_left_tire" class="hidden" x="6597.5" y="5807.5" width="685" height="225"/>
+  <rect id="top_rear_right_tire" class="hidden" x="6597.5" y="4267.5" width="685" height="225"/>
   <line id="top_rear_axis" class="axis" x1="6940" y1="4160" x2="6940" y2="6180"/>
   <path id="top_windshield" class="glass" d="M4530 5150 C4530 4820 4560 4450 4700 4450 L5300 4630 L5300 5670 L4700 5850 C4560 5850 4530 5480 4530 5150 Z"/>
   <path id="top_rear_window" class="glass" d="M7010 4630 L7310 4480 C7420 4730 7420 5570 7310 5820 L7010 5670 Z"/>
@@ -183,10 +183,10 @@
   <path id="top_hood_b" class="detail" d="M3540 4760 C3780 4650 4240 4640 4590 4550"/>
   <line id="top_center" class="axis" x1="3200" y1="5150" x2="7750" y2="5150"/>
   <line id="top_origin" class="axis" x1="5490" y1="4150" x2="5490" y2="6200"/>
-  <path id="top_left_drl" class="drl" d="M3520 5570 L3550 5650 L3570 5685 L3800 5920"/>
-  <path id="top_left_tail" class="tail" d="M7430 5550 L7410 5670 L7400 5710 L7290 5920"/>
-  <path id="top_right_drl" class="drl" d="M3520 4730 L3550 4650 L3570 4615 L3800 4380"/>
-  <path id="top_right_tail" class="tail" d="M7430 4750 L7410 4630 L7400 4590 L7290 4380"/>
+  <path id="top_left_drl" class="drl" d="M3520 5570 L3545.1 5650 L3568.8 5685 L3791.7 5920"/>
+  <path id="top_left_tail" class="tail" d="M7427.5 5550 L7411 5670 L7399.7 5710 L7298.7 5920"/>
+  <path id="top_right_drl" class="drl" d="M3520 4730 L3545.1 4650 L3568.8 4615 L3791.7 4380"/>
+  <path id="top_right_tail" class="tail" d="M7427.5 4750 L7411 4630 L7399.7 4590 L7298.7 4380"/>
   <circle id="top_optical_anchor" data-hardpoint="opticalAnchor" cx="3520" cy="5570" r="48" class="anchor"/>
   <circle cx="3520" cy="5570" r="12" fill="#00bacc"/>
   <path id="top_extensions" class="guide" d="M4780 4185 L3110 4185 M4780 6115 L3110 6115 M6940 4250 L7900 4250 M6940 6050 L7900 6050"/>
@@ -218,18 +218,18 @@
   <text x="8340" y="4580" class="number" text-anchor="start">extendedWheelbase</text>
   <line id="extendedWheelbase_end" class="guide" x1="10400" y1="4660" x2="10400" y2="5135"/>
   <line id="extendedWheelbase_axis" class="axis" x1="9760" y1="4645" x2="9760" y2="5135"/>
-  <path id="extendedWheelbase_arch" class="detail" d="M9400 5045 A360 360 0 0 1 10120 5045"/>
+  <path id="extendedWheelbase_arch" class="detail" d="M9382.5 5045 A377.5 377.5 0 0 1 10137.5 5045"/>
   <line id="dim_extendedWheelbase" class="dim" x1="9760" y1="5140" x2="10400" y2="5140"/>
   <text x="10080" y="5120" class="number" text-anchor="middle">640</text>
   <text x="8340" y="4930" class="label" text-anchor="start">2680 mm</text>
   <text x="8340" y="5345" class="number" text-anchor="start">standardWheelbase</text>
   <line id="standardWheelbase_end" class="guide" x1="10400" y1="5425" x2="10400" y2="5900"/>
   <line id="standardWheelbase_axis" class="axis" x1="9700" y1="5410" x2="9700" y2="5900"/>
-  <path id="standardWheelbase_arch" class="detail" d="M9340 5810 A360 360 0 0 1 10060 5810"/>
+  <path id="standardWheelbase_arch" class="detail" d="M9322.5 5810 A377.5 377.5 0 0 1 10077.5 5810"/>
   <line id="dim_standardWheelbase" class="dim" x1="9700" y1="5905" x2="10400" y2="5905"/>
   <text x="10050" y="5885" class="number" text-anchor="middle">700</text>
   <text x="8340" y="5695" class="label" text-anchor="start">2620 mm</text>
   <text x="8340" y="6200" class="label" text-anchor="start">Desplazamiento del eje   +60</text>
-  <text x="350" y="6640" class="label" text-anchor="start">Rueda Ø650   /   Rin Ø457,2   /   Centro z 325   /   Abertura R360   /   Relieve R415</text>
-  <text x="10600" y="6640" class="index" text-anchor="end">Guía para arcilla   ·   Revisión 02</text>
+  <text x="350" y="6640" class="label" text-anchor="start">Rueda Ø685   /   Rin Ø482,6   /   Centro z 342,5   /   Abertura R377,5   /   Relieve R432,5</text>
+  <text x="10600" y="6640" class="index" text-anchor="end">Guía para arcilla   ·   Revisión 03</text>
 </svg>

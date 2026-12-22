@@ -30,6 +30,16 @@ def review(source, row):
     with Image.open(source) as original:
         target = original.convert('RGB')
     target.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+    content, quality, error = encode(target, source.name)
+    return content, dict(sourceFile=row['file'], sourceSha256=row['sha256'],
+                         previewSha256=sha(content), sourceWidth=row['pixels'][0], sourceHeight=row['pixels'][1],
+                         previewWidth=target.width, previewHeight=target.height, sourceBytes=row['bytes'],
+                         previewBytes=len(content), compressionRatio=round(row['bytes']/len(content), 4),
+                         quality=quality, rmsRgb=round(error, 4),
+                         **{k: row[k] for k in ('cameraId', 'scene', 'family', 'opticalAnchorUV')})
+
+
+def encode(target, label):
     target.info.clear()
     for quality in (92, 90, 88):
         stream = BytesIO()
@@ -47,13 +57,64 @@ def review(source, row):
         if error > 6 or error >= rms(target.transpose(Image.Transpose.FLIP_TOP_BOTTOM)):
             raise ValueError('Orientación o diferencia de color fuera de tolerancia')
         if len(content) > 800*1024:
-            raise ValueError('Revisar peso de '+source.name)
-    return content, dict(sourceFile=row['file'], sourceSha256=row['sha256'],
-                         previewSha256=sha(content), sourceWidth=row['pixels'][0], sourceHeight=row['pixels'][1],
-                         previewWidth=target.width, previewHeight=target.height, sourceBytes=row['bytes'],
-                         previewBytes=len(content), compressionRatio=round(row['bytes']/len(content), 4),
-                         quality=quality, rmsRgb=round(error, 4),
-                         **{k: row[k] for k in ('cameraId', 'scene', 'family', 'opticalAnchorUV')})
+            raise ValueError('Revisar peso de '+label)
+    return content, quality, error
+
+
+COMPARISONS = {
+    'rear-quarter': 'Tres cuartos trasero',
+    'rear-arch': 'Arco trasero izquierdo',
+    'rear-bumper': 'Encuentro del arco con el parachoques',
+    'rear-lower': 'Retorno visto desde abajo',
+    'front-arch': 'Guardabarros delantero izquierdo',
+    'side-sill': 'Transición al estribo',
+    'grazing': 'Hombro con luz rasante',
+}
+
+
+def checked_file(base, row):
+    path = base/row['file']
+    if path.resolve() != path or not path.is_relative_to(base) or '..' in path.parts:
+        raise ValueError('Ruta de referencia no válida')
+    if sha(path.read_bytes()) != row['sha256'] or path.stat().st_size != row['bytes']:
+        raise ValueError('Referencia alterada '+path.name)
+    return path
+
+
+def comparisons(base, info, files, metadata):
+    studies = [json.loads(checked_file(base, row).read_text()) for row in info['studies']]
+    before, after = studies
+    if (before['version'] != 'v010' or after['version'] != info['sourceVersion']
+            or after['master'] != info['master'] or before['settings'] != after['settings']
+            or before['scriptHash'] != after['scriptHash']):
+        raise ValueError('Estudios incompatibles')
+    for study in studies:
+        checked_file(base, study['master'])
+        if sha((base/study['log']).read_bytes()) != study['logSha256']:
+            raise ValueError('Registro de Cycles alterado')
+    pairs = []
+    for name in COMPARISONS:
+        sources = [s['shots'][name] for s in studies]
+        w, h = before['settings'][name]['pixels']
+        size = (min(w, 1000), round(min(w, 1000)*h/w))
+        canvas = Image.new('RGB', (size[0]*2, size[1]))
+        for index, row in enumerate(sources):
+            path = checked_file(base, row)
+            verify(path, [w, h])
+            with Image.open(path) as im:
+                canvas.paste(im.convert('RGB').resize(size, Image.Resampling.LANCZOS), (index*size[0], 0))
+        filename = name+'-comparison.webp'
+        content, quality, error = encode(canvas, filename)
+        files['wheel-arches/'+filename] = content
+        pairs.append(dict(file=filename, before=sources[0], after=sources[1], cameraId=name,
+                          sourceWidth=w, sourceHeight=h, previewWidth=canvas.width,
+                          previewHeight=canvas.height, previewBytes=len(content), previewSha256=sha(content),
+                          quality=quality, rmsRgb=round(error, 4)))
+    total = sum(row['previewBytes'] for row in pairs)
+    manifest = dict(metadata, beforeVersion=before['version'], imageCount=len(pairs),
+                    totalPreviewBytes=total, images=pairs, studies=info['studies'])
+    files['wheel-arches/manifest.json'] = (json.dumps(manifest, indent=2)+'\n').encode()
+    return total
 
 
 def gallery(manifest, images):
@@ -66,7 +127,7 @@ def gallery(manifest, images):
                 'top': 'Planta · estrechamiento de la cabina',
                 '07-mobile': 'Escena 07 · retorno al automóvil en móvil'}
     lines = ['# REPU · Automóvil B en arcilla', '',
-             f"**0.5.6-D.1 · {manifest['sourceVersion']} · {manifest['wheelbaseVariant']} · Pendiente de aprobación artística.**",
+             f"**{manifest['phase']} · {manifest['sourceVersion']} · {manifest['wheelbaseVariant']} · Pendiente de aprobación artística.**",
              '', 'Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, '
              'la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. '
              'Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones, '
@@ -76,6 +137,16 @@ def gallery(manifest, images):
              '[Concepto](../references/automobile-B-concept.png) · [Vistas](../references/automobile-B-views.png) · '
              '[Diseño](../documentation/AUTOMOBILE-B-DESIGN.md) · [Proceso y evaluación](../scripts/README.md) · '
              '[Manifiesto](clay/manifest.json)', '']
+    if 'comparisonManifest' in manifest:
+        lines.extend(['## Corrección de los pasos de rueda', '',
+                      f"**Izquierda · v010. Derecha · {manifest['sourceVersion']}.** "
+                      'Mismo encuadre, escala, exposición y luz en cada pareja. '
+                      'Revisar el retorno inferior, la unión con el parachoques y la continuidad del reflejo. '
+                      '[Manifiesto comparativo](wheel-arches/manifest.json).', ''])
+        for name, label in COMPARISONS.items():
+            url = 'wheel-arches/'+name+'-comparison.webp'
+            lines.extend([f'### {label}', '',
+                          f'[![{label}. Antes a la izquierda y después a la derecha.]({url})]({url})', ''])
     for name, label in captions.items():
         url = 'clay/'+images[name]['file']
         lines.extend(['## '+label, '', f'[![Automóvil B de arcilla. {label}]({url})]({url})', ''])
@@ -112,6 +183,11 @@ def publish(asset, base, info, git, *, inspect_only=False):
                 renderBackend=', '.join(sorted({i['backend'] for i in info['images'].values()})),
                 previewFormat='WebP', encoder=f"Pillow {__version__}, libwebp {features.version('webp')}",
                 totalPreviewBytes=total, imageCount=len(images), images=list(images.values()))
+    if 'studies' in info:
+        extra = comparisons(base, info, files, meta)
+        if total+extra > 6*1024**2:
+            raise ValueError('Revisar peso combinado')
+        meta.update(comparisonManifest='../wheel-arches/manifest.json', comparisonBytes=extra)
     files['clay/manifest.json'] = (json.dumps(meta, indent=2, ensure_ascii=False)+'\n').encode()
     files['README.md'] = gallery(meta, images)
     result = {k: dict(bytes=len(v), sha256=sha(v)) for k, v in files.items()}
@@ -128,16 +204,18 @@ def publish(asset, base, info, git, *, inspect_only=False):
     def check_clean():
         if git('status', '--porcelain', '--ignored', '--untracked-files=all', '--', 'previews'):
             raise ValueError('Hay cambios locales en previews. Se conservan.')
-        if dest.exists() and {str(p.relative_to(dest)) for p in dest.rglob('*') if p.is_file()} != files.keys():
+        if dest.exists() and any(str(p.relative_to(dest)) not in files
+                                 for p in dest.rglob('*') if p.is_file()):
             raise ValueError('Inventario previo inesperado')
 
     check_clean()
     # Intercambio atómico de la carpeta completa en Fedora, incluso con galería previa.
     with TemporaryDirectory(dir=asset, prefix='.review-') as tmp:
         stage = Path(tmp)/'previews'
-        (stage/'clay').mkdir(parents=True)
+        stage.mkdir()
         for name, content in files.items():
             output = stage/name
+            output.parent.mkdir(exist_ok=True)
             output.write_bytes(content)
             if sha(output.read_bytes()) != result[name]['sha256']:
                 raise OSError(name)
@@ -149,4 +227,3 @@ def publish(asset, base, info, git, *, inspect_only=False):
         else:
             stage.rename(dest)
     return result
-

@@ -50,7 +50,7 @@ def read(name):
     path = ROOT / f'automobile-B-{name}.json'
     data = json.loads(path.read_text(encoding='utf8'), object_pairs_hook=unique,
                       parse_constant=finite, parse_float=finite)
-    check((data['schemaVersion'], data['asset'], data['unit']) == (2, 'automobile-B', 'meter'),
+    check((data['schemaVersion'], data['asset'], data['unit']) == (3, 'automobile-B', 'meter'),
           f'Cabecera incorrecta en {path.name}')
     if name != 'hardpoints':
         check(data['coordinateSystem'] == 'automobile-B-hardpoints.json#/coordinateSystem',
@@ -101,7 +101,7 @@ def geometry(d, h):
     length, width, height = w['overallLength'], w['bodyWidth'], w['overallHeight']
     vector((length, width, height, w['frontOverhang'], w['wheelDiameter'],
             w['rimDiameterInches'], w['groundClearance'], w['frontTrackWidth'], w['rearTrackWidth']),
-           (4.18, 1.8, 1.46, .86, .65, 18, .15, 1.55, 1.54), 'Contrato C.1')
+           (4.18, 1.8, 1.46, .86, .685, 19, .15, 1.55, 1.54), 'Contrato v3')
     radius = w['wheelDiameter']/2
     rim = w['rimDiameterInches']*.0254
     front = w['frontOverhang'] - length/2
@@ -113,7 +113,7 @@ def geometry(d, h):
         near(v[key], expected, key)
     ref = d['tireReference']
     tire = w['tireWidth']
-    vector((tire, ref['aspectRatio']), (.215, .45), 'Contrato del neumático')
+    vector((tire, ref['aspectRatio']), (.225, .45), 'Contrato del neumático')
     check(ref['size'] == f"{tire*1000:g}/{ref['aspectRatio']*100:g} R{w['rimDiameterInches']}"
           and ref['useForGeometry'] is False, 'Medida comercial y geometría mezcladas')
     near(ref['theoreticalSidewallHeight'], tire*ref['aspectRatio'], 'Flanco comercial')

@@ -1,320 +1,423 @@
-"""Secciones artísticas D.1. La batalla mueve los recortes locales, nunca la cabina."""
-from math import cos, sin, pi, hypot
-from geometry import steps, mix, ramp, loft, oval, box, link, mesh
+"""Carrocería D.2. Piel única, huecos que la siguen y piezas enrasadas."""
+from math import cos, sin, pi
+import bpy
+from geometry import box, clay, link, loft, mix, oval, ramp, steps
+from mathutils import Vector
+from panels import (Layer, Skin, balance, carve, contour, cutter, drape, frame_ring, groove, inlay, path,
+                    pocket, refine, ribbon, rounded, subtract)
+from surface import skin as build_skin
+from wheel_arch import recesses, finish
+
+GLASS, BLACK, DARK, PAINT = .115, .045, .07, .5
+# Ancho de la tira de luz y hundimiento de su cara respecto a la lente.
+LED, RECESS = .013, .0015
+# Profundidad de la tira posterior bajo la piel.
+REAR_DEPTH = .01193
 
 
-def mirrored(half):
-    return [(-x, y, z) for x, y, z in half[:0:-1]] + half
+def reference(shell):
+    """Copia sin huecos, fuente de normales. No se renderiza."""
+    copy = link('skin_reference', shell.data.copy(), group='render_helpers')
+    mod = copy.modifiers.new('surface', 'SUBSURF')
+    mod.levels = mod.render_levels = shell.modifiers['surface'].levels
+    return cutter(copy)
 
 
-def perimeter(front, side, rear):
-    return (mirrored(front) + side[1:-1] + mirrored(rear)[::-1]
-            + [(-x, y, z) for x, y, z in side[-2:0:-1]])
+def settle(shell, width, smooth):
+    """El labio del paso rebaja la cresta según la batalla. Corregir décimas.
+
+    El negativo del paso acompaña a la chapa. Si quedara fijo, el labio
+    cambiaría de forma y el ajuste no convergería. Su pared no se mueve.
+    """
+    arches = [bpy.data.objects[f'cut_{k}_left'].data for k in ('front', 'rear')]
+    for _ in range(4):
+        bpy.context.view_layer.update()
+        data = shell.evaluated_get(bpy.context.evaluated_depsgraph_get()).data
+        factor = width/max(v.co.x for v in data.vertices)
+        if abs(factor-1) < .00002:
+            return
+        if abs(factor-1) > .001:
+            raise ValueError(f'Anchura fuera de ajuste {factor}')
+        for data in (shell.data, smooth.data):
+            for vertex in data.vertices:
+                vertex.co.x *= factor
+        smooth.data.update()
+        for cut in arches:
+            for vertex in cut.vertices:
+                if vertex.co.x > .65:
+                    vertex.co.x *= factor
+            cut.update()
+        shell.data.update()
+    raise ValueError('La anchura no converge')
 
 
-def shell_grid(parent, rows):
-    """Tapas en cuadriláteros para evitar vértices polares de valencia alta."""
-    width, total = 48, len(rows[0])
-    depth = total//2-width
-    vertices = [point for row in rows for point in row]
-    faces = []
-    for offset in range(0, len(vertices)-total, total):
-        for i in range(total):
-            j = (i+1) % total
-            faces.append((offset+i, offset+j, offset+j+total, offset+i+total))
-    for offset in (0, len(vertices)-total):
-        front = list(range(offset, offset+width+1))
-        rear = [offset+total-depth-i for i in range(width+1)]
-        prev = front
-        for i in range(1, depth):
-            row = [offset+total-i]
-            a, b = vertices[row[0]], vertices[offset+width+i]
-            for j in range(1, width):
-                f, r = vertices[front[j]], vertices[rear[j]]
-                t = i/depth
-                u = (1+f[0]/vertices[front[-1]][0])/2
-                row.append(len(vertices))
-                vertices.append((mix(a[0], b[0], u), mix(f[1], r[1], t), mix(f[2], r[2], t)))
-            row.append(offset+width+i)
-            for j in range(width):
-                faces.append((prev[j], prev[j+1], row[j+1], row[j]))
-            prev = row
-        for j in range(width):
-            faces.append((prev[j], prev[j+1], rear[j+1], rear[j]))
-    return mesh('body_shell', parent, vertices, faces, .5, sub=1)
+def both(half):
+    """Contorno simétrico a partir de la mitad +X, de abajo a arriba."""
+    return half+[(-x, z, r) for x, z, r in half[::-1]]
 
 
-def shell(groups, w, v, e, points):
-    body = groups['body']
-    trim = link('body_trim', parent=body)
-    detail = link('body_details', parent=body)
-    axles = [points[key+'LeftWheelCenter'][1] for key in ('front', 'rear')]
-    r, arch, relief = v['wheelRadius'], v['wheelArchRadius'], w['fenderCrownRadius']
-    width = w['bodyWidth']/2
-    # Secciones horizontales: z, avance central, semiancho, retroceso trasero.
-    # Sobrecarrera de 4 mm en la jaula para compensar el suavizado del extremo trasero.
-    sections = [
-        (.19, .07, .765, .19), (.205, .034, .807, .138), (.24, .036, .834, .092),
-        (.26, .034, .842, .083), (.27, .033, .84, .079), (.31, .031, .842, .069),
-        (.373, .025, .849, .043), (.4, .024, .851, .024), (.49, .002, .861, .002), (.53, .018, .866, -.004),
-        (.59, .035, .87, .015), (.635, .055, .873, .03),
-        (.658, .064, .875, .046), (.67, .091, .876, .059),
-        (.695, .109, .878, .076), (.742, .117, .88, .111),
-        (.78, .119, .882, .13)]
-    rows = []
-    for z, front, x, rear in sections:
-        rows.append((z, z, z, -v['halfLength']+front, v['halfLength']-rear, x))
-    # Capó con dos nervaduras, hombro tenso y transición al vierteaguas.
-    rows.extend([
-        (.79, .80, .81, points['hoodStart'][1], 1.948, .883),
-        (.81, .823, .84, -1.946, 1.942, .883),
-        (.86, .864, .89, -1.86, 1.937, .886),
-        (.91, .904, .928, -1.75, 1.929, .89),
-        (.946, .92, .96, -1.63, 1.925, .891),
-        (.953, .927, .971, -1.59, 1.925, .892),
-        (.965, .935, .98, -1.54, 1.923, .868),
-        (.99, .958, 1., -1.388, 1.914, .855),
-        (1.015, .99, 1.026, -1.20, 1.895, .817),
-        (1.033, 1.018, 1.047, -1.04, 1.875, .786),
-        (e['cowlHeight'], 1.032, 1.056, points['hoodEnd'][1], 1.85, .766)])
+# Contornos en metros. rounded usa (u, v, radio); contour, tramos curvos.
+SIDE_GLASS = contour(([(-.742, 1.052), (.30, 1.077), (1.318, 1.108)], .035),
+                     ([(1.318, 1.108), (1.118, 1.338)], .060),
+                     ([(1.118, 1.338), (.70, 1.371), (.24, 1.378), (-.10, 1.340), (-.40, 1.228), (-.742, 1.052)], .012))
+WINDSHIELD = contour(([(-.680, -.795), (-.37, -.901), (0, -.930), (.37, -.901), (.680, -.795)], .030),
+                     ([(.680, -.795), (.612, -.470), (.522, -.180)], .050),
+                     ([(.522, -.180), (.28, -.228), (0, -.240), (-.28, -.228), (-.522, -.180)], .050),
+                     ([(-.522, -.180), (-.612, -.470), (-.680, -.795)], .030), mirror=True)
+REAR_GLASS = contour(([(-.664, 1.760), (-.34, 1.835), (0, 1.854), (.34, 1.835), (.664, 1.760)], .055),
+                     ([(.664, 1.760), (.612, 1.640), (.548, 1.532)], .030),
+                     ([(.548, 1.532), (.28, 1.578), (0, 1.588), (-.28, 1.578), (-.548, 1.532)], .030),
+                     ([(-.548, 1.532), (-.612, 1.640), (-.664, 1.760)], .055), mirror=True)
+NOSE = both([(.40, .690, .02), (.475, .676, .03), (.70, .704, .08), (.822, .766, .02),
+             (.846, .846, .012), (.56, .800, .3), (.40, .781, .3)])
+INTAKE = both([(.625, .250, .020), (.640, .266, .02), (.455, .418, .035), (.400, .430, .04)])
+CHANNEL = [(.752, .268, .010), (.812, .290, .012), (.786, .530, .014), (.706, .505, .016)]
+# El piloto abraza la esquina y muere en punta bajo el hombro.
+TAIL = [(.388, .904, .010), (.62, .900, .2), (.800, .916, .03), (.858, .981, .004),
+        (.60, .989, .4), (.336, .976, .006)]
+PLATE = both([(.505, .408, .018), (.350, .562, .035)])
+# La junta trasera está dibujada para la batalla extendida y sigue a su eje.
+SHUT_AXLE = 1.45
+SHUT = {
+    'front': [(-.742, 1.030), (-.800, .955), (-.812, .80), (-.800, .62), (-.765, .44), (-.725, .262)],
+    'middle': [(.275, 1.050), (.272, .90), (.262, .66), (.262, .46), (.272, .268)],
+    'rear': [(1.395, 1.088), (1.402, .955), (1.345, .835), (1.205, .725), (1.065, .590), (.985, .440), (.962, .268)],
+}
+HOOD_LINE = [(0, -1.945), (.30, -1.930), (.50, -1.872), (.640, -1.760), (.722, -1.58), (.768, -1.32),
+             (.786, -1.05), (.784, -.86)]
+
+
+def cavity():
+    """Habitáculo hueco. Los vidrios se abrirán a él al hacerse translúcidos."""
     rings = []
-    for z, zs, zb, yf, yb, x in rows:
-        upper = ramp(z, .79, 1.04)
-        nose = mix(.315, .127, upper) + .245*ramp(z, .55, .72)*(1-upper)
-        lamp = ramp(z, .625, .69)*ramp(z, .904, .805)
-        tail = .235 - .055*ramp(zb, .75, .95)
-        # Las esquinas giran hasta quedar tangentes a los flancos.
-        def end(back):
-            out = []
-            for t in steps(24):
-                a = t*pi/2
-                u = sin(a)
-                offset = (1-cos(a)) * (.82+.18*u*u)
-                crown = (.052*ramp(u, .42, .65) - .052*ramp(u, .75, 1))
-                if back:
-                    out.append((x*u, yb-tail*offset-.072*ramp(zb, .82, .917)*ramp(zb, 1.056, .98)*ramp(u, .49, .84), zb-.012*u*u*upper))
-                else:
-                    out.append((x*u, yf+nose*offset+.089*lamp*ramp(u, .53, .84)*ramp(u, 1, .92),
-                                mix(z, zs, u*u)+crown*ramp(z, .69, .85)*(1-upper)))
-            return out
-
-        front, rear = end(False), end(True)
-        side = []
-        for t in steps(81):
-            y = mix(front[-1][1], rear[-1][1], t)
-            height = mix(front[-1][2], rear[-1][2], t)
-            strength = ramp(t, 0, .08)*ramp(t, 1, .9)
-            door = ramp(y, -.87, -.38)*ramp(y, 1.17, .82)
-            # El pliegue bajo asciende hacia la rueda posterior.
-            ridge = .429+.058*y
-            waist = ramp(z, .75, .94)*ramp(z, 1.03, .94)
-            scallop = (.055*ramp(z, .24, ridge)*ramp(z, .81, ridge)
-                       - .012*ramp(z, ridge-.02, ridge+.015)*ramp(z, .63, ridge))
-            arc = hypot(min(abs(y-a) for a in axles), max(0, height-r))
-            flare = ramp(arc, relief+.12, arch)
-            sx = mix(x, width-.005, flare) - door*scallop*strength*(1-flare)
-            side.append((sx, y, height+.031*waist*strength))
-        rings.append(perimeter(front, side, rear))
-    panel = shell_grid(body, rings)
-    box('underbody', trim, (0, 0, w['groundClearance']+.05), (1.4, 1.59, .1), .16, bevel=.035)
-    for index, axle in enumerate(axles):
-        prefix = ('front', 'rear')[index]
-        for sign, suffix in [(1, 'left'), (-1, 'right')]:
-            # Un sólido por recorte, prolongado verticalmente bajo el eje.
-            curve = [(-1, .115)] + [(-cos(pi*t), r+arch*sin(pi*t)) for t in steps(64)] + [(1, .115)]
-            if sign > 0:
-                cut = loft('cut_'+prefix+'_'+suffix, None, [
-                    [(sign*x, axle+u*arch, z) for u, z in curve] for x in (.605, 1.05)],
-                    .1, group='render_helpers')
-                cut.hide_render = True
-                cut.display_type = 'WIRE'
-                cut.hide_set(True)
-                mod = panel.modifiers.new(cut.name, 'BOOLEAN')
-                mod.operation, mod.solver, mod.object = 'DIFFERENCE', 'MANIFOLD', cut
-            lip = []
-            for u, z in [(-1, e['sillHeight']+.008)]+curve[1:-1]+[(1, e['sillHeight']+.008)]:
-                lip.append([(sign*(width-depth), axle+u*rad, min(z, r)+max(z-r, 0)*rad/arch)
-                            for rad, depth in [(arch, .029), (arch, .005), (arch+.005, 0),
-                                               (relief-.003, .009), (relief, .014), (relief, .057)]])
-            loft('fender_'+prefix+'_'+suffix, trim, lip, .35)
-    # Replicar el recorte evaluado evita diagonales diferentes en los pasos.
-    symmetry = panel.modifiers.new('shell_symmetry', 'MIRROR')
-    symmetry.use_bisect_axis[0] = True
-    symmetry.merge_threshold = .00001
-    for sign, suffix in [(1, 'left'), (-1, 'right')]:
-        start, stop = axles[0]+arch, axles[1]-arch
-        loft('sill_'+suffix, trim, [[(sign*x, mix(start, stop, t), z+bump)
-            for x, z in [(.78, .195), (.848, .19), (.857, .194), (.874, .214), (.875, .25), (.869, .255), (.79, .265)]]
-            for t in steps(15) for bump in [.026*sin(t*pi)]], .26)
-        pos = points[suffix+'Mirror']
-        x, y, z = pos
-        half = e['mirrorSpan']/2-x*sign
-        loft('body_mirror_'+suffix, body, [[(x+sign*half*k*cos(t*2*pi), y+dy, z+dz+.057*k*sin(t*2*pi))
-             for t in steps(32)[:-1]] for dy, k, dz in
-             [(-.116, .14, -.014), (-.092, .6, -.006), (-.051, .89, 0),
-              (.015, 1, .003), (.06, .96, .005), (.066, .84, .005)]], .4)
-        loft('mirror_stem_'+suffix, detail, [[(sign*(x+.026*cos(t*2*pi)), -.73+.044*sin(t*2*pi), z)
-             for t in steps(16)[:-1]] for x, z in [(.79, .954), (.852, 1.055)]], .17)
-        for n, y in enumerate((.045, 1.02)):
-            oval('handle_'+suffix+str(n), detail, (sign*.882, y, .879+.022*y), (.017, .103, .018), .31)
-    _, tip, z = points['spoilerTip']
-    loft('spoiler_provisional', detail, [[(x, tip-.09*u*u+dy, z-.014*u*u+dz)
-         for dy, dz in [(-.29, .007), (-.26, .027), (-.015, .017), (0, 0), (-.02, -.021), (-.22, -.033)]]
-         for t in steps(32) for u in [2*t-1] for x in [.605*u]], .42, bevel=.004)
+    for z, yf, yb, x, r in [(.33, -.70, 1.00, .74, .1), (.76, -.72, 1.00, .76, .1), (.84, -.72, 1.60, .74, .12),
+                            (.98, -.70, 1.62, .71, .14), (1.06, -.66, 1.60, .69, .14), (1.20, -.36, 1.50, .585, .14),
+                            (1.33, -.06, 1.34, .485, .12), (1.38, .06, 1.22, .42, .12)]:
+        ring = []
+        for cx, cy, start in [(x-r, yb-r, 0), (-x+r, yb-r, 1), (-x+r, yf+r, 2), (x-r, yf+r, 3)]:
+            ring += [(cx+r*cos((start+t)*pi/2), cy+r*sin((start+t)*pi/2), z) for t in steps(6)]
+        rings.append(ring)
+    return cutter(loft('cut_cabin', None, rings, .1, group='render_helpers'))
 
 
-def canopy(groups, d, points):
-    guides = d['glassGuides']
-    # z, límite delantero, trasero, ancho, esquina delantera, A, C y esquina trasera.
-    stations = [
-        (1.005, -1.01, 1.918, .787, .128, -.796, 1.32, .16),
-        (1.032, -.975, 1.888, .776, .128, -.793, 1.319, .16),
-        (1.05, -.947, 1.865, .768, .125, guides['frontSide']['minY'], guides['rearSide']['maxY'], .16),
-        (1.075, -.91, 1.834, .76, .125, -.75, 1.301, .16),
-        (1.14, -.806, 1.757, .735, .118, -.64, 1.26, .151),
-        (1.24, -.635, 1.626, .696, .11, -.447, 1.187, .142),
-        (1.322, -.47, 1.511, .658, .099, -.26, 1.113, .132),
-        (1.365, -.365, 1.455, .635, .096, -.133, 1.066, .13),
-        (1.387, -.302, 1.412, .62, .095, -.032, .984, .13),
-        (1.4, -.248, 1.362, .609, .092, .057, .774, .125),
-        (1.405, -.227, 1.322, .602, .09, .131, .54, .119),
-        (1.42, points['windshieldTop'][1], 1.205, .58, .086, .136, .52, .118),
-        (1.442, -.043, .946, .525, .073, .158, .496, .105),
-        (1.455, .14, .657, .39, .053, .215, .457, .071),
-        (points['roofPeak'][2], .313, .367, .073, .01, .325, .355, .01)]
-    rings, windows = [], {'windshield': [], 'rear': [], 'front_side': [], 'rear_side': [], 'side_pillar_b': []}
-    for i, (z, yf, yb, x, df, a, c, db) in enumerate(stations):
-        def end(back):
-            y, delta = (yb, -db) if back else (yf, df)
-            return [(x*sin(t*pi/2), y+delta*(1-cos(t*pi/2)), z) for t in steps(24)]
-
-        def flank(y, dz=0):
-            return (x+.009*sin(pi*(y-yf-df)/(yb-db-yf-df)), y, z+dz)
-
-        side = [flank(mix(yf+df, yb-db, t)) for t in steps(32)]
-        rings.append(perimeter(end(False), side, end(True)))
-        if i in range(2, 12):
-            for back, name, key in [(False, 'windshield', 'windshield'), (True, 'rear', 'rearWindow')]:
-                if back and z > 1.365:
-                    continue
-                guide = guides[key]
-                span = mix(guide['bottomWidth'], guide['topWidth'], (z-1.05)/(.315 if back else .37))
-                row = []
-                for t in steps(32):
-                    u = (2*t-1)*span/(2*x)
-                    offset = 1-(1-u*u)**.5
-                    y = yb-db*offset+.006 if back else yf+df*offset-.006
-                    row.append((x*u, y, z))
-                windows[name].append(row)
-        if i in range(2, 11):
-            b = guides['frontSide']['maxY']-.043*(1.405-z)/.355
-            for name, lo, hi in [('front_side', a, b), ('rear_side', b+.08, c),
-                                 ('side_pillar_b', b-.002, b+.082)]:
-                row = []
-                for t in steps(20):
-                    y = mix(lo, hi, t)
-                    xx, _, zz = flank(y)
-                    dz = .02*(y+.79)*ramp(z, 1.19, 1.05)
-                    row.append((xx+(.008 if name=='side_pillar_b' else .006)-dz*.35, y, zz+dz))
-                windows[name].append(row)
-    loft('cabin_pillars', groups['body'], rings)
-    for name, grid in windows.items():
-        lateral = 'side' in name
-        for s in ([1, -1] if lateral else [1]):
-            rows = []
-            for line in grid:
-                front = [(s*x, y, z) for x, y, z in line]
-                rows.append(front + [(x-s*.019*lateral, y+(.02 if name=='windshield' else -.02)
-                                      * (not lateral), z) for x, y, z in reversed(front)])
-            suffix = ('_left' if s == 1 else '_right') if lateral else ''
-            if name == 'side_pillar_b':
-                loft(name+suffix, groups['body'], rows, .09)
-            else:
-                loft('glass_'+name+suffix, groups['glass'], rows, .112)
-    oval('interior_dashboard', groups['interior'], points['dashboardCenter'], (.65, .22, .06), .17)
+def pair(function, *args, **options):
+    """Pieza izquierda y su reflejo por vértices, sin escalas negativas."""
+    return reflect(function(*args, **options))
 
 
-def fascia(groups, h, points):
-    trim = groups['body']
-    lights = groups['lighting']
-    for s, suffix in [(1, 'left'), (-1, 'right')]:
-        for rear in (False, True):
-            path = (h['rearLight']['leftPath'] if rear else
-                    [points[h['runningLight']['startPoint']], *h['runningLight']['leftPathAfterTip']])
-            direction = -1 if rear else 1
-            # La directriz v2 es la línea media de la cara expuesta.
-            strip, lens = [], []
-            for i, (x, y, z) in enumerate(path):
-                strip.append([(s*x, y+direction*d, z+dz) for d, dz in
-                              [(0, -.009), (0, 0), (0, .009), (.018, .008), (.018, -.008)]])
-                low = (.897 if rear else .677) + ((.027 if rear else .045) if i == 3 else 0)
-                high = (.995 if rear else .787) + ((.002 if rear else .049) if i == 3 else 0)
-                lens.append([(s*(x+dx), y+direction*dy, zz) for dx, dy, zz in
-                             [(0, .013, low), (.013 if i == 3 else 0, (.02 if rear else .034) if i == 3 else .013, high),
-                              (-.045 if i == 3 else 0, .131, high-.023), (-.045 if i == 3 else 0, .131, low+.03)]])
-            loft(('light_tail_' if rear else 'light_running_')+suffix, lights, strip, .76)
-            loft(('tail_housing_' if rear else 'light_head_')+suffix, lights, lens, .045, bevel=.002)
-        loft('air_channel_'+suffix, trim, [[(s*x, y+d, z+dz) for x, d, dz in
-             [(lo, 0, 0), (hi, .034, 0), (hi, .117, .002), (lo, .117, .002)]]
-             for z, lo, hi, y in [(.268, .749, .782, -1.908), (.299, .72, .78, -1.932),
-                                  (.463, .642, .70, -1.987), (.49, .653, .682, -1.968)]],
-             .106, bevel=.001)
-    loft('nose_bridge', trim, [[(x, -1.989+.146*x*x+d, z) for d, z in
-        [(0, .677), (.003, .788), (.124, .788), (.12, .677)]]
-        for t in steps(20) for x in [(points['opticalAnchor'][0]-.001)*(2*t-1)]], .072, bevel=.002)
+def reflect(left):
+    left.name = left.data.name = left.name.replace('_left', '')+'_left'
+    data = left.data.copy()
+    data.name = left.name[:-5]+'_right'
+    for vertex in data.vertices:
+        vertex.co.x *= -1
+    data.flip_normals()
+    right = link(data.name, data, left.parent)
+    right['provisional'] = True
+    if 'face_balance' in left.modifiers:
+        right.modifiers.new('face_balance', 'WEIGHTED_NORMAL').keep_sharp = True
+    return left
+
+
+def build(groups, h, w, v, e, p):
+    axles = [p['frontLeftWheelCenter'][1], p['rearLeftWheelCenter'][1]]
+    shell = build_skin(groups['body'], w, v, axles, [clay(PAINT), clay(DARK)])
+    shell['provisional'] = True
+    skin = Skin(shell)
+    smooth = reference(shell)
+    cuts = [cavity()]
+    recesses(shell, axles, v['wheelRadius'], v['wheelArchRadius'])
+    glazing(skin, groups, cuts)
+    nose(skin, groups, cuts, h, p)
+    tail(skin, groups, cuts, h, p)
+    details(skin, groups, cuts, w, e, p)
+    subtract(shell, cuts)
+    finish(shell)
+    settle(shell, w['bodyWidth']/2, smooth)
+    normals = shell.modifiers.new('face_balance', 'WEIGHTED_NORMAL')
+    normals.keep_sharp = True
+    # Los cortes dejan triángulos finos que ensucian el reflejo. La cara vista
+    # recupera la normal de la piel entera; las paredes conservan la suya.
+    clean = shell.modifiers.new('skin_normals', 'DATA_TRANSFER')
+    clean.object, clean.use_loop_data = smooth, True
+    clean.data_types_loops = {'CUSTOM_NORMAL'}
+    clean.loop_mapping = 'POLYINTERP_LNORPROJ'
+    clean.use_max_distance, clean.max_distance = True, .0006
+    return shell
+
+
+def glazing(skin, groups, cuts):
+    """Aperturas reales con marco negro y vidrio algo hundido."""
+    body, glass = groups['body'], groups['glass']
+    cuts.append(pocket(skin, 'side_glass', 'left', SIDE_GLASS, .115, flat=True, fillet=.003))
+    cuts.append(pocket(skin, 'windshield', 'top', WINDSHIELD, .055, fillet=.003, step=.04))
+    cuts.append(pocket(skin, 'rear_glass', 'top', REAR_GLASS, .055, fillet=.003))
+    for name, line, width in [('windshield', WINDSHIELD, .022), ('rear', REAR_GLASS, .030)]:
+        frame_ring(skin, 'frame_'+name, body, 'top', line, width, -.016, -.0025, BLACK)
+        inlay(skin, 'glass_'+name, glass, 'top', line, -.012, -.0045, GLASS, gap=width-.006, step=.045)
+    pair(frame_ring, skin, 'frame_side', body, 'left', SIDE_GLASS, .015, -.022, -.0018, BLACK)
+    # Un hueco continuo por costado. Los montantes montan sobre el canto del vidrio.
+    cut = lambda y: ((y, 1.05), (y-.036-.124*max(0, y-.4), 1.40))
+    for name, lo, hi, group, low, high, tone in [
+            ('side_sail', None, cut(-.565), body, -.018, -.0022, BLACK),
+            ('glass_front_side', cut(-.575), cut(.245), glass, -.0155, -.0080, GLASS),
+            ('side_pillar_b', cut(.234), cut(.316), body, -.018, -.0022, BLACK),
+            ('glass_rear_side', cut(.305), cut(1.098), glass, -.0155, -.0080, GLASS),
+            ('side_pillar_quarter', cut(1.088), cut(1.116), body, -.018, -.0022, BLACK),
+            ('glass_quarter', cut(1.106), None, glass, -.0155, -.0080, GLASS)]:
+        pair(inlay, skin, name, group, 'left', divide(SIDE_GLASS, lo, hi), low, high, tone,
+             gap=.008 if 'glass' in name else .001, step=.03)
+
+
+def divide(line, low, high):
+    """Recortar el contorno lateral con dos rectas inclinadas."""
+    for cut, keep in ((low, 1), (high, -1)):
+        if not cut:
+            continue
+        a, b = Vector(cut[0]), Vector(cut[1])
+
+        def side(q):
+            return keep*((b-a).y*(q.x-a.x)-(b-a).x*(q.y-a.y))
+
+        out = []
+        for q, r in zip(line, line[1:]+line[:1]):
+            s, t = side(q), side(r)
+            if s >= 0:
+                out.append(q)
+            if (s > 0) != (t > 0) and s != t:
+                out.append(q.lerp(r, s/(s-t)))
+        line = [q for q, r in zip(out, out[1:]+out[:1]) if (q-r).length > .0008]
+        # Densificar el corte recto para seguir la curvatura.
+        dense = []
+        for q, r in zip(line, line[1:]+line[:1]):
+            n = int((r-q).length/.016)
+            dense += [q.lerp(r, k/(n+1)) for k in range(n+1)]
+        line = dense
+    return line
+
+
+def nose(skin, groups, cuts, h, p):
+    trim, lights = groups['body'], groups['lighting']
+    cuts.append(pocket(skin, 'nose', 'front', refine(skin, 'front', rounded(NOSE)), .075, fillet=.004, step=.025))
+    inlay(skin, 'nose_bridge', trim, 'front', rounded(both([(.402, .690, .004), (.402, .781, .004)])),
+          -.05, -.016, BLACK, gap=.003)
+    lamp = [(.408, .690, .006), (.475, .676, .03), (.70, .704, .08), (.822, .766, .02),
+            (.846, .846, .012), (.56, .800, .3), (.408, .7815, .006)]
+    signature(skin, lights, refine(skin, 'front', rounded(lamp)), h, p)
+    cuts.append(pocket(skin, 'intake', 'front', rounded(INTAKE), .08, fillet=.007, step=.025))
+    inlay(skin, 'lower_intake', trim, 'front', rounded(INTAKE), -.079, -.055, BLACK, gap=.002, step=.06)
     for i in range(3):
-        z, half = .278+.054*i, .565-.055*i
-        loft('intake_vane_'+str(i), trim, [[(x, -2.089+.153*x*x+dy, z+dz)
-            for dy, dz in [(0, 0), (0, .007), (.046, .007), (.046, 0)]]
-            for t in steps(20) for x in [(2*t-1)*half]], .205, bevel=.001)
-    for name, tone, levels in [
-        ('lower_intake', .051, [(.246, .641, -2.076), (.268, .613, -2.082),
-                               (.414, .445, -2.09), (.43, .406, -2.089)]),
-        ('front_splitter', .16, [(.18, .68, -2.023), (.213, .784, -2.08), (.249, .79, -2.079)]),
-        ('rear_valance', .22, [(.215, .688, 2.018), (.254, .756, 2.036), (.313, .765, 2.052), (.36, .677, 2.06)])]:
-        rings = []
-        for z, half, y in levels:
-            sign = 1 if y > 0 else -1
-            face = []
-            for t in steps(28):
-                u = 2*t-1
-                x = u*half
-                setback = {'lower_intake': .15*x*x, 'front_splitter': .135*u*u,
-                           'rear_valance': .115*x*x+.24*x**4}
-                face.append((x, y-sign*setback[name], z))
-            rings.append(face+[(x, yy-sign*.12, z) for x, yy, z in face[::-1]])
-        loft(name, trim, rings, tone, bevel=.006)
+        z = .296+.040*i
+        half = mix(.640, .455, (z-.266)/.152)-.012
+        inlay(skin, f'intake_vane_{i}', trim, 'front', rounded(both([(half+.006, z-.004, 0), (half-.002, z+.004, 0)])),
+              -.056, -.014, .13, edge=.001)
+    cuts.append(pocket(skin, 'channel', 'front', rounded(CHANNEL), .05, fillet=.005, step=.02))
+    pair(inlay, skin, 'air_channel', trim, 'front', rounded(CHANNEL), -.049, -.030, BLACK, gap=.002)
 
 
-def parting_lines(groups, d):
-    """Testigos de apertura sobre la piel evaluada. Aún no son paneles separados."""
-    import bpy
-    from mathutils import Vector
+def signature(skin, lights, outline, h, p):
+    """Faro con la firma empotrada. Lente, canal y tira comparten superficie.
 
-    data = d['glassGuides']
-    shell = bpy.data.objects['body_shell']
-    cabin = bpy.data.objects['cabin_pillars']
-    graph = bpy.context.evaluated_depsgraph_get()
-    curves = {
-        'front': [(data['frontSide']['minY'], 1.05), (-.845, .91), (-.83, .55), (-.765, .265)],
-        'middle': [(data['frontSide']['maxY'], 1.07), (.251, .89), (.212, .61), (.222, .28)],
-        'rear': [(data['rearSide']['maxY'], 1.09), (1.417, .86), (.895, .544), (.949, .43)],
-    }
-    for name, control in curves.items():
-        line = []
-        for t in steps(88):
-            basis = ((1-t)**3, 3*t*(1-t)**2, 3*t*t*(1-t), t**3)
-            y, z = [sum(b*f for b, f in zip(basis, coords)) for coords in zip(*control)]
-            if name == 'rear':
-                # El retorno se cierra antes del relieve de ambas batallas.
-                z -= .155*t**5
-                y -= .118*t**6
-            hits = [ob.ray_cast(Vector((1.2, y, z)), Vector((-1, 0, 0)), depsgraph=graph)
-                    for ob in (shell, cabin)]
-            x = max(point.x for hit, point, _, _ in hits if hit)
-            line.append((x, y, z))
-        for s, suffix in [(1, 'left'), (-1, 'right')]:
-            loft('seam_'+name+'_'+suffix, groups['body'], [
-                [(s*(x+.0012+dx), y+dy, z) for dx, dy in
-                 [(-.005, -.0023), (.001, -.0023), (.001, .0023), (-.005, .0023)]]
-                for x, y, z in line], .118)
+    La cara de la tira define la capa. Su profundidad se resuelve para que pase
+    por el anclaje óptico. La lente queda RECESS por encima, constante.
+    """
+    anchor = Vector(p[h['runningLight']['startPoint']])
+    depth = .020
+    for _ in range(8):
+        layer = Layer(skin, depth, (.30, -2.2, .60), (.95, -1.3, .95))
+        hit, normal = layer.at('front', anchor.x, anchor.z)
+        if abs(hit.y-anchor.y) < 2e-6:
+            break
+        depth += (anchor.y-hit.y)*-normal.y
+    else:
+        raise ValueError('La lente no alcanza el anclaje óptico')
+    lens = inlay(skin, 'light_head', lights, 'front', outline, -.073, RECESS-depth, .05, gap=.002, step=.015)
+    line = [(x, z) for x, _, z in [anchor, *h['runningLight']['leftPathAfterTip']]]
+    cutters = [channel(layer, 'front', line)]
+    # Reservas de los proyectores, hundidas bajo la firma.
+    for i, (x, z) in enumerate([(.575, .7255), (.655, .738)]):
+        blade = [(x, z-.016, .004), (x+.062, z-.009, .004), (x+.070, z+.021, .004), (x+.008, z+.014, .004)]
+        cutters.append(pocket(layer, f'projector_{i}', 'front', rounded(blade), .034, fillet=.001, step=.02))
+        pair(inlay, layer, f'light_projector_{i}', lights, 'front', rounded(blade), -.0335, -.026, .10,
+             gap=.0006, edge=.0008)
+        # Dos módulos por reserva, separados del fondo y de las paredes.
+        for j in range(2):
+            u, v = x+.0065+.0305*j, z-.0095+.0038*j
+            cell = [(u, v, .004), (u+.025, v+.003, .004), (u+.0295, v+.0205, .004), (u+.0045, v+.0175, .004)]
+            pair(inlay, layer, f'light_module_{i}_{j}', lights, 'front', rounded(cell, .004), -.0265, -.007, .24,
+                 edge=.0022, step=.01)
+    embed(layer, lights, 'front', lens, cutters, line, 'light_running')
+
+
+def channel(layer, frame, line):
+    """Negativo del canal que aloja la tira, con 0,8 mm de junta."""
+    return ribbon(layer, 'cut_signature', None, frame, line, LED+.0016,
+                  [(1, -.009), (1, .006), (0, .006), (-1, .006), (-1, -.009), (0, -.009)], .1,
+                  extend=.0008, group='render_helpers')
+
+
+def embed(layer, lights, frame, lens, cutters, line, name):
+    """Vaciar la lente, reflejarla y alojar la lámina de luz en el canal."""
+    reflect(carve(lens, cutters))
+    drape(lens, layer)
+    drape(bpy.data.objects[lens.name[:-5]+'_right'], layer, -1)
+    # Lámina plana con un canto de 0,7 mm. El punto central de la sección
+    # recorre la directriz del contrato.
+    reflect(ribbon(layer, name, lights, frame, line, LED,
+                   [(1, -.0085), (1, -.0007), (.89, 0), (0, 0), (-.89, 0), (-1, -.0007), (-1, -.0085)], .76))
+
+
+def tail(skin, groups, cuts, h, p):
+    trim, lights = groups['body'], groups['lighting']
+    # Misma construcción que el faro. REAR_DEPTH fija la capa de la tira.
+    outline = refine(skin, 'rear', rounded(TAIL))
+    cuts.append(pocket(skin, 'tail', 'rear', outline, .040, fillet=.003, step=.02))
+    lens = inlay(skin, 'tail_housing', lights, 'rear', outline, -.038, RECESS-REAR_DEPTH, .05, gap=.002, step=.015)
+    layer = Layer(skin, REAR_DEPTH, (.28, 1.3, .80), (.95, 2.2, 1.10))
+    line = [(x, z) for x, _, z in h['rearLight']['leftPath']]
+    cutters = [channel(layer, 'rear', line)]
+    # Banda inferior con fondo y láminas verticales, bajo la tira.
+    for i, (a, b, low, high) in enumerate([(.440, .545, (.9085, .9090), (.9205, .9210)),
+                                           (.562, .768, (.9095, .9220), (.9290, .9405))]):
+        cell = [(a+.004, low[0], .003), (b, low[1], .003), (b+.006, high[1], .003), (a+.008, high[0], .003)]
+        cutters.append(pocket(layer, f'tail_cell_{i}', 'rear', rounded(cell), .019, fillet=.001, step=.02))
+        pair(inlay, layer, f'light_tail_cell_{i}', lights, 'rear', rounded(cell), -.0185, -.0145, .10,
+             gap=.0006, edge=.0008)
+        count = round((b-a)/.0135)
+        for j in range(1, count):
+            t = j/count
+            x, z0, z1 = mix(a+.006, b+.002, t), mix(low[0], low[1], t)+.0012, mix(high[0], high[1], t)-.0012
+            fin = [(x-.0016, z0, .0005), (x+.0016, z0, .0005), (x+.0036, z1, .0005), (x+.0004, z1, .0005)]
+            pair(inlay, layer, f'light_tail_fin_{i}_{j}', lights, 'rear', rounded(fin, .004), -.0150, -.0035, .20,
+                 edge=.0004, step=.02)
+    embed(layer, lights, 'rear', lens, cutters, line, 'light_tail')
+    cuts.append(pocket(skin, 'plate', 'rear', rounded(PLATE), .024, fillet=.010, step=.025))
+    inlay(skin, 'plate_blank', trim, 'rear', rounded(both([(.268, .424, .006), (.268, .540, .006)])),
+          -.027, -.017, .2)
+    valance = both([(.692, .240, .012), (.782, .280, .012), (.668, .386, .05)])
+    inlay(skin, 'rear_valance', trim, 'rear', rounded(valance), -.014, .0085, DARK, edge=.003, step=.022)
+    # Segundo plano del difusor, más estrecho, que parte la banda oscura.
+    lower = both([(.560, .246, .010), (.640, .322, .012)])
+    inlay(skin, 'rear_diffuser', trim, 'rear', rounded(lower), .004, .0130, BLACK, edge=.003, step=.022)
+    # Portón: baja junto a la esquina, gira y corre bajo la repisa.
+    half = [(0, .728), (.30, .729), (.56, .734), (.690, .756), (.752, .806), (.772, .870), (.776, .920)]
+    cuts.append(groove(skin, 'hatch', 'rear', [(-x, z) for x, z in half[:0:-1]]+half, count=10))
+    # Aleta y parachoques. El extremo inferior acompaña al paso de rueda.
+    shift = p['rearLeftWheelCenter'][1]-SHUT_AXLE
+    cuts.append(groove(skin, 'bumper', 'left', [(y+shift*k, z) for y, z, k in
+                [(1.812, .925, 0), (1.800, .840, .2), (1.768, .730, .6), (1.722, .622, 1)]], depth=.006, count=30))
+
+
+def details(skin, groups, cuts, w, e, p):
+    body = groups['body']
+    detail = link('body_details', parent=body)
+    trim = link('body_trim', parent=body)
+    box('underbody', trim, (0, 0, w['groundClearance']+.05), (1.30, 1.59, .1), .07, bevel=.035)
+    for name, points in SHUT.items():
+        shift = p['rearLeftWheelCenter'][1]-SHUT_AXLE if name == 'rear' else 0
+        cuts.append(groove(skin, 'shut_'+name, 'left', [(y+shift, z) for y, z in points]))
+    cuts.append(groove(skin, 'hood', 'top', [(-x, y) for x, y in HOOD_LINE[:0:-1]]+HOOD_LINE))
+    for i, (y, z) in enumerate([(.088, .868), (1.150, .886)]):
+        bar = rounded([(y-.098, z-.015, .012), (y+.098, z-.011, .012), (y+.098, z+.015, .012), (y-.098, z+.011, .012)], .01)
+        pair(inlay, skin, f'handle_{i}', detail, 'left', bar, -.004, .0078, .42, edge=.004, step=.012)
+    for sign, suffix in [(1, 'left'), (-1, 'right')]:
+        mirror(body, detail, sign, suffix, p[suffix+'Mirror'], e['mirrorSpan']/2)
+    spoiler(skin, detail, p['spoilerTip'])
+    wiper(skin, trim)
+    oval('interior_dashboard', groups['interior'], p['dashboardCenter'], (.60, .16, .05), .17)
+
+
+def spoiler(skin, parent, target):
+    """Prolongación del techo. Repite su sección hacia atrás con igual caída.
+
+    El techo cae más deprisa que la pieza, de modo que el vuelo aparece solo.
+    Dos derivas negras cierran el espacio lateral hasta la luneta.
+    """
+    _, tip_y, tip_z = target
+    start, half = 1.405, .592
+    fall = (skin.at('top', 0, start)[0].z-tip_z)/(tip_y+.052-start)
+
+    def top(x, y):
+        """Cara superior a la distancia x del eje, algo más estrecha atrás."""
+        z = skin.at('top', x, start)[0].z
+        return Vector((x*(1-.22*(y-start)), y, z-fall*(y-start)))
+
+    def edge(x):
+        u = abs(x)/half
+        return tip_y+.052-.050*u*u-.075*u**10
+
+    rows = []
+    for t in steps(64):
+        x = half*sin((t-.5)*pi)
+        end = edge(x)
+        up = Vector((0, 0, 1))
+        # El extremo se sumerge en el pilar en los últimos centímetros.
+        sink = up*.016*ramp(abs(x)/half, .90, 1)
+        y1, y2, y3 = mix(start, end, .45), mix(start, end, .72), min(1.49, end-.050)
+        base = skin.at('top', x, start)[0]
+        under = skin.at('top', top(x, y3).x, y3)[0]
+        ring = [base-up*.006, base+up*.0012, top(x, start+.004)+up*.0024, top(x, y1)+up*.0024,
+                     top(x, y2)+up*.0028, top(x, end-.018)+up*.004, top(x, end-.004)+up*.0065,
+                     top(x, end)+up*.0030, top(x, end-.002)-up*.0070, top(x, end-.012)-up*.0105,
+                     top(x, end-.040)-up*.016, under-up*.030, base-up*.030]
+        rows.append([q-sink for q in ring])
+    ob = loft('spoiler_provisional', parent, rows, PAINT)
+    balance(ob)
+    # Deriva: base en el canto de la luneta, borde alto bajo el alerón.
+    side = [(.540, 1.522), (.609, 1.635), (.640, 1.704)]
+    line = path(side, 10)
+    x0 = .520
+    lip = top(x0, edge(x0)-.020)-Vector((0, 0, .012))
+    rings = []
+    for q in line:
+        foot, _ = skin.at('top', q.x-.004, q.y)
+        k = 0
+        if q.y < lip.y:
+            high = top(x0, q.y)-Vector((0, 0, .010))
+        else:
+            k = (q.y-lip.y)/(line[-1].y-lip.y)
+            high = lip.lerp(foot, k)
+        # La punta se hunde en el marco en lugar de acabar en un escalón.
+        high.z = max(high.z, foot.z+.004)-.010*max(0, k*4-3)
+        low = foot-Vector((0, 0, .014))
+        rings.append([low+Vector((.005, 0, 0)), high+Vector((.004, 0, 0)), high-Vector((.004, 0, 0)),
+                      low-Vector((.007, 0, 0))])
+    fin = loft('spoiler_fin', parent, rings, BLACK)
+    balance(fin)
+    reflect(fin)
+
+
+def wiper(skin, parent):
+    """Limpialuneta apoyado en el vidrio. Única pieza asimétrica del exterior."""
+    x, y = .030, 1.789
+    round_cap = [Vector((x+.019*cos(2*pi*i/28), y+.019*sin(2*pi*i/28))) for i in range(28)]
+    inlay(skin, 'rear_wiper_pivot', parent, 'top', round_cap, -.007, .0185, BLACK, edge=.004, step=.01)
+    arm = [(x+.004, y-.0125, .004), (x+.004, y+.0125, .004), (x-.205, y-.004, .003), (x-.205, y-.0125, .003)]
+    inlay(skin, 'rear_wiper_arm', parent, 'top', rounded(arm), .0045, .0145, BLACK, edge=.002, step=.012)
+    ribbon(skin, 'rear_wiper_blade', parent, 'top', [(x-.045, y-.009), (x-.200, y-.011), (x-.370, y-.030)], .009,
+           [(.3, -.0046), (.3, 0), (1, .0015), (1, .0045), (.45, .0085), (-.45, .0085), (-1, .0045), (-1, .0015),
+            (-.3, 0), (-.3, -.0046)], DARK, step=.012)
+
+
+def mirror(body, detail, sign, suffix, center, reach):
+    """Carcasa ancha y baja, más alta fuera, sobre un brazo corto."""
+    x, y, z = abs(center[0]), center[1], center[2]
+    inner, outer = x-.080, reach
+    rings = []
+    for t in steps(20):
+        # Extremos redondos en X y perfil que crece hacia el exterior.
+        s = max(.05, 1-abs(2*t-1)**3.2)**.5
+        px = mix(inner, outer, t)
+        height, depth, sweep = mix(.044, .060, t)*s, mix(.082, .098, t)*s, .050*t
+        ring = []
+        for i in range(36):
+            a = 2*pi*i/36
+            c, q = cos(a), sin(a)
+            # Frente redondeado y cara del cristal casi plana.
+            fore = -depth*abs(c)**.9 if c < 0 else .026*s*min(1, c*2.4)
+            ring.append((sign*px, y+.030+fore+sweep, z+.012+height*abs(q)**.80*(1 if q > 0 else -1)))
+        rings.append(ring)
+    loft('body_mirror_'+suffix, body, rings, PAINT)
+    loft('mirror_stem_'+suffix, detail, [[(sign*px, y+dy+.036*cos(a), pz+.012*sin(a))
+         for a in (2*pi*i/20 for i in range(20))] for px, dy, pz in
+         [(.755, .055, 1.030), (.800, .045, 1.030), (.838, .035, 1.046)]], BLACK)

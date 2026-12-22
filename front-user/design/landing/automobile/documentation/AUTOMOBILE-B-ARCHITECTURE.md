@@ -75,9 +75,30 @@ Objetivo ≤12 para el automóvil y ≤30 en escena. Las 10 requieren aceptar ba
 
 ## 3. Presupuesto geométrico
 
+**Revisión del 2026-12-22, decidida por el propietario.** El maestro no tiene tope rígido. En la arquitectura híbrida el celular recibe imágenes, así que los triángulos del maestro solo afectan a la estación de autoría.
+
+| Modelo | Triángulos orientativos |
+|---|---|
+| Arcilla en desarrollo | Hasta 500 000 |
+| Maestro cinematográfico | 500 000–1 500 000 |
+| Alta definición, si se justifica | Hasta 3 000 000 |
+| GLB interactivo móvil, si se aprueba | 20 000–60 000, por medir en G |
+
+Son objetivos sujetos a rendimiento, memoria y calidad visual. Se mantiene la eficiencia: densidad donde cambia la silueta, el reflejo o un borde visible, y mallas abiertas en caras ocultas. Prueba con v018 en la toma 01 de escritorio, 40 muestras, RTX 5050 con OptiX, subiendo solo la subdivisión de la piel:
+
+| Triángulos | Evaluar geometría | Render | Pico de VRAM en uso |
+|---:|---:|---:|---:|
+| 278 954 | 1,5 s | 8,2 s | 1972 MiB |
+| 592 272 | 4,9 s | 11,5 s | 1994 MiB |
+| 1 824 782 | 17,5 s | 24,3 s | 2062 MiB |
+
+El pico incluye unos 1110 MiB de otros programas. Es arcilla sin texturas, vidrio ni volumen, que E deberá medir aparte.
+
+La columna Maestro de la tabla siguiente era una propuesta de C y queda como antecedente. Las columnas web son estimaciones previas al rango de 20 000–60 000.
+
 Contar mallas trianguladas tras modificadores, subdivisión al nivel real de render y multiplicidad visible. Las cantidades incluyen las cuatro ruedas.
 
-| Componente | Maestro (Cycles) | HQ (web) | Móvil | Distancia |
+| Componente | Maestro (Cycles), histórico | HQ (web) | Móvil | Distancia |
 |---|---|---|---|---|
 | Carrocería | 120 000 | 14 000 | 6 500 | 2 400 |
 | Neumáticos (4×) | 32 000 (4 × 8 000) | 4 000 (4 × 1 000) | 1 600 (4 × 400) | 1 000 (4 × 250, con rin en textura) |
@@ -154,7 +175,7 @@ Si procede GLB, comparar binario base, cuantización y Meshopt, luego Draco solo
 
 ## 7. Cámara y adaptación
 
-El [JSON v2](../blueprints/automobile-B-cameras.json) enlaza seis poses a cuatro familias. La clave antigua `cam_02_start_mobileVariant` se normaliza a `cam_02_start_mobile_variant`. Identificar cada toma por cámara **y** familia. Los dos formatos adicionales reutilizan poses. Probar móvil en vertical W/H < 0,64 y tablet en el resto vertical. En horizontal probar compacta si H < 500 o W/H < 1,55 y escritorio en los demás. Son umbrales iniciales. Verificar límites vecinos, orientación, barra dinámica e insets reales. Si la geometría o el texto no caben, pasar a flujo normal.
+El [JSON v3](../blueprints/automobile-B-cameras.json) enlaza seis poses a cuatro familias. La clave antigua `cam_02_start_mobileVariant` se normaliza a `cam_02_start_mobile_variant`. Identificar cada toma por cámara **y** familia. Los dos formatos adicionales reutilizan poses. Probar móvil en vertical W/H < 0,64 y tablet en el resto vertical. En horizontal probar compacta si H < 500 o W/H < 1,55 y escritorio en los demás. Son umbrales iniciales. Verificar límites vecinos, orientación, barra dinámica e insets reales. Si la geometría o el texto no caben, pasar a flujo normal.
 
 | Familia | Maestro y núcleo | Focal | Sensor efectivo maestro mm | Shift maestro X / Y | FOV nominal H / V |
 |---|---|---:|---|---|---|
