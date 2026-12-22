@@ -5,6 +5,12 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-22 — Landing · Automóvil B en arcilla, 0.5.6-D.1
+
+- Aprobados los datos v2, el enfoque híbrido y la raíz externa `REPU_ASSETS_ROOT`. [Generador paramétrico y resultados](../design/landing/automobile/scripts/README.md) de la versión v010 en Blender oficial, con las dos batallas medidas tras evaluar modificadores.
+- Ocho originales de la batalla extendida con registro de Cycles en OptiX y [galería WebP](../design/landing/automobile/previews/README.md) para revisión artística. Las imágenes se mantienen fuera de la aplicación.
+- [Plan §§14 y 18](./PLAN-REDISEÑO_LANDING.md) y [hoja de ruta](./ROADMAP.md) actualizados. Siguen pendientes la aprobación estética, D.2–D.4 y la decisión de batalla.
+
 ## 2026-12-21 — Landing · Auditoría 0.5.6-C.1 del automóvil B
 
 - [Revisión independiente](../design/landing/automobile/documentation/AUTOMOBILE-B-TECHNICAL-REVIEW.md) de referencias, geometría, composición y presupuestos de C. Los PNG se conservan intactos.

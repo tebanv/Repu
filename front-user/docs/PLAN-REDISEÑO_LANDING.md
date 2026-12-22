@@ -1,12 +1,12 @@
 # REPU — MAGNETIC WORLD
 ## Dirección creativa, experiencia inmersiva e implementación por fases
 
-> **Estado al 21 de diciembre de 2026.** Fase 0 completada. La 0.5.5
+> **Estado al 22 de diciembre de 2026.** Fase 0 completada. La 0.5.5
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
-> **Pausa antes de D**. Arquitectura pendiente de aprobación. Sin modelo,
-> renders, medición del rediseño ni implementación. D exige autorización
-> explícita en un prompt independiente. La Fase 1 requiere G aprobada.
+> **D.1 en revisión.** Aprobados los planos v2, la arquitectura híbrida
+> y el almacenamiento externo. Batalla pendiente. Sin implementación
+> ni mediciones web. La Fase 1 requiere G aprobada.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
 > y la opción B para el automóvil. El guion de la §9 sustituye el storyboard
@@ -1516,7 +1516,7 @@ independiente antes de iniciar cualquier fase posterior.
 ## FASE 0.5.6 — PRODUCCIÓN DEL AUTOMÓVIL B
 
 **Etapa propuesta por el propietario el 17 de diciembre de 2026. En
-revisión tras la auditoría 0.5.6-C.1.** Convierte la
+construcción de volúmenes tras la auditoría 0.5.6-C.1.** Convierte la
 dirección B de la §4 en un recurso maestro reutilizable en 01, en el ascenso de 02 y en 07, antes de integrarlo
 en la landing en la Fase 1.
 
@@ -1693,17 +1693,25 @@ sujeto a mejora demostrable. Cuatro familias, seis poses y 18 tamaños
 se simularon sin Blender. Con reservas ampliadas, 568 × 320 necesita
 flujo normal. Presupuestar 680 KB de arranque dentro del
 techo de §13. Probar en F/G tipografía HTML, perspectiva, oclusión,
-color, transferencia y picos de memoria. Las fuentes pesadas se proponen
-fuera de Git, con `REPU_ASSETS_ROOT` futura, manifiesto y respaldo.
-
-**Condición de paso.** El propietario debe aprobar la estrategia de
-entrega y almacenamiento y autorizar D por separado. Hasta entonces,
-detener la producción. La elección de batalla se reserva a la arcilla.
+color, transferencia y picos de memoria. El propietario aprobó la arquitectura híbrida y las fuentes
+externas de [arquitectura §10](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md).
 
 ### 0.5.6-D — Construcción inicial en Blender
 
-**Sin iniciar.** Una vez autorizada, partir de los datos v2 de C.1 y
-comparar ambas batallas sin variar ruedas, materiales, luz ni cámaras.
+Solo se autorizó D.1. La entrega local v010 queda en revisión con ambas batallas
+medidas y ocho PNG de la extendida. La aceptación descrita abajo cubre el conjunto de D.
+
+| Etapa | Trabajo | Estado |
+|---|---|---|
+| D.1 | Maestro paramétrico, medición de ambas batallas y ocho vistas de arcilla de `extendedWheelbase` | [Galería para revisión](../design/landing/automobile/previews/README.md) |
+| D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad | Sin iniciar |
+| D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Sin iniciar |
+| D.4 | Validación técnica y artística y elección de batalla | Sin iniciar |
+
+[Procedimiento y límites de D.1](../design/landing/automobile/scripts/README.md).
+Las vistas WebP son para revisión en Git. El maestro, los PNG y las
+evidencias completas permanecen bajo `REPU_ASSETS_ROOT`. Ninguna vista
+de esta etapa forma parte de la descarga de la aplicación.
 
 **Objetivo.** Validar volumen y proporción antes de invertir en detalle.
 
@@ -2334,15 +2342,14 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La 0.5.6-C.1 deja la propuesta de C revisada. D no ha empezado.
+La 0.5.6-D.1 espera revisión artística. D.2 exige autorización independiente.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v2.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Antes de D, aprobar o ajustar la estrategia híbrida condicionada y el
-  almacenamiento externo versionado. Exigir un prompt independiente.
+- Revisar la galería y las limitaciones de D.1 antes de autorizar D.2.
 - En D comparar `extendedWheelbase` con `standardWheelbase`, validar
   geometría y visibilidad del anclaje. Elegir la batalla por arcilla.
   Reservar 19″ para un estudio posterior. En E evaluar pintura y luz.
