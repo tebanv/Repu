@@ -10,10 +10,10 @@ vi.mock('@/services/cartService', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@/services/cartService')>();
   return {
     ...actual,
+    getActiveServerCart: vi.fn(),
     getServerCart: vi.fn(),
     setServerItemQuantity: vi.fn(),
     clearServerCart: vi.fn(),
-    markServerCartConverted: vi.fn(),
   };
 });
 
@@ -28,11 +28,9 @@ function product(overrides: Partial<CartProductInput> = {}): CartProductInput {
 
 function serverCart(storeId: string, items: Array<[string, number, number?]>): ServerCart {
   return {
-    id: 'cart',
     storeId,
     total: 0,
     items: items.map(([productId, quantity, unitPrice = 100]) => ({
-      itemId: `i-${productId}`,
       productId,
       name: `Server ${productId}`,
       unitPrice,
@@ -57,6 +55,7 @@ function echoServer() {
 beforeEach(() => {
   resetCartSyncForTests();
   vi.clearAllMocks();
+  service.getActiveServerCart.mockResolvedValue(null);
   service.getServerCart.mockResolvedValue(null);
   service.clearServerCart.mockResolvedValue(undefined);
   localStorage.clear();
@@ -142,7 +141,6 @@ describe('cartStore ↔ ms-orders — envío', () => {
     await useCartStore.getState().flushSync();
 
     expect(service.clearServerCart).not.toHaveBeenCalled();
-    expect(service.markServerCartConverted).toHaveBeenCalledWith('s1');
     expect(useCartStore.getState().items).toEqual([]);
   });
 });
@@ -265,6 +263,46 @@ describe('cartStore ↔ ms-orders — arranque y reconciliación', () => {
     const ids = useCartStore.getState().items.map((item) => item.productId).sort();
     expect(ids).toEqual(['nuevo', 'otro-dispositivo']);
     expect(service.setServerItemQuantity).toHaveBeenCalledWith('s1', 'nuevo', 3);
+  });
+
+  it('sin carrito local adopta el del servidor, sin reenviarlo', async () => {
+    service.getActiveServerCart.mockResolvedValue(serverCart('s1', [['p1', 2, 50]]));
+
+    await useCartStore.getState().syncWithServer();
+    expect(await useCartStore.getState().flushSync()).toEqual({ ok: true, pendingCount: 0 });
+
+    const state = useCartStore.getState();
+    expect(state).toMatchObject({ storeId: 's1', storeSlug: null, itemCount: 2, subtotal: 100 });
+    expect(state.lastUpdatedAt).not.toBeNull(); // sin fecha, el TTL lo descartaría
+    expect(service.setServerItemQuantity).not.toHaveBeenCalled();
+
+    // El primer producto de esa tienda completa el contexto que faltaba.
+    state.addItem(product({ id: 'p2' }), 1);
+    expect(useCartStore.getState()).toMatchObject({ storeSlug: 't1', storeName: 'T1' });
+  });
+
+  it('no adopta un carrito que está pendiente de vaciar', async () => {
+    useCartStore.setState({ pendingClearStoreIds: ['s1'] });
+    service.getActiveServerCart.mockResolvedValue(serverCart('s1', [['p1', 2]]));
+
+    await useCartStore.getState().syncWithServer();
+    await useCartStore.getState().flushSync();
+
+    expect(useCartStore.getState().items).toEqual([]);
+    expect(service.clearServerCart).toHaveBeenCalledWith('s1');
+  });
+
+  it('no mezcla el carrito descubierto con uno empezado durante la lectura', async () => {
+    echoServer();
+    service.getActiveServerCart.mockImplementation(async () => {
+      useCartStore.getState().addItem(product({ id: 'p9', storeId: 's2' }), 1);
+      return serverCart('s1', [['p1', 2]]);
+    });
+
+    await useCartStore.getState().syncWithServer();
+
+    expect(useCartStore.getState().storeId).toBe('s2');
+    expect(useCartStore.getState().items.map((item) => item.productId)).toEqual(['p9']);
   });
 
   it('syncWithServer concurrente comparte una sola lectura', async () => {

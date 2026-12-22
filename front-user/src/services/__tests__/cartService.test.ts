@@ -3,12 +3,12 @@ import { HttpError } from '../httpClient';
 import {
   classifyCartSyncError,
   clearServerCart,
+  getActiveServerCart,
   getServerCart,
-  resetCartServiceForTests,
   setServerItemQuantity,
 } from '../cartService';
 
-// Carrito de `ms-orders` con el shim de cantidad absoluta (docs/PLAN-PEDIDOS.md §2.2).
+// Carrito de `ms-orders` con cantidad absoluta (docs/PLAN-PEDIDOS.md §2.2).
 
 function jsonResponse(body: unknown, status = 200): Response {
   return {
@@ -44,7 +44,6 @@ const calls = () =>
   });
 
 beforeEach(() => {
-  resetCartServiceForTests();
   fetchMock = vi.fn();
   vi.stubGlobal('fetch', fetchMock);
 });
@@ -60,12 +59,11 @@ describe('cartService — lectura y adaptador', () => {
     const result = await getServerCart('s1');
 
     expect(result).toEqual({
-      id: 'cart-1',
       storeId: 's1',
-      items: [{ itemId: 'i1', productId: 'p1', name: 'Producto p1', unitPrice: 1000, quantity: 2 }],
+      items: [{ productId: 'p1', name: 'Producto p1', unitPrice: 1000, quantity: 2 }],
       total: 5001,
     });
-    expect(calls()[0]).toBe('GET /ms-orders/cart?companyId=s1');
+    expect(calls()[0]).toBe('GET /ms-orders/api/cart?companyId=s1');
   });
 
   it('CART_NOT_FOUND → null', async () => {
@@ -74,130 +72,92 @@ describe('cartService — lectura y adaptador', () => {
   });
 });
 
-describe('cartService — cantidad absoluta sobre la API actual', () => {
-  it('primera alta: lee el carrito (no existe) y agrega la cantidad completa', async () => {
-    fetchMock
-      .mockResolvedValueOnce(notFound('CART_NOT_FOUND'))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 3 }])));
+describe('cartService — descubrir el carrito activo', () => {
+  it('lee sin companyId e informa la tienda del carrito', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])));
+    await expect(getActiveServerCart()).resolves.toMatchObject({ storeId: 's1' });
+    expect(calls()).toEqual(['GET /ms-orders/api/cart']);
+  });
 
-    await setServerItemQuantity('s1', 'p1', 3);
+  it('CART_NOT_FOUND → null', async () => {
+    fetchMock.mockResolvedValue(notFound('CART_NOT_FOUND'));
+    await expect(getActiveServerCart()).resolves.toBeNull();
+  });
+});
+
+describe('cartService — cantidad absoluta', () => {
+  it('fija la cantidad con un solo PUT, sin leer antes el carrito', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 3 }])));
+
+    const result = await setServerItemQuantity('s1', 'p1', 3);
 
     expect(calls()).toEqual([
-      'GET /ms-orders/cart?companyId=s1',
-      'POST /ms-orders/cart/items {"companyId":"s1","productId":"p1","quantity":3}',
+      'PUT /ms-orders/api/cart/items/p1 {"companyId":"s1","quantity":3}',
+    ]);
+    expect(result.items[0].quantity).toBe(3);
+  });
+
+  it('cantidad 0 quita; acepta la respuesta sin carrito (id null)', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ id: null, companyId: 's1', items: [], total: 0 }));
+
+    await expect(setServerItemQuantity('s1', 'p1', 0)).resolves.toEqual({
+      storeId: 's1',
+      items: [],
+      total: 0,
+    });
+    expect(calls()).toEqual([
+      'PUT /ms-orders/api/cart/items/p1 {"companyId":"s1","quantity":0}',
     ]);
   });
 
-  it('subir: envía solo la diferencia, sin releer el carrito ya conocido', async () => {
+  it('tras un error de red, el reintento repite la misma cantidad absoluta', async () => {
     fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 5 }])));
-    await getServerCart('s1');
-
-    await setServerItemQuantity('s1', 'p1', 5);
-
-    expect(calls()[1]).toBe('POST /ms-orders/cart/items {"companyId":"s1","productId":"p1","quantity":3}');
-    expect(calls()).toHaveLength(2);
-  });
-
-  it('bajar: borra el ítem y agrega la cantidad final', async () => {
-    fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 5 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([])))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i2', productId: 'p1', quantity: 2 }])));
-    await getServerCart('s1');
-
-    const result = await setServerItemQuantity('s1', 'p1', 2);
-
-    expect(calls().slice(1)).toEqual([
-      'DELETE /ms-orders/cart/items/i1',
-      'POST /ms-orders/cart/items {"companyId":"s1","productId":"p1","quantity":2}',
-    ]);
-    expect(result?.items[0].quantity).toBe(2);
-  });
-
-  it('cantidad 0 solo borra; igual a la actual no hace nada', async () => {
-    fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([])));
-    await getServerCart('s1');
-
-    await setServerItemQuantity('s1', 'p1', 2);
-    await setServerItemQuantity('s1', 'p1', 0);
-
-    expect(calls().slice(1)).toEqual(['DELETE /ms-orders/cart/items/i1']);
-  });
-
-  it('tras un error de red relee el carrito antes de calcular la diferencia (no duplica)', async () => {
-    fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 1 }])))
-      .mockRejectedValueOnce(new TypeError('Failed to fetch')) // el POST pudo aplicarse
+      .mockRejectedValueOnce(new TypeError('Failed to fetch')) // el PUT pudo aplicarse
       .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 3 }])));
-    await getServerCart('s1');
 
     await expect(setServerItemQuantity('s1', 'p1', 3)).rejects.toThrow('Failed to fetch');
     await setServerItemQuantity('s1', 'p1', 3);
 
-    // El reintento lee que ya hay 3 y no vuelve a sumar.
-    expect(calls().slice(2)).toEqual(['GET /ms-orders/cart?companyId=s1']);
+    expect(calls()[1]).toBe(calls()[0]);
   });
 
-  it('CART_ITEM_NOT_FOUND: relee y reintenta una vez', async () => {
-    fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'viejo', productId: 'p1', quantity: 4 }])))
-      .mockResolvedValueOnce(notFound('CART_ITEM_NOT_FOUND'))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i9', productId: 'p1', quantity: 4 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([])))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i10', productId: 'p1', quantity: 1 }])));
-    await getServerCart('s1');
-
-    const result = await setServerItemQuantity('s1', 'p1', 1);
-
-    expect(calls().slice(1)).toEqual([
-      'DELETE /ms-orders/cart/items/viejo',
-      'GET /ms-orders/cart?companyId=s1',
-      'DELETE /ms-orders/cart/items/i9',
-      'POST /ms-orders/cart/items {"companyId":"s1","productId":"p1","quantity":1}',
-    ]);
-    expect(result?.items[0].quantity).toBe(1);
+  it('INSUFFICIENT_STOCK: informa la cantidad absoluta disponible', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ code: 'INSUFFICIENT_STOCK', message: 'x', details: { available: 3 } }, 409),
+    );
+    await expect(setServerItemQuantity('s1', 'p1', 5)).rejects.toMatchObject({
+      name: 'CartStockError',
+      available: 3,
+    });
   });
+});
 
-  it('INSUFFICIENT_STOCK: informa la cantidad absoluta disponible y relee después', async () => {
+describe('cartService — vaciar', () => {
+  it('comprueba la tienda y vacía con un solo DELETE', async () => {
     fetchMock
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
-      .mockResolvedValueOnce(
-        jsonResponse({ code: 'INSUFFICIENT_STOCK', message: 'x', details: { available: 1 } }, 409),
-      )
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 2 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 3 }])));
-    await getServerCart('s1');
-
-    await expect(setServerItemQuantity('s1', 'p1', 5)).rejects.toMatchObject({ available: 3 });
-    await setServerItemQuantity('s1', 'p1', 3);
-
-    expect(calls()[2]).toBe('GET /ms-orders/cart?companyId=s1');
-  });
-
-  it('clearServerCart borra cada ítem conocido', async () => {
-    fetchMock
-      .mockResolvedValueOnce(
-        jsonResponse(
-          cart([
-            { id: 'i1', productId: 'p1', quantity: 1 },
-            { id: 'i2', productId: 'p2', quantity: 1 },
-          ]),
-        ),
-      )
-      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i2', productId: 'p2', quantity: 1 }])))
-      .mockResolvedValueOnce(jsonResponse(cart([])));
+      .mockResolvedValueOnce(jsonResponse(cart([{ id: 'i1', productId: 'p1', quantity: 1 }])))
+      .mockResolvedValueOnce(jsonResponse(undefined, 204));
 
     await clearServerCart('s1');
 
-    expect(calls()).toEqual([
-      'GET /ms-orders/cart?companyId=s1',
-      'DELETE /ms-orders/cart/items/i1',
-      'DELETE /ms-orders/cart/items/i2',
-    ]);
+    expect(calls()).toEqual(['GET /ms-orders/api/cart?companyId=s1', 'DELETE /ms-orders/api/cart']);
+  });
+
+  it('no borra el carrito activo de otra tienda', async () => {
+    fetchMock.mockResolvedValue(
+      jsonResponse({ code: 'STORE_CONFLICT', message: 'x', details: {} }, 409),
+    );
+    await clearServerCart('s1');
+    expect(calls()).toEqual(['GET /ms-orders/api/cart?companyId=s1']);
+  });
+
+  it('sin carrito no envía DELETE; un error de red se propaga', async () => {
+    fetchMock.mockResolvedValueOnce(notFound('CART_NOT_FOUND'));
+    await clearServerCart('s1');
+    expect(calls()).toHaveLength(1);
+
+    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    await expect(clearServerCart('s1')).rejects.toThrow('Failed to fetch');
   });
 });
 

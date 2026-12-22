@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/services/cartService', () => ({
   classifyCartSyncError: () => 'retryable',
   clearServerCart: vi.fn(async () => undefined),
+  getActiveServerCart: vi.fn(async () => null),
   getServerCart: vi.fn(async () => null),
-  markServerCartConverted: vi.fn(),
   setServerItemQuantity: vi.fn(async () => null),
 }));
 

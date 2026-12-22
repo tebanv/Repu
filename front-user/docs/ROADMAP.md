@@ -11,8 +11,8 @@
 | Mapa, geolocalización y filtros | — | `MapContainer`, `locationStore`, `storesStore`, `filterStore` | Funcional |
 | Auth | `ms-auth`, `ms-users` | `authService`, `httpClient` | Migrado y verificado en servidor por HTTP; falta TLS |
 | Catálogo | `ms-companies`, `ms-products`, `ms-categories` | `api.ts` sobre los microservicios | Front cortado (2026-11-04); falta el smoke en navegador y retirar Supabase. Backend: faltan filtro de activos, categorías de autopartes y datos ([§2.2](#22-catálogo)) |
-| Carrito | `ms-orders` | `cartService` + `cartStore` (caché optimista) | Sincronizado con el servidor en código y pruebas (2026-11-05); falta el smoke. Backend: C1–C4 implementados, C5 pendiente y C6 con defectos por corregir antes de migrar `cartService` ([BACKEND.md](./BACKEND.md) §7) |
-| Checkout y pedidos | `ms-orders` | `orderService` + `orderStore` | Pedido real con checkout idempotente y cancelación (2026-11-05); falta el smoke. Seguimiento simulado sobre el pedido real |
+| Carrito | `ms-orders` | `cartService` + `cartStore` (caché optimista) | Sincronizado con la API nueva (C1–C4) en código y pruebas (2026-12-22); falta el smoke. Backend: C6 corregido y verificado, C5 pendiente ([BACKEND.md](./BACKEND.md) §7) |
+| Checkout y pedidos | `ms-orders` | `orderService` + `orderStore` | Pedido real con checkout idempotente y cancelación (2026-11-05); falta el smoke, que depende de P2 y P3 ([BACKEND.md](./BACKEND.md) §7). Seguimiento simulado sobre el pedido real |
 | Pagos | `ms-manage-payment` | Wompi simulado | Mock |
 | Tracking | `ms-orders` (SSE) | Avance manual local | Mock |
 | Perfil y direcciones | `ms-users` | Sin UI | Pendiente |

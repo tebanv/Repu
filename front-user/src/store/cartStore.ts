@@ -23,8 +23,8 @@ import {
   CartStockError,
   classifyCartSyncError,
   clearServerCart,
+  getActiveServerCart,
   getServerCart,
-  markServerCartConverted,
   setServerItemQuantity,
   type ServerCart,
 } from '@/services/cartService';
@@ -697,8 +697,14 @@ const useCartStore = create<CartStoreState>()(
             return;
           }
 
-          if (!state.storeId) {
-            applyStoreContext(state, incomingStoreContext);
+          // Un carrito descubierto en el servidor llega sin slug ni nombre: se
+          // completan con el primer producto que se agregue de esa tienda.
+          if (!state.storeId || !state.storeSlug || !state.storeName) {
+            applyStoreContext(state, {
+              storeId: incomingStoreId,
+              storeSlug: incomingStoreContext.storeSlug ?? state.storeSlug,
+              storeName: incomingStoreContext.storeName ?? state.storeName,
+            });
           }
 
           const existingItem = state.items.find(
@@ -938,7 +944,6 @@ const useCartStore = create<CartStoreState>()(
         const { storeId } = get();
         if (storeId) {
           cartSyncQueue.cancel((key) => key.startsWith(storeItemKeyPrefix(storeId)));
-          markServerCartConverted(storeId);
         }
         set((state) => {
           Object.assign(state, createEmptyCartState(), {
@@ -1057,6 +1062,24 @@ function applyServerCart(storeId: string, cart: ServerCart | null): void {
     adjustedIds = reconcileWithServerCart(state, cart, protectedIds);
   });
   adjustedIds.forEach((productId) => scheduleItemSync(storeId, productId));
+}
+
+/**
+ * Adopta el carrito del servidor en un dispositivo sin carrito local.
+ * `ms-orders` no envía slug ni nombre de la tienda (K1, docs/BACKEND.md §7):
+ * quedan en `null` y el checkout usa sus textos genéricos.
+ */
+function adoptServerCart(cart: ServerCart | null): void {
+  if (!cart || cart.items.length === 0) return;
+  useCartStore.setState((state) => {
+    // El usuario pudo empezar un carrito mientras viajaba la lectura, o tener
+    // pendiente vaciar justamente este.
+    if (state.storeId || state.pendingClearStoreIds.includes(cart.storeId)) return;
+    applyStoreContext(state, { storeId: cart.storeId });
+    // Sin fecha, el TTL lo descartaría en la próxima carga.
+    state.lastUpdatedAt = createTimestamp();
+  });
+  applyServerCart(cart.storeId, cart);
 }
 
 function scheduleItemSync(storeId: string | null, productId: string): void {
@@ -1199,14 +1222,14 @@ function resumePendingSync(): void {
 
 async function runBootstrap(): Promise<void> {
   const { storeId } = useCartStore.getState();
-  // Sin tienda local no se puede descubrir el carrito del servidor hasta que
-  // exista `GET /api/cart` sin `companyId` (C2, docs/BACKEND.md §7).
-  if (storeId) {
-    try {
+  try {
+    if (storeId) {
       applyServerCart(storeId, await getServerCart(storeId));
-    } catch {
-      // Red o sesión: se conserva el caché local y se reintenta después.
+    } else {
+      adoptServerCart(await getActiveServerCart());
     }
+  } catch {
+    // Red o sesión: se conserva el caché local y se reintenta después.
   }
   resumePendingSync();
 }

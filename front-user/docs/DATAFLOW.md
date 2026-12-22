@@ -49,7 +49,7 @@ addItem / updateQuantity / removeItem ─► cartStore (al instante) ─► cart
 ```
 
 1. Cada cambio programa el envío de ese producto. Si llegan más cambios antes de 400 ms, se reemplaza: una ráfaga es una petición.
-2. La tarea lee la cantidad local **al ejecutarse** y pide al servidor esa cantidad absoluta. Quitar el último producto, o `clearCart`, vacía el carrito del servidor de esa tienda.
+2. La tarea lee la cantidad local **al ejecutarse** y pide al servidor esa cantidad absoluta. Quitar el último producto, o `clearCart`, vacía el carrito del servidor de esa tienda; si el carrito activo es de otra, no lo toca.
 3. La respuesta trae el carrito completo y `maxQuantity`, que alimenta `stockSnapshot`. Gana el servidor (precio, nombre, cantidad, productos de otro dispositivo), salvo en productos con cambios aún pendientes.
 4. Errores:
    - Producto no disponible → se quita y se avisa.
@@ -57,7 +57,7 @@ addItem / updateQuantity / removeItem ─► cartStore (al instante) ─► cart
    - Stock insuficiente → se ajusta a lo disponible, se avisa y se reenvía; con `0` disponible, se quita.
    - `STORE_CONFLICT` → el cambio se conserva en `pendingSync` y no se puede confirmar el pedido.
    - Red o sesión → queda en `pendingSync` (`syncStatus: 'error'`) y se reintenta con el siguiente cambio, con el evento `online` o en `flushSync`.
-5. **Arranque:** con la sesión confirmada, `MainLayoutShell` llama a `syncWithServer`: lee el carrito de la tienda local, reconcilia y sube lo pendiente. Sin tienda local no puede descubrir el carrito del servidor hasta migrar a C2, que el backend ya implementa ([BACKEND.md](./BACKEND.md) §7).
+5. **Arranque:** con la sesión confirmada, `MainLayoutShell` llama a `syncWithServer`: lee el carrito de la tienda local, reconcilia y sube lo pendiente. Sin tienda local, adopta el carrito activo del servidor (otro dispositivo), salvo que esté pendiente de vaciar; llega sin slug ni nombre de tienda, que se completan al agregar un producto de esa tienda.
 6. **Checkout:** `flushSync()` envía todo de inmediato y devuelve `ok` cuando el servidor coincide. Tras crear el pedido, `resetAfterCheckout()` limpia solo el local, porque el servidor ya convirtió el carrito.
 
 ## 3. Checkout y pedidos

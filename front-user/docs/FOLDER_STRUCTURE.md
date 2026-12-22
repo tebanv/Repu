@@ -166,7 +166,7 @@ src/
 │   ├── supabaseClient.ts             # Sin consumidores; se retira en el paso 8 de PLAN-CATALOGO
 │   ├── httpClient.ts                 # Transporte HTTP: fetch relativo, credentials include, X-Request-ID (UUID; fijable para idempotencia), HttpError con status/code, onUnauthorized
 │   ├── authService.ts                # Auth contra ms-auth (login/logout/register) + ms-users (profile); sin Supabase
-│   ├── cartService.ts                # Carrito de ms-orders con API de cantidad absoluta (shim sobre POST/DELETE actuales)
+│   ├── cartService.ts                # Carrito de ms-orders con API de cantidad absoluta (PUT idempotente)
 │   ├── addressService.ts             # Direcciones de ms-users (listar, crear, dirección por defecto)
 │   ├── orderService.ts               # Checkout idempotente y cancelación en ms-orders; errores → recuperación
 │   ├── geocodingService.ts           # Mapbox Search v6 (reverse/forward), solo por acción del usuario

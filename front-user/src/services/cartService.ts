@@ -2,30 +2,20 @@
 // Carrito del servidor en `ms-orders` (docs/PLAN-PEDIDOS.md §2.2 y §3).
 //
 // Expone una API de **cantidad absoluta** (`setServerItemQuantity`): el store
-// dice "este producto debe quedar en N" y el servicio decide cómo lograrlo.
-// La cantidad absoluta permite que el store agrupe ráfagas de clics y
-// reintente sin duplicar unidades.
+// dice "este producto debe quedar en N" y `PUT /api/cart/items/{productId}` lo
+// fija en una sola petición. Al ser idempotente, el store puede agrupar ráfagas
+// de clics y reintentar tras un error de red sin duplicar unidades.
 //
-// Shim temporal: la API actual de `ms-orders` solo tiene `POST /cart/items`
-// (suma la cantidad, no es idempotente) y `DELETE /cart/items/{itemId}`.
-// Para fijar N se compara con el último carrito conocido y se envía la
-// diferencia (o `DELETE` + `POST` para bajar). Cuando backend publique
-// `PUT /api/cart/items/{productId}` (C1), `DELETE /api/cart` (C3) y
-// `GET /api/cart` sin `companyId` (C2) en docs/BACKEND.md §7, solo cambian las
-// funciones de este archivo.
-//
-// Como `POST` suma, después de cualquier error de red no se sabe si el cambio
-// se aplicó: el carrito conocido de esa tienda se marca obsoleto y la siguiente
-// operación lo relee antes de calcular la diferencia.
+// El servidor mantiene un único carrito activo por usuario. El módulo no guarda
+// estado: cada respuesta trae el carrito completo.
 
 import { HttpError, httpClient } from './httpClient';
 
-const ORDERS_BASE = '/ms-orders';
+const CART_BASE = '/ms-orders/api/cart';
 
 // --- Respuesta cruda de `ms-orders` ---
 
 interface CartItemResponse {
-  id: string;
   productId: string;
   productName?: string | null;
   unitPrice?: number | string | null;
@@ -36,7 +26,6 @@ interface CartItemResponse {
 }
 
 interface CartResponse {
-  id: string;
   companyId: string;
   items?: CartItemResponse[] | null;
   total?: number | string | null;
@@ -45,8 +34,6 @@ interface CartResponse {
 // --- Modelo que consume el store ---
 
 export interface ServerCartItem {
-  /** Id del ítem en el servidor; solo lo necesita la API actual para `DELETE`. */
-  itemId: string;
   productId: string;
   name: string | null;
   /** Precio actual en COP enteros (`COALESCE(oferta, base)` del servidor). */
@@ -57,7 +44,6 @@ export interface ServerCartItem {
 }
 
 export interface ServerCart {
-  id: string;
   storeId: string;
   items: ServerCartItem[];
   /** Total del servidor en COP enteros. */
@@ -107,7 +93,6 @@ function toCop(value: unknown): number {
 /** Adaptador `CartResponse` → `ServerCart`. Exportado para pruebas. */
 export function toServerCart(raw: CartResponse): ServerCart {
   const items = (raw.items ?? []).map((item) => ({
-    itemId: item.id,
     productId: item.productId,
     name: item.productName?.trim() || null,
     unitPrice: toCop(item.unitPrice),
@@ -115,7 +100,7 @@ export function toServerCart(raw: CartResponse): ServerCart {
     maxQuantity:
       typeof item.maxQuantity === 'number' ? Math.max(0, Math.floor(item.maxQuantity)) : undefined,
   }));
-  return { id: raw.id, storeId: raw.companyId, items, total: toCop(raw.total) };
+  return { storeId: raw.companyId, items, total: toCop(raw.total) };
 }
 
 export function classifyCartSyncError(error: unknown): CartSyncErrorKind {
@@ -129,90 +114,31 @@ export function classifyCartSyncError(error: unknown): CartSyncErrorKind {
   return 'rejected';
 }
 
-// --- Último carrito conocido por tienda (lo exige el shim) ---
+// --- Operaciones ---
 
-/** `null` = se sabe que no hay carrito activo para esa tienda. */
-const knownCarts = new Map<string, ServerCart | null>();
-const staleStores = new Set<string>();
-
-function remember(storeId: string, cart: ServerCart | null): ServerCart | null {
-  knownCarts.set(storeId, cart);
-  staleStores.delete(storeId);
-  return cart;
-}
-
-function isTransientFailure(error: unknown): boolean {
-  return classifyCartSyncError(error) === 'retryable';
-}
-
-/** Lee el carrito activo de una tienda. `null` si no existe (`404 CART_NOT_FOUND`). */
-export async function getServerCart(storeId: string): Promise<ServerCart | null> {
+async function readCart(path: string): Promise<ServerCart | null> {
   try {
-    const raw = await httpClient.get<CartResponse>(
-      `${ORDERS_BASE}/cart?companyId=${encodeURIComponent(storeId)}`,
-    );
-    return remember(storeId, toServerCart(raw));
+    return toServerCart(await httpClient.get<CartResponse>(path));
   } catch (error) {
-    if (error instanceof HttpError && error.code === 'CART_NOT_FOUND') {
-      return remember(storeId, null);
-    }
+    if (error instanceof HttpError && error.code === 'CART_NOT_FOUND') return null;
     throw error;
   }
 }
 
-async function currentCart(storeId: string): Promise<ServerCart | null> {
-  if (!knownCarts.has(storeId) || staleStores.has(storeId)) {
-    return getServerCart(storeId);
-  }
-  return knownCarts.get(storeId) ?? null;
+/**
+ * Carrito activo del usuario, sea de la tienda que sea. `null` si no hay.
+ * Permite descubrirlo en un dispositivo sin carrito local.
+ */
+export function getActiveServerCart(): Promise<ServerCart | null> {
+  return readCart(CART_BASE);
 }
 
-async function postItem(storeId: string, productId: string, quantity: number): Promise<ServerCart> {
-  const raw = await httpClient.post<CartResponse>(`${ORDERS_BASE}/cart/items`, {
-    companyId: storeId,
-    productId,
-    quantity,
-  });
-  return remember(storeId, toServerCart(raw)) as ServerCart;
-}
-
-async function deleteItem(storeId: string, itemId: string): Promise<ServerCart> {
-  const raw = await httpClient.delete<CartResponse>(
-    `${ORDERS_BASE}/cart/items/${encodeURIComponent(itemId)}`,
-  );
-  return remember(storeId, toServerCart(raw)) as ServerCart;
-}
-
-async function applyQuantity(
-  storeId: string,
-  productId: string,
-  quantity: number,
-): Promise<ServerCart | null> {
-  let cart = await currentCart(storeId);
-  const existing = cart?.items.find((item) => item.productId === productId);
-  const currentQuantity = existing?.quantity ?? 0;
-
-  if (quantity === currentQuantity) return cart;
-
-  // Bajar (o quitar): la API actual no permite restar; se borra y se vuelve a
-  // agregar la cantidad final.
-  if (existing && quantity < currentQuantity) {
-    cart = await deleteItem(storeId, existing.itemId);
-  }
-  const base = cart?.items.find((item) => item.productId === productId)?.quantity ?? 0;
-  if (quantity > base) {
-    try {
-      cart = await postItem(storeId, productId, quantity - base);
-    } catch (error) {
-      if (!(error instanceof HttpError) || error.code !== 'INSUFFICIENT_STOCK') throw error;
-      // `base` puede estar desactualizado: la siguiente operación relee el carrito.
-      staleStores.add(storeId);
-      // En `POST`, `available` es lo que aún cabe sobre lo que ya hay en el carrito.
-      const remaining = readAvailable(error);
-      throw remaining === null ? error : new CartStockError(error, base + remaining);
-    }
-  }
-  return cart;
+/**
+ * Carrito activo de una tienda. `null` si no existe; `STORE_CONFLICT` si el
+ * carrito activo tiene productos de otra.
+ */
+export function getServerCart(storeId: string): Promise<ServerCart | null> {
+  return readCart(`${CART_BASE}?companyId=${encodeURIComponent(storeId)}`);
 }
 
 /**
@@ -223,48 +149,38 @@ export async function setServerItemQuantity(
   storeId: string,
   productId: string,
   quantity: number,
-): Promise<ServerCart | null> {
-  const target = Math.max(0, Math.floor(quantity));
+): Promise<ServerCart> {
   try {
-    return await applyQuantity(storeId, productId, target);
+    const raw = await httpClient.put<CartResponse>(
+      `${CART_BASE}/items/${encodeURIComponent(productId)}`,
+      { companyId: storeId, quantity: Math.max(0, Math.floor(quantity)) },
+    );
+    return toServerCart(raw);
   } catch (error) {
-    if (error instanceof HttpError && error.code === 'CART_ITEM_NOT_FOUND') {
-      // El carrito cambió en otra pestaña o dispositivo: releer y reintentar una vez.
-      staleStores.add(storeId);
-      return applyQuantity(storeId, productId, target);
+    if (error instanceof HttpError && error.code === 'INSUFFICIENT_STOCK') {
+      // En `PUT`, `available` ya es la cantidad total que se puede pedir.
+      const available = readAvailable(error);
+      if (available !== null) throw new CartStockError(error, available);
     }
-    if (isTransientFailure(error)) staleStores.add(storeId);
-    throw error;
-  }
-}
-
-/** Vacía el carrito de una tienda en el servidor. */
-export async function clearServerCart(storeId: string): Promise<void> {
-  try {
-    let cart = await currentCart(storeId);
-    // Shim: un `DELETE` por ítem, en serie, hasta que exista `DELETE /api/cart` (C3).
-    for (const item of cart?.items ?? []) {
-      cart = await deleteItem(storeId, item.itemId);
-    }
-  } catch (error) {
-    if (error instanceof HttpError && error.code === 'CART_NOT_FOUND') {
-      remember(storeId, null);
-      return;
-    }
-    staleStores.add(storeId);
     throw error;
   }
 }
 
 /**
- * Tras un checkout exitoso el servidor marca el carrito como `CONVERTIDO`;
- * la próxima alta crea uno nuevo.
+ * Vacía el carrito de una tienda en el servidor.
+ *
+ * `DELETE /api/cart` borra el carrito activo sin importar la tienda, así que
+ * antes se comprueba que sea el de `storeId`: un vaciado pendiente no debe
+ * llevarse el carrito que el usuario abrió en otra tienda desde otro dispositivo.
  */
-export function markServerCartConverted(storeId: string): void {
-  remember(storeId, null);
-}
-
-export function resetCartServiceForTests(): void {
-  knownCarts.clear();
-  staleStores.clear();
+export async function clearServerCart(storeId: string): Promise<void> {
+  try {
+    const cart = await getServerCart(storeId);
+    if (!cart || cart.items.length === 0) return;
+  } catch (error) {
+    // El carrito activo es de otra tienda: en esta no hay nada que vaciar.
+    if (classifyCartSyncError(error) === 'store_conflict') return;
+    throw error;
+  }
+  await httpClient.delete<void>(CART_BASE);
 }

@@ -38,7 +38,7 @@ UI (componentes) ── lee con selectores ──► Stores Zustand
 | `authService.ts` | `ms-auth` + `ms-users` | Vigente |
 | `api.ts` | `ms-companies`, `ms-products`, `ms-categories` (lecturas públicas); adaptadores en [PLAN-CATALOGO.md](./PLAN-CATALOGO.md) §3 | Vigente |
 | `supabaseClient.ts` | Sin consumidores | Se retira en el paso 8 del plan |
-| `cartService.ts` | `ms-orders` (carrito); API de cantidad absoluta sobre la API actual ([PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md) §2.2) | Vigente |
+| `cartService.ts` | `ms-orders` (carrito); API de cantidad absoluta e idempotente ([PLAN-PEDIDOS.md](./PLAN-PEDIDOS.md) §2.2) | Vigente |
 | `addressService.ts` | `ms-users` (direcciones), con precarga de 30 s en memoria | Vigente |
 | `orderService.ts` | `ms-orders` (checkout idempotente y cancelación) | Vigente |
 | `geocodingService.ts` | Mapbox Search v6, solo por acción explícita del usuario | Vigente |

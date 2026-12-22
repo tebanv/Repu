@@ -2,7 +2,7 @@
 
 Cómo se prueba el front y qué falta cubrir.
 
-**Última ejecución (2026-12-01):** `pnpm test` 212/212 en 20 archivos, `pnpm type-check` sin errores, `pnpm build` correcto. `pnpm lint` falla ([§4](#4-deuda)); el código de la landing se revisó con una configuración temporal fuera del repo (Next + hooks + jsx-a11y), sin errores.
+**Última ejecución (2026-12-22):** `pnpm test` 216/216 en 20 archivos, `pnpm type-check` sin errores, `pnpm build` correcto. `pnpm lint` falla ([§4](#4-deuda)); el código de la landing se revisó con una configuración temporal fuera del repo (Next + hooks + jsx-a11y), sin errores.
 
 ## 1. Comandos y configuración
 
@@ -31,11 +31,11 @@ pnpm build           # build de producción
 |---|---|---|
 | `store/__tests__/cartStore.test.ts` | 26 | Altas y merge, una tienda por carrito, límites, redondeo, TTL (y vaciado pendiente en el servidor), rehidratación, descarte de v1, migración v2 → v3 (pendientes) y selectores puros. `cartService` simulado |
 | `store/__tests__/orderStore.test.ts` | 14 | Creación sobre el pedido del servidor (`orderService` simulado), reintento sin duplicar, imágenes del carrito, fallo sin efecto local, tope de 20, historial, cancelación local y en `ms-orders` (y su rechazo), calificación y coordenadas |
-| `store/__tests__/cartStoreSync.test.ts` | 16 | Sincronización con `ms-orders`: una ráfaga = una petición con la cantidad final, precio del servidor, vaciar al quitar el último, cambio de tienda en orden, `resetAfterCheckout` sin vaciar el servidor, red caída (pendiente y reintento), producto/tienda no disponible, arranque (gana el servidor salvo lo pendiente) y lectura compartida. Conflicto de tienda, vaciado sin confirmar y ajuste de stock |
+| `store/__tests__/cartStoreSync.test.ts` | 19 | Sincronización con `ms-orders`: una ráfaga = una petición con la cantidad final, precio del servidor, vaciar al quitar el último, cambio de tienda en orden, `resetAfterCheckout` sin vaciar el servidor, red caída (pendiente y reintento), producto/tienda no disponible, arranque (gana el servidor salvo lo pendiente) y lectura compartida. Conflicto de tienda, vaciado sin confirmar y ajuste de stock. Adopción del carrito del servidor sin carrito local |
 | `store/__tests__/authStore.test.ts` | 7 | Login, logout e `initialize` con y sin sesión |
 | `store/__tests__/storesStore.test.ts` | 5 | Filtrado híbrido, error de red y selección |
 | `services/__tests__/api.test.ts` | 13 | Adaptadores de tienda y producto, radio, categorías por palabra clave y su caché, inactivos, agotado, oferta, envío sin definir, slug 404/400 y 401 sin cierre de sesión |
-| `services/__tests__/cartService.test.ts` | 17 | Adaptador y redondeo, `CART_NOT_FOUND`, cantidad absoluta sobre la API actual (subir con diferencia, bajar con `DELETE` + `POST`, `0`, sin cambios), relectura tras error de red (no duplica), `CART_ITEM_NOT_FOUND` con reintento, vaciar y clasificación de errores. Stock insuficiente y `STORE_CONFLICT` |
+| `services/__tests__/cartService.test.ts` | 18 | Adaptador y redondeo, `CART_NOT_FOUND`, descubrir el carrito activo, cantidad absoluta con un solo `PUT` (`0`, reintento idempotente, stock insuficiente), vaciar sin tocar el carrito de otra tienda y clasificación de errores |
 | `services/__tests__/addressService.test.ts` | 5 | Adaptador de `ms-users`, coordenadas incompletas, dirección por defecto, listar y crear |
 | `services/__tests__/orderService.test.ts` | 12 | Adaptador `OrderResponse` (dinero, snapshot, envío 0 → por confirmar), checkout con la clave como `X-Request-ID`, cancelación y errores → recuperación |
 | `services/__tests__/geocodingService.test.ts` | 3 | Reverse (conserva el GPS, sin cookies), forward (Colombia y proximidad), sin resultados o sin token |

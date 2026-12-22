@@ -5,6 +5,15 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-22 — Carrito: `cartService` migrado a la API nueva de `ms-orders`
+
+- Integrado `origin/main` (`21f9c23`), que corrige los puntos 1–3 de C6. Verificados contra PostgreSQL ([BACKEND.md](./BACKEND.md) §7).
+- `cartService` usa `PUT /api/cart/items/{productId}` (C1), `GET /api/cart` (C2) y `DELETE /api/cart` (C3). Se eliminan el *shim* `DELETE` + `POST`, la caché de carritos conocidos y `markServerCartConverted`: fijar una cantidad es una sola petición y reintentar no duplica.
+- Vaciar comprueba antes que el carrito activo sea de esa tienda, porque `DELETE /api/cart` borra el que haya.
+- `cartStore`: sin carrito local, `syncWithServer` adopta el del servidor (otro dispositivo). Llega sin slug ni nombre de tienda; se completan al agregar un producto de esa tienda.
+- Nuevos hallazgos del backend: el checkout falla si PostGIS no está en el `search_path` (P3), y P2 sigue pendiente.
+- Falta el smoke en servidor, que requiere desplegar `21f9c23` o posterior.
+
 ## 2026-12-22 — Landing · Automóvil B en arcilla, 0.5.6-D.1
 
 - Aprobados los datos v2, el enfoque híbrido y la raíz externa `REPU_ASSETS_ROOT`. [Generador paramétrico y resultados](../design/landing/automobile/scripts/README.md) de la versión v010 en Blender oficial, con las dos batallas medidas tras evaluar modificadores.

@@ -171,9 +171,11 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
 
 - **P2. Programar la expiración de reservas.** El checkout reserva inventario (`reservas_inventario`), pero `ExpireInventoryReservationsUseCase` no tiene `@Scheduled` ni otro disparador, así que `ORDER_RESERVATION_TTL` no tiene efecto. Como el pago aún no existe, cada checkout de prueba deja stock bloqueado para siempre y el catálogo se agota solo. Pedido: ejecutarlo periódicamente (por ejemplo, cada minuto con `FOR UPDATE SKIP LOCKED` si hay varias instancias) y definir qué pasa con el pedido al expirar (cancelarlo y registrar el historial).
 
+- **P3. El checkout falla si PostGIS no está en el `search_path`.** `checkoutContext` (`OrderPostgresqlAdapter`) usa `ST_Y`, `ST_X` y `::geometry` sin el prefijo `public.`. Con `POSTGRES_SCHEMA=repu`, la conexión solo ve `repu`, y PostGIS se instala en `public`: la consulta falla con error de SQL (reproducido el 2026-12-22). Las consultas de ubicación del repartidor usan el mismo patrón (sin probar). Pedido: calificar con `public.`, como ya hace `ms-companies`. Alternativa sin código, probada: `POSTGRES_SCHEMA="repu, public"`. Falta confirmar el valor del servidor.
+
 *Prioridad 2: carrito (rendimiento y robustez)*
 
-> **Estado (2026-12-14): C1, C2, C3 y C4 están implementados en `ms-orders`; C5 no.** Los puntos 1–3 de C6 están corregidos en el código; falta ejecutar pruebas de integración contra PostgreSQL para certificar concurrencia y SQL. El front aún usa el *shim* de la API anterior; la migración solo toca `src/services/cartService.ts`.
+> **Estado (2026-12-22): C1, C2, C3 y C4 están implementados en `ms-orders` y `cartService.ts` ya los usa; C5 no existe.** Los puntos 1–3 de C6 (`21f9c23`) están verificados contra PostgreSQL. No se comprobó qué versión está desplegada: el front necesita `21f9c23` o posterior.
 
 - **C1. Fijar cantidad absoluta e idempotente (implementado):** `PUT /api/cart/items/{productId}` con `{ companyId, quantity }`, donde `quantity: 0` elimina.
   - Hoy `POST /cart/items` **suma** la cantidad (no es idempotente): un reintento tras un timeout duplica unidades.
@@ -188,7 +190,7 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
 - **C5. Reemplazo en lote (pendiente: no existe `PUT /api/cart`):** `PUT /api/cart` con `{ companyId, items: [{ productId, quantity }] }` en una sola transacción. Cubre dos casos con **un** viaje en lugar de `n`: subir un carrito local previo y cambiar de tienda.
 - **C6. Robustez y rendimiento de C1–C3** (revisión del 2026-11-19, confirmada el 2026-12-09; corrección de código 2026-12-14).
 
-  **Corregidos en código (2026-12-14; falta certificación con pruebas PostgreSQL)**
+  **Corregidos (2026-12-14) y verificados (2026-12-22)**
 
   1. **`PUT … quantity: 0`:** elimina el producto del carrito correspondiente sin comprobar si empresa/producto siguen activos ni leer stock. No crea carrito; sin carrito aplicable devuelve `200` con `id: null` y `items: []`. La operación es repetible.
      Se cierra cuando:
@@ -202,7 +204,7 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
      - en ese estado, `GET /api/cart?companyId=B` no responde `409`;
      - si el carrito de A aún tiene ítems, agregar de B sigue respondiendo `409 STORE_CONFLICT`.
 
-  **En la misma entrega (rendimiento; corregido en código)**
+  **En la misma entrega (rendimiento; corregido y verificado)**
 
   3. **Bloqueos de catálogo:** las validaciones de empresa/producto al modificar el carrito hacen lecturas normales; checkout adquiere locks exclusivos de producto en orden estable por `productId`, y la reserva conserva la actualización condicional de inventario.
      Se cierra cuando:
@@ -214,13 +216,13 @@ Más comandos en `Arq-Infra/Comandos_Docker.md`. Con `pnpm dev`, el navegador us
   4. **`GET /api/cart` escribe.** `findActive` actualiza `fecha_ultimo_acceso` en cada lectura. Mejora: actualizarlo solo en mutaciones, o con un umbral de tiempo.
   5. **`GET /api/cart` responde `404 CART_NOT_FOUND` sin carrito activo.** `200` con `items: []`, o `204`, sería más limpio, pero el `404` con código estable es aceptable: `cartService.ts` ya lo traduce a "vacío".
 
-  **Verificación pendiente:** agregar/ejecutar pruebas de integración contra PostgreSQL para las carreras entre compradores y la reserva simultánea de checkout. Las pruebas unitarias/mocks no demuestran estos casos.
+  **Verificación (2026-12-22):** se ejecutaron los casos de uso y el adaptador reales de `21f9c23` contra PostgreSQL 16 + PostGIS con `Repo-DB-2.sql`, y se cumplen todos los criterios de los puntos 1–3. El segundo comprador agrega en unos 10 ms con la transacción del primero abierta (antes esperaba a que terminara), 15 rondas de dos checkouts simultáneos no sobrevenden y 25 con los productos en orden inverso no producen *deadlock* (antes sí). No se probó la capa HTTP. Las pruebas fueron temporales: el backend aún debe incorporar las suyas al repositorio.
 
   Menores: `PUT` se parsea a mano con `JsonNode` (el `POST` usa un DTO), los filtros detectan rutas de carrito con `contains("/cart/")` y `DELETE /api/cart` borra los ítems aunque la migración de carrito único habla de conservarlos.
 
 *Prioridad 2: checkout*
 
-- **K1. Tienda en `OrderResponse`:** `company { id, name, slug, location }`. Hoy solo llega `companyId` y no hay ruta pública de empresa por id, así que el historial o un pedido abierto en otro dispositivo no puede mostrar la tienda sin consultas extra.
+- **K1. Tienda en `OrderResponse`:** `company { id, name, slug, location }`. Hoy solo llega `companyId` y no hay ruta pública de empresa por id, así que el historial o un pedido abierto en otro dispositivo no puede mostrar la tienda sin consultas extra. `CartResponse` tiene la misma carencia: un carrito descubierto con `GET /api/cart` en otro dispositivo se muestra sin nombre de tienda; pedido: `company { id, name, slug }` también ahí.
 - **K2. Cotización con envío calculado en el servidor:** `GET /api/cart/quote?addressId=` (o `addressId` en el `GET` del carrito), con `subtotal`, `shippingCost`, `serviceFee` y `total`, más la validación de cobertura.
   - Hoy el checkout fija `costo_envio`, `costo_servicio`, `impuestos` y `descuentos` en `0`, y no verifica que la dirección esté dentro del radio de la tienda.
   - Con PostGIS ya disponible, distancia y tarifa se calculan en una consulta. Lo que se muestra y lo que se cobra salen del mismo cálculo.
