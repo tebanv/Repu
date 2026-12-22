@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "asset": "automobile-B",
+  "phase": "0.5.6-D.1.1",
+  "sourceVersion": "v013",
+  "generationDate": "2026-12-22T17:52:11.683627+00:00",
+  "sourceCommit": "704abc1ddfc10943a93d00d7770b2209dcdef5d9",
+  "generatorHash": "e506298b6647d22c8c304017badab1b78ef79c342147c8d42e8dfc1fad11c40f",
+  "blenderVersion": "5.3.0",
+  "wheelbaseVariant": "extendedWheelbase",
+  "renderEngine": "CYCLES",
+  "renderDevice": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "renderBackend": "OPTIX",
+  "previewFormat": "WebP",
+  "encoder": "Pillow 12.3.0, libwebp 1.6.0",
+  "totalPreviewBytes": 270544,
+  "imageCount": 7,
+  "images": [
+    {
+      "file": "rear-quarter-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/rear-quarter.png",
+        "sha256": "0ad79f810d8702ef68c824c4578b902a69c08d6817d762f6a77d5aabd945a65e",
+        "bytes": 1114316,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-quarter.png",
+        "sha256": "2ddea31e0b1412e11ff5962dd92bccba8be1cdfbaa3f2bf856955f593f60edc0",
+        "bytes": 1105998,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "rear-quarter",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "previewWidth": 2000,
+      "previewHeight": 562,
+      "previewBytes": 35518,
+      "previewSha256": "f27d3b86a5906b67796a3de0021496b8444212914609896fb197eed2496f1948",
+      "quality": 92,
+      "rmsRgb": 0.8971
+    },
+    {
+      "file": "rear-arch-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/rear-arch.png",
+        "sha256": "97273a15b447bbdd840dc7d4dcb1ce8d3571e837f0418de379415fc066366a64",
+        "bytes": 774977,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-arch.png",
+        "sha256": "d12c681786819ffde0748e90aa6b566146c7a3663af2b131f4d73690df5620db",
+        "bytes": 764736,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "rear-arch",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 38082,
+      "previewSha256": "91512f0e2333839b791c2aa2e24281f6af6a9bbe3608066b318ddd3bab6f9973",
+      "quality": 92,
+      "rmsRgb": 0.9444
+    },
+    {
+      "file": "rear-bumper-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/rear-bumper.png",
+        "sha256": "154117e2dba54f3ec9ead40f19921a09403599e953f4719bb1f43cdd5e08d39e",
+        "bytes": 756997,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-bumper.png",
+        "sha256": "ed8a3a1b632d3d79cf93407c64822826b4ef566a7d5655e8cb272a163bf065f1",
+        "bytes": 752538,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "rear-bumper",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 33362,
+      "previewSha256": "12fe3125ecd1700b52d5efc3ceb907502294735ea45849f22903f50ff70f2e8e",
+      "quality": 92,
+      "rmsRgb": 0.8998
+    },
+    {
+      "file": "rear-lower-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/rear-lower.png",
+        "sha256": "27666a88432d471232b896ac688278a2ec0fe017753dff2f6821ab4b0a3199e8",
+        "bytes": 771597,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/rear-lower.png",
+        "sha256": "0b5ca27ce364330bdec3b3f5a2241a0b266e4e22c1e1e98dadcd639e07a0c334",
+        "bytes": 762981,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "rear-lower",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 40352,
+      "previewSha256": "05bbe54122a8b450643089db74ca1064d58105b4f825d9953de0a2d471738c0b",
+      "quality": 92,
+      "rmsRgb": 0.891
+    },
+    {
+      "file": "front-arch-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/front-arch.png",
+        "sha256": "94ebcbfbb438ad1b0a1a4b842a99b28841b7beab2884c88b4fe264b64671d369",
+        "bytes": 767147,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/front-arch.png",
+        "sha256": "f13303d31892d413fd3387c689d30edb839b762a59307824ae8526b4eef063a5",
+        "bytes": 759572,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "front-arch",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 41950,
+      "previewSha256": "d319860d65a1b8e0ad948d1364ad250dd74c627ca37838b8d82e5102c2f69402",
+      "quality": 92,
+      "rmsRgb": 0.9377
+    },
+    {
+      "file": "side-sill-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/side-sill.png",
+        "sha256": "96d238bb8f9c944b4f02fe1538173d88295c168a457d463b27e71ebc40ef6de9",
+        "bytes": 760286,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/side-sill.png",
+        "sha256": "f51d5915e3f81392a937552f06c445ba456067370a44e22cc7a1b478a3593ef7",
+        "bytes": 754630,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "side-sill",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 34174,
+      "previewSha256": "a1004faf5eb601332897fcd68199bac920c520d02a061cfc8a1228b3cf7447b1",
+      "quality": 92,
+      "rmsRgb": 0.9224
+    },
+    {
+      "file": "grazing-comparison.webp",
+      "before": {
+        "file": "landing/automobile/validation/wheel-arches/v010/optix-2/grazing.png",
+        "sha256": "ee50a8507cd4e69abebd009ac57fcecf2a6c999838692a5b0824cdcef8859973",
+        "bytes": 795628,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "after": {
+        "file": "landing/automobile/validation/wheel-arches/v013/optix/grazing.png",
+        "sha256": "3345307e03e217fad3d37408ac688cbe56ed5d8a568dcd2509f0e20c669763db",
+        "bytes": 790744,
+        "traces": [
+          "| Path tracing on: NVIDIA GeForce RTX 5050 Laptop GPU (OptiX) [CUDA_NVIDIA GeForce RTX 5050 Laptop GPU_0000:01:00_OptiX]"
+        ]
+      },
+      "cameraId": "grazing",
+      "sourceWidth": 1440,
+      "sourceHeight": 960,
+      "previewWidth": 2000,
+      "previewHeight": 667,
+      "previewBytes": 47106,
+      "previewSha256": "66e3bc55bdf9e9084ee910269a6cc1dc9f34ea8c5b7e1430907037909f372b84",
+      "quality": 92,
+      "rmsRgb": 0.9688
+    }
+  ],
+  "beforeVersion": "v010",
+  "studies": [
+    {
+      "file": "landing/automobile/validation/wheel-arches/v010/study.json",
+      "bytes": 13770,
+      "sha256": "f51be6a15e1333efb3c77bb96e587a8505037736fe3870a38efc2662a7549044"
+    },
+    {
+      "file": "landing/automobile/validation/wheel-arches/v013/study.json",
+      "bytes": 13744,
+      "sha256": "66b70ecace0d3a2b39c9cf57aa3424827a8d12de77cfa92008a07b2884b85396"
+    }
+  ]
+}

@@ -1,12 +1,44 @@
 # REPU · Automóvil B en arcilla
 
-**0.5.6-D.1 · v010 · extendedWheelbase · Pendiente de aprobación artística.**
+**0.5.6-D.1.1 · v013 · extendedWheelbase · Pendiente de aprobación artística.**
 
 Maqueta de cinco puertas a escala real. Revisar el paso del capó al parabrisas, la tensión de los hombros, los arcos y la lectura del escalón óptico sin emisión. Los grises separan volúmenes provisionales. Se mantienen pendientes el acabado de las uniones, los cristales de producción y la elección de batalla.
 
 Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnósticos de estudio fuera de la aplicación. Abrir cada imagen para ampliar.
 
 [Concepto](../references/automobile-B-concept.png) · [Vistas](../references/automobile-B-views.png) · [Diseño](../documentation/AUTOMOBILE-B-DESIGN.md) · [Proceso y evaluación](../scripts/README.md) · [Manifiesto](clay/manifest.json)
+
+## Corrección de los pasos de rueda
+
+**Izquierda · v010. Derecha · v013.** Mismo encuadre, escala, exposición y luz en cada pareja. Revisar el retorno inferior, la unión con el parachoques y la continuidad del reflejo. [Manifiesto comparativo](wheel-arches/manifest.json).
+
+### Tres cuartos trasero
+
+[![Tres cuartos trasero. Antes a la izquierda y después a la derecha.](wheel-arches/rear-quarter-comparison.webp)](wheel-arches/rear-quarter-comparison.webp)
+
+### Arco trasero izquierdo
+
+[![Arco trasero izquierdo. Antes a la izquierda y después a la derecha.](wheel-arches/rear-arch-comparison.webp)](wheel-arches/rear-arch-comparison.webp)
+
+### Encuentro del arco con el parachoques
+
+[![Encuentro del arco con el parachoques. Antes a la izquierda y después a la derecha.](wheel-arches/rear-bumper-comparison.webp)](wheel-arches/rear-bumper-comparison.webp)
+
+### Retorno visto desde abajo
+
+[![Retorno visto desde abajo. Antes a la izquierda y después a la derecha.](wheel-arches/rear-lower-comparison.webp)](wheel-arches/rear-lower-comparison.webp)
+
+### Guardabarros delantero izquierdo
+
+[![Guardabarros delantero izquierdo. Antes a la izquierda y después a la derecha.](wheel-arches/front-arch-comparison.webp)](wheel-arches/front-arch-comparison.webp)
+
+### Transición al estribo
+
+[![Transición al estribo. Antes a la izquierda y después a la derecha.](wheel-arches/side-sill-comparison.webp)](wheel-arches/side-sill-comparison.webp)
+
+### Hombro con luz rasante
+
+[![Hombro con luz rasante. Antes a la izquierda y después a la derecha.](wheel-arches/grazing-comparison.webp)](wheel-arches/grazing-comparison.webp)
 
 ## Escena 01 · tres cuartos delantero en escritorio
 
@@ -44,11 +76,11 @@ Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnós
 
 | Vista | PNG original | WebP | KiB WebP |
 |---|---:|---:|---:|
-| Escena 01 · tres cuartos delantero en escritorio | 2240 × 960 | 1600 × 686 | 19.9 |
-| Escena 01 · composición vertical del frontal | 828 × 1932 | 686 × 1600 | 14.3 |
-| Perfil izquierdo · caída del techo y proporciones | 1960 × 1000 | 1600 × 816 | 26.4 |
+| Escena 01 · tres cuartos delantero en escritorio | 2240 × 960 | 1600 × 686 | 19.8 |
+| Escena 01 · composición vertical del frontal | 828 × 1932 | 686 × 1600 | 14.2 |
+| Perfil izquierdo · caída del techo y proporciones | 1960 × 1000 | 1600 × 816 | 25.9 |
 | Frontal · firma escalonada y tomas inferiores | 1100 × 1000 | 1100 × 1000 | 13.2 |
-| Tres cuartos trasero · hombro y pilar C | 1920 × 1080 | 1600 × 900 | 30.1 |
+| Tres cuartos trasero · hombro y pilar C | 1920 × 1080 | 1600 × 900 | 29.8 |
 | Posterior · pilotos y anchura de vías | 1100 × 1000 | 1100 × 1000 | 11.3 |
-| Planta · estrechamiento de la cabina | 1960 × 1000 | 1600 × 816 | 20.9 |
-| Escena 07 · retorno al automóvil en móvil | 828 × 1932 | 686 × 1600 | 14.6 |
+| Planta · estrechamiento de la cabina | 1960 × 1000 | 1600 × 816 | 20.7 |
+| Escena 07 · retorno al automóvil en móvil | 828 × 1932 | 686 × 1600 | 14.5 |
