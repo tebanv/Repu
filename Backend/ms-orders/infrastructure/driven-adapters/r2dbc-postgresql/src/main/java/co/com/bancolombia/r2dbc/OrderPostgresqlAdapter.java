@@ -79,7 +79,7 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
                     }
                     Map<String, Object> row = rows.getFirst();
                     if (!companyId.equals(uuid(row.get("id_empresa")))) {
-                        return Mono.error(storeConflict());
+                        return hasItems(row) ? Mono.error(storeConflict()) : Mono.empty();
                     }
                     UUID cartId = uuid(row.get("id_carrito"));
                     return touchCart(cartId).then(loadCart(cartId));
@@ -99,7 +99,10 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
                     }
                     Map<String, Object> row = rows.getFirst();
                     if (!companyId.equals(uuid(row.get("id_empresa")))) {
-                        return Mono.error(storeConflict());
+                        return hasItems(row)
+                                ? Mono.error(storeConflict())
+                                : Mono.error(OrderException.notFound(
+                                        "CART_NOT_FOUND", "No existe un carrito activo con productos para esta empresa."));
                     }
                     UUID cartId = uuid(row.get("id_carrito"));
                     return touchCart(cartId).then(loadCart(cartId));
@@ -110,7 +113,7 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
     public Mono<Cart> addItem(UUID userId, UUID companyId, UUID productId, int quantity,
                               Map<String, Object> selectedOptions) {
         return ensureActiveCart(userId, companyId)
-                .flatMap(cartId -> lockAvailableProduct(companyId, productId)
+                .flatMap(cartId -> availableProduct(companyId, productId)
                         .flatMap(available -> currentQuantity(cartId, productId)
                                 .flatMap(current -> {
                                     int remaining = Math.max(0, available - current);
@@ -140,21 +143,16 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
 
     @Override
     public Mono<Cart> setItemQuantity(UUID userId, UUID companyId, UUID productId, int quantity) {
+        if (quantity == 0) {
+            return removeProductFromCart(userId, companyId, productId);
+        }
         return ensureActiveCart(userId, companyId)
-                .flatMap(cartId -> lockAvailableProduct(companyId, productId)
+                .flatMap(cartId -> availableProduct(companyId, productId)
                         .flatMap(available -> {
                             if (quantity > available) {
                                 return Mono.error(insufficientStock(available));
                             }
-                            Mono<?> update = quantity == 0
-                                    ? database.sql("""
-                                            DELETE FROM repu.items_carrito
-                                            WHERE id_carrito = :cartId AND id_producto = :productId
-                                            """)
-                                            .bind("cartId", cartId)
-                                            .bind("productId", productId)
-                                            .fetch().rowsUpdated()
-                                    : database.sql("""
+                            return database.sql("""
                                             INSERT INTO repu.items_carrito
                                                 (id_carrito, id_producto, cantidad, datos_seleccionados)
                                             VALUES (:cartId, :productId, :quantity, '{}'::jsonb)
@@ -165,37 +163,39 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
                                             .bind("cartId", cartId)
                                             .bind("productId", productId)
                                             .bind("quantity", quantity)
-                                            .fetch().rowsUpdated();
-                            return update.then(touchCart(cartId)).then(loadCart(cartId));
+                                            .fetch().rowsUpdated()
+                                            .then(touchCart(cartId)).then(loadCart(cartId));
                         }));
     }
 
     @Override
     public Mono<Cart> removeItem(UUID userId, UUID itemId) {
-        return database.sql("""
-                        SELECT c.id_carrito, c.id_empresa
-                        FROM repu.carritos_compras c
-                        JOIN repu.items_carrito i ON i.id_carrito = c.id_carrito
-                        WHERE i.id_item_carrito = :itemId AND c.id_usuario = :userId AND c.estado = 'ACTIVO'
-                        FOR UPDATE OF c
-                        """)
-                .bind("itemId", itemId)
-                .bind("userId", userId)
-                .fetch().one()
-                .switchIfEmpty(Mono.error(OrderException.notFound("CART_ITEM_NOT_FOUND",
-                        "El producto no existe en un carrito activo del comprador.")))
-                .flatMap(row -> database.sql("""
-                                DELETE FROM repu.items_carrito
-                                WHERE id_item_carrito = :itemId AND id_carrito = :cartId
+        return lockUser(userId)
+                .then(database.sql("""
+                                SELECT c.id_carrito, c.id_empresa
+                                FROM repu.carritos_compras c
+                                JOIN repu.items_carrito i ON i.id_carrito = c.id_carrito
+                                WHERE i.id_item_carrito = :itemId
+                                  AND c.id_usuario = :userId AND c.estado = 'ACTIVO'
+                                FOR UPDATE OF c
                                 """)
                         .bind("itemId", itemId)
-                        .bind("cartId", uuid(row.get("id_carrito")))
-                        .fetch().rowsUpdated()
-                        .flatMap(rows -> rows == 1
-                                ? touchCart(uuid(row.get("id_carrito")))
-                                        .then(loadCart(uuid(row.get("id_carrito"))))
-                                : Mono.error(OrderException.notFound("CART_ITEM_NOT_FOUND",
-                                        "El producto ya no pertenece al carrito activo."))));
+                        .bind("userId", userId)
+                        .fetch().one()
+                        .switchIfEmpty(Mono.error(OrderException.notFound("CART_ITEM_NOT_FOUND",
+                                "El producto no existe en un carrito activo del comprador.")))
+                        .flatMap(row -> database.sql("""
+                                        DELETE FROM repu.items_carrito
+                                        WHERE id_item_carrito = :itemId AND id_carrito = :cartId
+                                        """)
+                                .bind("itemId", itemId)
+                                .bind("cartId", uuid(row.get("id_carrito")))
+                                .fetch().rowsUpdated()
+                                .flatMap(rows -> rows == 1
+                                        ? touchCart(uuid(row.get("id_carrito")))
+                                                .then(loadCart(uuid(row.get("id_carrito"))))
+                                        : Mono.error(OrderException.notFound("CART_ITEM_NOT_FOUND",
+                                                "El producto ya no pertenece al carrito activo.")))));
     }
 
     @Override
@@ -291,36 +291,84 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
                     if (rows.size() == 1) {
                         Map<String, Object> cart = rows.getFirst();
                         if (!companyId.equals(uuid(cart.get("id_empresa")))) {
-                            return Mono.error(storeConflict());
+                            if (hasItems(cart)) {
+                                return Mono.error(storeConflict());
+                            }
+                            return abandonEmptyCart(uuid(cart.get("id_carrito")))
+                                    .then(createActiveCart(userId, companyId));
                         }
                         UUID cartId = uuid(cart.get("id_carrito"));
                         return touchCart(cartId).thenReturn(cartId);
                     }
-                    return database.sql("""
-                                    INSERT INTO repu.carritos_compras (id_usuario, id_empresa, estado)
-                                    SELECT :userId, e.id_empresa, 'ACTIVO'
-                                    FROM repu.empresas e
-                                    WHERE e.id_empresa = :companyId AND e.activo = TRUE
-                                    ON CONFLICT DO NOTHING
-                                    RETURNING id_carrito
-                                    """)
-                            .bind("userId", userId)
-                            .bind("companyId", companyId)
-                            .fetch().one()
-                            .map(row -> uuid(row.get("id_carrito")))
-                            .switchIfEmpty(Mono.defer(() -> activeCarts(userId, true)
-                                    .flatMap(current -> {
-                                        if (current.size() > 1) {
-                                            return Mono.error(cartStateConflict());
-                                        }
-                                        if (current.isEmpty()
-                                                || !companyId.equals(uuid(current.getFirst().get("id_empresa")))) {
-                                            return Mono.error(storeConflict());
-                                        }
-                                        UUID cartId = uuid(current.getFirst().get("id_carrito"));
-                                        return touchCart(cartId).thenReturn(cartId);
-                                    })));
+                    return createActiveCart(userId, companyId);
                 });
+    }
+
+    private Mono<Cart> removeProductFromCart(UUID userId, UUID companyId, UUID productId) {
+        return lockUser(userId)
+                .then(activeCarts(userId, true))
+                .flatMap(rows -> {
+                    if (rows.size() > 1) {
+                        return Mono.error(cartStateConflict());
+                    }
+                    if (rows.isEmpty()) {
+                        return Mono.just(emptyCart(companyId));
+                    }
+                    Map<String, Object> activeCart = rows.getFirst();
+                    if (!companyId.equals(uuid(activeCart.get("id_empresa")))) {
+                        return hasItems(activeCart)
+                                ? Mono.error(storeConflict())
+                                : Mono.just(emptyCart(companyId));
+                    }
+                    UUID cartId = uuid(activeCart.get("id_carrito"));
+                    return database.sql("""
+                                    DELETE FROM repu.items_carrito
+                                    WHERE id_carrito = :cartId AND id_producto = :productId
+                                    """)
+                            .bind("cartId", cartId)
+                            .bind("productId", productId)
+                            .fetch().rowsUpdated()
+                            .then(touchCart(cartId))
+                            .then(loadCart(cartId));
+                });
+    }
+
+    private Cart emptyCart(UUID companyId) {
+        return new Cart(null, companyId, List.of(), BigDecimal.ZERO, null);
+    }
+
+    private Mono<UUID> createActiveCart(UUID userId, UUID companyId) {
+        return database.sql("""
+                        INSERT INTO repu.carritos_compras (id_usuario, id_empresa, estado)
+                        SELECT :userId, e.id_empresa, 'ACTIVO'
+                        FROM repu.empresas e
+                        WHERE e.id_empresa = :companyId AND e.activo = TRUE
+                        ON CONFLICT DO NOTHING
+                        RETURNING id_carrito
+                        """)
+                .bind("userId", userId)
+                .bind("companyId", companyId)
+                .fetch().one()
+                .map(row -> uuid(row.get("id_carrito")))
+                .switchIfEmpty(Mono.defer(() -> activeCarts(userId, true)
+                        .flatMap(current -> {
+                            if (current.size() > 1) {
+                                return Mono.error(cartStateConflict());
+                            }
+                            if (current.isEmpty()) {
+                                return Mono.error(storeConflict());
+                            }
+                            Map<String, Object> cart = current.getFirst();
+                            if (companyId.equals(uuid(cart.get("id_empresa")))) {
+                                UUID cartId = uuid(cart.get("id_carrito"));
+                                return touchCart(cartId).thenReturn(cartId);
+                            }
+                            if (hasItems(cart)) {
+                                return Mono.error(storeConflict());
+                            }
+                            return abandonEmptyCart(uuid(cart.get("id_carrito")))
+                                    .then(createActiveCart(userId, companyId));
+                        })));
     }
 
     private Mono<Void> lockUser(UUID userId) {
@@ -336,7 +384,6 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
         return database.sql("""
                         SELECT id_empresa FROM repu.empresas
                         WHERE id_empresa = :companyId AND activo = TRUE
-                        FOR UPDATE
                         """)
                 .bind("companyId", companyId)
                 .fetch().one()
@@ -347,10 +394,11 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
 
     private Mono<List<Map<String, Object>>> activeCarts(UUID userId, boolean lockRows) {
         String sql = """
-                SELECT id_carrito, id_empresa
-                FROM repu.carritos_compras
-                WHERE id_usuario = :userId AND estado = 'ACTIVO'
-                ORDER BY fecha_creacion DESC
+                SELECT c.id_carrito, c.id_empresa,
+                       EXISTS (SELECT 1 FROM repu.items_carrito i WHERE i.id_carrito = c.id_carrito) AS has_items
+                FROM repu.carritos_compras c
+                WHERE c.id_usuario = :userId AND c.estado = 'ACTIVO'
+                ORDER BY c.fecha_creacion DESC
                 """ + (lockRows ? " FOR UPDATE" : "");
         return database.sql(sql)
                 .bind("userId", userId)
@@ -358,13 +406,32 @@ public class OrderPostgresqlAdapter implements CartRepository, OrderRepository {
                 .collectList();
     }
 
-    private Mono<Integer> lockAvailableProduct(UUID companyId, UUID productId) {
+    private Mono<Void> abandonEmptyCart(UUID cartId) {
+        return database.sql("""
+                        UPDATE repu.carritos_compras
+                        SET estado = 'ABANDONADO', fecha_ultimo_acceso = CURRENT_TIMESTAMP
+                        WHERE id_carrito = :cartId AND estado = 'ACTIVO'
+                          AND NOT EXISTS (
+                              SELECT 1 FROM repu.items_carrito i WHERE i.id_carrito = :cartId
+                          )
+                        """)
+                .bind("cartId", cartId)
+                .fetch().rowsUpdated()
+                .flatMap(rows -> rows == 1 ? Mono.empty()
+                        : Mono.error(new IllegalStateException("Empty active cart could not be abandoned.")))
+                .then();
+    }
+
+    private boolean hasItems(Map<String, Object> cart) {
+        return Boolean.TRUE.equals(cart.get("has_items"));
+    }
+
+    private Mono<Integer> availableProduct(UUID companyId, UUID productId) {
         return database.sql("""
                         SELECT p.inventario_disponible AS available
                         FROM repu.productos p
                         JOIN repu.empresas e ON e.id_empresa = p.id_empresa AND e.activo = TRUE
                         WHERE p.id_producto = :productId AND p.id_empresa = :companyId AND p.activo = TRUE
-                        FOR UPDATE OF p, e
                         """)
                 .bind("productId", productId)
                 .bind("companyId", companyId)

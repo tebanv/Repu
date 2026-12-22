@@ -30,6 +30,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Comparator;
 import java.util.HexFormat;
 import java.util.Map;
 import java.util.UUID;
@@ -88,7 +89,7 @@ public class CheckoutOrderUseCase {
     }
 
     private Mono<Map<UUID, CheckoutProduct>> lockProducts(UUID companyId, java.util.List<ItemCart> items) {
-        return Flux.fromIterable(items)
+        return Flux.fromIterable(items.stream().sorted(Comparator.comparing(ItemCart::productId)).toList())
                 .concatMap(item -> orderRepository.lockProduct(companyId, item.productId())
                         .map(product -> Map.entry(item.productId(), product)))
                 .collectMap(Map.Entry::getKey, Map.Entry::getValue)
