@@ -1707,8 +1707,8 @@ descrita abajo cubre el conjunto de D.
 | D.1 | Maestro paramétrico, medición de ambas batallas y ocho vistas de arcilla de `extendedWheelbase` | [Galería para revisión](../design/landing/automobile/previews/README.md) |
 | D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | Aprobada el 2026-12-22. La galería v013 queda en el commit `6edc4aa` |
 | D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | Aprobada el 2026-12-22 en [v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019), con rueda de 19″. [Galería](../design/landing/automobile/previews/README.md) |
-| D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Aprobada el 2026-12-22 con la [toma 02 de v019](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). Autorizada v020 solo para corregir los cristales |
-| D.4 | Validación técnica y artística. La batalla de 2,68 m quedó [elegida](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md) el 2026-12-22 | Sin iniciar |
+| D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Aprobada el 2026-12-22 con la [toma 02 de v019](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). [v020](../design/landing/automobile/scripts/README.md#cristales-corregidos--v020) corrige solo los cristales y es el maestro aprobado |
+| D.4 | Validación técnica y artística. La batalla de 2,68 m quedó [elegida](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md) el 2026-12-22 | Autorizada el 2026-12-22. En curso |
 
 [Procedimiento y límites de D.1](../design/landing/automobile/scripts/README.md).
 Las vistas WebP son para revisión en Git. El maestro, los PNG y las
@@ -2344,15 +2344,14 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-La 0.5.6-D.2 está aprobada en v019 y cerrada. D.3 está aprobada. La v020 corrige solo los cristales.
+D.2 y D.3 están aprobadas. El maestro vigente es v020. D.4 está en curso.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Revisar la v020, con los cristales corregidos, y autorizar D.4.
-- En D.3 y D.4 validar geometría y visibilidad del anclaje.
+- En D.4 validar geometría, encuadres y visibilidad del anclaje.
   La rueda de 19″ y `extendedWheelbase` quedaron elegidas en D.2. En E evaluar pintura y luz.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,

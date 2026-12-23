@@ -1,6 +1,6 @@
 """Mediciones sobre la escena evaluada, incluidos recortes y línea de visión."""
 from collections import Counter
-from math import dist
+from math import degrees, dist
 import bpy
 import bmesh
 import arch_checks
@@ -10,10 +10,13 @@ from mathutils import Vector
 from mathutils.kdtree import KDTree
 from mathutils.bvhtree import BVHTree
 import validate_cameras as vc
+from panels import outward, panes
 from studio import activate
 
 
 OPTICS = ('light_head_left', 'light_running_left')
+# Cada vidrio tiene su curva. Se compara con su propia malla sin corregir.
+GLASS_BEND = .7
 REAR_OPTICS = ('tail_housing_left', 'light_tail_left')
 
 
@@ -61,6 +64,36 @@ def signature(line, lens, strip, slack=.010, side=-1):
     check(.0008 < min(recess) and max(recess) < .0024, f'Firma despegada de la lente {min(recess)} {max(recess)}')
     check(max(recess)-min(recess) < .0008, 'Hundimiento irregular de la firma')
     return samples, borders, dict(minRecessMm=min(recess)*1000, maxRecessMm=max(recess)*1000, samples=len(recess))
+
+
+def glazing(parts, graph, worn=False):
+    """Giro del sombreado por centímetro de vidrio visible, al 95 % del área.
+
+    Un reflejo limpio exige normales que cambien despacio. worn promedia
+    las caras según su área, como v019, y sirve de testigo negativo.
+    """
+    rows = []
+    for ob in parts:
+        data = ob.evaluated_get(graph).data
+        axis, _, sign = outward(ob.name)
+        faces = [f for f in data.polygons if f.normal[axis]*sign > .3]
+        mean = {}
+        for face in faces:
+            for k in face.vertices:
+                mean[k] = mean.get(k, Vector())+face.normal*face.area
+        for face in faces:
+            ids = [data.loops[i].vertex_index for i in face.loop_indices]
+            normals = [mean[k].normalized() if worn else data.corner_normals[i].vector
+                       for i, k in zip(face.loop_indices, ids)]
+            bends = [0]
+            for i in range(len(ids)):
+                length = (data.vertices[ids[i]].co-data.vertices[ids[i-1]].co).length*100
+                if length > .5:
+                    bends.append(degrees(normals[i].angle(normals[i-1]))/length)
+            rows.append((max(bends), face.area))
+    rows.sort()
+    area = np.cumsum([a for _, a in rows])
+    return rows[int(np.searchsorted(area, area[-1]*.95))][0]
 
 
 def inspect(scene, d, h, data):
@@ -211,6 +244,12 @@ def inspect(scene, d, h, data):
         regression.append('floatingSignature')
     else:
         raise ValueError('No se detectó la tira despegada')
+    glass = {}
+    for key, parts in panes(objects).items():
+        glass[key] = dict(bendDegPerCm=glazing(parts, graph), meshBendDegPerCm=glazing(parts, graph, worn=True))
+    print('Vidrios', glass, flush=True)
+    check(all(q['bendDegPerCm'] < q['meshBendDegPerCm']*GLASS_BEND for q in glass.values()),
+          'Reflejo ondulado en los vidrios')
     rows = vc.run(data, inputs, h['coordinateSystem']['gltfExport']['matrixRows'], d['variants'])
     cameras = {}
     for cam in (ob for ob in objects if ob.type == 'CAMERA'):
@@ -278,6 +317,6 @@ def inspect(scene, d, h, data):
     return dict(objects=len(car.children_recursive)+1, meshes=len(geometry), base=base, evaluated=evaluated,
                 modifiers=modifiers, topology=issues, tireCollisions=collisions, centers=centers,
                 measurements=measurements, cameras=cameras, anchor=list(anchor),
-                signature=embedding, rearSignature=rear_embedding,
+                signature=embedding, glass=glass, rearSignature=rear_embedding,
                 bumperMargin=float(bumper_margin), valance=exposure,
                 rearSeamMargin=float(seam_clearance), rearSeamFixed=fixed_seam, arches=arches, negativeTests=regression)

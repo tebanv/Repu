@@ -7,9 +7,9 @@ import hashlib
 import json
 import bpy
 import numpy as np
-from math import degrees
 from mathutils import Vector
 from geometry import link
+from panels import fair, panes
 
 # Tono de arcilla → color lineal, metal, rugosidad, barniz, rugosidad del barniz.
 FINISH = {
@@ -124,58 +124,9 @@ def sky(world):
 
 
 def glaze(scene):
-    """Sombrear cada vidrio con una superficie cúbica ajustada. No mueve vértices.
-
-    En v019 el vidrio copia la piel y hereda la curva de los montantes: el reflejo
-    sale ondulado y dentado. Devuelve cuánto se apartan malla y normales del ajuste.
-    """
-    powers = [(i, j) for i in range(4) for j in range(4-i)]
-    panes = {'windshield': ('glass_windshield',), 'rear': ('glass_rear',)}
-    for side in ('left', 'right'):
-        panes['side_'+side] = tuple(f'glass_{k}_{side}' for k in ('front_side', 'rear_side', 'quarter'))
-    report = {}
-    for key, names in panes.items():
-        depth, across = (0, (1, 2)) if key.startswith('side') else (2, (0, 1))
-        out = Vector((0, 0, 0))
-        out[depth] = -1 if key.endswith('right') else 1
-        parts = [scene.objects[name] for name in names]
-        ids = [sorted({i for f in ob.data.polygons if f.normal.dot(out) > .3 for i in f.vertices}) for ob in parts]
-        points = np.array([ob.matrix_world @ ob.data.vertices[i].co for ob, group in zip(parts, ids) for i in group])
-        middle, scale = points.mean(0), np.ptp(points, 0).max()/2
-        flat = (points-middle)/scale
-        base = np.stack([flat[:, across[0]]**i*flat[:, across[1]]**j for i, j in powers], 1)
-        fit = np.linalg.lstsq(base, flat[:, depth], rcond=None)[0]
-        gap = np.abs(base @ fit-flat[:, depth])*scale*1000
-
-        def normal(point):
-            u, v = ((point[k]-middle[k])/scale for k in across)
-            value = Vector((0, 0, 0))
-            value[depth] = 1
-            value[across[0]] = -sum(c*i*u**(i-1)*v**j for c, (i, j) in zip(fit, powers) if i)
-            value[across[1]] = -sum(c*j*u**i*v**(j-1) for c, (i, j) in zip(fit, powers) if j)
-            return value.normalized()*out[depth]
-
-        turns = []
-        for ob in parts:
-            data = ob.data
-            for mod in [m for m in ob.modifiers if m.type == 'WEIGHTED_NORMAL']:
-                ob.modifiers.remove(mod)
-            data.set_sharp_from_angle(angle=.6)
-            normals = [n.vector.copy() for n in data.corner_normals]
-            for face in data.polygons:
-                if face.normal.dot(normal(ob.matrix_world @ face.center)) < .85:
-                    continue
-                turns.append((degrees(face.normal.angle(normal(ob.matrix_world @ face.center))), face.area))
-                for i in face.loop_indices:
-                    target = normal(ob.matrix_world @ data.vertices[data.loops[i].vertex_index].co)
-                    normals[i] = target
-            data.normals_split_custom_set(normals)
-        turns.sort()
-        half = np.cumsum([area for _, area in turns])
-        within = turns[int(np.searchsorted(half, half[-1]*.95))][0]
-        report[key] = dict(meshGapMm=dict(max=round(float(gap.max()), 2), p95=round(float(np.percentile(gap, 95)), 2)),
-                           facetTurnDegP95=round(within, 2))
-    return report
+    """Vidrios de un maestro anterior a v020. Los nuevos ya salen sombreados del generador."""
+    return {key: json.loads(parts[0]['glassFit']) if 'glassFit' in parts[0] else fair(parts)
+            for key, parts in panes(scene.objects).items()}
 
 
 def hero(scene):

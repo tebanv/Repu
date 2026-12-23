@@ -3,8 +3,8 @@ from math import cos, sin, pi
 import bpy
 from geometry import box, clay, link, loft, mix, oval, ramp, steps
 from mathutils import Vector
-from panels import (Layer, Skin, balance, carve, contour, cutter, drape, frame_ring, groove, inlay, path,
-                    pocket, refine, ribbon, rounded, subtract)
+from panels import (Layer, Skin, balance, carve, contour, cutter, drape, fair, frame_ring, groove, inlay,
+                    panes, path, pocket, refine, ribbon, rounded, subtract)
 from surface import skin as build_skin
 from wheel_arch import recesses, finish
 
@@ -168,6 +168,8 @@ def glazing(skin, groups, cuts):
             ('glass_quarter', cut(1.106), None, glass, -.0155, -.0080, GLASS)]:
         pair(inlay, skin, name, group, 'left', divide(SIDE_GLASS, lo, hi), low, high, tone,
              gap=.008 if 'glass' in name else .001, step=.03)
+    for parts in panes(bpy.data.objects).values():
+        fair(parts)
 
 
 def divide(line, low, high):

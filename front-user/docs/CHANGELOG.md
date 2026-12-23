@@ -8,7 +8,7 @@
 ## 2026-12-22 — Landing · Comparación cinematográfica del automóvil B, 0.5.6-D.3
 
 - `cinematic_study.py` y `cinematic.py`: ambas batallas de v019 con pintura oscura provisional y luz, cámaras, materiales y ruedas idénticos. [Método, hallazgos y límites](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). Aprobada por el propietario.
-- Los reflejos revelan cristales ondulados en v019. El estudio corrige sus normales en memoria. El maestro no cambia.
+- Los reflejos revelan cristales ondulados en v019. [v020](../design/landing/automobile/scripts/README.md#cristales-corregidos--v020) los corrige sin mover la malla, con un control automático. Maestro aprobado y galería de Git renovada.
 
 ## 2026-12-22 — Landing · Piel nueva del automóvil B, 0.5.6-D.2
 
@@ -18,7 +18,7 @@
 - Frente y costado aprobados. Cola rehecha y aprobada como base: pilotos empotrados, repisa, alerón, luneta, juntas y difusor.
 - v019 aprobada: reflejos continuos en el paso delantero, capó y repisa con más relieve, ópticas con fondo, tornillos, dibujo de neumático y limpialuneta.
 - Sin tope rígido de triángulos en el maestro. [Presupuesto orientativo y mediciones](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md#3-presupuesto-geométrico).
-- [Galería de Git](../design/landing/automobile/previews/README.md) renovada con v019. El estado de aprobación consta solo en el plan.
+- [Galería de Git](../design/landing/automobile/previews/README.md) renovada. El estado de aprobación consta solo en el plan.
 - Batalla `extendedWheelbase` de 2,68 m elegida y registrada en el contrato (`selectedVariant`).
 - Corregida la comparación de batallas: la junta de la puerta trasera se mide también fija. La estándar invade el relieve 28,86 mm. [Método](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019).
 

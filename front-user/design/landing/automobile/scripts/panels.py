@@ -4,7 +4,8 @@ Cada pieza parte de un contorno plano. Se proyecta sobre la carrocería y se
 desplaza según su normal, de modo que vidrio, faro o toma heredan la
 curvatura en lugar de apoyarse como una caja.
 """
-from math import cos, pi, sin
+import json
+from math import cos, degrees, pi, sin
 import bmesh
 import bpy
 import numpy as np
@@ -281,6 +282,69 @@ def cutter(ob):
     ob.display_type = 'WIRE'
     ob.hide_set(True)
     return ob
+
+
+def panes(objects):
+    """Paños de vidrio. Cada costado forma una sola superficie bajo los montantes."""
+    groups = {'windshield': ('glass_windshield',), 'rear': ('glass_rear',)}
+    for side in ('left', 'right'):
+        groups['side_'+side] = tuple(f'glass_{k}_{side}' for k in ('front_side', 'rear_side', 'quarter'))
+    return {key: [objects[name] for name in names] for key, names in groups.items()}
+
+
+def outward(name):
+    """Eje y sentido exterior de un vidrio."""
+    side = name.endswith(('_left', '_right'))
+    return (0, (1, 2), -1 if name.endswith('_right') else 1) if side else (2, (0, 1), 1)
+
+
+def fair(parts):
+    """Sombrear un paño con una superficie cúbica ajustada. No mueve vértices.
+
+    El vidrio copia la piel y hereda la curva de los montantes. Con esas normales
+    el reflejo sale ondulado y dentado. Devuelve cuánto se aparta la malla.
+    """
+    bpy.context.view_layer.update()
+    powers = [(i, j) for i in range(4) for j in range(4-i)]
+    depth, across, sign = outward(parts[0].name)
+    points = np.array([ob.matrix_world @ ob.data.vertices[i].co for ob in parts
+                       for i in sorted({i for f in ob.data.polygons if f.normal[depth]*sign > .3 for i in f.vertices})])
+    middle, scale = points.mean(0), np.ptp(points, 0).max()/2
+    flat = (points-middle)/scale
+    base = np.stack([flat[:, across[0]]**i*flat[:, across[1]]**j for i, j in powers], 1)
+    fit = np.linalg.lstsq(base, flat[:, depth], rcond=None)[0]
+    gap = np.abs(base @ fit-flat[:, depth])*scale*1000
+
+    def normal(point):
+        u, v = ((point[k]-middle[k])/scale for k in across)
+        value = Vector((0, 0, 0))
+        value[depth] = 1
+        value[across[0]] = -sum(c*i*u**(i-1)*v**j for c, (i, j) in zip(fit, powers) if i)
+        value[across[1]] = -sum(c*j*u**i*v**(j-1) for c, (i, j) in zip(fit, powers) if j)
+        return value.normalized()*sign
+
+    turns = []
+    for ob in parts:
+        data = ob.data
+        for mod in [m for m in ob.modifiers if m.type == 'WEIGHTED_NORMAL']:
+            ob.modifiers.remove(mod)
+        data.set_sharp_from_angle(angle=.6)
+        normals = [n.vector.copy() for n in data.corner_normals]
+        for face in data.polygons:
+            target = normal(ob.matrix_world @ face.center)
+            if face.normal.dot(target) < .85:
+                continue
+            turns.append((degrees(face.normal.angle(target)), face.area))
+            for i in face.loop_indices:
+                normals[i] = normal(ob.matrix_world @ data.vertices[data.loops[i].vertex_index].co)
+        data.normals_split_custom_set(normals)
+    turns.sort()
+    area = np.cumsum([a for _, a in turns])
+    report = dict(meshGapMm=dict(max=round(float(gap.max()), 2), p95=round(float(np.percentile(gap, 95)), 2)),
+                  facetTurnDegP95=round(turns[int(np.searchsorted(area, area[-1]*.95))][0], 2))
+    for ob in parts:
+        ob['glassFit'] = json.dumps(report)
+    return report
 
 
 def inlay(skin, name, parent, frame, line, low, high, tone, *, gap=0, edge=.0015, step=.03):

@@ -8,7 +8,7 @@ tool=design/landing/automobile/scripts/build_automobile.py
 python3 -B "$tool" build --variant extendedWheelbase
 ```
 
-El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v019` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
+El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v020` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
 
 ```bash
 read -r -p "Versión reservada (vNNN) " v
@@ -33,7 +33,7 @@ python3 -B "$tool" previews --version "$v"
 
 ## D.2 · Piel nueva · v019
 
-Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto aprobado en v019 el 2026-12-22, que es la versión de la galería de Git. Las ocho vistas están en `renders/v019` de la raíz externa, el estudio de pasos en `validation/wheel-arches/v019` y las comparaciones entre versiones en `validation/comparisons`. Las imágenes traseras de esa carpeta añaden una luz posterior de diagnóstico, porque el estudio común deja la cola en sombra.
+Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto aprobado en v019 el 2026-12-22, sustituido después por [v020](#cristales-corregidos--v020), que es la versión de la galería de Git. Las ocho vistas están en `renders/v019` de la raíz externa, el estudio de pasos en `validation/wheel-arches/v019` y las comparaciones entre versiones en `validation/comparisons`. Las imágenes traseras de esa carpeta añaden una luz posterior de diagnóstico, porque el estudio común deja la cola en sombra.
 
 **Cambio de construcción.** En D.1 la carrocería era una pila de secciones horizontales que capó, hombro y faros cruzaban en diagonal. Ahora las aristas siguen esas líneas y Catmull-Clark reparte la curvatura entre ellas. Parabrisas, luneta, ventanillas, faros, tomas, pilotos y placa son huecos reales en la chapa. Las juntas son surcos de 4,2 mm. El habitáculo queda vacío para el vidrio translúcido de E. El faldón oscuro termina en una arista de la malla.
 
@@ -42,7 +42,7 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 | Extendida, elegida | 12,12 mm | 12,12 mm | 115,06 mm | 215 318 | 220 008 | 429 980 |
 | Estándar | 12,16 mm | −28,86 mm | 151,44 mm | 215 714 | 220 364 | 430 772 |
 
-**Corrección del método, 2026-12-22.** El [diseño](../documentation/AUTOMOBILE-B-DESIGN.md) exige comparar las batallas con la misma junta. Desde D.2 `body.py` la desplazaba con el eje, y los 12 mm de la estándar eran consecuencia de acortar la puerta 60 mm. Con la puerta fija, 348 de los 680 vértices del negativo entran en el relieve. No llegan al hueco de la rueda, que queda a unos 26 mm. La estándar exigiría rediseñar la puerta. `checks.py` informa ambas medidas (`rearSeamMargin`, `rearSeamFixed`) y rechaza que la batalla elegida, `selectedVariant` del contrato, adapte la junta. La medición es de ensayo sobre la construcción en memoria. Entrará en `geometry.json` con la próxima versión.
+**Corrección del método, 2026-12-22.** El [diseño](../documentation/AUTOMOBILE-B-DESIGN.md) exige comparar las batallas con la misma junta. Desde D.2 `body.py` la desplazaba con el eje, y los 12 mm de la estándar eran consecuencia de acortar la puerta 60 mm. Con la puerta fija, 348 de los 680 vértices del negativo entran en el relieve. No llegan al hueco de la rueda, que queda a unos 26 mm. La estándar exigiría rediseñar la puerta. `checks.py` informa ambas medidas (`rearSeamMargin`, `rearSeamFixed`) y rechaza que la batalla elegida, `selectedVariant` del contrato, adapte la junta.
 
 **Reproducir v019.** El maestro no cambia. Sus huellas corresponden al generador del commit `262788d`, y desde este ajuste `build_automobile.py` pide otra versión. La portada de la galería se regeneró desde su manifiesto para retirar un estado de aprobación fijo. Su huella ya no coincide con `production.json`. Las imágenes y los manifiestos sí.
 
@@ -70,6 +70,22 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 
 **Límites.** La prueba con pintura es un diagnóstico de reflejos, no el material de E. El remate del labio de los pasos junto al estribo conserva un escalón de color de pocos milímetros, visible solo de muy cerca. Detrás de los radios hay un fondo oscuro, sin disco ni pinza de freno. v014 y v015 no superaron la validación de la batalla estándar (anchura y junta trasera) y se conservan como intentos.
 
+## Cristales corregidos · v020
+
+Maestro aprobado el 2026-12-22. `fair` en `panels.py` ajusta una superficie cúbica a cada paño (parabrisas, luneta y un paño por costado) y sombrea el vidrio con sus normales. No mueve vértices. Comparadas pieza a pieza con v019, las 247 mallas, cámaras, luces y vacíos coinciden en geometría y posición, y solo cambian las normales de los ocho vidrios. Los triángulos no varían en ninguna batalla.
+
+`checks.py` mide cuánto gira el sombreado por centímetro de vidrio, al 95 % del área, y exige al menos un 30 % menos que la misma malla sin corregir. El criterio es relativo porque cada vidrio tiene su propia curva. El control rechaza v019.
+
+| Paño | Sin corregir, igual que v019 | v020 |
+|---|---:|---:|
+| Parabrisas | 0,85 °/cm | 0,19 °/cm |
+| Luneta | 1,18 °/cm | 0,62 °/cm |
+| Costados | 1,85 °/cm | 1,03 °/cm |
+
+La medición de la junta con la puerta fija ya consta en `geometry.json` de v020: 12,12 mm en la extendida y −28,86 mm en la estándar.
+
+**Límite.** La malla conserva su forma y se aparta del ajuste hasta 18 mm en la luneta. Con vidrio opaco no se aprecia. Al hacerlo translúcido en E hay que comprobar la refracción.
+
 ## D.3 · Comparación cinematográfica · v019, toma 02
 
 Aprobada el 2026-12-22. `python3 -B design/landing/automobile/scripts/cinematic_study.py v019` abre el maestro aprobado sin guardarlo, construye la batalla estándar en memoria y viste ambas con la misma escena nocturna de `cinematic.py`. Cada ejecución crea `validation/cinematic/$v/take-NN` en la raíz externa, con originales, láminas `sheet-*`, registros y `study.json`. Tarda unos tres minutos.
@@ -78,7 +94,7 @@ Aprobada el 2026-12-22. `python3 -B design/landing/automobile/scripts/cinematic_
 - **Qué es provisional.** Pintura azul grafito satinada, cristal opaco, pavimento húmedo y nueve luces de área. Los materiales y los estados de luz definitivos pertenecen a E. El entorno pertenece a F.
 - **Vistas.** Extendida: 01, 02 y 07 en escritorio y móvil, 01 en tableta y horizontal compacto, perfil, tres cuartos trasero, detalle del paso trasero y el ángulo de la lámina conceptual. Estándar: 01, perfil y tres cuartos trasero.
 
-**Defecto encontrado en los cristales.** En v019 cada vidrio copia la piel y hereda la curva de los montantes. En arcilla no se aprecia. Con reflejos, los bordes salen ondulados y dentados (toma 01). `glaze` ajusta una superficie cúbica por paño y corrige solo las normales, en memoria. La malla se aparta de ese ajuste hasta 9,4 mm en el parabrisas, 17,1 mm en los costados y 18,2 mm en la luneta. La corrección permanente exige otra versión del maestro.
+**Defecto encontrado en los cristales.** En v019 cada vidrio copia la piel y hereda la curva de los montantes. En arcilla no se aprecia. Con reflejos, los bordes salen ondulados y dentados (toma 01). El estudio ajusta una superficie cúbica por paño y corrige solo las normales, en memoria. La malla se aparta de ese ajuste hasta 9,4 mm en el parabrisas, 17,1 mm en los costados y 18,2 mm en la luneta. La corrección permanente está en [v020](#cristales-corregidos--v020).
 
 **Diferencias con el concepto.** El reflejo del parabrisas sigue siendo un arco y no una diagonal recta. La esquina delantera y las puertas son más redondas, por lo que los brillos resultan más anchos. Los retrovisores son menores. La pintura no tiene grano metálico y el filo de luz del techo es más tenue.
 
