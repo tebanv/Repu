@@ -70,6 +70,25 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 
 **Límites.** La prueba con pintura es un diagnóstico de reflejos, no el material de E. El remate del labio de los pasos junto al estribo conserva un escalón de color de pocos milímetros, visible solo de muy cerca. Detrás de los radios hay un fondo oscuro, sin disco ni pinza de freno. v014 y v015 no superaron la validación de la batalla estándar (anchura y junta trasera) y se conservan como intentos.
 
+## D.4 · Validación técnica y artística · v020
+
+Pendiente de revisión del propietario. `python3 -B design/landing/automobile/scripts/studies/acceptance.py v020` renderiza en arcilla las doce combinaciones de 01, 02 y 07 con las cuatro familias, y la silueta con alfa de esas cámaras y de las cuatro vistas planas. Escribe en `validation/acceptance/$v/take-NN` de la raíz externa y tarda un minuto y medio. Está en una subcarpeta para no alterar la huella del generador.
+
+| Criterio de D | Resultado en v020 |
+|---|---|
+| Ruedas apoyadas | Error de contacto de 0,0 mm en las cuatro |
+| Sin cortes en ningún encuadre | 54 de 54, medidos sobre los píxeles de la silueta. Margen mínimo a la zona segura de 6,5 px (07 en 320 × 568) |
+| Titular calculado sin tocar el carro | 54 de 54. Separación mínima de 17,1 px (02 en 320 × 568). Falta la tipografía real, en F |
+| Anclaje visible y libre en 01 y 07 | Rayo libre en las doce cámaras. Punta encendida en las ocho tomas nocturnas narrativas |
+| Silueta frente a la lámina | Coincidencia de área de 94,6 % en perfil, 94,4 % de frente, 93,9 % por detrás y 89,7 % en planta |
+| Recuperación | Reconstruido en memoria desde el commit `e8fad2f`, coincide con el maestro en los 247 objetos (mallas, cámaras, luces y vacíos), normales incluidas |
+
+**Cómo leer la silueta.** Cada vista se normaliza a su propia caja, así que el porcentaje mide el dibujo y no la proporción. La proporción difiere por contrato: largo entre alto es 2,86 frente a 2,56 en la lámina, y rueda entre largo 16,4 % frente a 18,8 %. En `sheet-silhouettes.png` el azul es solo del modelo y el rojo solo de la lámina.
+
+**Juicio artístico.** El carro se reconoce como la propuesta B en perfil y en tres cuartos delantero. Diferencias que quedan: cola más recogida sobre el parachoques, esquinas traseras más cuadradas en planta, cabina algo más ancha de frente y retrovisores redondeados. Ninguna impide pasar a materiales.
+
+**Condiciones abiertas.** En 568 × 320 con controles ampliados se necesita flujo normal (`--stress`). La refracción de los vidrios se revisa en E. Los maestros siguen sin respaldo fuera del equipo.
+
 ## Cristales corregidos · v020
 
 Maestro aprobado el 2026-12-22. `fair` en `panels.py` ajusta una superficie cúbica a cada paño (parabrisas, luneta y un paño por costado) y sombrea el vidrio con sus normales. No mueve vértices. Comparadas pieza a pieza con v019, las 247 mallas, cámaras, luces y vacíos coinciden en geometría y posición, y solo cambian las normales de los ocho vidrios. Los triángulos no varían en ninguna batalla.

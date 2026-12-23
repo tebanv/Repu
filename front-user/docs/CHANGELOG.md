@@ -5,6 +5,10 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-22 — Landing · Validación del automóvil B, 0.5.6-D.4
+
+- `studies/acceptance.py` contrasta v020 con la lámina y con los 54 encuadres sobre píxeles. [Resultados, juicio y condiciones](../design/landing/automobile/scripts/README.md#d4--validación-técnica-y-artística--v020). Pendiente de aprobación.
+
 ## 2026-12-22 — Landing · Comparación cinematográfica del automóvil B, 0.5.6-D.3
 
 - `cinematic_study.py` y `cinematic.py`: ambas batallas de v019 con pintura oscura provisional y luz, cámaras, materiales y ruedas idénticos. [Método, hallazgos y límites](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). Aprobada por el propietario.
