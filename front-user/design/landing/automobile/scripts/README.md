@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, y comparación D.3
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -69,6 +69,18 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 | Lámina de referencia | — | — | ≈ 18,8 % |
 
 **Límites.** La prueba con pintura es un diagnóstico de reflejos, no el material de E. El remate del labio de los pasos junto al estribo conserva un escalón de color de pocos milímetros, visible solo de muy cerca. Detrás de los radios hay un fondo oscuro, sin disco ni pinza de freno. v014 y v015 no superaron la validación de la batalla estándar (anchura y junta trasera) y se conservan como intentos.
+
+## D.3 · Comparación cinematográfica · v019, toma 02
+
+Aprobada el 2026-12-22. `python3 -B design/landing/automobile/scripts/cinematic_study.py v019` abre el maestro aprobado sin guardarlo, construye la batalla estándar en memoria y viste ambas con la misma escena nocturna de `cinematic.py`. Cada ejecución crea `validation/cinematic/$v/take-NN` en la raíz externa, con originales, láminas `sheet-*`, registros y `study.json`. Tarda unos tres minutos.
+
+- **Qué se fija.** El estudio compara luces, cámaras, materiales, ruedas y ajustes de render entre batallas y falla si algo difiere. También comprueba la huella del maestro, que ningún vértice se mueva al vestir la escena, el anclaje visible en 01, 02 y 07 y el trazado en la RTX 5050.
+- **Qué es provisional.** Pintura azul grafito satinada, cristal opaco, pavimento húmedo y nueve luces de área. Los materiales y los estados de luz definitivos pertenecen a E. El entorno pertenece a F.
+- **Vistas.** Extendida: 01, 02 y 07 en escritorio y móvil, 01 en tableta y horizontal compacto, perfil, tres cuartos trasero, detalle del paso trasero y el ángulo de la lámina conceptual. Estándar: 01, perfil y tres cuartos trasero.
+
+**Defecto encontrado en los cristales.** En v019 cada vidrio copia la piel y hereda la curva de los montantes. En arcilla no se aprecia. Con reflejos, los bordes salen ondulados y dentados (toma 01). `glaze` ajusta una superficie cúbica por paño y corrige solo las normales, en memoria. La malla se aparta de ese ajuste hasta 9,4 mm en el parabrisas, 17,1 mm en los costados y 18,2 mm en la luneta. La corrección permanente exige otra versión del maestro.
+
+**Diferencias con el concepto.** El reflejo del parabrisas sigue siendo un arco y no una diagonal recta. La esquina delantera y las puertas son más redondas, por lo que los brillos resultan más anchos. Los retrovisores son menores. La pintura no tiene grano metálico y el filo de luz del techo es más tenue.
 
 ## D.1.1 · Pasos de rueda · v013
 

@@ -5,6 +5,11 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-22 — Landing · Comparación cinematográfica del automóvil B, 0.5.6-D.3
+
+- `cinematic_study.py` y `cinematic.py`: ambas batallas de v019 con pintura oscura provisional y luz, cámaras, materiales y ruedas idénticos. [Método, hallazgos y límites](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). Aprobada por el propietario.
+- Los reflejos revelan cristales ondulados en v019. El estudio corrige sus normales en memoria. El maestro no cambia.
+
 ## 2026-12-22 — Landing · Piel nueva del automóvil B, 0.5.6-D.2
 
 - D.1.1 aprobada. La carrocería se rehace con una jaula que sigue las líneas de carácter, huecos reales y piezas que heredan la curvatura. [Construcción, mediciones y límites](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019) de v019 en ambas batallas.
