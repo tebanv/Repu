@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "A",
+  "slug": "silent-graphite",
+  "title": "Silent Graphite",
+  "concept": "Elegancia oscura y tecnología silenciosa. Azul acero, grandes zonas en penumbra, contorno superior fino y un reflejo largo y suave en el capó.",
+  "lights": [
+    {
+      "name": "a_roof_contour",
+      "kind": "area",
+      "role": "Contorno superior: línea fina y continua sobre techo y alerón",
+      "size": [
+        11.0,
+        0.18
+      ],
+      "power": 14,
+      "color": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.25,
+          0.35,
+          1.45
+        ],
+        "distance": 11.0
+      },
+      "spread": 40
+    },
+    {
+      "name": "a_hood_soft",
+      "kind": "area",
+      "role": "Reflejo suave y alargado del capó, de borde a parabrisas",
+      "size": [
+        3.4,
+        0.45
+      ],
+      "power": 5,
+      "color": [
+        0.74,
+        0.83,
+        1.0
+      ],
+      "spread": 40,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.3,
+          -1.45,
+          0.93
+        ],
+        "distance": 5.5
+      }
+    },
+    {
+      "name": "a_shoulder_line",
+      "kind": "area",
+      "role": "Línea lateral limpia a lo largo del hombro",
+      "size": [
+        12,
+        0.2
+      ],
+      "power": 10,
+      "color": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.88,
+          0.0,
+          1.0
+        ],
+        "distance": 9.0
+      },
+      "spread": 40
+    },
+    {
+      "name": "a_face_fill",
+      "kind": "area",
+      "role": "Relleno mínimo del frontal para leer faro y parrilla cerrada",
+      "size": [
+        3.0,
+        0.9
+      ],
+      "power": 4,
+      "color": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "spread": 40,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.4,
+          -2.05,
+          0.55
+        ],
+        "distance": 6.0
+      }
+    },
+    {
+      "name": "a_wheel_kick",
+      "kind": "area",
+      "role": "Lectura sutil de radios y flanco",
+      "size": [
+        0.9,
+        0.35
+      ],
+      "power": 3,
+      "color": [
+        0.72,
+        0.82,
+        1.0
+      ],
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.93,
+          -1.23,
+          0.45
+        ],
+        "distance": 3.5
+      },
+      "spread": 40
+    },
+    {
+      "name": "a_back_rim",
+      "kind": "area",
+      "role": "Contraluz alto: separa techo, alerón y cola del fondo",
+      "size": [
+        4.0,
+        0.5
+      ],
+      "power": 40,
+      "color": [
+        0.66,
+        0.78,
+        1.0
+      ],
+      "spread": 45,
+      "position": [
+        -1.5,
+        7.5,
+        4.5
+      ],
+      "target": [
+        0.3,
+        0.8,
+        1.2
+      ]
+    },
+    {
+      "name": "a_pavement_pool",
+      "kind": "area",
+      "role": "Charco de luz acero solo sobre el pavimento: sombra de contacto y reflejo húmedo contenido",
+      "size": [
+        5.0,
+        3.0
+      ],
+      "power": 60,
+      "color": [
+        0.7,
+        0.8,
+        1.0
+      ],
+      "spread": 60,
+      "receive": "pavementOnly",
+      "position": [
+        0.3,
+        0.6,
+        5.0
+      ],
+      "target": [
+        0.3,
+        0.6,
+        0.0
+      ]
+    }
+  ],
+  "flags": [],
+  "panels": []
+}

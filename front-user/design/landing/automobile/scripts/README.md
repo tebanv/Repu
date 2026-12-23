@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, y comparación D.3
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudio E.1
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -70,9 +70,27 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 
 **Límites.** La prueba con pintura es un diagnóstico de reflejos, no el material de E. El remate del labio de los pasos junto al estribo conserva un escalón de color de pocos milímetros, visible solo de muy cerca. Detrás de los radios hay un fondo oscuro, sin disco ni pinza de freno. v014 y v015 no superaron la validación de la batalla estándar (anchura y junta trasera) y se conservan como intentos.
 
+## E.1 · Iluminación cinematográfica y superficies · v020
+
+Estudio de 0.5.6-E.1, pendiente de elección del propietario. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1.md) · [Galería](../previews/lighting/README.md). Abre el maestro v020 limpio en un proceso de Blender por propuesta y no lo guarda. Comprueba el SHA-256 del maestro antes y después, y en cada proceso la huella de vértices, normales de los cristales y modificadores.
+
+```bash
+export REPU_ASSETS_ROOT="${REPU_ASSETS_ROOT:-$HOME/Projects/Repu-Assets}"
+tool=design/landing/automobile/scripts/studies/lighting.py
+python3 -B "$tool" v020 --quality calibration --shots 01-desktop concept --proposals A   # iteración rápida
+python3 -B "$tool" v020 --quality review --diagnostics                                    # toma completa
+python3 -B design/landing/automobile/scripts/studies/lighting_report.py "$REPU_ASSETS_ROOT/landing/automobile/validation/lighting/v020/take-NN" gallery
+```
+
+- Configuración declarativa en `studies/lighting/`: `common.json` (materiales, mundo, pavimento, cámaras de inspección, tomas y calidad), una propuesta por archivo y `diagnostics.json`. Cambiar luz no exige tocar código.
+- Cada ejecución crea `validation/lighting/v020/take-NN` y nunca reescribe una anterior. `take.json` registra estado (`calibration`, `complete` o `incomplete`), commit, hashes de scripts y configuraciones, SHA del maestro antes y después, trabajos con backend, dispositivo real del log, tiempo y pico de memoria de GPU, y el SHA de cada PNG. Cada `job-*.json` guarda las fuentes resueltas, materiales, huella de cámaras y de render.
+- Orden: máscaras (silueta, ruedas, pieza de la firma y cristales), A, B, C y diagnóstico. Cada trabajo prueba OptiX y pasa a CUDA solo si falla el dispositivo; un error del script detiene la toma. Exige una línea `Path tracing on:` con la RTX 5050 y el backend usado por imagen.
+- `lighting_report.py` corre en Python del sistema: métricas con máscaras, recortes de viewport con el `objectPosition` del contrato, láminas con rótulos fuera de la imagen y galería WebP.
+- Tomas: `take-01`–`take-10` son calibración a 40 % y 96 muestras; `take-03` y `take-09` quedaron incompletas por errores del script (ver su `incomplete.json`). `take-11` es la primera revisión completa; `take-12` repite la revisión con los scripts finales y alimenta la galería.
+
 ## D.4 · Validación técnica y artística · v020
 
-Pendiente de revisión del propietario. `python3 -B design/landing/automobile/scripts/studies/acceptance.py v020` renderiza en arcilla las doce combinaciones de 01, 02 y 07 con las cuatro familias, y la silueta con alfa de esas cámaras y de las cuatro vistas planas. Escribe en `validation/acceptance/$v/take-NN` de la raíz externa y tarda un minuto y medio. Está en una subcarpeta para no alterar la huella del generador.
+**Aprobada por el propietario el 2026-12-23.** v020 es el maestro de arcilla aprobado y cierra 0.5.6-D. Su SHA-256 es `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42` y no debe modificarse; las fases siguientes lo abren sin guardar. `python3 -B design/landing/automobile/scripts/studies/acceptance.py v020` renderiza en arcilla las doce combinaciones de 01, 02 y 07 con las cuatro familias, y la silueta con alfa de esas cámaras y de las cuatro vistas planas. Escribe en `validation/acceptance/$v/take-NN` de la raíz externa y tarda un minuto y medio. Está en una subcarpeta para no alterar la huella del generador.
 
 | Criterio de D | Resultado en v020 |
 |---|---|
@@ -87,7 +105,23 @@ Pendiente de revisión del propietario. `python3 -B design/landing/automobile/sc
 
 **Juicio artístico.** El carro se reconoce como la propuesta B en perfil y en tres cuartos delantero. Diferencias que quedan: cola más recogida sobre el parachoques, esquinas traseras más cuadradas en planta, cabina algo más ancha de frente y retrovisores redondeados. Ninguna impide pasar a materiales.
 
-**Condiciones abiertas.** En 568 × 320 con controles ampliados se necesita flujo normal (`--stress`). La refracción de los vidrios se revisa en E. Los maestros siguen sin respaldo fuera del equipo.
+**Condiciones abiertas.** En 568 × 320 con controles ampliados se necesita flujo normal (`--stress`). La refracción de los vidrios se revisa en E.3. El respaldo fuera del equipo sigue el [procedimiento de arquitectura §10](../documentation/AUTOMOBILE-B-ARCHITECTURE.md) y aún no se ha ejecutado.
+
+### Mejoras del validador al cerrar D.4
+
+Cambios acotados en `studies/acceptance.py`. No rediseñan la validación.
+
+- **Separación del titular.** `headline_clearance` exige, con valores sin redondear, que la distancia entre la caja de la silueta y la caja corregida del titular alcance el `gapPx` del contrato, además de no solaparse. No hay tolerancia de rasterización: la caja de píxeles ya es conservadora (alfa > 8 incluye el antialiasing exterior), así que una tolerancia solo ocultaría fallos. Peor caso en v020: 17,1 px frente a 12,8 px exigidos en 02 a 320 × 568.
+- **Anclaje.** El pico de 7 × 7 se complementa con una máscara de la pieza emisiva (`light_running_left`, render con las demás mallas como holdout). En estado ON, el máximo debe caer sobre la pieza dilatada, su media superar 180 y al menos la mitad de los píxeles brillantes del contexto deben pertenecerle. El ancla debe quedar a 2,5 px o menos de la pieza. El rayo geométrico se mantiene. `ANCHOR_STATES` deja preparados OFF y FAILED_START como contrato; se implementan en E.4.
+- **Trazabilidad cinematográfica.** La toma D.3 ya no se elige por ser la última. `verify_take` comprueba nombre y ruta, `study.json`, versión y SHA-256 del maestro, el SHA de cada una de las ocho imágenes y la huella de cámaras. `--cinematic-take take-NN` fija una toma y se verifica antes de renderizar. Sin ella se usa la más reciente que pase, y el manifiesto lista las rechazadas con su motivo.
+- **Pruebas negativas.** `acceptance.py v020 --self-test [--take take-NN]` no abre Blender y ejecuta 23 casos sobre copias temporales: separación insuficiente sin solape, solape, toma de otro maestro (v019), imagen alterada, cámara incompatible, toma inexistente y, por vista, un reflejo especular fuera de la pieza y una máscara desplazada.
+
+| Toma de aceptación | Resultado |
+|---|---|
+| `take-03` | Completa. Selección automática de D.3 `take-01`. 54 de 54 encuadres y 8 de 8 anclajes |
+| `take-04` | Incompleta y marcada en `incomplete.json`: una toma explícita inexistente se rechazaba después de renderizar. Corregido |
+| `take-05` | Completa con `--cinematic-take take-01` explícita |
+
 
 ## Cristales corregidos · v020
 

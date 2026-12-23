@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "id": "C",
+  "slug": "midnight-sculpture",
+  "title": "Midnight Sculpture",
+  "concept": "Lectura escultórica y asimétrica. Fuentes laterales y traseras dominantes, reflejos fragmentados por banderas y gradientes de gran escala que sugieren una arquitectura fuera de cámara.",
+  "lights": [
+    {
+      "name": "c_side_wall",
+      "kind": "area",
+      "role": "Muro luminoso lateral: reflejo amplio de puertas y hombro",
+      "size": [
+        5.0,
+        2.2
+      ],
+      "power": 24,
+      "color": [
+        0.8,
+        0.86,
+        1.0
+      ],
+      "spread": 50,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.9,
+          0.3,
+          0.82
+        ],
+        "distance": 7.0
+      }
+    },
+    {
+      "name": "c_rear_top",
+      "kind": "area",
+      "role": "Contraluz superior dominante: techo, alerón y silueta",
+      "size": [
+        5.0,
+        1.0
+      ],
+      "power": 80,
+      "color": [
+        0.72,
+        0.82,
+        1.0
+      ],
+      "spread": 50,
+      "position": [
+        0.6,
+        6.5,
+        5.0
+      ],
+      "target": [
+        0.3,
+        1.0,
+        1.2
+      ]
+    },
+    {
+      "name": "c_rear_low_left",
+      "kind": "area",
+      "role": "Rasante trasera baja: arco trasero y neumático",
+      "size": [
+        1.2,
+        0.4
+      ],
+      "power": 110,
+      "color": [
+        0.62,
+        0.84,
+        1.0
+      ],
+      "spread": 60,
+      "position": [
+        5.0,
+        6.0,
+        0.6
+      ],
+      "target": [
+        0.9,
+        1.5,
+        0.55
+      ]
+    },
+    {
+      "name": "c_hood_slit",
+      "kind": "area",
+      "role": "Una sola rendija sobre el capó",
+      "size": [
+        3.6,
+        0.07
+      ],
+      "power": 10,
+      "color": [
+        0.8,
+        0.88,
+        1.0
+      ],
+      "roll": -8,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.25,
+          -1.4,
+          0.93
+        ],
+        "distance": 6.0
+      }
+    },
+    {
+      "name": "c_lens_kiss",
+      "kind": "area",
+      "role": "Destello mínimo en la lente para conservar el anclaje legible",
+      "size": [
+        0.6,
+        0.08
+      ],
+      "power": 2,
+      "color": [
+        0.7,
+        0.86,
+        1.0
+      ],
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.5,
+          -1.98,
+          0.74
+        ],
+        "distance": 3.0
+      }
+    },
+    {
+      "name": "c_pavement_rake",
+      "kind": "area",
+      "role": "Rasante lateral solo sobre el pavimento: franja de suelo iluminada desde fuera de cámara",
+      "size": [
+        1.0,
+        6.0
+      ],
+      "power": 140,
+      "color": [
+        0.72,
+        0.82,
+        1.0
+      ],
+      "spread": 50,
+      "receive": "pavementOnly",
+      "position": [
+        7.0,
+        2.5,
+        1.2
+      ],
+      "target": [
+        0.5,
+        1.0,
+        0.0
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "name": "c_slat_0",
+      "role": "Bandera: fragmenta el reflejo lateral",
+      "size": [
+        0.35,
+        3.4
+      ],
+      "attach": {
+        "light": "c_side_wall",
+        "fraction": 0.45,
+        "offset": [
+          -1.6,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "c_slat_1",
+      "role": "Bandera: fragmenta el reflejo lateral",
+      "size": [
+        0.25,
+        3.4
+      ],
+      "attach": {
+        "light": "c_side_wall",
+        "fraction": 0.45,
+        "offset": [
+          0.2,
+          0.0
+        ]
+      }
+    },
+    {
+      "name": "c_slat_2",
+      "role": "Bandera: fragmenta el reflejo lateral",
+      "size": [
+        0.45,
+        3.4
+      ],
+      "attach": {
+        "light": "c_side_wall",
+        "fraction": 0.45,
+        "offset": [
+          1.9,
+          0.0
+        ]
+      }
+    }
+  ],
+  "panels": [
+    {
+      "name": "c_backdrop_vertical",
+      "role": "Gradiente de gran escala: halo frío alto y descentrado que sugiere un muro fuera de cámara",
+      "size": [
+        44.0,
+        26.0
+      ],
+      "position": [
+        -12.0,
+        22.0,
+        7.0
+      ],
+      "target": [
+        2.0,
+        -2.0,
+        1.0
+      ],
+      "strength": 1.0,
+      "gradient": {
+        "type": "QUADRATIC_SPHERE",
+        "colors": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.012,
+              0.026,
+              0.058
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "name": "c_backdrop_glow",
+      "role": "Segundo gradiente: halo descentrado detrás de la cola",
+      "size": [
+        12.0,
+        8.0
+      ],
+      "position": [
+        -6.0,
+        14.0,
+        2.5
+      ],
+      "target": [
+        2.0,
+        -2.0,
+        1.0
+      ],
+      "strength": 1.0,
+      "gradient": {
+        "type": "QUADRATIC_SPHERE",
+        "colors": [
+          [
+            0.0,
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.01,
+              0.03,
+              0.064
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

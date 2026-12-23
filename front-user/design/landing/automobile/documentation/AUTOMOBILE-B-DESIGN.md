@@ -27,7 +27,7 @@ comercial concreto.
 | Cristales | Ahumados y continuos, con el pilar B oscurecido y sin cromados. |
 | Techo y cola | Alerón discreto que prolonga el techo. No sobresale de la silueta lateral. |
 | Laterales | Línea de hombro continua del faro al piloto, una segunda línea baja que sube hacia atrás y pasos de rueda integrados, sin molduras añadidas. |
-| Ruedas | Rines de cinco aspas, 18" (§4). Neumático visible, sin perfil bajo extremo. |
+| Ruedas | Rines de cinco aspas, 19″, neumático 225/45 R19 (§4). Neumático visible, sin perfil bajo extremo. |
 | Espejos y manijas | Espejos convencionales sobre la puerta. Manijas discretas, enrasadas o casi enrasadas. |
 | Firma delantera | Luz diurna (DRL) escalonada: tramo exterior alto que baja en un escalón hacia el centro. Su punta interior es el anclaje óptico (§6). |
 | Firma posterior | Pilotos horizontales que repiten el escalón del frente, para que delante y detrás se lean como una familia. |
@@ -65,6 +65,19 @@ Conservar los decimales de entrada y toda la precisión de cálculo. Las cifras 
 Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y trasero = Y delantero + batalla. Voladizo trasero = L/2 − Y trasero. Cada arco se centra en su rueda. El límite anterior del arco posterior pasa de Y 1,0125 a 1,0725 y el posterior de 1,7675 a 1,8275. Quedan 322,5 o 262,5 mm hasta la cola, 267,5 o 207,5 mm hasta ella desde el relieve. Revisar paso interno, caja del piloto y parachoques. El desplazamiento aumenta el espacio junto a la puerta trasera. En la corta, el relieve se acerca 60 mm a la junta y puede cruzarla. Congelar pilares, junta de referencia, cristales, línea de hombro, faldón, luz y cámara durante la comparación. Recortar el faldón en función del hueco. Después de elegir, resolver la junta y la continuidad bajo luz rasante.
 
 **Elegida `extendedWheelbase`, 2,68 m, por el propietario el 2026-12-22.** Conserva la puerta dibujada con 12,12 mm hasta el relieve. En la estándar la misma junta entra 28,86 mm en él, y evitarlo acorta la puerta 60 mm ([mediciones](../scripts/README.md#d2--piel-nueva--v019)). La estándar queda como referencia de control.
+
+**Decisiones consolidadas al aprobar D.4 el 2026-12-23.**
+
+| Decisión | Valor aprobado |
+|---|---|
+| Automóvil | B, maestro de arcilla `automobile-b-clay-v020.blend` |
+| Configuración | `extendedWheelbase`: batalla 2.680 mm, largo 4.180 mm |
+| Rueda | Rin de 19″, neumático 225/45 R19, diámetro exterior nominal 685 mm, holgura radial de 35 mm en el paso |
+| Geometría y proporciones | Aprobadas |
+| Cristales | Aprobada la corrección de normales de los ocho cristales de v020 |
+| Cámaras y `optical_anchor` | Aprobados para esta etapa |
+
+La batalla estándar se conserva solo como referencia histórica y de control. No vuelve a generarse para producción.
 
 La larga era la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás.
 

@@ -1,12 +1,14 @@
 # REPU — MAGNETIC WORLD
 ## Dirección creativa, experiencia inmersiva e implementación por fases
 
-> **Estado al 22 de diciembre de 2026.** Fase 0 completada. La 0.5.5
+> **Estado al 23 de diciembre de 2026.** Fase 0 completada. La 0.5.5
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
-> **D.1.1 y D.2 aprobadas.** Aprobados la arquitectura híbrida y el
-> almacenamiento externo. Planos v3 con rueda de 19″. Batalla extendida elegida. Sin implementación
-> ni mediciones web. La Fase 1 requiere G aprobada.
+> **0.5.6-D cerrada.** D.4 aprobada el 2026-12-23 con el maestro de arcilla
+> v020, batalla extendida de 2.680 mm y rueda de 19″. **0.5.6-E dividida en
+> E.1–E.5**; solo E.1, exploración de iluminación, está autorizada. Aprobados la arquitectura
+> híbrida y el almacenamiento externo. Sin implementación ni mediciones web.
+> La Fase 1 requiere G aprobada.
 >
 > **Referencia vigente.** El propietario aprobó la opción C para la narración
 > y la opción B para el automóvil. El guion de la §9 sustituye el storyboard
@@ -1527,7 +1529,7 @@ en la landing en la Fase 1.
 | 0.5.6-C | Arquitectura del modelo 3D y presupuesto geométrico | Formato de entrega, jerarquía, capas y presupuestos aprobados |
 | 0.5.6-C.1 | Auditoría independiente y refinamiento | Planos v2, pruebas matemáticas y condiciones para D |
 | 0.5.6-D | Construcción inicial en Blender | Modelo de volúmenes con cámaras y renders de arcilla |
-| 0.5.6-E | Carrocería, iluminación y materiales | Modelo maestro con superficies, luces y materiales finales |
+| 0.5.6-E | Carrocería, iluminación y materiales, en cinco entregas E.1–E.5 | Modelo maestro con superficies, luces y materiales finales |
 | 0.5.6-F | Validación cinematográfica en móvil y escritorio | Fotogramas de 01 y 07 por formato, con el titular encima |
 | 0.5.6-G | Optimización y exportación web | Recursos optimizados dentro del presupuesto y su manifiesto |
 
@@ -1708,7 +1710,7 @@ descrita abajo cubre el conjunto de D.
 | D.1.1 | Integración de los cuatro pasos de rueda, sus retornos y encuentros con faldón y parachoques | Aprobada el 2026-12-22. La galería v013 queda en el commit `6edc4aa` |
 | D.2 | Refinar volúmenes, carrocería, cristales, guardabarros y continuidad. Incluye la prueba de rueda de 19″ | Aprobada el 2026-12-22 en [v019](../design/landing/automobile/scripts/README.md#d2--piel-nueva--v019), con rueda de 19″. [Galería](../design/landing/automobile/previews/README.md) |
 | D.3 | Comparación cinematográfica manteniendo fijos luz, cámaras y ruedas | Aprobada el 2026-12-22 con la [toma 02 de v019](../design/landing/automobile/scripts/README.md#d3--comparación-cinematográfica--v019-toma-02). [v020](../design/landing/automobile/scripts/README.md#cristales-corregidos--v020) corrige solo los cristales y es el maestro aprobado |
-| D.4 | Validación técnica y artística. La batalla de 2,68 m quedó [elegida](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md) el 2026-12-22 | [Criterios cumplidos en v020](../design/landing/automobile/scripts/README.md#d4--validación-técnica-y-artística--v020), pendiente de aprobación |
+| D.4 | Validación técnica y artística. La batalla de 2,68 m quedó [elegida](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md) el 2026-12-22 | Aprobada el 2026-12-23. [v020](../design/landing/automobile/scripts/README.md#d4--validación-técnica-y-artística--v020) es el maestro de arcilla aprobado. Cierra 0.5.6-D |
 
 [Procedimiento y límites de D.1](../design/landing/automobile/scripts/README.md).
 Las vistas WebP son para revisión en Git. El maestro, los PNG y las
@@ -1735,6 +1737,21 @@ cuartos delantero y en perfil. Las ruedas apoyan en el suelo y no se
 cortan en ningún encuadre. El anclaje queda visible y libre en 01 y 07.
 
 ### 0.5.6-E — Carrocería, iluminación y materiales
+
+El propietario dividió E el 2026-12-23 en cinco entregas. Cada una tiene
+aprobación artística independiente y ninguna empieza sin autorización
+expresa. Todas parten del maestro de arcilla v020 sin modificarlo; las
+que cambien geometría o materiales producen un maestro nuevo con su
+propia versión. El objetivo, el trabajo, los entregables y la aceptación
+de abajo siguen siendo los de E completa.
+
+| Entrega | Alcance | Estado |
+|---|---|---|
+| E.1 | Cinematic Lighting & Surface Exploration. Tres propuestas de iluminación con materiales provisionales idénticos, diagnóstico de superficies y defectos clasificados | Autorizada el 2026-12-23. [Estudio en revisión](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) |
+| E.2 | Automotive Paint & Body Refinement. Pintura final, capa transparente y correcciones de superficie que salgan de E.1 | Sin autorizar |
+| E.3 | Glass, Wheels & Interior Materials. Cristal con refracción, rines, neumáticos, disco, pinza e interior | Sin autorizar |
+| E.4 | Optical Identity & Narrative Light States. Firma, faros, pilotos y los estados apagado, intento fallido y encendido | Sin autorizar |
+| E.5 | Cinematic Look Development Validation. Validación conjunta en las cámaras narrativas antes de F | Sin autorizar |
 
 **Objetivo.** Llevar el modelo a la calidad de referencia del proyecto.
 
@@ -2344,15 +2361,16 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-D.2 y D.3 están aprobadas. El maestro vigente es v020. D.4 espera la aprobación del propietario.
+0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 es el maestro de arcilla aprobado.
+E.1 entregó tres propuestas de iluminación y espera la elección del propietario.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Aprobar D.4 y autorizar E por separado.
-  La rueda de 19″ y `extendedWheelbase` quedaron elegidas en D.2. En E evaluar pintura y luz.
+- Elegir una dirección de luz de E.1 (A, B, C o una combinación descrita)
+  y autorizar E.2 por separado. E.3, E.4 y E.5 se autorizan cada una después.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

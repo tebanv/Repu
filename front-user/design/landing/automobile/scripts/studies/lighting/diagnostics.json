@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "note": "Diagnóstico de superficies independiente de las propuestas. Mismas cámaras de inspección, materiales sustituidos solo en este proceso.",
+  "zebra": {
+    "cameras": [
+      "e1_concept",
+      "e1_profile_left",
+      "study_rear_quarter",
+      "e1_front_detail",
+      "e1_rear_arch"
+    ],
+    "orientations": [
+      "horizontal",
+      "vertical"
+    ],
+    "bands": 18,
+    "chrome": {
+      "baseColor": [
+        0.92,
+        0.92,
+        0.92
+      ],
+      "metallic": 1.0,
+      "roughness": 0.02
+    },
+    "targets": [
+      "mat_e1_body_paint",
+      "mat_e1_glass_smoked"
+    ],
+    "percent": 60,
+    "samples": 64
+  },
+  "grazing": {
+    "cameras": [
+      "e1_profile_left",
+      "e1_rear_arch",
+      "e1_front_detail"
+    ],
+    "light": {
+      "size": [
+        0.4,
+        0.4
+      ],
+      "power": 2200,
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "position": [
+        1.35,
+        -9.0,
+        0.95
+      ],
+      "target": [
+        0.9,
+        2.0,
+        0.75
+      ]
+    },
+    "percent": 60,
+    "samples": 128
+  },
+  "sweep": {
+    "tracks": {
+      "overhead": {
+        "from": [
+          0.0,
+          -3.4,
+          4.0
+        ],
+        "to": [
+          0.0,
+          3.4,
+          4.0
+        ],
+        "size": [
+          6.0,
+          0.16
+        ],
+        "power": 220
+      },
+      "side": {
+        "from": [
+          5.0,
+          -3.0,
+          2.6
+        ],
+        "to": [
+          5.0,
+          3.0,
+          2.6
+        ],
+        "size": [
+          0.16,
+          5.0
+        ],
+        "power": 220
+      }
+    },
+    "positions": 6,
+    "cameras": [
+      "e1_concept",
+      "study_rear_quarter"
+    ],
+    "color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "percent": 67,
+    "samples": 64
+  }
+}

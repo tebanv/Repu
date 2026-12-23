@@ -239,7 +239,7 @@ El navegador puede compartir, promover o copiar superficies distintas. El ejempl
 
 ## 10. Fuentes y recuperación
 
-Raíz externa configurable aprobada. Usar `REPU_ASSETS_ROOT` solo para herramientas locales. Ejemplo de raíz expandida por el operador, `~/Projects/Repu-Assets/`. Sin rutas personales en código ni variable pública. Si falta o apunta al repositorio, detener la generación y explicar cómo configurarla. Dentro de esa raíz usar `landing/automobile/` con `blender/`, `renders/`, `materials/`, `validation/` (capturas, logs, comparaciones pesadas) y `exports/`. D.1 crea solo las ramas necesarias de maestro, renders y validación. Los respaldos independientes siguen pendientes de verificación.
+Raíz externa configurable aprobada. Usar `REPU_ASSETS_ROOT` solo para herramientas locales. Ejemplo de raíz expandida por el operador, `~/Projects/Repu-Assets/`. Sin rutas personales en código ni variable pública. Si falta o apunta al repositorio, detener la generación y explicar cómo configurarla. Dentro de esa raíz usar `landing/automobile/` con `blender/`, `renders/`, `materials/`, `validation/` (capturas, logs, comparaciones pesadas) y `exports/`. D.1 crea solo las ramas necesarias de maestro, renders y validación. Los respaldos independientes siguen pendientes de ejecución; el procedimiento para v020 está en §10.1.
 
 En Git bajo `design/landing/automobile/` conservar referencias, planos, documentación, validadores y `scripts/`. La [galería](../previews/README.md) mantiene un único conjunto WebP con manifiesto para revisión. No importar sus imágenes en la aplicación. En G publicar solo derivados optimizados aprobados en `public/landing/automobile/`, con nombre como `automobile-b-07-headlights-mobile-v1.avif`. Cambiar versión al cambiar contenido. Sin LFS. Revisar en D si conviene una defensa adicional en Git. `*.blend[0-9]` ya incluye `*.blend1`. Si se necesitan sufijos de varias cifras, una sola regla `*.blend[0-9]*` los cubre, aunque acepta cualquier continuación tras el primer dígito.
 
@@ -247,3 +247,53 @@ En Git bajo `design/landing/automobile/` conservar referencias, planos, document
 2. Mantener dos copias independientes adicionales, una fuera del equipo. Sincronización sola no constituye respaldo. Probar restauración en otra raíz y verificar hashes antes de abrir. Guardar también referencias visuales decisivas y logs de GPU.
 3. En otro equipo autorizado recuperar instantánea, configurar la raíz, comprobar herramientas y política GPU de [AGENTS.md](../../../../AGENTS.md), ejecutar validaciones y regenerar con scripts de la revisión. Registrar el dispositivo real de cada render. Si cambian GPU o versiones comparar además visualmente y no exigir igualdad binaria ciega.
 4. El manifiesto de salida vinculará `sourceVersion`, `file`, `bytes`, `sha256`, `scene`, `family`, `cameraId`, `layer`, `width`, `height`, `cropRect`, `opticalAnchorUV` y `renderDevice`. Comparar contra referencias antes de sustituir exportaciones. Evitar edición manual de derivados.
+
+### 10.1. Respaldo del maestro aprobado v020 y sus evidencias
+
+Procedimiento recomendado al cerrar D.4 (2026-12-23). Está documentado y no ejecutado: no se hicieron transferencias, no se instaló software, no cambia Git LFS y el maestro no se publica en GitHub. Lo ejecuta el propietario sobre un medio que controle.
+
+**Qué respaldar.** Todo bajo `$REPU_ASSETS_ROOT/landing/automobile/` que sostiene la aprobación:
+
+| Ruta relativa | Contenido |
+|---|---|
+| `blender/v020/automobile-b-clay-v020.blend` | Maestro aprobado, SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42` |
+| `validation/v020/` | `production.json`, `geometry.json`, logs de construcción y validación |
+| `renders/v020/` | PNG originales de las vistas de arcilla |
+| `validation/cinematic/v020/take-01/` | Toma D.3 usada por la aceptación, con `study.json` |
+| `validation/acceptance/v020/take-03/` y `take-05/` | Aceptación completa, automática y explícita |
+| `validation/wheel-arches/`, `validation/wheel-size/`, `validation/comparisons/` | Evidencias de decisiones previas |
+
+Las referencias de `design/landing/automobile/references/` y los scripts ya viven en Git; anotar el commit con `git rev-parse HEAD`.
+
+**1. Inventario con huellas**, desde la raíz externa:
+
+```bash
+cd "$REPU_ASSETS_ROOT"
+find landing/automobile/blender/v020 landing/automobile/validation/v020 landing/automobile/renders/v020 \
+     landing/automobile/validation/cinematic/v020/take-01 landing/automobile/validation/acceptance/v020 \
+     -type f -print0 | sort -z | xargs -0 sha256sum > "repu-automobile-v020-$(date +%F).sha256"
+```
+
+**2. Copia a un medio independiente** (disco externo montado por el propietario; el destino es un ejemplo):
+
+```bash
+dest=/run/media/$USER/BACKUP/Repu-Assets
+rsync -a --checksum --relative ./landing/automobile/blender/v020 ./landing/automobile/validation/v020 \
+      ./landing/automobile/renders/v020 ./landing/automobile/validation/cinematic/v020/take-01 \
+      ./landing/automobile/validation/acceptance/v020 ./repu-automobile-v020-*.sha256 "$dest/"
+```
+
+Repetir en una segunda copia fuera del equipo. Sincronizar solo no basta: la copia debe ser de solo lectura o versionada, para que un borrado local no se propague.
+
+**3. Restauración de prueba en otra raíz**, sin tocar la original:
+
+```bash
+restore=$(mktemp -d)
+rsync -a "$dest/" "$restore/"
+(cd "$restore" && sha256sum --check --strict repu-automobile-v020-*.sha256)
+REPU_ASSETS_ROOT="$restore" python3 -B design/landing/automobile/scripts/studies/acceptance.py v020 --self-test
+```
+
+Abrir el maestro restaurado solo después de que todas las huellas coincidan. La aceptación completa (`acceptance.py v020`) vuelve a renderizar y confirma que el maestro restaurado reproduce la evidencia; registra el dispositivo real como cualquier otra toma.
+
+**4. Registro.** Anotar fecha, medio, número de archivos, tamaño total y resultado de `sha256sum --check` en el manifiesto ligero del hito cuando el propietario lo autorice.

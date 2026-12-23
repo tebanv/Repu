@@ -5,9 +5,21 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-23 — Reglas para agentes · Backend de solo lectura
+
+- [AGENTS.md](../AGENTS.md): ningún agente modifica `../Backend/` sin una petición expresa del usuario. Los problemas encontrados se documentan en [BACKEND.md](./BACKEND.md) §7.
+
+## 2026-12-23 — Landing · Cierre de 0.5.6-D y exploración de iluminación E.1 del automóvil B
+
+- **D.4 aprobada.** v020 es el maestro de arcilla aprobado e inmutable (SHA-256 `7416db92…ef42`). Decisiones consolidadas en el [diseño](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md): batalla 2.680 mm, largo 4.180 mm, 225/45 R19 de Ø685 mm con 35 mm de holgura, normales de cristales, cámaras y anclaje. La batalla estándar queda solo como referencia de control.
+- `studies/acceptance.py`: separación del titular contra el `gapPx` del contrato sin redondeo, anclaje con máscara de la pieza emisiva y contrato OFF/FAILED_START/ON, toma D.3 verificada por versión, SHA del maestro, imágenes y cámaras, `--cinematic-take` y `--self-test` con 23 pruebas negativas. [Detalle](../design/landing/automobile/scripts/README.md#mejoras-del-validador-al-cerrar-d4).
+- Procedimiento de respaldo del maestro y sus evidencias en [arquitectura §10.1](../design/landing/automobile/documentation/AUTOMOBILE-B-ARCHITECTURE.md). Documentado, no ejecutado.
+- 0.5.6-E dividida en E.1–E.5 con aprobaciones independientes. Solo E.1 autorizada.
+- **E.1.** `studies/lighting.py`, `studies/lighting_report.py` y configuraciones en `studies/lighting/`: tres propuestas (A Silent Graphite, B Magnetic Pulse, C Midnight Sculpture) con materiales provisionales idénticos, 39 renders artísticos, diagnóstico de superficies, métricas con máscaras y 15 láminas. [Informe y defectos](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) · [Galería](../design/landing/automobile/previews/lighting/README.md). Pendiente de elección del propietario.
+
 ## 2026-12-22 — Landing · Validación del automóvil B, 0.5.6-D.4
 
-- `studies/acceptance.py` contrasta v020 con la lámina y con los 54 encuadres sobre píxeles. [Resultados, juicio y condiciones](../design/landing/automobile/scripts/README.md#d4--validación-técnica-y-artística--v020). Pendiente de aprobación.
+- `studies/acceptance.py` contrasta v020 con la lámina y con los 54 encuadres sobre píxeles. [Resultados, juicio y condiciones](../design/landing/automobile/scripts/README.md#d4--validación-técnica-y-artística--v020). Aprobada el 2026-12-23.
 
 ## 2026-12-22 — Landing · Comparación cinematográfica del automóvil B, 0.5.6-D.3
 

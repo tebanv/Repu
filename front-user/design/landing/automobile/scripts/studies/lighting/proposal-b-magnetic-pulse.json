@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "id": "B",
+  "slug": "magnetic-pulse",
+  "title": "Magnetic Pulse",
+  "concept": "Energía latente en el mundo que rodea al carro. Base azul grafito, contraluces azul hielo y cian muy localizado procedente de fuentes externas.",
+  "lights": [
+    {
+      "name": "b_rim_left_back",
+      "kind": "area",
+      "role": "Contraluz azul hielo izquierdo: hombro, pilar C y alerón contra el fondo",
+      "size": [
+        3.5,
+        0.3
+      ],
+      "power": 45,
+      "color": [
+        0.62,
+        0.86,
+        1.0
+      ],
+      "spread": 45,
+      "position": [
+        3.6,
+        6.6,
+        3.2
+      ],
+      "target": [
+        0.7,
+        0.8,
+        1.1
+      ]
+    },
+    {
+      "name": "b_rim_right_back",
+      "kind": "area",
+      "role": "Contraluz azul hielo derecho: separa techo y fondo",
+      "size": [
+        4.0,
+        0.3
+      ],
+      "power": 40,
+      "color": [
+        0.62,
+        0.86,
+        1.0
+      ],
+      "spread": 45,
+      "position": [
+        -3.6,
+        6.0,
+        3.6
+      ],
+      "target": [
+        -0.2,
+        0.5,
+        1.3
+      ]
+    },
+    {
+      "name": "b_windshield_diagonal",
+      "kind": "area",
+      "role": "Reflejo diagonal del parabrisas",
+      "size": [
+        5.0,
+        0.14
+      ],
+      "power": 12,
+      "color": [
+        0.8,
+        0.9,
+        1.0
+      ],
+      "roll": 32,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.25,
+          -0.55,
+          1.28
+        ],
+        "distance": 6.0
+      }
+    },
+    {
+      "name": "b_hood_gradient",
+      "kind": "area",
+      "role": "Gradiente direccional del capó hacia el frente",
+      "size": [
+        3.0,
+        0.6
+      ],
+      "power": 9,
+      "color": [
+        0.76,
+        0.86,
+        1.0
+      ],
+      "spread": 45,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.35,
+          -1.5,
+          0.92
+        ],
+        "distance": 5.0
+      }
+    },
+    {
+      "name": "b_side_soft",
+      "kind": "area",
+      "role": "Relleno lateral amplio: puertas y paso de rueda",
+      "size": [
+        6.0,
+        1.4
+      ],
+      "power": 8,
+      "color": [
+        0.72,
+        0.84,
+        1.0
+      ],
+      "spread": 45,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.9,
+          0.2,
+          0.64
+        ],
+        "distance": 8.0
+      }
+    },
+    {
+      "name": "b_fender_cyan",
+      "kind": "area",
+      "role": "Reflejo cian localizado en el guardabarros delantero",
+      "size": [
+        0.07,
+        1.6
+      ],
+      "power": 1.5,
+      "color": [
+        0.05,
+        0.75,
+        0.95
+      ],
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.83,
+          -1.55,
+          0.8
+        ],
+        "distance": 3.0
+      },
+      "spread": 12,
+      "exclude": [
+        "light_running_left",
+        "light_running_right"
+      ]
+    },
+    {
+      "name": "b_anchor_whisper",
+      "kind": "area",
+      "role": "Reflejo frío externo sobre la pintura del guardabarros, encima del extremo exterior del faro y junto al optical_anchor; abertura estrecha para no iluminar la pieza de la firma",
+      "size": [
+        0.6,
+        0.04
+      ],
+      "power": 0.8,
+      "color": [
+        0.05,
+        0.75,
+        0.95
+      ],
+      "spread": 8,
+      "reflect": {
+        "camera": "cam_01_desktop",
+        "point": [
+          0.7,
+          -1.78,
+          0.84
+        ],
+        "distance": 2.5
+      },
+      "exclude": [
+        "light_running_left",
+        "light_running_right"
+      ]
+    },
+    {
+      "name": "b_face_fill",
+      "kind": "area",
+      "role": "Relleno frontal tenue que tensa el morro",
+      "size": [
+        3.0,
+        0.8
+      ],
+      "power": 4,
+      "color": [
+        0.72,
+        0.84,
+        1.0
+      ],
+      "spread": 25,
+      "position": [
+        -2.5,
+        -7.5,
+        1.2
+      ],
+      "target": [
+        0.2,
+        -2.0,
+        0.6
+      ]
+    },
+    {
+      "name": "b_pavement_pool",
+      "kind": "area",
+      "role": "Charco frío solo sobre el pavimento, desplazado hacia el morro: tensión frontal",
+      "size": [
+        4.0,
+        2.6
+      ],
+      "power": 55,
+      "color": [
+        0.62,
+        0.84,
+        1.0
+      ],
+      "spread": 60,
+      "receive": "pavementOnly",
+      "position": [
+        0.6,
+        -1.2,
+        5.0
+      ],
+      "target": [
+        0.6,
+        -1.2,
+        0.0
+      ]
+    }
+  ],
+  "flags": [],
+  "panels": [
+    {
+      "name": "b_floor_glow",
+      "role": "Banda cian azulada lejana: reflexión ambiental controlada en el pavimento",
+      "size": [
+        20.0,
+        1.6
+      ],
+      "position": [
+        2.0,
+        15.0,
+        0.9
+      ],
+      "target": [
+        2.0,
+        0.0,
+        0.9
+      ],
+      "strength": 0.45,
+      "gradient": {
+        "type": "QUADRATIC_SPHERE",
+        "colors": [
+          [
+            0.0,
+            [
+              0.0,
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            1.0,
+            [
+              0.03,
+              0.14,
+              0.22
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

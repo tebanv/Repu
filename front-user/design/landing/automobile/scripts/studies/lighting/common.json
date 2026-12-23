@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "phase": "0.5.6-E.1",
+  "master": {"version": "v020", "sha256": "7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42"},
+  "note": "Materiales, entorno, cámaras de inspección y ajustes de render comunes a las propuestas A, B y C. Solo cambian luces, banderas y paneles de fondo.",
+  "materials": {
+    "byTone": {
+      "0.5":  {"name": "mat_e1_body_paint", "role": "Pintura azul grafito oscura satinada (punto de partida D.3)", "baseColor": [0.026, 0.041, 0.079], "metallic": 0.75, "roughness": 0.43, "coat": 0.55, "coatRoughness": 0.13},
+      "0.42": {"name": "mat_e1_body_paint"},
+      "0.115": {"name": "mat_e1_glass_smoked", "role": "Cristal ahumado provisional, opaco y reflectante (refracción en E.3)", "baseColor": [0.004, 0.005, 0.007], "metallic": 0.0, "roughness": 0.035},
+      "0.05": {"name": "mat_e1_optic_lens", "role": "Lente de óptica apagada", "baseColor": [0.004, 0.005, 0.007], "metallic": 0.0, "roughness": 0.06},
+      "0.76": {"name": "mat_e1_optic_drl_off", "role": "Tira de luz diurna apagada, difusor claro", "baseColor": [0.30, 0.32, 0.34], "metallic": 0.0, "roughness": 0.32},
+      "0.24": {"name": "mat_e1_optic_module", "role": "Módulos del faro, metal satinado", "baseColor": [0.32, 0.34, 0.38], "metallic": 1.0, "roughness": 0.16},
+      "0.1":  {"name": "mat_e1_optic_inner", "role": "Proyectores y celdas de piloto", "baseColor": [0.012, 0.013, 0.016], "metallic": 0.5, "roughness": 0.40},
+      "0.045": {"name": "mat_e1_gloss_black", "role": "Negro brillante de remates", "baseColor": [0.007, 0.008, 0.010], "metallic": 0.0, "roughness": 0.22},
+      "0.07": {"name": "mat_e1_technical_plastic", "role": "Plástico técnico negro", "baseColor": [0.013, 0.014, 0.017], "metallic": 0.0, "roughness": 0.42},
+      "0.072": {"name": "mat_e1_tire_rubber", "role": "Caucho oscuro", "baseColor": [0.012, 0.012, 0.013], "metallic": 0.0, "roughness": 0.72},
+      "0.056": {"name": "mat_e1_wheel_cavity", "role": "Fondo del rin, sin disco ni pinza", "baseColor": [0.008, 0.008, 0.009], "metallic": 0.0, "roughness": 0.60},
+      "0.11": {"name": "mat_e1_rim_center", "role": "Tapa central", "baseColor": [0.016, 0.017, 0.020], "metallic": 0.3, "roughness": 0.35},
+      "0.13": {"name": "mat_e1_intake_vane", "role": "Láminas de toma", "baseColor": [0.014, 0.015, 0.018], "metallic": 0.3, "roughness": 0.30},
+      "0.17": {"name": "mat_e1_interior_dark", "role": "Interior oscuro provisional", "baseColor": [0.010, 0.010, 0.012], "metallic": 0.0, "roughness": 0.60},
+      "0.2":  {"name": "mat_e1_dark_metal", "role": "Tornillos y láminas", "baseColor": [0.10, 0.10, 0.11], "metallic": 1.0, "roughness": 0.35},
+      "0.39": {"name": "mat_e1_satin_metal", "role": "Metal satinado de rin", "baseColor": [0.52, 0.54, 0.58], "metallic": 1.0, "roughness": 0.24},
+      "0.44": {"name": "mat_e1_satin_metal"}
+    },
+    "byObject": {
+      "light_tail_left": {"name": "mat_e1_optic_tail_off", "role": "Tira de piloto apagada", "baseColor": [0.06, 0.004, 0.004], "metallic": 0.0, "roughness": 0.25},
+      "light_tail_right": {"name": "mat_e1_optic_tail_off"}
+    },
+    "pavement": {"name": "mat_e1_wet_pavement", "role": "Asfalto húmedo provisional: charcos lisos entre zonas ásperas, nunca espejo",
+                 "baseColor": [0.012, 0.014, 0.018], "wetRoughness": [0.14, 0.44], "patchScale": 0.55, "grainScale": 85,
+                 "farRoughness": 0.48, "farRange": [5, 14], "bump": [0.16, 0.004], "hazeRange": [5, 19]}
+  },
+  "environment": {
+    "hide": ["curb_provisional", "area_key"],
+    "world": {"horizon": [0.0085, 0.016, 0.036], "zenith": [0.0012, 0.0024, 0.006], "split": 0.42, "strength": 1.0}
+  },
+  "render": {
+    "colorManagement": {"view": "AgX", "look": "AgX - Medium High Contrast", "exposure": 0.0, "gamma": 1.0, "display": "sRGB"},
+    "seed": 17,
+    "maxBounces": 8,
+    "qualities": {
+      "calibration": {"percent": 40, "samples": 96, "adaptiveThreshold": 0.03, "denoise": true},
+      "review": {"percent": 100, "samples": 384, "adaptiveThreshold": 0.012, "denoise": true}
+    },
+    "maskSamples": 8
+  },
+  "inspectionCameras": {
+    "e1_profile_left": {"position": [11.5, 0.11, 0.78], "target": [0.0, 0.11, 0.70], "lens": 70, "pixels": [1920, 1080]},
+    "e1_front_detail": {"position": [2.25, -4.65, 0.98], "target": [0.52, -1.82, 0.72], "lens": 70, "pixels": [1920, 1080]},
+    "e1_rear_arch": {"position": [4.6, 5.6, 1.5], "target": [0.82, 1.62, 0.52], "lens": 125, "pixels": [1920, 1080]},
+    "e1_concept": {"position": [4.55, -6.1, 1.05], "target": [0.05, -0.12, 0.66], "lens": 58, "pixels": [1920, 1080]}
+  },
+  "shots": {
+    "01-desktop": {"camera": "cam_01_desktop", "kind": "narrative"},
+    "01-mobile": {"camera": "cam_01_mobile", "kind": "narrative"},
+    "01-tablet": {"camera": "cam_01_mobile_tablet", "kind": "narrative"},
+    "01-compact": {"camera": "cam_01_desktop_compact", "kind": "narrative"},
+    "02-desktop": {"camera": "cam_02_start", "kind": "narrative"},
+    "02-mobile": {"camera": "cam_02_start_mobile_variant", "kind": "narrative"},
+    "07-desktop": {"camera": "cam_07_desktop", "kind": "narrative"},
+    "07-mobile": {"camera": "cam_07_mobile", "kind": "narrative"},
+    "profile": {"camera": "e1_profile_left", "kind": "inspection"},
+    "rear-quarter": {"camera": "study_rear_quarter", "kind": "inspection"},
+    "front-detail": {"camera": "e1_front_detail", "kind": "inspection"},
+    "rear-arch": {"camera": "e1_rear_arch", "kind": "inspection"},
+    "concept": {"camera": "e1_concept", "kind": "inspection"}
+  }
+}
