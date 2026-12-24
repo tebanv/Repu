@@ -5,6 +5,13 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-24 — Landing · Puertas y estribo del automóvil B, 0.5.6-E.2.1-B
+
+- **En revisión.** Tres candidatos sobre v021: D1 Continuous Flow, D2 Sculpted Tension (recomendado) y D3 Minimal Sculpture. v021 no cambia y v022 no se ha creado. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) · [Galería](../design/landing/automobile/previews/flank-refinement/README.md).
+- S4 (anillos en puertas y estribo): nace del resalte del estribo y del valle de las puertas. La luz y la rugosidad solo cambian su contraste. Los tres candidatos los eliminan.
+- El desplazamiento de `cut_shut_front` entre v020 y v021 no es una regresión: la junta siguió a la chapa y conserva dibujo, anchura y profundidad.
+- `surface.py` y `wheel_arch.py` admiten diseños de costado con nombre (`REPU_FLANK_DESIGN`, solo para estudios); por defecto reproducen v021. `build_automobile.py` rechaza la variable. Nuevos `studies/flank.py`, `studies/flank_ablation.py` y `studies/flank_report.py`.
+
 ## 2026-12-24 — Landing · Superficie del capó del automóvil B, 0.5.6-E.2.1-A
 
 - E.1.1 cerrada con B3, Magnetic Graphite, como dirección de iluminación. E.2.1 dividida en cuatro subfases. **E.2.1-A cerrada:** entre H1 Conservative Refinement y H2 Sculpted Precision, el propietario aprobó H2, consolidado en el maestro v021 (SHA-256 `1c6f599e…25b3`). v020 no cambia.

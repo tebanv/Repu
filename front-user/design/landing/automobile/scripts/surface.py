@@ -102,6 +102,62 @@ HOODS = {
 }
 HOOD_DESIGN = os.environ.get('REPU_HOOD_DESIGN', 'h2')
 
+# Diseños del costado (E.2.1-B). «v021» reproduce el maestro vigente y es el valor por
+# defecto. REPU_FLANK_DESIGN elige otro solo en los estudios; queda anotado en
+# body_shell['flankDesign']. Cada línea puede declarar sus propias estaciones (y), x, z,
+# dureza y desvanecimiento; lo que no declara sale de LINES. bulge: resalte del estribo.
+DOOR = (-1.66, -1.36, -.95, -.75, -.55, -.30, 0, .45, .9, 1.15, 1.4, 1.64, 1.785)
+
+
+def door(name, x, z, **options):
+    """Línea de LINES con estaciones propias entre los pasos. Los extremos no cambian."""
+    _, _, _, _, xs, zs, _ = LINES[name]
+    return dict(y=DOOR, x=(*xs[:2], *x, *xs[5:]), z=(*zs[:2], *z, *zs[5:]), **options)
+
+
+FLANKS = {
+    'v021': dict(bulge=.022),
+    # Continuous Flow: mismo pliegue, valle menos hondo y estribo sin resalte.
+    'd1': dict(
+        bulge=0,
+        face=door('face', (.871, .868, .865, .863, .862, .864, .869, .877),
+                  (.503, .490, .494, .500, .510, .542, .575, .595)),
+        lower=door('lower', (.872, .882, .882, .880, .878, .876, .874, .873),
+                   (.311, .310, .312, .315, .318, .326, .335, .340)),
+        sill=door('sill', (.866, .878, .880, .877, .874, .869, .866, .866),
+                  (.260, .260, .262, .264, .265, .265, .264, .258))),
+    # Sculpted Tension: el pliegue nace bajo, tras la rueda, y sube hacia atrás. La fila
+    # «lower» lo acompaña de cerca para que quede tenso sin añadir geometría.
+    'd2': dict(
+        bulge=0,
+        ledge=door('ledge', (.876, .876, .876, .876, .876, .877, .880, .883),
+                   (.640, .640, .650, .670, .690, .706, .712, .706)),
+        face=door('face', (.868, .869, .869, .868, .867, .868, .872, .879),
+                  (.490, .462, .490, .535, .572, .610, .630, .622)),
+        crease=door('crease', (.880, .886, .891, .894, .895, .894, .892, .890),
+                    (.335, .312, .360, .412, .448, .487, .514, .518), hard=1,
+                    fade=((-1.7, -.95, -.6, .80, 1.25, 1.8), (0, 0, 1, 1, 0, 0))),
+        lower=door('lower', (.872, .881, .885, .885, .884, .882, .879, .877),
+                   (.302, .281, .312, .357, .392, .430, .452, .430)),
+        sill=door('sill', (.866, .878, .878, .872, .867, .863, .863, .866),
+                  (.260, .258, .260, .264, .264, .264, .264, .258))),
+    # Minimal Sculpture: un solo volumen con una inflexión ancha y sin arista.
+    'd3': dict(
+        bulge=0,
+        ledge=door('ledge', (.876, .876, .876, .876, .877, .878, .880, .883),
+                   (.640, .640, .645, .655, .665, .680, .694, .698)),
+        face=door('face', (.870, .870, .870, .870, .870, .871, .875, .880),
+                  (.500, .495, .508, .530, .555, .582, .605, .610)),
+        crease=door('crease', (.878, .883, .886, .887, .887, .886, .885, .886),
+                    (.345, .345, .372, .405, .432, .462, .490, .502), hard=.15,
+                    fade=((-1.7, -.95, -.5, .8, 1.25, 1.8), (0, 0, 1, 1, 0, 0))),
+        lower=door('lower', (.872, .881, .882, .881, .879, .877, .874, .873),
+                   (.306, .304, .314, .328, .340, .352, .362, .355)),
+        sill=door('sill', (.866, .878, .879, .876, .872, .868, .864, .864),
+                  (.260, .260, .262, .264, .264, .264, .264, .258))),
+}
+FLANK_DESIGN = os.environ.get('REPU_FLANK_DESIGN', 'v021')
+
 CABIN = {
     6: ((0, -.965, 1.037), (.23, -.958, 1.037), (.44, -.938, 1.036), (.58, -.905, 1.034),
         (.68, -.868, 1.030), (.742, -.830, 1.020), (.790, -.800, .996), (.846, -.795, .955)),
@@ -145,14 +201,16 @@ def curve(xs, ys, at):
             + t*t*(3-2*t)*ys[i+1] + t*t*(t-1)*h[i]*m[i+1])
 
 
-def perimeter_row(line):
+def perimeter_row(line, own=None):
     """Media vuelta: centro delantero → esquina → costado → centro trasero."""
+    own = own or {}
     front, rear, yf, yr, xs, zs, _ = line
     out = []
     zf = curve((0, .5, 1), (front[1], mix(front[1], zs[0], .30), zs[0]), LATERAL)
     for s, g, z in zip(LATERAL, curve(*NOSE, LATERAL), zf):
         out.append((xs[0]*s, mix(front[0], yf, g), z))
-    x, z = curve(KEYS, xs, SIDE_Y), curve(KEYS, zs, SIDE_Y)
+    at = own.get('y', KEYS)
+    x, z = curve(at, own.get('x', xs), SIDE_Y), curve(at, own.get('z', zs), SIDE_Y)
     for j in range(1, len(SIDE_Y)-1):
         y = SIDE_Y[j]
         # Las líneas bajas nacen más adelante y mueren más atrás.
@@ -226,7 +284,8 @@ def reach(top, spec):
 def cage():
     """Vértices, caras y aristas vivas de la jaula completa y simétrica."""
     names = list(LINES)
-    rows = [perimeter_row(LINES[k]) for k in names]
+    flank = FLANKS[FLANK_DESIGN]
+    rows = [perimeter_row(LINES[k], flank.get(k)) for k in names]
     wide, long = len(LATERAL)-1, len(SIDE_Y)-1
     vertices, index = [], {}
 
@@ -289,13 +348,13 @@ def cage():
                     faces.append(turn(quad if level == 0 else quad[::-1]))
                     dark.append(level == floor)
         for i, name in enumerate(names):
-            hard = LINES[name][-1]
+            hard = flank.get(name, {}).get('hard', LINES[name][-1])
             for j in range(1, long-1):
                 y = SIDE_Y[j]
                 # El hombro nace suave en la aleta y se tensa hacia la puerta.
                 fade = float(curve((-1.7, -1.25, -.7, 1.5, 1.8), (.1, .35, 1, 1, .6), [y])[0])
                 if name == 'crease':
-                    fade = float(curve((-1.7, -.9, -.4, .8, 1.3, 1.8), (0, 0, 1, 1, 0, 0), [y])[0])
+                    fade = float(curve(*flank.get(name, {}).get('fade', ((-1.7, -.9, -.4, .8, 1.3, 1.8), (0, 0, 1, 1, 0, 0))), [y])[0])
                 crease(ring(i, wide+j, s), ring(i, wide+j+1, s), hard*fade)
         # Repisa bajo los faros. Se disuelve al entrar en la aleta.
         ledge, low = names.index('ledge'), names.index('sill')
@@ -351,7 +410,7 @@ def skin(parent, w, v, axles, materials):
     width, half = w['bodyWidth']/2, v['halfLength']
     # El labio redondeado del paso rebaja esta cresta hasta la media anchura.
     crest = width+.00124
-    points = np.array([sculpt(tuple(p), axles, r, opening, relief, width) for p in points])
+    points = np.array([sculpt(tuple(p), axles, r, opening, relief, width, FLANKS[FLANK_DESIGN]['bulge']) for p in points])
     data = bpy.data.meshes.new('body_shell')
     for material in materials:
         data.materials.append(material)
@@ -380,4 +439,6 @@ def skin(parent, w, v, axles, materials):
         face.use_smooth = True
     if HOOD_DESIGN != 'v020':
         ob['hoodDesign'] = HOOD_DESIGN
+    if FLANK_DESIGN != 'v021':
+        ob['flankDesign'] = FLANK_DESIGN
     return ob

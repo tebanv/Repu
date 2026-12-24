@@ -14,7 +14,7 @@ def ease(value, start, end):
     return t**3*(10+t*(-15+6*t))
 
 
-def sculpt(point, axles, radius, opening, shoulder, width):
+def sculpt(point, axles, radius, opening, shoulder, width, bulge=.022):
     x, y, z = point
     side = 1 if x > 0 else -1
     x = abs(x)
@@ -24,7 +24,7 @@ def sculpt(point, axles, radius, opening, shoulder, width):
     # El estribo nace de las mismas secciones. Al llegar al paso pierde
     # progresivamente su resalte en lugar de terminar en una tapa.
     sill = ease(-offset, opening, shoulder+.08)*ease(z, .308, .248)
-    x += .022*sill*ease(z, .191, .243)
+    x += bulge*sill*ease(z, .191, .243)
     # Transición larga. Con 12 cm quedaba un valle visible en los reflejos.
     reach = .230 if rear else .215
     if distance < shoulder+reach:

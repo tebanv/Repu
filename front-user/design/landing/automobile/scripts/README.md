@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1 y E.2.1-A
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A y E.2.1-B
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -127,6 +127,28 @@ python3 -B $studies/hood_report.py "$hood/takes/take-NN" "$hood/diagnosis/take-N
 - `render` resuelve los rayos de B3 sobre v020, los compara con `take-16` y los reutiliza sin redondear. Si algo aparte de la geometría difiere, el trabajo se detiene. `recalculated` vuelve a trazarlos sobre el candidato.
 - `studies/hood/common.json` define cámaras auxiliares, tomas y diagnósticos. No cambia las cámaras oficiales.
 - Tomas: `take-01` y `take-02`, calibración; `take-03`, revisión del primer H2; `take-04`, revisión final. `diagnosis/take-02` quedó incompleta por un error en un caso; `take-03` es la válida. `set-01` contiene el primer H2 y `set-02` el final.
+
+## E.2.1-B · Puertas y estribo
+
+Estudio de 0.5.6-E.2.1-B, en revisión. [Informe](../documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) · [Galería](../previews/flank-refinement/README.md). Reutiliza la instantánea, el lanzador y las regiones de `hood.py`, sin modificarlo.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+flank="$REPU_ASSETS_ROOT/landing/automobile/validation/flank-refinement"
+python3 -B $studies/flank.py masters
+python3 -B $studies/flank.py render set-NN --quality calibration --kinds mesh frozen
+python3 -B $studies/flank.py render set-NN --quality review
+python3 -B $studies/flank_ablation.py            # take-NN como argumento para reanudar
+python3 -B $studies/flank_report.py "$flank/takes/take-NN" "$flank/diagnosis/take-NN"
+python3 -B $studies/flank_report.py "$flank/takes/take-NN" "$flank/diagnosis/take-NN" gallery
+```
+
+- `REPU_FLANK_DESIGN` elige un diseño de `surface.FLANKS`. Sin ella se construye el costado de v021, idéntico. `body_shell['flankDesign']` anota el candidato. `build_automobile.py` rechaza la variable.
+- `render` resuelve B3 y B1 sobre v021 y comprueba B3 contra la toma final de E.2.1-A. `secondary` usa B1; `sweeps` mueve una fuente y `travel` mueve la cámara. La toma de revisión completa tarda media hora.
+- `studies/flank/common.json` define cámaras auxiliares, diagnósticos y recorridos. No cambia las cámaras oficiales.
+- `flank_report.py` necesita `ffmpeg` para los vídeos, que se quedan en la raíz externa.
+- Tomas: `take-01`, calibración; `take-02`, interrumpida por lenta; `take-03`, prueba de datos persistentes; `take-04`, revisión final. En `diagnosis`, `take-01` usa una resolución demasiado baja para el estribo; `take-02` es la válida.
 
 ## D.4 · Validación técnica y artística · v020
 
