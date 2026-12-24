@@ -9,6 +9,12 @@
 
 - [AGENTS.md](../AGENTS.md): ningún agente modifica `../Backend/` sin una petición expresa del usuario. Los problemas encontrados se documentan en [BACKEND.md](./BACKEND.md) §7.
 
+## 2026-12-23 — Landing · Refinamiento de la iluminación del automóvil B, 0.5.6-E.1.1
+
+- E.1 cerrada con B, Magnetic Pulse, como base artística. **E.1.1 en revisión:** B1 Refined, B2 Deep Graphite y B3 Magnetic Graphite. Solo cambia la luz; v020, materiales y cámaras no se tocan.
+- `studies/refinement.py`, `studies/refinement_report.py` y configuraciones en `studies/refinement/`: contribución por fuente, comprobación de rayos, aislamiento del cian, métricas por región y simulación de baja legibilidad. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Galería](../design/landing/automobile/previews/lighting-refinement/README.md).
+- S4 (puertas) sube a P1 y S1 (capó) se confirma como geometría. E.2.1 y E.2.2 propuestas, sin autorizar.
+
 ## 2026-12-23 — Landing · Cierre de 0.5.6-D y exploración de iluminación E.1 del automóvil B
 
 - **D.4 aprobada.** v020 es el maestro de arcilla aprobado e inmutable (SHA-256 `7416db92…ef42`). Decisiones consolidadas en el [diseño](../design/landing/automobile/documentation/AUTOMOBILE-B-DESIGN.md): batalla 2.680 mm, largo 4.180 mm, 225/45 R19 de Ø685 mm con 35 mm de holgura, normales de cristales, cámaras y anclaje. La batalla estándar queda solo como referencia de control.

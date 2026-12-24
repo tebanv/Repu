@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "phase": "0.5.6-E.1.1",
+  "note": "Control y referencias de E.1.1. Materiales, mundo, cámaras, muestreo y transformación de color son los de lighting/common.json, sin cambios.",
+  "baseline": {
+    "take": "validation/lighting/v020/take-12",
+    "proposal": "B",
+    "commonSha256": "82821c2d367cf82eb91e946d789257c49eb0786ff3b11cf207016e6aa8ac4a4e"
+  },
+  "controlCyan": ["b_fender_cyan", "b_anchor_whisper", "b_floor_glow"],
+  "cyanShots": ["concept", "01-desktop", "01-mobile", "front-detail"],
+  "landmarks": {
+    "opticalAnchor": [0.42, -1.97, 0.72]
+  }
+}

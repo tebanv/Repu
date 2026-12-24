@@ -6,7 +6,8 @@
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
 > **0.5.6-D cerrada.** D.4 aprobada el 2026-12-23 con el maestro de arcilla
 > v020, batalla extendida de 2.680 mm y rueda de 19″. **0.5.6-E dividida en
-> E.1–E.5**; solo E.1, exploración de iluminación, está autorizada. Aprobados la arquitectura
+> E.1–E.5**. E.1 cerrada con la propuesta B como base artística; solo
+> E.1.1, refinamiento de su iluminación, está autorizada. Aprobados la arquitectura
 > híbrida y el almacenamiento externo. Sin implementación ni mediciones web.
 > La Fase 1 requiere G aprobada.
 >
@@ -1747,8 +1748,9 @@ de abajo siguen siendo los de E completa.
 
 | Entrega | Alcance | Estado |
 |---|---|---|
-| E.1 | Cinematic Lighting & Surface Exploration. Tres propuestas de iluminación con materiales provisionales idénticos, diagnóstico de superficies y defectos clasificados | Autorizada el 2026-12-23. [Estudio en revisión](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) |
-| E.2 | Automotive Paint & Body Refinement. Pintura final, capa transparente y correcciones de superficie que salgan de E.1 | Sin autorizar |
+| E.1 | Cinematic Lighting & Surface Exploration. Tres propuestas de iluminación con materiales provisionales idénticos, diagnóstico de superficies y defectos clasificados | Resultados técnicos y exploratorios aprobados el 2026-12-23. Base artística: B, Magnetic Pulse. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) |
+| E.1.1 | Magnetic Graphite, Cinematic Lighting Refinement. Tres variantes de luz a partir de B, sin tocar geometría, materiales ni cámaras | Autorizada el 2026-12-23. [En revisión](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1-1.md); iluminación final sin aprobar |
+| E.2 | Automotive Paint & Body Refinement. Pintura final, capa transparente y correcciones de superficie que salgan de E.1. Se propone dividirla en E.2.1, Body Surface Refinement, y E.2.2, Automotive Paint Development | Sin autorizar |
 | E.3 | Glass, Wheels & Interior Materials. Cristal con refracción, rines, neumáticos, disco, pinza e interior | Sin autorizar |
 | E.4 | Optical Identity & Narrative Light States. Firma, faros, pilotos y los estados apagado, intento fallido y encendido | Sin autorizar |
 | E.5 | Cinematic Look Development Validation. Validación conjunta en las cámaras narrativas antes de F | Sin autorizar |
@@ -1791,6 +1793,8 @@ y no solo como objeto aislado.
   (§13.1) y zonas reservadas a sonido, salto y medidor.
 - Comparar 01 con 07 (misma escala, ángulo reconocible y anclaje) y el
   inicio del ascenso de 02.
+- Revisar la posición vertical del carro en móvil frente a la referencia
+  móvil aprobada. Tarea registrada en E.1.1, que no modifica cámaras.
 
 **Entregables.** Hoja de contactos por formato y escena, capturas con el
 titular superpuesto y una lista de problemas detectados con su corrección.
@@ -2362,15 +2366,15 @@ defiendas la solución que consideres de mayor calidad.
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
 0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 es el maestro de arcilla aprobado.
-E.1 entregó tres propuestas de iluminación y espera la elección del propietario.
+E.1 está cerrada con B como base artística. E.1.1 entregó tres variantes (B1, B2 y B3) y espera la decisión del propietario.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Elegir una dirección de luz de E.1 (A, B, C o una combinación descrita)
-  y autorizar E.2 por separado. E.3, E.4 y E.5 se autorizan cada una después.
+- Elegir una variante de E.1.1 (B1, B2, B3 o una combinación descrita)
+  y autorizar E.2.1 y E.2.2 por separado. E.3, E.4 y E.5 se autorizan cada una después.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

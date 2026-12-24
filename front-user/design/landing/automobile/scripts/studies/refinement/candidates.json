@@ -1,0 +1,1020 @@
+{
+ "schemaVersion": 1,
+ "id": "CANDIDATES",
+ "slug": "candidates",
+ "title": "Biblioteca de fuentes candidatas",
+ "concept": "Fuentes blancas a potencia de ensayo. Solo para los pasos 1 y 2: se renderizan por grupos de luz y se mezclan en lineal para elegir. No es una propuesta.",
+ "lights": [
+  {
+   "name": "hood_wide",
+   "role": "Panel ancho tras el carro",
+   "size": [
+    5,
+    1.6
+   ],
+   "power": 20,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -3.333,
+    3.6,
+    4.216
+   ],
+   "target": [
+    0.3,
+    -1.4,
+    0.93
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "hood_streak",
+   "role": "Tira longitudinal",
+   "size": [
+    0.35,
+    5
+   ],
+   "power": 12,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -2.798,
+    2.565,
+    4.198
+   ],
+   "target": [
+    0.3,
+    -1.4,
+    0.93
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.8
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "hood_far",
+   "role": "Contraluz bajo del capó derecho",
+   "size": [
+    4,
+    0.5
+   ],
+   "power": 12,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -5.692,
+    4.132,
+    3.135
+   ],
+   "target": [
+    -0.35,
+    -1.4,
+    0.93
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "roof_edge",
+   "role": "Contorno",
+   "size": [
+    12,
+    0.35
+   ],
+   "power": 30,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -5.592,
+    10.916,
+    2.912
+   ],
+   "target": [
+    0,
+    0.4,
+    1.45
+   ],
+   "spread": 120,
+   "feather": [
+    0.5,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "roof_edge_high",
+   "role": "Contorno alto",
+   "size": [
+    12,
+    0.35
+   ],
+   "power": 30,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -5.415,
+    10.585,
+    4.758
+   ],
+   "target": [
+    0,
+    0.4,
+    1.45
+   ],
+   "spread": 120,
+   "feather": [
+    0.5,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "door_panel",
+   "role": "Panel lateral",
+   "size": [
+    5,
+    1.8
+   ],
+   "power": 30,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    4.459,
+    7.874,
+    1.441
+   ],
+   "target": [
+    0.88,
+    0.2,
+    0.7
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "shoulder_strip",
+   "role": "Tira del hombro",
+   "size": [
+    9,
+    0.2
+   ],
+   "power": 20,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    3.429,
+    6.558,
+    5.1
+   ],
+   "target": [
+    0.86,
+    0.2,
+    0.98
+   ],
+   "spread": 120,
+   "feather": [
+    0.7,
+    0.8
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "sill_low",
+   "role": "Reflejo bajo del estribo",
+   "size": [
+    6,
+    0.25
+   ],
+   "power": 15,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    4.384,
+    7.116,
+    2.285
+   ],
+   "target": [
+    0.86,
+    0.2,
+    0.35
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "side_sheen",
+   "role": "Velo suave en cristales laterales",
+   "size": [
+    7,
+    1.6
+   ],
+   "power": 8,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    2.266,
+    6.48,
+    5.902
+   ],
+   "target": [
+    0.7,
+    0.2,
+    1.2
+   ],
+   "spread": 180,
+   "feather": [
+    0.9,
+    1
+   ],
+   "only": [
+    "glass_front_side_left",
+    "glass_rear_side_left",
+    "glass_quarter_left"
+   ]
+  },
+  {
+   "name": "side_strip",
+   "role": "Tira horizontal en cristales laterales",
+   "size": [
+    9,
+    0.1
+   ],
+   "power": 8,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    1.844,
+    8.342,
+    4.861
+   ],
+   "target": [
+    0.7,
+    0.2,
+    1.2
+   ],
+   "spread": 180,
+   "feather": [
+    0.6,
+    0.9
+   ],
+   "only": [
+    "glass_front_side_left",
+    "glass_rear_side_left",
+    "glass_quarter_left"
+   ]
+  },
+  {
+   "name": "front_panel",
+   "role": "Frontal amplio",
+   "size": [
+    5,
+    2.4
+   ],
+   "power": 25,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -3.951,
+    -8.893,
+    1.801
+   ],
+   "target": [
+    0.0,
+    -2.05,
+    0.55
+   ],
+   "spread": 120,
+   "feather": [
+    1,
+    1
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "front_center",
+   "role": "Transición entre frontal y esquina",
+   "size": [
+    4,
+    2.4
+   ],
+   "power": 25,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    0.843,
+    -8.957,
+    1.232
+   ],
+   "target": [
+    0.6,
+    -2.0,
+    0.5
+   ],
+   "spread": 120,
+   "feather": [
+    1,
+    1
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "front_low",
+   "role": "Cambios de plano inferiores",
+   "size": [
+    5,
+    0.8
+   ],
+   "power": 15,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -4.393,
+    -7.405,
+    0.716
+   ],
+   "target": [
+    0.1,
+    -2.05,
+    0.35
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "corner_wrap",
+   "role": "Envolvente de esquina",
+   "size": [
+    3.5,
+    2.0
+   ],
+   "power": 20,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    7.577,
+    -2.954,
+    1.474
+   ],
+   "target": [
+    0.75,
+    -1.75,
+    0.5
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.95
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "lens_edge",
+   "role": "Borde de la lente",
+   "size": [
+    1.2,
+    0.06
+   ],
+   "power": 2,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    1.808,
+    -5.169,
+    2.628
+   ],
+   "target": [
+    0.6,
+    -1.85,
+    0.75
+   ],
+   "spread": 180,
+   "feather": [
+    0.8,
+    0.6
+   ],
+   "only": [
+    "light_head_*",
+    "nose_bridge"
+   ]
+  },
+  {
+   "name": "wheel_front",
+   "role": "Rin delantero",
+   "size": [
+    2.2,
+    1.6
+   ],
+   "power": 10,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    3.558,
+    2.211,
+    1.429
+   ],
+   "target": [
+    0.87,
+    -1.23,
+    0.34
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_front_left*"
+   ]
+  },
+  {
+   "name": "wheel_rear",
+   "role": "Rin trasero",
+   "size": [
+    2.2,
+    1.6
+   ],
+   "power": 10,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    3.184,
+    5.153,
+    1.429
+   ],
+   "target": [
+    0.87,
+    1.45,
+    0.34
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_rear_left*"
+   ]
+  },
+  {
+   "name": "wheel_high",
+   "role": "Aspas inferiores: luz alta",
+   "size": [
+    2.5,
+    1.0
+   ],
+   "power": 10,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    2.943,
+    3.39,
+    3.136
+   ],
+   "target": [
+    0.87,
+    -0.2,
+    0.34
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_front_left*",
+    "wheel_rear_left*"
+   ]
+  },
+  {
+   "name": "floor_horizon",
+   "role": "Brillo rasante del suelo",
+   "size": [
+    18,
+    2.5
+   ],
+   "power": 120,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -5.897,
+    11.413,
+    2.778
+   ],
+   "target": [
+    1.5,
+    -2.5,
+    0
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.95
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "floor_left",
+   "role": "Rebote del suelo a la izquierda",
+   "size": [
+    8,
+    1.5
+   ],
+   "power": 80,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    4.378,
+    11.986,
+    2.911
+   ],
+   "target": [
+    2,
+    -1.5,
+    0
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.95
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "floor_pool",
+   "role": "Charco cenital",
+   "size": [
+    6,
+    4
+   ],
+   "power": 60,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    0.4,
+    -0.513,
+    4.999
+   ],
+   "target": [
+    0.4,
+    -0.6,
+    0
+   ],
+   "spread": 100,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "cyan_anchor",
+   "role": "Cian en el puente junto al anclaje",
+   "size": [
+    0.1,
+    0.05
+   ],
+   "power": 1,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    0.171,
+    -2.28,
+    0.897
+   ],
+   "target": [
+    0.37,
+    -1.985,
+    0.715
+   ],
+   "spread": 90,
+   "feather": [
+    1,
+    1
+   ],
+   "only": [
+    "nose_bridge"
+   ]
+  },
+  {
+   "name": "cyan_lens",
+   "role": "Cian en el extremo interior de la lente",
+   "size": [
+    0.1,
+    0.05
+   ],
+   "power": 1,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    0.544,
+    -2.301,
+    0.915
+   ],
+   "target": [
+    0.46,
+    -1.965,
+    0.715
+   ],
+   "spread": 90,
+   "feather": [
+    1,
+    1
+   ],
+   "only": [
+    "light_head_left"
+   ]
+  },
+  {
+   "name": "cyan_lip",
+   "role": "Cian en la pintura que rodea el anclaje",
+   "size": [
+    0.3,
+    0.06
+   ],
+   "power": 1,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    0.156,
+    -2.426,
+    0.91
+   ],
+   "target": [
+    0.43,
+    -2.02,
+    0.66
+   ],
+   "spread": 60,
+   "feather": [
+    1,
+    1
+   ],
+   "only": [
+    "body_shell"
+   ]
+  },
+  {
+   "name": "cyan_front",
+   "role": "Cian en el parachoques",
+   "size": [
+    0.5,
+    0.15
+   ],
+   "power": 1,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    -0.335,
+    -2.966,
+    1.045
+   ],
+   "target": [
+    0.45,
+    -2.03,
+    0.6
+   ],
+   "spread": 30,
+   "feather": [
+    0.8,
+    0.8
+   ],
+   "exclude": [
+    "light_running_*",
+    "light_module_*",
+    "floor"
+   ]
+  },
+  {
+   "name": "cyan_fender",
+   "role": "Cian residual",
+   "size": [
+    0.08,
+    1.2
+   ],
+   "power": 1,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "position": [
+    2.453,
+    0.891,
+    1.627
+   ],
+   "target": [
+    0.84,
+    -1.5,
+    0.8
+   ],
+   "spread": 25,
+   "feather": [
+    0.8,
+    0.8
+   ],
+   "exclude": [
+    "light_running_*",
+    "light_module_*",
+    "floor",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "ws_main",
+   "role": "Reflejo del parabrisas",
+   "size": [
+    5,
+    0.34
+   ],
+   "power": 8,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roll": 34,
+   "feather": [
+    0.8,
+    1
+   ],
+   "ramp": [
+    1,
+    0.25
+   ],
+   "only": [
+    "glass_windshield"
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.32,
+     -0.5,
+     1.262
+    ],
+    "distance": 6,
+    "expect": [
+     "glass_windshield"
+    ],
+    "tolerance": 0.08
+   }
+  },
+  {
+   "name": "ws_second",
+   "role": "Reflejo del parabrisas",
+   "size": [
+    5,
+    0.12
+   ],
+   "power": 8,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roll": 34,
+   "feather": [
+    0.8,
+    1
+   ],
+   "ramp": [
+    0.3,
+    1
+   ],
+   "only": [
+    "glass_windshield"
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.02,
+     -0.55,
+     1.255
+    ],
+    "distance": 6,
+    "expect": [
+     "glass_windshield"
+    ],
+    "tolerance": 0.08
+   }
+  },
+  {
+   "name": "ws_sheen",
+   "role": "Reflejo del parabrisas",
+   "size": [
+    5,
+    2.4
+   ],
+   "power": 8,
+   "color": [
+    1,
+    1,
+    1
+   ],
+   "roll": 34,
+   "feather": [
+    0.8,
+    1
+   ],
+   "ramp": [
+    1,
+    1
+   ],
+   "only": [
+    "glass_windshield"
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.35,
+     -0.42,
+     1.29
+    ],
+    "distance": 6,
+    "expect": [
+     "glass_windshield"
+    ],
+    "tolerance": 0.08
+   }
+  }
+ ],
+ "flags": [],
+ "panels": [
+  {
+   "name": "backdrop",
+   "role": "Gradiente de fondo",
+   "size": [
+    34,
+    11
+   ],
+   "position": [
+    -7.5,
+    14,
+    5.5
+   ],
+   "target": [
+    -3.75,
+    0,
+    5.5
+   ],
+   "strength": 1.0,
+   "gradient": {
+    "type": "QUADRATIC_SPHERE",
+    "colors": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       1,
+       1,
+       1
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

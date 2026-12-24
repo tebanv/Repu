@@ -1,0 +1,1104 @@
+{
+ "schemaVersion": 1,
+ "id": "B2",
+ "slug": "deep-graphite",
+ "title": "Deep Graphite",
+ "concept": "Profundidad y silencio: menos fuentes visibles, cristal casi negro, gradientes largos y cian casi imperceptible.",
+ "lights": [
+  {
+   "name": "b2_hood_field",
+   "origin": "b_hood_gradient",
+   "role": "Gradiente azul acero de todo el capó, de borde a parabrisas",
+   "change": "Panel mayor, difuso y más lejano; fuera del cristal, donde B dibujaba la franja blanca",
+   "size": [
+    5,
+    1.6
+   ],
+   "power": 17,
+   "color": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "position": [
+    -3.333,
+    3.6,
+    4.216
+   ],
+   "target": [
+    0.3,
+    -1.4,
+    0.93
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "b2_hood_streak",
+   "origin": "b_hood_gradient",
+   "role": "Reflejo longitudinal que tensa los dos nervios",
+   "change": "Nueva: tira orientada hacia el morro en lugar de un rectángulo transversal",
+   "size": [
+    0.35,
+    5
+   ],
+   "power": 17,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    -2.798,
+    2.565,
+    4.198
+   ],
+   "target": [
+    0.3,
+    -1.4,
+    0.93
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.8
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "b2_hood_far",
+   "origin": "b_rim_right_back",
+   "role": "Borde lejano del capó y del morro",
+   "change": "Parte baja del antiguo contraluz derecho, muy reducida",
+   "size": [
+    4,
+    0.5
+   ],
+   "power": 0.8,
+   "color": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "position": [
+    -5.692,
+    4.132,
+    3.135
+   ],
+   "target": [
+    -0.35,
+    -1.4,
+    0.93
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "b2_roof_edge",
+   "origin": "b_rim_right_back",
+   "role": "Contorno fino de techo, pilar C y alerón",
+   "change": "Fuente larga y casi a ras del horizonte: solo refleja en el filo, no en la chapa",
+   "size": [
+    12,
+    0.35
+   ],
+   "power": 150,
+   "color": [
+    0.55,
+    0.76,
+    1.0
+   ],
+   "position": [
+    -5.592,
+    10.916,
+    2.912
+   ],
+   "target": [
+    0,
+    0.4,
+    1.45
+   ],
+   "expect": [
+    "body_shell",
+    "glass_windshield"
+   ],
+   "tolerance": 0.8,
+   "spread": 120,
+   "feather": [
+    0.5,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "b2_roof_crown",
+   "origin": "a_roof_contour",
+   "role": "Transición del filo hacia el techo",
+   "change": "Segunda banda más alta y débil para que el filo no parezca una tira LED",
+   "size": [
+    12,
+    0.35
+   ],
+   "power": 8,
+   "color": [
+    0.55,
+    0.76,
+    1.0
+   ],
+   "position": [
+    -5.415,
+    10.585,
+    4.758
+   ],
+   "target": [
+    0,
+    0.4,
+    1.45
+   ],
+   "expect": [
+    "body_shell",
+    "glass_windshield"
+   ],
+   "tolerance": 0.8,
+   "spread": 120,
+   "feather": [
+    0.5,
+    0.9
+   ],
+   "exclude": [
+    "glass_*"
+   ]
+  },
+  {
+   "name": "b2_door_field",
+   "origin": "b_rim_left_back",
+   "role": "Hombro y puertas en azul acero con caída hacia el estribo",
+   "change": "Panel lateral bajo y difuso en lugar del contraluz duro, que blanqueaba puertas y manchaba el suelo",
+   "size": [
+    5,
+    1.8
+   ],
+   "power": 30,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    4.459,
+    7.874,
+    1.441
+   ],
+   "target": [
+    0.88,
+    0.2,
+    0.7
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "b2_shoulder_line",
+   "origin": "b_rim_left_back",
+   "role": "Línea de hombro y pilares",
+   "change": "Tira alta y larga de baja potencia",
+   "size": [
+    9,
+    0.2
+   ],
+   "power": 70,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    3.429,
+    6.558,
+    5.1
+   ],
+   "target": [
+    0.86,
+    0.2,
+    0.98
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.7,
+    0.8
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "b2_sill_line",
+   "origin": "b_side_soft",
+   "role": "Reflejo secundario cerca del estribo",
+   "change": "b_side_soft estaba bajo el suelo (z = −0,81 m) y no aportaba luz; se recoloca sobre el horizonte",
+   "size": [
+    6,
+    0.25
+   ],
+   "power": 16,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    4.384,
+    7.116,
+    2.285
+   ],
+   "target": [
+    0.86,
+    0.2,
+    0.35
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.9
+   ],
+   "exclude": [
+    "glass_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "b2_front_wrap",
+   "origin": "b_face_fill",
+   "role": "Frontal continuo: parrilla cerrada, parachoques y giro a la esquina",
+   "change": "Arco de 9 m con caída completa en los bordes: la cara plana ya no refleja un rectángulo",
+   "size": [
+    9,
+    2.4
+   ],
+   "power": 125,
+   "color": [
+    0.5,
+    0.68,
+    1.0
+   ],
+   "position": [
+    -1.206,
+    -7.297,
+    1.41
+   ],
+   "target": [
+    0.2,
+    -2.05,
+    0.55
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 140,
+   "feather": [
+    1,
+    1
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "b2_front_turn",
+   "origin": "b_face_fill",
+   "role": "Giro del parachoques entre la cara plana y la esquina",
+   "change": "Nueva: completa el arco frontal para que el plano no termine en un corte",
+   "size": [
+    4,
+    2.4
+   ],
+   "power": 34,
+   "color": [
+    0.5,
+    0.68,
+    1.0
+   ],
+   "position": [
+    0.843,
+    -8.957,
+    1.232
+   ],
+   "target": [
+    0.6,
+    -2.0,
+    0.5
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    1,
+    1
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "b2_front_low",
+   "origin": "b_face_fill",
+   "role": "Cambios de plano inferiores, tomas y labio",
+   "change": "Nueva: incidencia baja y muy tenue",
+   "size": [
+    5,
+    1.6
+   ],
+   "power": 14,
+   "color": [
+    0.5,
+    0.68,
+    1.0
+   ],
+   "position": [
+    -4.399,
+    -7.411,
+    0.622
+   ],
+   "target": [
+    0.1,
+    -2.05,
+    0.5
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    1,
+    1
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "b2_corner_wrap",
+   "origin": "b_fender_cyan",
+   "role": "Volumen de la esquina y del guardabarros",
+   "change": "Nueva: la esquina solo recibía cian; ahora tiene volumen azul grafito",
+   "size": [
+    3.5,
+    2.0
+   ],
+   "power": 165,
+   "color": [
+    0.5,
+    0.68,
+    1.0
+   ],
+   "position": [
+    7.577,
+    -2.954,
+    1.474
+   ],
+   "target": [
+    0.75,
+    -1.75,
+    0.5
+   ],
+   "expect": [
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.95
+   ],
+   "exclude": [
+    "glass_*",
+    "light_running_*",
+    "wheel_*"
+   ]
+  },
+  {
+   "name": "b2_lens_edge",
+   "origin": "b_anchor_whisper",
+   "role": "Filo de la óptica apagada, sin tocar el difusor",
+   "change": "Nueva: glint neutro y mínimo; la firma queda fuera",
+   "size": [
+    1.2,
+    0.06
+   ],
+   "power": 0.9,
+   "color": [
+    0.75,
+    0.87,
+    1
+   ],
+   "position": [
+    1.808,
+    -5.119,
+    2.648
+   ],
+   "target": [
+    0.6,
+    -1.8,
+    0.77
+   ],
+   "expect": [
+    "light_head_left"
+   ],
+   "spread": 180,
+   "feather": [
+    0.8,
+    0.6
+   ],
+   "only": [
+    "light_head_*"
+   ]
+  },
+  {
+   "name": "b2_signature_off",
+   "origin": "b_face_fill",
+   "role": "Firma apagada legible como pieza física: gris acero, sin parecer encendida",
+   "change": "Nueva: el resto de fuentes frontales deja fuera el difusor; esta le da un nivel fijo y bajo",
+   "size": [
+    1.8,
+    0.9
+   ],
+   "power": 38,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    1.05,
+    -5.46,
+    2.503
+   ],
+   "target": [
+    0.55,
+    -1.9,
+    0.75
+   ],
+   "expect": [
+    "light_head_left",
+    "light_running_left"
+   ],
+   "spread": 180,
+   "feather": [
+    1,
+    1
+   ],
+   "only": [
+    "light_running_*"
+   ]
+  },
+  {
+   "name": "b2_wheel_front",
+   "origin": "a_wheel_kick",
+   "role": "Aspas, borde del rin y flanco delantero",
+   "change": "Panel mayor y difuso, a menos potencia que en A",
+   "size": [
+    2.2,
+    1.6
+   ],
+   "power": 4,
+   "color": [
+    0.75,
+    0.87,
+    1
+   ],
+   "position": [
+    3.558,
+    2.211,
+    1.429
+   ],
+   "target": [
+    0.87,
+    -1.23,
+    0.34
+   ],
+   "expect": [
+    "wheel_front_left_cap",
+    "wheel_front_left_hub",
+    "wheel_front_left_rim",
+    "wheel_front_left_barrel"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_front_left*"
+   ]
+  },
+  {
+   "name": "b2_wheel_rear",
+   "origin": "a_wheel_kick",
+   "role": "Aspas, borde del rin y flanco trasero",
+   "change": "Nueva: la rueda trasera no tenía fuente",
+   "size": [
+    2.2,
+    1.6
+   ],
+   "power": 10.0,
+   "color": [
+    0.75,
+    0.87,
+    1
+   ],
+   "position": [
+    3.184,
+    5.153,
+    1.429
+   ],
+   "target": [
+    0.87,
+    1.45,
+    0.34
+   ],
+   "expect": [
+    "wheel_rear_left_cap",
+    "wheel_rear_left_hub",
+    "wheel_rear_left_rim",
+    "wheel_rear_left_barrel"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_rear_left*"
+   ]
+  },
+  {
+   "name": "b2_tire_front",
+   "origin": "b_pavement_pool",
+   "role": "Flanco del neumático delantero: separa caucho, rin y suelo",
+   "change": "Nueva: en B el caucho se fundía con el paso de rueda",
+   "size": [
+    2.4,
+    1.2
+   ],
+   "power": 55,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    3.718,
+    -0.193,
+    2.37
+   ],
+   "target": [
+    0.87,
+    -1.23,
+    0.62
+   ],
+   "expect": [
+    "wheel_front_left_tire",
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_*_tire"
+   ]
+  },
+  {
+   "name": "b2_tire_rear",
+   "origin": "b_pavement_pool",
+   "role": "Flanco del neumático trasero",
+   "change": "Nueva: misma función en el eje trasero",
+   "size": [
+    2.4,
+    1.2
+   ],
+   "power": 55,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    3.495,
+    2.966,
+    2.37
+   ],
+   "target": [
+    0.87,
+    1.45,
+    0.62
+   ],
+   "expect": [
+    "wheel_rear_left_tire",
+    "body_shell"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "wheel_*_tire"
+   ]
+  },
+  {
+   "name": "b2_floor_bounce",
+   "origin": "b_pavement_pool",
+   "role": "Rebote del suelo sobre aspas y bajos: lectura gunmetal",
+   "change": "Nueva: ilumina el pavimento lateral y las aspas reflejan ese suelo, sin mancha hacia la cámara",
+   "size": [
+    8,
+    1.5
+   ],
+   "power": 300,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    9.257,
+    10.113,
+    2.911
+   ],
+   "target": [
+    2,
+    -1.5,
+    0
+   ],
+   "expect": [
+    "floor"
+   ],
+   "spread": 120,
+   "feather": [
+    0.9,
+    0.95
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "b2_floor_sheen",
+   "origin": "b_pavement_pool",
+   "role": "Brillo extendido del pavimento húmedo",
+   "change": "Panel rasante de 18 m en lugar de un charco: el reflejo se estira y se apaga",
+   "size": [
+    18,
+    2.5
+   ],
+   "power": 14,
+   "color": [
+    0.3,
+    0.5,
+    1.0
+   ],
+   "position": [
+    -4.197,
+    14.413,
+    2.778
+   ],
+   "target": [
+    3.2,
+    0.5,
+    0
+   ],
+   "expect": [
+    "floor"
+   ],
+   "spread": 120,
+   "feather": [
+    0.8,
+    0.95
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "b2_floor_pool",
+   "origin": "b_pavement_pool",
+   "role": "Sombra de contacto de las ruedas",
+   "change": "Más ancho, centrado y difuso",
+   "size": [
+    5,
+    3.5
+   ],
+   "power": 160,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    1.9,
+    0.287,
+    4.999
+   ],
+   "target": [
+    1.9,
+    0.2,
+    0
+   ],
+   "expect": [
+    "floor"
+   ],
+   "spread": 80,
+   "feather": [
+    0.9,
+    0.9
+   ],
+   "only": [
+    "floor"
+   ]
+  },
+  {
+   "name": "b2_cyan_bridge",
+   "origin": "b_anchor_whisper",
+   "role": "Insinuación principal: el puente frontal refleja energía que se apaga al alejarse del anclaje",
+   "change": "El rayo alcanza nose_bridge, contigua al extremo interior de la firma, y no el guardabarros",
+   "size": [
+    0.44,
+    0.05
+   ],
+   "power": 0.035,
+   "color": [
+    0.01,
+    0.48,
+    0.92
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.27,
+     -1.988,
+     0.722
+    ],
+    "distance": 0.45,
+    "expect": [
+     "nose_bridge"
+    ],
+    "tolerance": 0.06
+   },
+   "group": "cyan",
+   "spread": 90,
+   "feather": [
+    0.7,
+    1
+   ],
+   "ramp": [
+    0.0,
+    1
+   ],
+   "only": [
+    "nose_bridge"
+   ]
+  },
+  {
+   "name": "b2_cyan_lip",
+   "origin": "b_anchor_whisper",
+   "role": "Reflexión secundaria en el pliegue de pintura bajo el anclaje",
+   "change": "Nueva: fuente pequeña a 0,55 m; la distancia corta la localiza",
+   "size": [
+    0.34,
+    0.06
+   ],
+   "power": 0.04,
+   "color": [
+    0.01,
+    0.48,
+    0.92
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.43,
+     -2.03,
+     0.655
+    ],
+    "distance": 0.55,
+    "expect": [
+     "body_shell"
+    ],
+    "tolerance": 0.06
+   },
+   "group": "cyan",
+   "spread": 28,
+   "feather": [
+    1,
+    1
+   ],
+   "only": [
+    "body_shell"
+   ]
+  },
+  {
+   "name": "b2_cyan_fender",
+   "origin": "b_fender_cyan",
+   "role": "Acento residual en el guardabarros",
+   "change": "Potencia muy reducida; deja de ser el centro cromático",
+   "size": [
+    0.08,
+    1.2
+   ],
+   "power": 0.015,
+   "color": [
+    0.01,
+    0.48,
+    0.92
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.83,
+     -1.55,
+     0.8
+    ],
+    "distance": 3,
+    "expect": [
+     "body_shell"
+    ],
+    "tolerance": 0.06
+   },
+   "group": "cyan",
+   "spread": 20,
+   "feather": [
+    0.8,
+    0.8
+   ],
+   "only": [
+    "body_shell"
+   ]
+  },
+  {
+   "name": "b2_glass_diagonal",
+   "origin": "b_windshield_diagonal",
+   "role": "Un único reflejo tenue: domina el cristal oscuro",
+   "change": "La mitad de anchura y un tercio de luz que en B1",
+   "size": [
+    5,
+    0.22
+   ],
+   "power": 1.3,
+   "color": [
+    0.58,
+    0.77,
+    1.0
+   ],
+   "reflect": {
+    "camera": "cam_01_desktop",
+    "point": [
+     0.32,
+     -0.5,
+     1.262
+    ],
+    "distance": 6,
+    "expect": [
+     "glass_windshield"
+    ],
+    "tolerance": 0.08
+   },
+   "roll": 34,
+   "feather": [
+    0.8,
+    1
+   ],
+   "ramp": [
+    1,
+    0.1
+   ],
+   "only": [
+    "glass_windshield"
+   ]
+  },
+  {
+   "name": "b2_side_sheen",
+   "origin": "b_rim_left_back",
+   "role": "Velo tenue en los cristales laterales: espesor sin línea reflejada",
+   "change": "Nueva y exclusiva del cristal",
+   "size": [
+    7,
+    1.6
+   ],
+   "power": 14,
+   "color": [
+    0.42,
+    0.62,
+    1.0
+   ],
+   "position": [
+    2.266,
+    6.28,
+    5.902
+   ],
+   "target": [
+    0.7,
+    0.0,
+    1.2
+   ],
+   "expect": [
+    "glass_front_side_left"
+   ],
+   "spread": 180,
+   "feather": [
+    0.9,
+    1
+   ],
+   "only": [
+    "glass_front_side_left",
+    "glass_rear_side_left",
+    "glass_quarter_left"
+   ]
+  }
+ ],
+ "flags": [
+  {
+   "name": "b2_negative_fill",
+   "role": "Negative fill: corta el panel lateral en la mitad baja de las puertas para que caigan a penumbra",
+   "affects": [
+    "b2_door_field"
+   ],
+   "size": [
+    4,
+    0.7
+   ],
+   "position": [
+    2.4,
+    3.6,
+    0.45
+   ],
+   "target": [
+    0.88,
+    0.2,
+    0.5
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "b2_backdrop",
+   "origin": "b_floor_glow",
+   "role": "Gradiente azul noche tras el carro: separa la silueta y se apaga en el horizonte para no dibujar un borde",
+   "change": "La banda cian baja y lateral de B pasa a un halo azul alto y centrado tras el techo",
+   "size": [
+    34,
+    11
+   ],
+   "position": [
+    -7.5,
+    14,
+    5.5
+   ],
+   "target": [
+    -3.75,
+    0,
+    5.5
+   ],
+   "strength": 1.0,
+   "gradient": {
+    "type": "QUADRATIC_SPHERE",
+    "colors": [
+     [
+      0,
+      [
+       0.0,
+       0.0,
+       0.0
+      ]
+     ],
+     [
+      0.09,
+      [
+       0.00094,
+       0.00333,
+       0.0104
+      ]
+     ],
+     [
+      0.25,
+      [
+       0.00202,
+       0.00717,
+       0.0224
+      ]
+     ],
+     [
+      0.49,
+      [
+       0.00299,
+       0.01062,
+       0.0332
+      ]
+     ],
+     [
+      0.72,
+      [
+       0.00344,
+       0.01222,
+       0.0382
+      ]
+     ],
+     [
+      1,
+      [
+       0.0036,
+       0.0128,
+       0.04
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

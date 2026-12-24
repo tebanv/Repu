@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudio E.1
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1 y E.1.1
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -72,7 +72,7 @@ Frente y costado aprobados en v017. Cola aprobada como base en v018. Conjunto ap
 
 ## E.1 · Iluminación cinematográfica y superficies · v020
 
-Estudio de 0.5.6-E.1, pendiente de elección del propietario. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1.md) · [Galería](../previews/lighting/README.md). Abre el maestro v020 limpio en un proceso de Blender por propuesta y no lo guarda. Comprueba el SHA-256 del maestro antes y después, y en cada proceso la huella de vértices, normales de los cristales y modificadores.
+Estudio de 0.5.6-E.1. El propietario eligió B como base de E.1.1. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1.md) · [Galería](../previews/lighting/README.md). Abre el maestro v020 limpio en un proceso de Blender por propuesta y no lo guarda. Comprueba el SHA-256 del maestro antes y después, y en cada proceso la huella de vértices, normales de los cristales y modificadores.
 
 ```bash
 export REPU_ASSETS_ROOT="${REPU_ASSETS_ROOT:-$HOME/Projects/Repu-Assets}"
@@ -87,6 +87,24 @@ python3 -B design/landing/automobile/scripts/studies/lighting_report.py "$REPU_A
 - Orden: máscaras (silueta, ruedas, pieza de la firma y cristales), A, B, C y diagnóstico. Cada trabajo prueba OptiX y pasa a CUDA solo si falla el dispositivo; un error del script detiene la toma. Exige una línea `Path tracing on:` con la RTX 5050 y el backend usado por imagen.
 - `lighting_report.py` corre en Python del sistema: métricas con máscaras, recortes de viewport con el `objectPosition` del contrato, láminas con rótulos fuera de la imagen y galería WebP.
 - Tomas: `take-01`–`take-10` son calibración a 40 % y 96 muestras; `take-03` y `take-09` quedaron incompletas por errores del script (ver su `incomplete.json`). `take-11` es la primera revisión completa; `take-12` repite la revisión con los scripts finales y alimenta la galería.
+
+## E.1.1 · Refinamiento de la iluminación · v020
+
+Estudio de 0.5.6-E.1.1, en revisión. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Galería](../previews/lighting-refinement/README.md). Reutiliza `lighting.py` y `lighting_report.py` sin modificarlos y no guarda el maestro.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+python3 -B $studies/refinement.py v020 --quality calibration --look --shots concept 01-mobile
+python3 -B $studies/refinement.py v020 --quality calibration --contributions B
+python3 -B $studies/refinement.py v020 --quality review --note "motivo"
+python3 -B $studies/refinement_report.py "$REPU_ASSETS_ROOT/landing/automobile/validation/lighting-refinement/v020/take-NN" gallery
+```
+
+- `studies/refinement/common.json` fija el control (B de E.1, `take-12`) y el SHA de la configuración común de E.1; si esta cambia, el estudio no arranca. Hay un archivo por variante, con origen, función y cambio de cada fuente, y `candidates.json` con la biblioteca de pruebas.
+- Cada fuente se comprueba con rayos: pieza alcanzada, impacto, normal y dirección reflejada. Si la pieza no es la prevista, la toma se detiene y queda `incomplete`.
+- `--look` omite control y pases sin cian. `--contributions` genera un grupo de luz por fuente. La revisión añade regiones, control y pases sin cian, y tarda unos doce minutos.
+- Cada ejecución crea `validation/lighting-refinement/v020/take-NN`, copia ahí las configuraciones y registra lo mismo que E.1. `take-01`–`take-15` son calibración (`take-05` y `take-07`, incompletas); `take-16` es la revisión y alimenta la galería. [Motivo de cada iteración](../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md#9-iteraciones-descartadas).
 
 ## D.4 · Validación técnica y artística · v020
 

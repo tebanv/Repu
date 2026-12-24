@@ -1,6 +1,6 @@
 # Automóvil B · E.1 · Cinematic Lighting & Surface Exploration
 
-**Fase 0.5.6-E.1, autorizada el 2026-12-23. Pendiente de elección del propietario.** Ninguna propuesta está aprobada. El estudio no modifica el maestro de arcilla v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), su geometría, las cámaras narrativas ni `optical_anchor`. [Galería](../previews/lighting/README.md) · [Procedimiento](../scripts/README.md#e1--iluminación-cinematográfica-y-superficies--v020) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.1, autorizada el 2026-12-23. Resultados técnicos y exploratorios aprobados.** El propietario eligió B, Magnetic Pulse, como base artística; la iluminación final no está aprobada y continúa en [E.1.1](AUTOMOBILE-B-LIGHTING-E1-1.md). El estudio no modifica el maestro de arcilla v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), su geometría, las cámaras narrativas ni `optical_anchor`. [Galería](../previews/lighting/README.md) · [Procedimiento](../scripts/README.md#e1--iluminación-cinematográfica-y-superficies--v020) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
 ## 1. Lectura de las referencias
 
