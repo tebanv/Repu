@@ -1,6 +1,6 @@
 # Automóvil B · E.1.1 · Magnetic Graphite, refinamiento de la iluminación
 
-**Fase 0.5.6-E.1.1, autorizada el 2026-12-23. En revisión.** Ninguna variante está aprobada. Parte de la propuesta B (Magnetic Pulse) de [E.1](AUTOMOBILE-B-LIGHTING-E1.md), que el propietario eligió como base artística. Solo cambia la luz: el maestro v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), la geometría, los materiales provisionales, las cámaras, `optical_anchor`, AgX Medium High Contrast, 0 EV, la semilla y el muestreo son los de E.1. [Galería](../previews/lighting-refinement/README.md) · [Procedimiento](../scripts/README.md#e11--refinamiento-de-la-iluminación--v020) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.1.1, cerrada el 2026-12-24.** El propietario aprobó B3 como dirección de iluminación y dejó B1 como referencia secundaria de legibilidad móvil. S1 se trata en [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md). Parte de la propuesta B (Magnetic Pulse) de [E.1](AUTOMOBILE-B-LIGHTING-E1.md), que el propietario eligió como base artística. Solo cambia la luz: el maestro v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), la geometría, los materiales provisionales, las cámaras, `optical_anchor`, AgX Medium High Contrast, 0 EV, la semilla y el muestreo son los de E.1. [Galería](../previews/lighting-refinement/README.md) · [Procedimiento](../scripts/README.md#e11--refinamiento-de-la-iluminación--v020) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
 Toma de revisión: `validation/lighting-refinement/v020/take-16` en la raíz externa. Todas las cifras son de esa toma salvo que se indique otra.
 
@@ -191,11 +191,11 @@ Cycles con 384 muestras adaptativas y semilla 17, OptiX en la NVIDIA GeForce RTX
 
 **Compatibilidad del control.** El B de las láminas es `lighting/v020/take-12`. Malla, materiales, cámaras y configuración de render son idénticos a los de las tres variantes, los 13 PNG conservan su SHA y las cuatro tomas repetidas difieren como máximo en 1 nivel de 8 bits.
 
-**Script de informe.** La fila de la zona de la energía se añadió a `refinement_report.py` después de renderizar. Las métricas y láminas se regeneraron desde los mismos PNG y el resto de cifras no cambió. Por eso el SHA de ese script en `take.json` y en el manifiesto es el anterior; el de `refinement.py` y las configuraciones coincide.
+**Script de informe.** La fila de la zona de la energía se añadió a `refinement_report.py` después de renderizar. Las métricas y láminas se regeneraron desde los mismos PNG y el resto de cifras no cambió. Por eso el SHA de ese script en `take.json` y en el manifiesto es el anterior; el de `refinement.py` y las configuraciones coincide. La revisión tiene su propio [registro](../previews/lighting-refinement/report-revision-2.json): huella, motivo, datos, comprobación y pasos para repetirla.
 
 ## 11. Recomendaciones
 
-Ninguna de estas entregas está autorizada.
+Estado de cada entrega en el [plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md).
 
 - **E.2.1 · Body Surface Refinement.** Orden propuesto: S1 (capó y base del parabrisas), S4 (puertas y estribo), transición del parachoques a la esquina, S5 y S2. Tensar los nervios del capó. Aceptar con la misma cebra de E.1 y con la luz que elija el propietario, sin anillos cerrados en concepto ni en 01. Requiere un maestro nuevo.
 - **E.2.2 · Automotive Paint Development.** Después de E.2.1. Separar base y capa transparente, bajar la rugosidad de la base, probar escamas finas y llevar el azul hacia un grafito más neutro. Volver a medir S6 y el azul conservado.

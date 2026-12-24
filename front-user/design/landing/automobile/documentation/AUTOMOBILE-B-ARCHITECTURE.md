@@ -265,6 +265,8 @@ Procedimiento recomendado al cerrar D.4 (2026-12-23). Está documentado y no eje
 
 Las referencias de `design/landing/automobile/references/` y los scripts ya viven en Git; anotar el commit con `git rev-parse HEAD`.
 
+Desde el 2026-12-24 el maestro vigente es v021. Respaldar también, con los mismos pasos, `blender/v021/`, `validation/v021/`, `renders/v021/` y `validation/hood-refinement/`.
+
 **1. Inventario con huellas**, desde la raíz externa:
 
 ```bash

@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1 y E.1.1
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1 y E.2.1-A
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -8,7 +8,7 @@ tool=design/landing/automobile/scripts/build_automobile.py
 python3 -B "$tool" build --variant extendedWheelbase
 ```
 
-El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v020` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
+El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v021` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
 
 ```bash
 read -r -p "Versión reservada (vNNN) " v
@@ -90,7 +90,7 @@ python3 -B design/landing/automobile/scripts/studies/lighting_report.py "$REPU_A
 
 ## E.1.1 · Refinamiento de la iluminación · v020
 
-Estudio de 0.5.6-E.1.1, en revisión. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Galería](../previews/lighting-refinement/README.md). Reutiliza `lighting.py` y `lighting_report.py` sin modificarlos y no guarda el maestro.
+Estudio de 0.5.6-E.1.1, cerrado con B3. [Informe](../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Galería](../previews/lighting-refinement/README.md). Reutiliza `lighting.py` y `lighting_report.py` sin modificarlos y no guarda el maestro.
 
 ```bash
 export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
@@ -105,6 +105,28 @@ python3 -B $studies/refinement_report.py "$REPU_ASSETS_ROOT/landing/automobile/v
 - Cada fuente se comprueba con rayos: pieza alcanzada, impacto, normal y dirección reflejada. Si la pieza no es la prevista, la toma se detiene y queda `incomplete`.
 - `--look` omite control y pases sin cian. `--contributions` genera un grupo de luz por fuente. La revisión añade regiones, control y pases sin cian, y tarda unos doce minutos.
 - Cada ejecución crea `validation/lighting-refinement/v020/take-NN`, copia ahí las configuraciones y registra lo mismo que E.1. `take-01`–`take-15` son calibración (`take-05` y `take-07`, incompletas); `take-16` es la revisión y alimenta la galería. [Motivo de cada iteración](../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md#9-iteraciones-descartadas).
+
+## E.2.1-A · Superficie del capó
+
+Estudio de 0.5.6-E.2.1-A, cerrado con H2, consolidado en v021. [Informe](../documentation/AUTOMOBILE-B-HOOD-E2-1-A.md) · [Galería](../previews/hood-refinement/README.md). Usa `worker.py`, `lighting.py` y `refinement.py` sin modificarlos.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+hood="$REPU_ASSETS_ROOT/landing/automobile/validation/hood-refinement"
+python3 -B $studies/hood.py masters
+python3 -B $studies/hood.py render set-NN --quality calibration --kinds mesh frozen
+python3 -B $studies/hood.py render set-NN --quality review
+python3 -B $studies/hood_ablation.py
+python3 -B $studies/hood_report.py "$hood/takes/take-NN" "$hood/diagnosis/take-NN"
+python3 -B $studies/hood_report.py "$hood/takes/take-NN" "$hood/diagnosis/take-NN" gallery
+```
+
+- `REPU_HOOD_DESIGN` elige un diseño de `surface.HOODS`. Sin ella se construye H2, el aprobado; `v020` reproduce el maestro anterior. `body_shell['hoodDesign']` anota el diseño, salvo en v020. `build_automobile.py` rechaza la variable.
+- `masters` construye y valida en `masters/set-NN`. No reserva versiones: los maestros numerados se crean con `build_automobile.py`.
+- `render` resuelve los rayos de B3 sobre v020, los compara con `take-16` y los reutiliza sin redondear. Si algo aparte de la geometría difiere, el trabajo se detiene. `recalculated` vuelve a trazarlos sobre el candidato.
+- `studies/hood/common.json` define cámaras auxiliares, tomas y diagnósticos. No cambia las cámaras oficiales.
+- Tomas: `take-01` y `take-02`, calibración; `take-03`, revisión del primer H2; `take-04`, revisión final. `diagnosis/take-02` quedó incompleta por un error en un caso; `take-03` es la válida. `set-01` contiene el primer H2 y `set-02` el final.
 
 ## D.4 · Validación técnica y artística · v020
 

@@ -8,7 +8,7 @@ Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OPTIX. Diagnós
 
 [Concepto](../references/automobile-B-concept.png) · [Vistas](../references/automobile-B-views.png) · [Diseño](../documentation/AUTOMOBILE-B-DESIGN.md) · [Proceso y evaluación](../scripts/README.md) · [Manifiesto](clay/manifest.json)
 
-**E.1 · Iluminación.** Las tres propuestas de luz sobre v020 tienen su propia [galería](lighting/README.md), y el refinamiento de B en E.1.1 [otra](lighting-refinement/README.md). Esta página sigue siendo la de arcilla.
+**E.1 · Iluminación.** Las tres propuestas de luz sobre v020 tienen su propia [galería](lighting/README.md), y el refinamiento de B en E.1.1 [otra](lighting-refinement/README.md). El capó de E.2.1-A, consolidado en v021, está en [hood-refinement](hood-refinement/README.md). Esta página sigue siendo la de arcilla y muestra v020, con el capó anterior.
 
 ## Corrección de los pasos de rueda
 

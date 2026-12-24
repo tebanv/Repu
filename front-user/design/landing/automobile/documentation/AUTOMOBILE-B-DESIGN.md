@@ -77,6 +77,8 @@ Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y
 | Cristales | Aprobada la corrección de normales de los ocho cristales de v020 |
 | Cámaras y `optical_anchor` | Aprobados para esta etapa |
 
+**Maestro vigente desde el 2026-12-24: v021.** Solo cambian el capó y su encuentro con aletas y faros, según H2 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md). El resto de la tabla se mantiene.
+
 La batalla estándar se conserva solo como referencia histórica y de control. No vuelve a generarse para producción.
 
 La larga era la primera candidata por la postura de la lámina. Ambas conservan el perímetro y el punto óptico. Cambia la posición de la rueda en el encuadre y la masa que se percibe detrás.

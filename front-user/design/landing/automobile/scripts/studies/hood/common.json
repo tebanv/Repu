@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "note": "E.2.1-A. Cámaras auxiliares y diagnósticos del capó. Materiales, mundo, color, muestreo y cámaras oficiales salen de lighting/common.json; la luz, de refinement/b3-magnetic-graphite.json. Ninguno se modifica.",
+  "baseline": {"version": "v020", "lightingTake": "take-16", "lightingJob": "job-b3.json"},
+  "subjects": ["v020", "h1", "h2"],
+  "cameras": {
+    "e21_hood_high": {"position": [2.0, -4.7, 3.1], "target": [0.05, -1.42, 0.93], "lens": 62, "pixels": [1920, 1080]},
+    "e21_cowl": {"position": [2.5, -3.0, 1.75], "target": [0.36, -1.06, 1.0], "lens": 78, "pixels": [1920, 1080]}
+  },
+  "shots": {
+    "concept": "e1_concept", "01-desktop": "cam_01_desktop", "01-mobile": "cam_01_mobile",
+    "02-desktop": "cam_02_start", "02-mobile": "cam_02_start_mobile_variant",
+    "07-desktop": "cam_07_desktop", "07-mobile": "cam_07_mobile",
+    "front-detail": "e1_front_detail", "hood-high": "e21_hood_high", "cowl": "e21_cowl"
+  },
+  "recalculatedShots": ["concept", "01-desktop", "01-mobile", "front-detail"],
+  "diagnostics": {
+    "percent": 60,
+    "zebra": {"cameras": ["e1_concept", "e1_front_detail", "e21_hood_high", "e21_cowl"], "bands": 18, "samples": 48,
+              "surface": {"baseColor": [0.92, 0.92, 0.92], "metallic": 1.0, "roughness": 0.02}},
+    "grazing": {"cameras": ["e1_front_detail", "e21_hood_high", "e21_cowl"], "samples": 96,
+                "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                "light": {"position": [-4.5, -1.9, 1.35], "target": [0.3, -1.35, 0.98], "size": [0.4, 0.4], "power": 500}},
+    "neutral": {"cameras": ["e1_concept", "e21_hood_high", "e21_cowl"], "samples": 96,
+                "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                "light": {"position": [1.5, -4.5, 5.0], "target": [0.0, -1.3, 0.9], "size": [3.0, 3.0], "power": 420}},
+    "gloss": {"cameras": ["e1_concept", "e1_front_detail", "e21_hood_high"], "samples": 96,
+              "surface": {"baseColor": [0.03, 0.03, 0.03], "metallic": 0.0, "roughness": 0.08},
+              "light": {"position": [0.0, -0.6, 3.2], "target": [0.0, -1.3, 0.95], "size": [0.25, 5.0], "power": 260}},
+    "motion": {"camera": "e21_hood_high", "percent": 50, "samples": 48, "frames": 12,
+               "surface": {"baseColor": [0.03, 0.03, 0.03], "metallic": 0.0, "roughness": 0.08},
+               "tracks": {
+                 "across": {"from": [-1.5, -0.6, 3.2], "to": [0.9, -0.6, 3.2], "size": [0.18, 6.0], "power": 220},
+                 "along": {"from": [0.0, -2.4, 3.0], "to": [0.0, 1.2, 3.0], "size": [6.0, 0.18], "power": 220}
+               }}
+  }
+}

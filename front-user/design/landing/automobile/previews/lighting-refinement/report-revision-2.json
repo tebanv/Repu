@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "subject": "scripts/studies/refinement_report.py",
+ "phase": "0.5.6-E.1.1",
+ "recorded": "2026-12-24",
+ "recordedBy": "0.5.6-E.2.1-A",
+ "historical": {
+  "sha256": "a9f2f1e9c5b2e50a87c486e5df1d3d4c2ce0e64d8d3b0d3e82f498364e106692",
+  "where": "take-16/take.json y previews/lighting-refinement/manifest.json",
+  "note": "Huella vigente al renderizar. No se modifica."
+ },
+ "revision": {
+  "sha256": "e646c6326188711d64393e5e1e8392cbd79dc89ef96e87f735cbd58a24cda475",
+  "commit": "44b13e1",
+  "reason": "Añadir la zona de nacimiento de la energía: contraste con y sin fuentes cian cerca de optical_anchor, con brillo normal, brillo al 35 % y luz ambiental.",
+  "added": {
+   "functions": [
+    "energy"
+   ],
+   "metrics": "legibility.<concept|01-mobile>.<B|B1|B2|B3>.<original|dim|ambient>.energyZone",
+   "values": 24
+  }
+ },
+ "inputs": {
+  "take": "validation/lighting-refinement/v020/take-16",
+  "control": "validation/lighting/v020/take-12",
+  "rendersRepeated": false
+ },
+ "verification": {
+  "method": "Se ejecutó la versión revisada sobre un espejo de take-16 con enlaces simbólicos y se compararon metrics.json y sheets/ con los guardados.",
+  "storedValues": 6772,
+  "recomputedValues": 6772,
+  "differentValues": 0,
+  "previousMetricValues": 6748,
+  "identicalSheets": 16,
+  "historicalTakeUnchanged": true,
+  "limit": "La versión anterior no se guardó en Git. Se reconstruyó quitando de la actual la función energy() y el bucle que la llama; el resultado tiene exactamente la huella histórica y calcula los mismos valores.",
+  "previousVersionRebuilt": true,
+  "previousVersionValuesChangedByRevision": 0
+ },
+ "reproduce": [
+  "mkdir -p \"$TMP/landing/automobile/validation/lighting-refinement/v020/take-16\"",
+  "ln -s \"$REPU_ASSETS_ROOT/landing/automobile/validation/lighting\" \"$TMP/landing/automobile/validation/lighting\"",
+  "Enlazar en el espejo cada archivo de take-16, salvo metrics.json, sheets/ y crops/",
+  "python3 -B design/landing/automobile/scripts/studies/refinement_report.py \"$TMP/landing/automobile/validation/lighting-refinement/v020/take-16\"",
+  "Comparar metrics.json y sheets/ con los de take-16"
+ ]
+}

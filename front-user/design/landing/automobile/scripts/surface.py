@@ -5,6 +5,8 @@ fila es una línea del diseño que rodea el carro y la tapa superior reúne
 capó, parabrisas, techo y luneta en una rejilla regular. Catmull-Clark
 sobre una rejilla sin polos interiores da curvatura continua entre líneas.
 """
+import os
+
 import bpy
 import numpy as np
 from geometry import link, mix
@@ -65,6 +67,41 @@ HOOD_WIDTH = {1: (.14, .27, .42, .54, .64, .722, .774),
               3: (.185, .37, .53, .65, .74, .805, .850),
               4: (.21, .43, .58, .685, .765, .820, .858),
               5: (.225, .475, .605, .70, .77, .818, .858)}
+# Diseños del capó (E.2.1-A). «h2» es el aprobado y consolidado en v021, y el valor por
+# defecto. «v020» reproduce el maestro anterior. REPU_HOOD_DESIGN elige otro solo en los
+# estudios. Salvo v020, queda anotado en body_shell['hoodDesign']. Ninguno añade filas
+# ni columnas a la jaula.
+# drop: relieve por columna sobre la corona (m); grow: su fuerza por fila; crease:
+# dureza del nervio en los tramos 1-2, 2-3, 3-4 y 4-5; rib: nervio esculpido.
+HOODS = {
+    'v020': dict(width=HOOD_WIDTH, drop=(-.013, -.010, .019, -.019, -.024, -.014, -.007, -.002),
+                 grow=(.5, 1, 1.2, 1.1, .6), crease=(1, 1, 1, 1)),
+    # Conservador: mismo nervio en la jaula, sin hondonada central, con salida
+    # progresiva y llegada tensa al parabrisas.
+    'h1': dict(width={1: (.14, .27, .42, .54, .64, .722, .774),
+                      2: (.16, .315, .475, .595, .69, .768, .822),
+                      3: (.185, .365, .53, .65, .74, .805, .850),
+                      4: (.21, .41, .575, .685, .765, .820, .858)},
+               drop=(0, .003, .015, -.012, -.018, -.012, -.006, -.002),
+               grow=(.5, 1, 1.05, .6), crease=(1, .95, .7, .25),
+               reach=dict(at=.5, bulge=.003, columns=(.22, .432, .58, .69, .77, .818, .858)), cowl=1),
+    # Esculpido: base sin nervio, columnas cerradas en torno a la cresta y flanco
+    # repartido hacia la esquina del parabrisas.
+    'h2': dict(width={1: (.21, .30, .39, .52, .64, .722, .774),
+                      2: (.25, .345, .435, .57, .69, .768, .822),
+                      3: (.30, .395, .49, .63, .74, .805, .850),
+                      4: (.31, .430, .54, .67, .765, .820, .858)},
+               drop=(0, 0, 0, -.003, -.008, -.008, -.005, -.002),
+               grow=(.5, 1, 1.2, 1.1), crease=(0, 0, 0, 0),
+               lift={3: (0, 0, 0, .001, .004, .006, .005, .001),
+                     4: (0, 0, 0, .004, .012, .017, .013, .006)},
+               reach=dict(at=.45, bulge=.002, columns=(.27, .442, .57, .69, .77, .818, .858)), cowl=1,
+               rib=dict(line=((-1.93, -1.78, -1.51, -1.22, -1.03, -.94), (.285, .335, .395, .432, .446, .448)),
+                        inner=(.035, .30), outer=(.31, .17), radius=(.008, .060),
+                        front=(-1.94, -1.70), back=(-1.46, -.93))),
+}
+HOOD_DESIGN = os.environ.get('REPU_HOOD_DESIGN', 'h2')
+
 CABIN = {
     6: ((0, -.965, 1.037), (.23, -.958, 1.037), (.44, -.938, 1.036), (.58, -.905, 1.034),
         (.68, -.868, 1.030), (.742, -.830, 1.020), (.790, -.800, .996), (.846, -.795, .955)),
@@ -127,12 +164,41 @@ def perimeter_row(line):
     return out
 
 
+def quintic(t):
+    """Paso suave con primera y segunda derivada nulas en ambos extremos."""
+    t = np.clip(t, 0, 1)
+    return t**3*(10+t*(6*t-15))
+
+
+def ridge(points, spec):
+    """Nervio sobre los puntos densos del capó: cresta tensa, panel y flanco.
+
+    La altura entra y sale con un paso quíntico y el radio de la cresta crece hacia
+    el parabrisas. Así la línea se disuelve y ningún reflejo tiene que rodearla.
+    """
+    x, y, z = points.T
+    s = np.abs(x)-curve(*spec['line'], y)
+    (a, inner), (b, outer) = spec['inner'], spec['outer']
+    (y0, y1), (y2, y3), (r0, r1) = spec['front'], spec['back'], spec['radius']
+    height = quintic((y-y0)/(y1-y0))*(1-quintic((y-y2)/(y3-y2)))
+    radius = r0+(r1-r0)*quintic((y-y2)/(y3-y2))
+    # Distancia suavizada a cada lado: el redondeo de la cresta es una hipérbola.
+    soft = np.sqrt(s*s+radius**2)
+    left, right = (soft-s)/2, (soft+s)/2
+    fall = lambda d, slope, length: slope*length/3*(1-np.clip(1-d/length, 0, 1)**3)
+    top = b*outer/3
+    relief = top-fall(left, a, inner)-fall(right, b, outer)
+    out = points.copy()
+    out[:, 2] += np.where((z > .78) & (y < y3), height*relief, 0)
+    return out
+
+
 def hood_row(j, edge):
     """Dos nervios que convergen hacia el morro y aletas altas."""
     y0, z0 = HOOD[j]
-    grow = (.5, 1, 1.2, 1.1, .6)[j-1]
-    drop = np.array((-.013, -.010, .019, -.019, -.024, -.014, -.007, -.002))*grow
-    xs = (0, *HOOD_WIDTH[j])
+    design = HOODS[HOOD_DESIGN]
+    drop = np.array(design['drop'])*design['grow'][j-1]+np.array(design.get('lift', {}).get(j, 0))
+    xs = (0, *design['width'][j])
     out = []
     for k, x in enumerate(xs):
         t = x/edge[0]
@@ -140,6 +206,20 @@ def hood_row(j, edge):
         # Cae al hombro con una corona llena.
         z = mix(z0, edge[2], curve((0, .5, .8, 1), (0, .10, .46, 1), [t])[0])
         out.append((x, y, z+drop[k]))
+    return out
+
+
+def reach(top, spec):
+    """Fila 5 sobre la recta que une la 4 con la base del parabrisas.
+
+    El capó llega tenso al cristal y el quiebro queda en la propia fila 6, no en
+    una hondonada ancha por delante de ella. bulge añade la corona longitudinal.
+    """
+    out = []
+    for k, (a, b) in enumerate(zip(top[4], top[6])):
+        t = spec['at']
+        x, y, z = (mix(m, n, t) for m, n in zip(a, b))
+        out.append((spec['columns'][k-1] if k else 0, y, z+spec['bulge']))
     return out
 
 
@@ -170,7 +250,10 @@ def cage():
         return ring(i, wide+j, s)
 
     caps = {}
-    top = {j: hood_row(j, rows[0][wide+j]) for j in HOOD} | CABIN
+    top = {j: hood_row(j, rows[0][wide+j]) for j in HOODS[HOOD_DESIGN]['width']} | CABIN
+    design = HOODS[HOOD_DESIGN]
+    if 'reach' in design:
+        top[5] = reach(top, design['reach'])
     floor = len(rows)-1
 
     def cap(level, j, k, s):
@@ -227,10 +310,10 @@ def cage():
             crease(ring(0, k, s), ring(0, k+1, s), .55)
             crease(ring(0, last-k, s), ring(0, last-k-1, s), .55)
             if k < 6:
-                crease(cap(0, 6, k, s), cap(0, 6, k+1, s), .75)
+                crease(cap(0, 6, k, s), cap(0, 6, k+1, s), design.get('cowl', .75))
                 crease(cap(0, 14, k, s), cap(0, 14, k+1, s), .8)
-        for j in range(1, 5):
-            crease(cap(0, j, 2, s), cap(0, j+1, 2, s), 1)
+        for j, value in enumerate(design['crease'], 1):
+            crease(cap(0, j, 2, s), cap(0, j+1, 2, s), value)
     return vertices, faces, creases, dark
 
 
@@ -262,6 +345,8 @@ def dense(levels=2):
 def skin(parent, w, v, axles, materials):
     """Piel densa con aletas esculpidas y caja exterior exacta."""
     points, polygons, tones = dense()
+    if 'rib' in HOODS[HOOD_DESIGN]:
+        points = ridge(points, HOODS[HOOD_DESIGN]['rib'])
     r, opening, relief = v['wheelRadius'], v['wheelArchRadius'], w['fenderCrownRadius']
     width, half = w['bodyWidth']/2, v['halfLength']
     # El labio redondeado del paso rebaja esta cresta hasta la media anchura.
@@ -293,4 +378,6 @@ def skin(parent, w, v, axles, materials):
     print('Ajuste de caja', scale.round(5), flush=True)
     for face in data.polygons:
         face.use_smooth = True
+    if HOOD_DESIGN != 'v020':
+        ob['hoodDesign'] = HOOD_DESIGN
     return ob

@@ -1,13 +1,15 @@
 # REPU — MAGNETIC WORLD
 ## Dirección creativa, experiencia inmersiva e implementación por fases
 
-> **Estado al 23 de diciembre de 2026.** Fase 0 completada. La 0.5.5
+> **Estado al 24 de diciembre de 2026.** Fase 0 completada. La 0.5.5
 > sigue documentada para revisión. La auditoría 0.5.6-C.1 revisa la
 > propuesta de C y los planos que consolidan A y B. Ver §14 y §18.
 > **0.5.6-D cerrada.** D.4 aprobada el 2026-12-23 con el maestro de arcilla
 > v020, batalla extendida de 2.680 mm y rueda de 19″. **0.5.6-E dividida en
-> E.1–E.5**. E.1 cerrada con la propuesta B como base artística; solo
-> E.1.1, refinamiento de su iluminación, está autorizada. Aprobados la arquitectura
+> E.1–E.5**. E.1 y E.1.1 cerradas: B3 Magnetic Graphite es la dirección de
+> iluminación aprobada. E.2.1-A cerrada: el maestro vigente es v021, con el
+> capó H2. Ninguna otra entrega está autorizada. La apariencia
+> definitiva del carro no está aprobada. Aprobados la arquitectura
 > híbrida y el almacenamiento externo. Sin implementación ni mediciones web.
 > La Fase 1 requiere G aprobada.
 >
@@ -1741,7 +1743,7 @@ cortan en ningún encuadre. El anclaje queda visible y libre en 01 y 07.
 
 El propietario dividió E el 2026-12-23 en cinco entregas. Cada una tiene
 aprobación artística independiente y ninguna empieza sin autorización
-expresa. Todas parten del maestro de arcilla v020 sin modificarlo; las
+expresa. Todas parten del maestro vigente (v021 desde E.2.1-A) sin modificarlo; las
 que cambien geometría o materiales producen un maestro nuevo con su
 propia versión. El objetivo, el trabajo, los entregables y la aceptación
 de abajo siguen siendo los de E completa.
@@ -1749,8 +1751,13 @@ de abajo siguen siendo los de E completa.
 | Entrega | Alcance | Estado |
 |---|---|---|
 | E.1 | Cinematic Lighting & Surface Exploration. Tres propuestas de iluminación con materiales provisionales idénticos, diagnóstico de superficies y defectos clasificados | Resultados técnicos y exploratorios aprobados el 2026-12-23. Base artística: B, Magnetic Pulse. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) |
-| E.1.1 | Magnetic Graphite, Cinematic Lighting Refinement. Tres variantes de luz a partir de B, sin tocar geometría, materiales ni cámaras | Autorizada el 2026-12-23. [En revisión](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1-1.md); iluminación final sin aprobar |
-| E.2 | Automotive Paint & Body Refinement. Pintura final, capa transparente y correcciones de superficie que salgan de E.1. Se propone dividirla en E.2.1, Body Surface Refinement, y E.2.2, Automotive Paint Development | Sin autorizar |
+| E.1.1 | Magnetic Graphite, Cinematic Lighting Refinement. Tres variantes de luz a partir de B, sin tocar geometría, materiales ni cámaras | Cerrada el 2026-12-24. Dirección aprobada: B3, Magnetic Graphite. B1, Refined, queda como referencia secundaria de legibilidad móvil. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) |
+| E.2.1 | Body Surface Refinement, en cuatro subfases con aprobación propia | En curso. Subfase A cerrada |
+| E.2.1-A | Capó, nervaduras y base del parabrisas | Cerrada el 2026-12-24. H2, Sculpted Precision, aprobado y consolidado en v021. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-HOOD-E2-1-A.md) |
+| E.2.1-B | Puertas y estribo | Sin autorizar |
+| E.2.1-C | Parachoques y guardabarros | Sin autorizar |
+| E.2.1-D | Validación integrada de la carrocería | Sin autorizar |
+| E.2.2 | Automotive Paint Development. Pintura final y capa transparente | Aplazada |
 | E.3 | Glass, Wheels & Interior Materials. Cristal con refracción, rines, neumáticos, disco, pinza e interior | Sin autorizar |
 | E.4 | Optical Identity & Narrative Light States. Firma, faros, pilotos y los estados apagado, intento fallido y encendido | Sin autorizar |
 | E.5 | Cinematic Look Development Validation. Validación conjunta en las cámaras narrativas antes de F | Sin autorizar |
@@ -2365,16 +2372,16 @@ defiendas la solución que consideres de mayor calidad.
 # 18. CÓMO RETOMAR EL PLAN
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
-0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 es el maestro de arcilla aprobado.
-E.1 está cerrada con B como base artística. E.1.1 entregó tres variantes (B1, B2 y B3) y espera la decisión del propietario.
+0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 fue el maestro aprobado en ese cierre.
+E.1 y E.1.1 están cerradas con B3 como dirección de iluminación. E.2.1-A está cerrada: el capó H2 se consolidó en v021, el maestro vigente. No hay ninguna entrega en curso.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Elegir una variante de E.1.1 (B1, B2, B3 o una combinación descrita)
-  y autorizar E.2.1 y E.2.2 por separado. E.3, E.4 y E.5 se autorizan cada una después.
+- Autorizar E.2.1-B, puertas y estribo, cuando el propietario lo decida.
+  E.2.1-C, E.2.1-D, E.2.2, E.3, E.4 y E.5 se autorizan cada una después.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

@@ -5,6 +5,13 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-24 — Landing · Superficie del capó del automóvil B, 0.5.6-E.2.1-A
+
+- E.1.1 cerrada con B3, Magnetic Graphite, como dirección de iluminación. E.2.1 dividida en cuatro subfases. **E.2.1-A cerrada:** entre H1 Conservative Refinement y H2 Sculpted Precision, el propietario aprobó H2, consolidado en el maestro v021 (SHA-256 `1c6f599e…25b3`). v020 no cambia.
+- `surface.py` admite diseños de capó con nombre (`REPU_HOOD_DESIGN`, solo para estudios); por defecto usa H2 y conserva el de v020. `build_automobile.py` rechaza esa variable. `studies/hood.py`, `studies/hood_ablation.py` y `studies/hood_report.py`: maestros experimentales, luz B3 congelada y verificada, diagnóstico de superficies, ablación y láminas. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-HOOD-E2-1-A.md) · [Galería](../design/landing/automobile/previews/hood-refinement/README.md).
+- S1 (gancho junto al parabrisas): nace del flanco hundido y del nervio que terminaba en seco. No depende de las normales ni del material.
+- E.1.1: revisión de `refinement_report.py` registrada aparte en [report-revision-2.json](../design/landing/automobile/previews/lighting-refinement/report-revision-2.json). El manifiesto histórico no cambia.
+
 ## 2026-12-23 — Reglas para agentes · Backend de solo lectura
 
 - [AGENTS.md](../AGENTS.md): ningún agente modifica `../Backend/` sin una petición expresa del usuario. Los problemas encontrados se documentan en [BACKEND.md](./BACKEND.md) §7.

@@ -1,6 +1,6 @@
 # REPU · Automóvil B · E.1.1 · Refinamiento de la iluminación
 
-**0.5.6-E.1.1 · v020 · tres variantes en revisión, ninguna aprobada.** Galería independiente de la de [E.1](../lighting/README.md) y de la de [arcilla](../README.md), que no sustituye. [Informe](../../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Procedimiento](../../scripts/README.md#e11--refinamiento-de-la-iluminación--v020) · [Manifiesto](manifest.json)
+**0.5.6-E.1.1 · v020 · cerrada, con B3 aprobada como dirección de iluminación.** Galería independiente de la de [E.1](../lighting/README.md) y de la de [arcilla](../README.md), que no sustituye. [Informe](../../documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) · [Procedimiento](../../scripts/README.md#e11--refinamiento-de-la-iluminación--v020) · [Manifiesto](manifest.json)
 
 Solo cambia la luz. Orden de lectura: referencia, B original, B1, B2 y B3. La referencia usa otra cámara, otro entorno y la firma encendida. Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OptiX. Diagnósticos de estudio fuera de la aplicación. Abrir cada imagen para ampliar.
 
