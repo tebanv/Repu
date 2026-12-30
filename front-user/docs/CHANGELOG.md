@@ -5,6 +5,11 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-30 — Landing · Maestro v022 del automóvil B, cierre de 0.5.6-E.2.1-B
+
+- El propietario aprobó D2, Sculpted Tension, consolidado en el maestro v022 (SHA-256 `c9dc29fb…5362`). Coincide con el candidato revisado. v020 y v021 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md#12-consolidación-en-v022).
+- `surface.py` usa D2 por defecto y conserva el costado de v021 como diseño con nombre. E.2.1-C y D siguen sin autorizar.
+
 ## 2026-12-24 — Landing · Puertas y estribo del automóvil B, 0.5.6-E.2.1-B
 
 - **En revisión.** Tres candidatos sobre v021: D1 Continuous Flow, D2 Sculpted Tension (recomendado) y D3 Minimal Sculpture. v021 no cambia y v022 no se ha creado. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) · [Galería](../design/landing/automobile/previews/flank-refinement/README.md).

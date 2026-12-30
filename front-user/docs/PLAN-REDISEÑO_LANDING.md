@@ -7,8 +7,8 @@
 > **0.5.6-D cerrada.** D.4 aprobada el 2026-12-23 con el maestro de arcilla
 > v020, batalla extendida de 2.680 mm y rueda de 19″. **0.5.6-E dividida en
 > E.1–E.5**. E.1 y E.1.1 cerradas: B3 Magnetic Graphite es la dirección de
-> iluminación aprobada. E.2.1-A cerrada: el maestro vigente es v021, con el
-> capó H2. E.2.1-B, puertas y estribo, en revisión con tres candidatos.
+> iluminación aprobada. E.2.1-A y E.2.1-B cerradas: el maestro vigente es
+> v022, con el capó H2 y el costado D2.
 > Ninguna otra entrega está autorizada. La apariencia
 > definitiva del carro no está aprobada. Aprobados la arquitectura
 > híbrida y el almacenamiento externo. Sin implementación ni mediciones web.
@@ -1744,7 +1744,7 @@ cortan en ningún encuadre. El anclaje queda visible y libre en 01 y 07.
 
 El propietario dividió E el 2026-12-23 en cinco entregas. Cada una tiene
 aprobación artística independiente y ninguna empieza sin autorización
-expresa. Todas parten del maestro vigente (v021 desde E.2.1-A) sin modificarlo; las
+expresa. Todas parten del maestro vigente (v022 desde E.2.1-B) sin modificarlo; las
 que cambien geometría o materiales producen un maestro nuevo con su
 propia versión. El objetivo, el trabajo, los entregables y la aceptación
 de abajo siguen siendo los de E completa.
@@ -1753,9 +1753,9 @@ de abajo siguen siendo los de E completa.
 |---|---|---|
 | E.1 | Cinematic Lighting & Surface Exploration. Tres propuestas de iluminación con materiales provisionales idénticos, diagnóstico de superficies y defectos clasificados | Resultados técnicos y exploratorios aprobados el 2026-12-23. Base artística: B, Magnetic Pulse. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1.md) |
 | E.1.1 | Magnetic Graphite, Cinematic Lighting Refinement. Tres variantes de luz a partir de B, sin tocar geometría, materiales ni cámaras | Cerrada el 2026-12-24. Dirección aprobada: B3, Magnetic Graphite. B1, Refined, queda como referencia secundaria de legibilidad móvil. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-LIGHTING-E1-1.md) |
-| E.2.1 | Body Surface Refinement, en cuatro subfases con aprobación propia | En curso. Subfase A cerrada y B en revisión |
+| E.2.1 | Body Surface Refinement, en cuatro subfases con aprobación propia | En curso. Subfases A y B cerradas |
 | E.2.1-A | Capó, nervaduras y base del parabrisas | Cerrada el 2026-12-24. H2, Sculpted Precision, aprobado y consolidado en v021. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-HOOD-E2-1-A.md) |
-| E.2.1-B | Puertas y estribo | En revisión desde el 2026-12-24. Tres candidatos sobre v021; se recomienda D2, Sculpted Tension. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) |
+| E.2.1-B | Puertas y estribo | Cerrada el 2026-12-30. D2, Sculpted Tension, aprobado y consolidado en v022. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) |
 | E.2.1-C | Parachoques y guardabarros | Sin autorizar |
 | E.2.1-D | Validación integrada de la carrocería | Sin autorizar |
 | E.2.2 | Automotive Paint Development. Pintura final y capa transparente | Aplazada |
@@ -2374,15 +2374,15 @@ defiendas la solución que consideres de mayor calidad.
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
 0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 fue el maestro aprobado en ese cierre.
-E.1 y E.1.1 están cerradas con B3 como dirección de iluminación. E.2.1-A está cerrada: el capó H2 se consolidó en v021, el maestro vigente. E.2.1-B espera la decisión del propietario entre D1, D2 y D3; v022 está reservada para el elegido.
+E.1 y E.1.1 están cerradas con B3 como dirección de iluminación. E.2.1-A y E.2.1-B están cerradas: el capó H2 se consolidó en v021, y las puertas y el estribo D2 en v022, el maestro vigente.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Elegir el candidato de E.2.1-B, puertas y estribo, y autorizar su
-  consolidación en v022, o conservar v021.
+- Autorizar la siguiente entrega de E. Por orden sigue E.2.1-C,
+  parachoques y guardabarros, sobre v022.
   E.2.1-C, E.2.1-D, E.2.2, E.3, E.4 y E.5 se autorizan cada una después.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,

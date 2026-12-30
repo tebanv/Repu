@@ -1,12 +1,12 @@
 # REPU · Automóvil B · E.2.1-B · Puertas y estribo
 
-**0.5.6-E.2.1-B · en revisión.** Pendiente de la decisión del propietario. [Informe](../../documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) · [Procedimiento](../../scripts/README.md#e21-b--puertas-y-estribo) · [Manifiesto](manifest.json)
+**0.5.6-E.2.1-B · cerrada el 2026-12-30.** El propietario aprobó D2, consolidado en v022. [Informe](../../documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) · [Procedimiento](../../scripts/README.md#e21-b--puertas-y-estribo) · [Manifiesto](manifest.json)
 
 Solo cambia la geometría de puertas y estribo. Luz B3 congelada, con las mismas cámaras, materiales y exposición. Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OptiX. Abrir cada imagen para ampliar.
 
-- **v021.** Maestro vigente.
+- **v021.** Maestro de partida.
 - **D1 · Continuous Flow.** Corrige el valle y el estribo; conserva la línea.
-- **D2 · Sculpted Tension.** Línea nueva que nace baja y sube. Candidato recomendado.
+- **D2 · Sculpted Tension.** Línea nueva que nace baja y sube. Aprobado; es el costado de v022.
 - **D3 · Minimal Sculpture.** Un solo volumen, casi sin línea.
 
 ## Comparaciones principales

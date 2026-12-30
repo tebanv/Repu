@@ -102,9 +102,9 @@ HOODS = {
 }
 HOOD_DESIGN = os.environ.get('REPU_HOOD_DESIGN', 'h2')
 
-# Diseños del costado (E.2.1-B). «v021» reproduce el maestro vigente y es el valor por
-# defecto. REPU_FLANK_DESIGN elige otro solo en los estudios; queda anotado en
-# body_shell['flankDesign']. Cada línea puede declarar sus propias estaciones (y), x, z,
+# Diseños del costado (E.2.1-B). «d2» es el aprobado y consolidado en v022, y el valor por
+# defecto. «v021» reproduce el costado anterior. REPU_FLANK_DESIGN elige otro solo en los
+# estudios. Salvo v021, queda anotado en body_shell['flankDesign']. Cada línea puede declarar sus propias estaciones (y), x, z,
 # dureza y desvanecimiento; lo que no declara sale de LINES. bulge: resalte del estribo.
 DOOR = (-1.66, -1.36, -.95, -.75, -.55, -.30, 0, .45, .9, 1.15, 1.4, 1.64, 1.785)
 
@@ -156,7 +156,7 @@ FLANKS = {
         sill=door('sill', (.866, .878, .879, .876, .872, .868, .864, .864),
                   (.260, .260, .262, .264, .264, .264, .264, .258))),
 }
-FLANK_DESIGN = os.environ.get('REPU_FLANK_DESIGN', 'v021')
+FLANK_DESIGN = os.environ.get('REPU_FLANK_DESIGN', 'd2')
 
 CABIN = {
     6: ((0, -.965, 1.037), (.23, -.958, 1.037), (.44, -.938, 1.036), (.58, -.905, 1.034),

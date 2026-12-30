@@ -1,6 +1,6 @@
 # Automóvil B · E.2.1-B · Door and Rocker Surface Refinement
 
-**Fase 0.5.6-E.2.1-B, en revisión desde el 2026-12-24.** Tres candidatos para puertas y estribo sobre v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`), que no se ha modificado. Luz B3 Magnetic Graphite. Solo cambia la geometría del costado. **Recomendación: D2, Sculpted Tension.** v022 queda reservada y no existe. [Galería](../previews/flank-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-b--puertas-y-estribo) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.2.1-B, cerrada el 2026-12-30.** El propietario aprobó consolidar D2, Sculpted Tension, que ahora es el maestro v022 (SHA-256 `c9dc29fb4d16743a7e11e0c2f366240df466ff63c2a85f9c9ad8bb96bb165362`, [§12](#12-consolidación-en-v022)). La apariencia definitiva del carro sigue sin aprobar. El estudio compara tres candidatos para puertas y estribo sobre v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`), que no se ha modificado. Luz B3 Magnetic Graphite. Solo cambia la geometría del costado. [Galería](../previews/flank-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-b--puertas-y-estribo) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
 Cifras de `validation/flank-refinement/takes/take-04` (revisión), `diagnosis/take-02` (ablación, calibración) y `masters/set-01`, en la raíz externa.
 
@@ -79,7 +79,7 @@ La lámina tiene una puerta tranquila, un plano que mira algo hacia arriba y rec
 | Altura en y −0,50 / 0,26 / 0,90 (m) | 0,36 / 0,44 / 0,49 | 0,37 / 0,47 / 0,51 | 0,36 / 0,445 / 0,46 |
 | Estribo | Sin resalte, recogido hacia dentro | Igual | Igual |
 
-Los diseños están en `surface.FLANKS` y se eligen con `REPU_FLANK_DESIGN`. Sin la variable se construye v021 y sale idéntico: misma huella de vértices y normales evaluados.
+Los diseños están en `surface.FLANKS` y se eligen con `REPU_FLANK_DESIGN`. Durante el estudio, el valor por defecto era `v021`; desde la consolidación es `d2`. `v021` sigue reproduciendo el maestro anterior: misma huella de vértices y normales evaluados.
 
 **Descartes.** Se probaron varias rondas de variantes rápidas antes de fijar estas tres. Quitar solo el resalte conserva el anillo de puertas. Una D2 más marcada (`d2g`) definía mejor la línea, pero ondulaba más la cebra vertical.
 
@@ -172,7 +172,7 @@ Los vídeos mudos de las cuatro secuencias están en `takes/take-04/videos`, con
 | Validadores | Los tres candidatos pasan en ambas batallas, sin cambiar criterios |
 | Caja, ejes, ruedas, `optical_anchor` y cámaras | Idénticos |
 | Capó H2 | Desviación máxima de 0,001 mm; diferencia de imagen de 0,01 niveles |
-| Techo, cristales, montantes, retrovisores, parachoques, ópticas y firma | Mallas idénticas |
+| Techo, cristales, montantes, retrovisores, parachoques, ópticas y firma | Mallas idénticas, salvo redondeo de 0,001 mm como máximo en los canales de aire y el alojamiento de los pilotos |
 | Hombro | 0 mm en D1; hasta 0,7 mm en D2 y 1,1 mm en D3 |
 | Manijas | 0 mm en D1; 0,07 mm en D2 y 0,11 mm en D3. Siguen a la chapa y conservan saliente (7,68 mm) y empotramiento (4,13 mm) |
 | Juntas | Misma anchura (4,9 mm) y profundidad (11,12 mm). De perfil se mueven 0,14 mm como máximo |
@@ -212,4 +212,14 @@ Los renders usan ahora los datos persistentes de Cycles, que evitan volver a exp
 - **D1** es la alternativa prudente: el reflejo más limpio y el menor cambio, con una línea menos expresiva.
 - **D3** no se recomienda. Resuelve S4 casi borrando la línea, y la puerta pierde presencia en móvil.
 
-La decisión es del propietario. Si aprueba un candidato, se consolidará en v022 con `build_automobile.py`. E.2.1-C no está autorizada.
+El propietario eligió D2 el 2026-12-30.
+
+## 12. Consolidación en v022
+
+**Maestro.** `blender/v022/automobile-b-clay-v022.blend`, en la raíz externa, construido y validado con `build_automobile.py` en ambas batallas (429.880 triángulos en la extendida y 430.668 en la estándar). Sus 247 objetos tienen la misma huella que el D2 revisado (transformaciones, vértices, normales, caras, materiales y cámaras), y coinciden las 2.176 mediciones que comparten. Los renders de B3 y B1 de este informe valen para v022 y no se repitieron. Las ocho vistas de arcilla están en `renders/v022/`. v020 y v021 no cambian.
+
+**Generador.** `d2` pasa a ser el costado por defecto de `surface.py`. `build_automobile.py` rechaza `REPU_FLANK_DESIGN`: un maestro numerado siempre usa el diseño aprobado. Por eso las huellas de ambos scripts difieren de las de `set-01` y `take-04`, que se conservan. Para repetir los estudios de E.2.1-A hay que fijar `REPU_FLANK_DESIGN=v021`.
+
+**Pendientes que hereda v022.** La aprobación cubre D2 tal como se revisó, así que no se retocó nada. Siguen abiertos los límites de [§9](#9-límites-y-hallazgos): el hueco residual, la mancha clara junto a la rueda delantera, la cebra vertical en S y el perfil oscuro con B3. También los que ya heredó v021 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md#8-consolidación-en-v021).
+
+E.2.1-C y D no están autorizadas.

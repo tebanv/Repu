@@ -1,6 +1,6 @@
 # Automóvil B · E.2.1-A · Hood Surface Refinement
 
-**Fase 0.5.6-E.2.1-A, cerrada el 2026-12-24.** El propietario aprobó consolidar H2, que ahora es el maestro v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`, [§8](#8-consolidación-en-v021)). La apariencia definitiva del carro sigue sin aprobar. El estudio parte de v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), que no se ha modificado, y de la luz B3 Magnetic Graphite, aprobada como dirección artística. Solo cambia la geometría del capó. [Galería](../previews/hood-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-a--superficie-del-capó) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.2.1-A, cerrada el 2026-12-24.** El propietario aprobó consolidar H2, que pasó a ser el maestro v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`, [§8](#8-consolidación-en-v021)). La apariencia definitiva del carro sigue sin aprobar. El estudio parte de v020 (SHA-256 `7416db9263dd6846dd35ee6a5ebc7a53f86c94e1911e6c45177fa95ac45cef42`), que no se ha modificado, y de la luz B3 Magnetic Graphite, aprobada como dirección artística. Solo cambia la geometría del capó. [Galería](../previews/hood-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-a--superficie-del-capó) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
 Cifras de `validation/hood-refinement/takes/take-04` (revisión), `diagnosis/take-03` (ablación, calibración) y `masters/set-02`, en la raíz externa.
 
@@ -132,4 +132,4 @@ Construir y validar tres maestros en paralelo tarda 30 s. La toma de revisión, 
 
 **Pendientes que hereda v021.** La aprobación cubre H2 tal como se revisó, así que no se retocó nada. Quedan para E.2.1-D: la altura de la esquina trasera, el anillo que deja en la cebra, el ancho del reflejo del flanco y el brillo junto al espejo derecho.
 
-E.2.1-B, C y D no están autorizadas.
+Después, [E.2.1-B](AUTOMOBILE-B-FLANK-E2-1-B.md) partió de v021 y se consolidó en v022, el maestro vigente, con el mismo capó.

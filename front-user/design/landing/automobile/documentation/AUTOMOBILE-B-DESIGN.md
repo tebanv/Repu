@@ -77,7 +77,7 @@ Usar un solo generador. Con L fijo, Y delantero = −L/2 + voladizo delantero. Y
 | Cristales | Aprobada la corrección de normales de los ocho cristales de v020 |
 | Cámaras y `optical_anchor` | Aprobados para esta etapa |
 
-**Maestro vigente desde el 2026-12-24: v021.** Solo cambian el capó y su encuentro con aletas y faros, según H2 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md). El resto de la tabla se mantiene.
+**Maestro vigente desde el 2026-12-30: v022.** Respecto a v020 solo cambian el capó y su encuentro con aletas y faros, según H2 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md) (v021), y las puertas y el estribo, según D2 de [E.2.1-B](AUTOMOBILE-B-FLANK-E2-1-B.md) (v022). El resto de la tabla se mantiene.
 
 La batalla estándar se conserva solo como referencia histórica y de control. No vuelve a generarse para producción.
 

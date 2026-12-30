@@ -91,7 +91,7 @@ def main():
               for p in sorted((ASSET/k).glob(mask))}
     generator = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     if building:
-        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-E.2.1-A', sourceVersion=version,
+        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-E.2.1-B', sourceVersion=version,
                     generationDate=datetime.now(timezone.utc).isoformat(), sourceCommit=git('rev-parse', 'HEAD'),
                     generatorHash=generator, sources=inputs, wheelbaseVariant=args.variant or 'extendedWheelbase',
                     renderEngine='CYCLES', images={})
