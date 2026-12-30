@@ -20,6 +20,7 @@ Read `./docs/AI_GUIDELINES.md` before changing code. Read the other documents be
 - **Supabase is legacy.** Do not add new features on Supabase Auth, Realtime, Edge Functions, Storage, or schema changes. Auth and catalog already use the microservices; leftover Supabase code in the front has no consumers and is being removed (see `docs/ROADMAP.md` §2.2).
 - Keep one source of truth per domain (cart, auth, stores, orders). Use reactive selectors/hooks, not duplicated local state.
 - Backend contract comes from `../Backend/` code + `../Arq-Infra/Repo-DB-2.sql` + `../Arq-Infra/Repu.postman_collection.json`; do not invent endpoints or schemas.
+- **Never modify backend code (`../Backend/`) unless the user expressly asks for that change.** This covers source, tests, configuration and build files. Reading it is fine. Finding a bug, or getting a generic “ok”, is not authorization: document the problem in `docs/BACKEND.md` §7 with its evidence and proposed fix, and tell the user.
 - Preserve the cut order: **auth → catalog → orders → tracking**, with no dual writes.
 - Do not change visual design, styles, or colors without explicit approval.
 - **Never run `git push` without an explicit user request.** A local commit does not authorize publishing; a generic “ok” does not either. Propose the push and wait for confirmation.
