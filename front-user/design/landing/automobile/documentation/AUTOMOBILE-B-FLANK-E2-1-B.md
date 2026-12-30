@@ -1,6 +1,6 @@
 # Automóvil B · E.2.1-B · Door and Rocker Surface Refinement
 
-**Fase 0.5.6-E.2.1-B, cerrada el 2026-12-30.** El propietario aprobó consolidar D2, Sculpted Tension, que ahora es el maestro v022 (SHA-256 `c9dc29fb4d16743a7e11e0c2f366240df466ff63c2a85f9c9ad8bb96bb165362`, [§12](#12-consolidación-en-v022)). La apariencia definitiva del carro sigue sin aprobar. El estudio compara tres candidatos para puertas y estribo sobre v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`), que no se ha modificado. Luz B3 Magnetic Graphite. Solo cambia la geometría del costado. [Galería](../previews/flank-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-b--puertas-y-estribo) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.2.1-B, cerrada el 2026-12-30.** El propietario aprobó consolidar D2, Sculpted Tension, que pasó a ser el maestro v022 (SHA-256 `c9dc29fb4d16743a7e11e0c2f366240df466ff63c2a85f9c9ad8bb96bb165362`, [§12](#12-consolidación-en-v022)). La apariencia definitiva del carro sigue sin aprobar. El estudio compara tres candidatos para puertas y estribo sobre v021 (SHA-256 `1c6f599ee8444ad57ad816abc4276431de7b61f0e2c5ea1d8488ecd2db4825b3`), que no se ha modificado. Luz B3 Magnetic Graphite. Solo cambia la geometría del costado. [Galería](../previews/flank-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-b--puertas-y-estribo) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
 Cifras de `validation/flank-refinement/takes/take-04` (revisión), `diagnosis/take-02` (ablación, calibración) y `masters/set-01`, en la raíz externa.
 
@@ -222,4 +222,4 @@ El propietario eligió D2 el 2026-12-30.
 
 **Pendientes que hereda v022.** La aprobación cubre D2 tal como se revisó, así que no se retocó nada. Siguen abiertos los límites de [§9](#9-límites-y-hallazgos): el hueco residual, la mancha clara junto a la rueda delantera, la cebra vertical en S y el perfil oscuro con B3. También los que ya heredó v021 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md#8-consolidación-en-v021).
 
-E.2.1-C y D no están autorizadas.
+Después, [E.2.1-C.1](AUTOMOBILE-B-BUMPER-E2-1-C1.md) partió de v022 y se consolidó en v023, el maestro vigente, con el mismo costado.

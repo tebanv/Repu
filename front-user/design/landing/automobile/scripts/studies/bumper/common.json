@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "note": "E.2.1-C.1. Cámaras auxiliares y diagnósticos del frontal. Materiales, mundo, color, muestreo y cámaras oficiales salen de lighting/common.json; la luz, de refinement/b3-magnetic-graphite.json y refinement/b1-refined.json. Ninguno se modifica.",
+  "baseline": {"version": "v022", "sha256": "c9dc29fb4d16743a7e11e0c2f366240df466ff63c2a85f9c9ad8bb96bb165362", "historicalTake": "take-04", "historicalJob": "job-recalculated-d2.json"},
+  "cameras": {
+    "e21c_front_ortho": {"position": [0, -12, 0.74], "target": [0, 0, 0.74], "ortho": 2.4, "pixels": [1920, 1300]},
+    "e21c_front": {"position": [0, -9.5, 0.95], "target": [0, -1.6, 0.60], "lens": 110, "pixels": [1920, 1080]},
+    "e21c_quarter": {"position": [3.0, -5.6, 0.85], "target": [0.12, -1.75, 0.52], "lens": 70, "pixels": [1920, 1080]},
+    "e21c_low": {"position": [2.2, -4.6, 0.30], "target": [0.15, -1.8, 0.50], "lens": 52, "pixels": [1920, 1080]},
+    "e21c_center": {"position": [0.55, -4.6, 0.80], "target": [0.0, -2.05, 0.50], "lens": 75, "pixels": [1920, 1080]},
+    "e21c_corner_left": {"position": [2.9, -3.9, 0.70], "target": [0.68, -1.86, 0.47], "lens": 95, "pixels": [1920, 1080]},
+    "e21c_corner_right": {"position": [-2.9, -3.9, 0.70], "target": [-0.68, -1.86, 0.47], "lens": 95, "pixels": [1920, 1080]},
+    "e21c_duct": {"position": [1.9, -4.2, 0.55], "target": [0.74, -1.87, 0.42], "lens": 150, "pixels": [1600, 1200]},
+    "e21c_lip": {"position": [1.1, -4.3, 0.34], "target": [0.34, -2.02, 0.31], "lens": 90, "pixels": [1920, 860]},
+    "e21c_joint": {"position": [1.5, -4.3, 0.95], "target": [0.50, -2.0, 0.68], "lens": 120, "pixels": [1920, 1080]},
+    "e21c_anchor": {"position": [0.95, -3.5, 0.86], "target": [0.42, -1.99, 0.70], "lens": 130, "pixels": [1920, 1080]},
+    "e21_hood_high": {"position": [2.0, -4.7, 3.1], "target": [0.05, -1.42, 0.93], "lens": 62, "pixels": [1920, 1080]},
+    "e21b_doors": {"position": [6.2, -3.6, 0.95], "target": [0.88, 0.2, 0.60], "lens": 86, "pixels": [1920, 1080]},
+    "e21b_profile": {"position": [12.0, 0.11, 0.72], "target": [0.0, 0.11, 0.72], "ortho": 4.6, "pixels": [1920, 900]}
+  },
+  "shots": {
+    "concept": "e1_concept", "01-desktop": "cam_01_desktop", "01-mobile": "cam_01_mobile",
+    "02-desktop": "cam_02_start", "02-mobile": "cam_02_start_mobile_variant",
+    "07-desktop": "cam_07_desktop", "07-mobile": "cam_07_mobile",
+    "front-ortho": "e21c_front_ortho", "front": "e21c_front", "quarter": "e21c_quarter", "low": "e21c_low",
+    "center": "e21c_center", "corner-left": "e21c_corner_left", "corner-right": "e21c_corner_right", "duct": "e21c_duct",
+    "lip": "e21c_lip", "joint": "e21c_joint", "anchor": "e21c_anchor",
+    "hood-high": "e21_hood_high", "doors": "e21b_doors", "profile": "e21b_profile"
+  },
+  "recalculatedShots": ["concept", "01-desktop", "01-mobile", "quarter", "anchor"],
+  "secondaryShots": ["concept", "01-mobile", "07-mobile", "quarter", "front", "doors"],
+  "diagnostics": {
+    "percent": 60,
+    "zebra": {"cameras": ["e21c_quarter", "e21c_front", "e21c_corner_left"], "bands": 18, "samples": 48,
+              "surface": {"baseColor": [0.92, 0.92, 0.92], "metallic": 1.0, "roughness": 0.02}},
+    "kinds": {
+      "grazing-side": {"cameras": ["e21c_quarter", "e21c_front"], "samples": 96,
+                       "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                       "light": {"position": [-5.0, -2.75, 0.60], "target": [0.3, -2.0, 0.48], "size": [0.3, 0.3], "power": 900}},
+      "grazing-top": {"cameras": ["e21c_quarter", "e21c_front"], "samples": 96,
+                      "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                      "light": {"position": [0.0, -2.75, 4.6], "target": [0.0, -2.05, 0.48], "size": [3.0, 0.2], "power": 600}},
+      "grazing-diagonal": {"cameras": ["e21c_quarter", "e21c_corner_left"], "samples": 96,
+                           "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                           "light": {"position": [-2.6, -3.0, 3.2], "target": [0.4, -2.0, 0.45], "size": [0.3, 0.3], "power": 700}},
+      "neutral": {"cameras": ["e21c_quarter", "e21c_front", "e21c_low"], "samples": 96,
+                  "surface": {"baseColor": [0.32, 0.32, 0.32], "metallic": 0.0, "roughness": 0.55},
+                  "light": {"position": [2.5, -6.0, 5.0], "target": [0.0, -1.8, 0.5], "size": [4.0, 4.0], "power": 800}},
+      "gloss": {"cameras": ["e21c_quarter", "e21c_front"], "samples": 96,
+                "surface": {"baseColor": [0.03, 0.03, 0.03], "metallic": 0.0, "roughness": 0.08},
+                "light": {"position": [0.0, -7.0, 2.6], "target": [0.0, -2.0, 0.5], "size": [9.0, 0.6], "power": 420}}
+    }
+  },
+  "sweeps": {"camera": "e21c_quarter", "percent": 50, "samples": 48, "frames": 36, "facing": [0, 1, 0],
+             "surface": {"baseColor": [0.03, 0.03, 0.03], "metallic": 0.0, "roughness": 0.08},
+             "tracks": {
+               "horizontal": {"from": [5.5, -6.5, 1.5], "to": [-6.5, -6.5, 1.5], "size": [0.35, 4.0], "power": 260},
+               "vertical": {"from": [-1.0, -6.5, 5.0], "to": [-1.0, -6.5, 0.12], "size": [12.0, 0.30], "power": 320}
+             }},
+  "travel": {"percent": 50, "samples": 128, "maskPercent": 50,
+             "paths": {
+               "arc-landscape": {"frames": 60, "target": [0.0, -1.2, 0.60], "azimuthDeg": [-48.0, -132.0], "height": [1.05, 0.90], "radius": [6.4, 6.4], "lens": 62, "pixels": [1920, 1080]},
+               "arc-portrait": {"frames": 60, "target": [0.0, -1.2, 0.60], "azimuthDeg": [-48.0, -132.0], "height": [1.05, 0.90], "radius": [11.0, 11.0], "lens": 58, "pixels": [1080, 1920]},
+               "approach": {"frames": 60, "from": "cam_01_desktop", "position": [1.05, -3.35, 0.84], "target": [0.44, -1.99, 0.69], "lens": 62, "pixels": [1920, 1080]}
+             }}
+}

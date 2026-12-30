@@ -9,6 +9,7 @@ import os
 
 import bpy
 import numpy as np
+import front
 from geometry import link, mix
 from wheel_arch import sculpt
 
@@ -287,11 +288,13 @@ def cage():
     flank = FLANKS[FLANK_DESIGN]
     rows = [perimeter_row(LINES[k], flank.get(k)) for k in names]
     wide, long = len(LATERAL)-1, len(SIDE_Y)-1
-    vertices, index = [], {}
+    vertices, index, places = [], {}, []
 
     def vid(key, point):
         if key not in index:
             index[key] = len(vertices)
+            # Fila y columna de la línea. Las tapas quedan fuera de las filas 0 a 8.
+            places.append(key[1:3] if key[0] == 'r' else (len(rows) if key[1] else -1, 0))
             vertices.append(tuple(map(float, point)))
         return index[key]
 
@@ -373,12 +376,12 @@ def cage():
                 crease(cap(0, 14, k, s), cap(0, 14, k+1, s), .8)
         for j, value in enumerate(design['crease'], 1):
             crease(cap(0, j, 2, s), cap(0, j+1, 2, s), value)
-    return vertices, faces, creases, dark
+    return vertices, faces, creases, dark, places
 
 
 def dense(levels=2):
     """Evaluar la jaula y devolver una rejilla con resolución para los arcos."""
-    vertices, faces, creases, dark = cage()
+    vertices, faces, creases, dark, places = cage()
     data = bpy.data.meshes.new('cage')
     data.from_pydata(vertices, [], faces)
     data.update(calc_edges=True)
@@ -388,6 +391,8 @@ def dense(levels=2):
     attr = data.attributes.new('crease_edge', 'FLOAT', 'EDGE')
     for edge in data.edges:
         attr.data[edge.index].value = creases.get(tuple(sorted(edge.vertices)), 0)
+    for name, k in (('row', 0), ('column', 1)):
+        data.attributes.new(name, 'FLOAT', 'POINT').data.foreach_set('value', [float(p[k]) for p in places])
     ob = link('cage', data, group='render_helpers')
     mod = ob.modifiers.new('surface', 'SUBSURF')
     mod.levels = mod.render_levels = levels
@@ -396,14 +401,18 @@ def dense(levels=2):
     points = np.array([v.co[:] for v in result.vertices])
     polygons = [tuple(p.vertices) for p in result.polygons]
     tones = [p.material_index for p in result.polygons]
+    grid = []
+    for name in ('row', 'column'):
+        grid.append(np.empty(len(points), np.float32))
+        result.attributes[name].data.foreach_get('value', grid[-1])
     bpy.data.objects.remove(ob)
     bpy.data.meshes.remove(data)
-    return points, polygons, tones
+    return points, polygons, tones, grid
 
 
 def skin(parent, w, v, axles, materials):
     """Piel densa con aletas esculpidas y caja exterior exacta."""
-    points, polygons, tones = dense()
+    points, polygons, tones, grid = dense()
     if 'rib' in HOODS[HOOD_DESIGN]:
         points = ridge(points, HOODS[HOOD_DESIGN]['rib'])
     r, opening, relief = v['wheelRadius'], v['wheelArchRadius'], w['fenderCrownRadius']
@@ -416,12 +425,16 @@ def skin(parent, w, v, axles, materials):
         data.materials.append(material)
     ob = link('body_shell', data, parent)
     scale = np.ones(4)
-    for _ in range(4):
+
+    def fitted():
         pts = points.copy()
         pts[:, 0] *= scale[0]
         pts[:, 1] = np.where(pts[:, 1] < 0, pts[:, 1]*scale[1], pts[:, 1]*scale[2])
         up = np.clip((pts[:, 2]-1.0)/.4, 0, 1)
         pts[:, 2] *= 1+(scale[3]-1)*up
+        return pts
+
+    def fill(pts):
         data.clear_geometry()
         data.from_pydata([tuple(p) for p in pts], [], polygons)
         data.polygons.foreach_set('material_index', tones)
@@ -430,15 +443,24 @@ def skin(parent, w, v, axles, materials):
             mod = ob.modifiers.new('surface', 'SUBSURF')
             mod.levels = mod.render_levels = 1
         bpy.context.view_layer.update()
+
+    for _ in range(4):
+        last = fitted()
+        fill(last)
         shape = np.array([p.co[:] for p in ob.evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices])
         # Ajuste de escala inferior a milímetros por el suavizado final.
         scale *= (crest/shape[:, 0].max(), half/-shape[:, 1].min(), half/shape[:, 1].max(),
                   w['overallHeight']/shape[:, 2].max())
     print('Ajuste de caja', scale.round(5), flush=True)
+    if front.FRONTS[front.FRONT_DESIGN]:
+        # Con la caja ya resuelta: el frontal no reescala ópticas, capó ni costado.
+        fill(front.shape(last, *grid, curve))
     for face in data.polygons:
         face.use_smooth = True
     if HOOD_DESIGN != 'v020':
         ob['hoodDesign'] = HOOD_DESIGN
     if FLANK_DESIGN != 'v021':
         ob['flankDesign'] = FLANK_DESIGN
+    if front.FRONT_DESIGN != 'v022':
+        ob['frontDesign'] = front.FRONT_DESIGN
     return ob

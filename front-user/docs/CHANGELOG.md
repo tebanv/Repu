@@ -5,6 +5,17 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-30 — Landing · Maestro v023 del automóvil B, cierre de 0.5.6-E.2.1-C.1
+
+- El propietario aprobó P2, Sculpted Precision, consolidado en el maestro v023 (SHA-256 `7e34a583…6903`). Solo se diferencia del candidato revisado en el fondo de la toma, muestreado a 15 mm para quitar los escalones del reflejo. v020, v021 y v022 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-BUMPER-E2-1-C1.md#13-consolidación-en-v023).
+- `front.py` usa ese diseño por defecto y conserva `p2` y el frontal de v022 como diseños con nombre. E.2.1-C.2, C.3, C.4 y D siguen sin autorizar.
+
+## 2026-12-30 — Landing · Parachoques delantero del automóvil B, 0.5.6-E.2.1-C.1
+
+- E.2.1-C dividida en C.1–C.4. Tres candidatos de parachoques delantero sobre v022: P1 Precision Refinement, P2 Sculpted Precision (recomendado) y P3 Magnetic Monolith. v022 no cambia. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-BUMPER-E2-1-C1.md) · [Galería](../design/landing/automobile/previews/bumper-refinement/README.md).
+- La banda difusa del frontal la crea la luz `b3_front_wrap`; su altura, sus bordes y su final dependen de la geometría. A v022 le faltaba un quiebro inferior y giraba de golpe hacia la esquina.
+- Nuevo `front.py` con diseños de frontal con nombre (`REPU_FRONT_DESIGN`, solo para estudios). `build_automobile.py` rechaza la variable. Nuevos `studies/bumper.py`, `studies/bumper_ablation.py` y `studies/bumper_report.py`.
+
 ## 2026-12-30 — Landing · Maestro v022 del automóvil B, cierre de 0.5.6-E.2.1-B
 
 - El propietario aprobó D2, Sculpted Tension, consolidado en el maestro v022 (SHA-256 `c9dc29fb…5362`). Coincide con el candidato revisado. v020 y v021 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md#12-consolidación-en-v022).

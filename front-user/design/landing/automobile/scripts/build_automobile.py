@@ -75,7 +75,7 @@ def main():
     args = cli.parse_args()
     require(not args.inspect_only or args.action == 'all', '--inspect-only requiere all')
     building = args.action in ('build', 'all')
-    for name in ('REPU_HOOD_DESIGN', 'REPU_FLANK_DESIGN'):
+    for name in ('REPU_HOOD_DESIGN', 'REPU_FLANK_DESIGN', 'REPU_FRONT_DESIGN'):
         require(name not in os.environ, f'{name} es solo para estudios. Un maestro numerado usa el diseño aprobado')
     require(building == (args.version is None), 'Indica --version solo para entregas existentes')
     require(building or not args.variant, 'La variante pertenece al maestro')
@@ -91,7 +91,7 @@ def main():
               for p in sorted((ASSET/k).glob(mask))}
     generator = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
     if building:
-        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-E.2.1-B', sourceVersion=version,
+        info = dict(schemaVersion=1, asset='automobile-B', phase='0.5.6-E.2.1-C.1', sourceVersion=version,
                     generationDate=datetime.now(timezone.utc).isoformat(), sourceCommit=git('rev-parse', 'HEAD'),
                     generatorHash=generator, sources=inputs, wheelbaseVariant=args.variant or 'extendedWheelbase',
                     renderEngine='CYCLES', images={})

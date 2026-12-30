@@ -1,6 +1,7 @@
 """Carrocería D.2. Piel única, huecos que la siguen y piezas enrasadas."""
 from math import cos, sin, pi
 import bpy
+import front
 from geometry import box, clay, link, loft, mix, oval, ramp, steps
 from mathutils import Vector
 from panels import (Layer, Skin, balance, carve, contour, cutter, drape, fair, frame_ring, groove, inlay,
@@ -207,15 +208,31 @@ def nose(skin, groups, cuts, h, p):
     lamp = [(.408, .690, .006), (.475, .676, .03), (.70, .704, .08), (.822, .766, .02),
             (.846, .846, .012), (.56, .800, .3), (.408, .7815, .006)]
     signature(skin, lights, refine(skin, 'front', rounded(lamp)), h, p)
-    cuts.append(pocket(skin, 'intake', 'front', rounded(INTAKE), .08, fillet=.007, step=.025))
-    inlay(skin, 'lower_intake', trim, 'front', rounded(INTAKE), -.079, -.055, BLACK, gap=.002, step=.06)
-    for i in range(3):
-        z = .296+.040*i
-        half = mix(.640, .455, (z-.266)/.152)-.012
+    lower_front(skin, trim, cuts)
+
+
+def lower_front(skin, trim, cuts):
+    """Toma inferior con láminas y conductos laterales. Las medidas salen de cada diseño."""
+    spec = front.FRONTS[front.FRONT_DESIGN] or {}
+    intake, duct = spec.get('intake', {}), spec.get('channel', {})
+    line = both(intake['line']) if intake else INTAKE
+    floor, step = intake.get('floor', -.055), intake.get('step', .025)
+    cuts.append(pocket(skin, 'intake', 'front', rounded(line), intake.get('depth', .08), fillet=intake.get('fillet', .007), step=step))
+    inlay(skin, 'lower_intake', trim, 'front', rounded(line), .001-intake.get('depth', .08), floor, BLACK, gap=.002, step=intake.get('back', .06))
+    for i, z in enumerate(intake.get('vanes', [.296+.040*i for i in range(3)])):
+        half = (reach(intake['line'], z) if intake else mix(.640, .455, (z-.266)/.152))-.012
         inlay(skin, f'intake_vane_{i}', trim, 'front', rounded(both([(half+.006, z-.004, 0), (half-.002, z+.004, 0)])),
-              -.056, -.014, .13, edge=.001)
-    cuts.append(pocket(skin, 'channel', 'front', rounded(CHANNEL), .05, fillet=.005, step=.02))
-    pair(inlay, skin, 'air_channel', trim, 'front', rounded(CHANNEL), -.049, -.030, BLACK, gap=.002)
+              floor-.001, intake.get('vaneFace', -.014), .13, edge=.001)
+    line = duct.get('line', CHANNEL)
+    depth = duct.get('depth', .05)
+    cuts.append(pocket(skin, 'channel', 'front', rounded(line), depth, fillet=duct.get('fillet', .005), step=.02))
+    pair(inlay, skin, 'air_channel', trim, 'front', rounded(line), .001-depth, duct.get('floor', -.030), BLACK, gap=.002)
+
+
+def reach(half, z):
+    """Media anchura de un contorno a la altura z."""
+    spans = [(a, b) for a, b in zip(half, half[1:]) if min(a[1], b[1]) <= z <= max(a[1], b[1]) and a[1] != b[1]]
+    return min(mix(a[0], b[0], (z-a[1])/(b[1]-a[1])) for a, b in spans)
 
 
 def signature(skin, lights, outline, h, p):

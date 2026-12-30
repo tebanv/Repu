@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A y E.2.1-B
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A, E.2.1-B y E.2.1-C.1
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -8,7 +8,7 @@ tool=design/landing/automobile/scripts/build_automobile.py
 python3 -B "$tool" build --variant extendedWheelbase
 ```
 
-El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v022` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
+El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v023` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
 
 ```bash
 read -r -p "Versión reservada (vNNN) " v
@@ -124,7 +124,7 @@ python3 -B $studies/hood_report.py "$hood/takes/take-NN" "$hood/diagnosis/take-N
 
 - `REPU_HOOD_DESIGN` elige un diseño de `surface.HOODS`. Sin ella se construye H2, el aprobado; `v020` reproduce el maestro anterior. `body_shell['hoodDesign']` anota el diseño, salvo en v020. `build_automobile.py` rechaza la variable.
 - `masters` construye y valida en `masters/set-NN`. No reserva versiones: los maestros numerados se crean con `build_automobile.py`.
-- Este estudio es anterior a D2. Para repetir `hood.py masters` o `hood_ablation.py`, ejecutar antes `export REPU_FLANK_DESIGN=v021` y quitarla al terminar con `unset`.
+- Este estudio es anterior a D2 y a P2. Para repetir `hood.py masters` o `hood_ablation.py`, ejecutar antes `export REPU_FLANK_DESIGN=v021 REPU_FRONT_DESIGN=v022` y quitar ambas al terminar con `unset`.
 - `render` resuelve los rayos de B3 sobre v020, los compara con `take-16` y los reutiliza sin redondear. Si algo aparte de la geometría difiere, el trabajo se detiene. `recalculated` vuelve a trazarlos sobre el candidato.
 - `studies/hood/common.json` define cámaras auxiliares, tomas y diagnósticos. No cambia las cámaras oficiales.
 - Tomas: `take-01` y `take-02`, calibración; `take-03`, revisión del primer H2; `take-04`, revisión final. `diagnosis/take-02` quedó incompleta por un error en un caso; `take-03` es la válida. `set-01` contiene el primer H2 y `set-02` el final.
@@ -147,9 +147,34 @@ python3 -B $studies/flank_report.py "$flank/takes/take-NN" "$flank/diagnosis/tak
 
 - `REPU_FLANK_DESIGN` elige un diseño de `surface.FLANKS`. Sin ella se construye D2, el aprobado; `v021` reproduce el costado anterior. `body_shell['flankDesign']` anota el diseño, salvo en v021. `build_automobile.py` rechaza la variable.
 - `render` resuelve B3 y B1 sobre v021 y comprueba B3 contra la toma final de E.2.1-A. `secondary` usa B1; `sweeps` mueve una fuente y `travel` mueve la cámara. La toma de revisión completa tarda media hora.
+- Este estudio es anterior a P2. Para repetir `flank.py masters` o `flank_ablation.py`, ejecutar antes `export REPU_FRONT_DESIGN=v022` y quitarla al terminar con `unset`.
 - `studies/flank/common.json` define cámaras auxiliares, diagnósticos y recorridos. No cambia las cámaras oficiales.
 - `flank_report.py` necesita `ffmpeg` para los vídeos, que se quedan en la raíz externa.
 - Tomas: `take-01`, calibración; `take-02`, interrumpida por lenta; `take-03`, prueba de datos persistentes; `take-04`, revisión final. En `diagnosis`, `take-01` usa una resolución demasiado baja para el estribo; `take-02` es la válida.
+
+## E.2.1-C.1 · Parachoques delantero
+
+Estudio de 0.5.6-E.2.1-C.1, cerrado con P2, consolidado en v023. [Informe](../documentation/AUTOMOBILE-B-BUMPER-E2-1-C1.md) · [Galería](../previews/bumper-refinement/README.md). Reutiliza la instantánea, el lanzador y las regiones de `hood.py` y `flank.py`, sin modificarlos.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+bumper="$REPU_ASSETS_ROOT/landing/automobile/validation/bumper-refinement"
+python3 -B $studies/bumper.py masters
+python3 -B $studies/bumper.py render set-NN --quality calibration --kinds mesh frozen
+python3 -B $studies/bumper.py render set-NN --quality review
+python3 -B $studies/bumper_ablation.py take-NN            # segundo argumento: diagnóstico que se reanuda
+python3 -B $studies/bumper_report.py "$bumper/takes/take-NN" "$bumper/diagnosis/take-NN"
+python3 -B $studies/bumper_report.py "$bumper/takes/take-NN" "$bumper/diagnosis/take-NN" gallery
+```
+
+- `REPU_FRONT_DESIGN` elige un diseño de `front.FRONTS` (`p1`, `p2`, `p3`). Sin ella se construye `v023`, el aprobado: P2 con el fondo de la toma a 15 mm. `v022` reproduce el frontal anterior. `body_shell['frontDesign']` anota el diseño, salvo en v022. `build_automobile.py` rechaza la variable.
+- `front.py` mueve la piel del frontal bajo después de resolver la escala de la caja, así que no reajusta el resto del carro. `body.py` lee de él la toma y los conductos.
+- `render` resuelve B3 y B1 sobre v022 y comprueba B3 contra la toma final de E.2.1-B. Entre versiones solo admite que falten láminas de la toma, y lo anota. La toma de revisión completa tarda 45 minutos.
+- `studies/bumper/common.json` define cámaras auxiliares, diagnósticos y recorridos. No cambia las cámaras oficiales.
+- `bumper_report.py` necesita `ffmpeg` para los vídeos, que se quedan en la raíz externa.
+- Maestros: `set-01`, primeros diseños; `set-02`, incompleto, P2 rechazado por caras cruzadas; `set-03`, los candidatos revisados; `set-04`, v022 y P2 reconstruidos con el generador final.
+- Tomas: `take-01`, incompleta por las láminas ausentes de P3; `take-02` y `take-03`, calibración y prueba de secuencias; `take-04`, revisión final.
 
 ## D.4 · Validación técnica y artística · v020
 
