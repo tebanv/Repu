@@ -9,6 +9,7 @@ import os
 
 import bpy
 import numpy as np
+import fender
 import front
 from geometry import link, mix
 from wheel_arch import sculpt
@@ -454,7 +455,11 @@ def skin(parent, w, v, axles, materials):
     print('Ajuste de caja', scale.round(5), flush=True)
     if front.FRONTS[front.FRONT_DESIGN]:
         # Con la caja ya resuelta: el frontal no reescala ópticas, capó ni costado.
-        fill(front.shape(last, *grid, curve))
+        last = front.shape(last, *grid, curve)
+        fill(last)
+    if fender.FENDERS[fender.FENDER_DESIGN]:
+        # También después del ajuste: la aleta lee la piel terminada y solo mueve su zona.
+        last = fender.shape(last, fill, lambda: fender.reader(ob), axles[0], r, opening, curve)
     for face in data.polygons:
         face.use_smooth = True
     if HOOD_DESIGN != 'v020':
@@ -463,4 +468,6 @@ def skin(parent, w, v, axles, materials):
         ob['flankDesign'] = FLANK_DESIGN
     if front.FRONT_DESIGN != 'v022':
         ob['frontDesign'] = front.FRONT_DESIGN
+    if fender.FENDER_DESIGN != 'v023':
+        ob['fenderDesign'] = fender.FENDER_DESIGN
     return ob

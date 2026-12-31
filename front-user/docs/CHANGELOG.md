@@ -5,6 +5,18 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-31 — Landing · Maestro v024 del automóvil B, cierre de 0.5.6-E.2.1-C.2
+
+- El propietario aprobó F2, Sculpted Flow, consolidado en el maestro v024 (SHA-256 `2fa54b4a…5b80`), con la misma geometría que el candidato revisado. v020–v023 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-FRONT-FENDER-E2-1-C2.md#14-consolidación-en-v024).
+- `fender.py` usa ese diseño por defecto y conserva `v023`, `f1`, `f2` y `f3` como diseños con nombre. La galería incluye las vistas de v024 y su comparación con F2. E.2.1-C.3, C.4 y D siguen sin autorizar.
+
+## 2026-12-31 — Landing · Aleta y paso de rueda delanteros del automóvil B, 0.5.6-E.2.1-C.2
+
+- Tres propuestas sobre v023: F1 Precision Continuity, F2 Sculpted Flow (recomendada) y F3 Architectural Tension. v023 no cambia. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-FRONT-FENDER-E2-1-C2.md) · [Galería](../design/landing/automobile/previews/fender-refinement/README.md).
+- El gancho de luz sobre la rueda nace del anillo casi plano del paso, no de la luz, el material ni las normales. Las tres propuestas lo eliminan. A cambio, el relieve del arco delantero queda en 3–5 mm y el trasero sigue en 9,5.
+- Nuevo `fender.py` con diseños de aleta con nombre (`REPU_FENDER_DESIGN`, solo para estudios). `build_automobile.py` rechaza la variable. Nuevos `studies/fender.py`, `studies/fender_ablation.py` y `studies/fender_report.py`.
+- Trayectorias magnéticas: solo dos líneas radiales atraviesan la carrocería; la bajada al suelo está libre. Las muescas de la toma de C.1 no justifican reabrir la geometría.
+
 ## 2026-12-30 — Landing · Maestro v023 del automóvil B, cierre de 0.5.6-E.2.1-C.1
 
 - El propietario aprobó P2, Sculpted Precision, consolidado en el maestro v023 (SHA-256 `7e34a583…6903`). Solo se diferencia del candidato revisado en el fondo de la toma, muestreado a 15 mm para quitar los escalones del reflejo. v020, v021 y v022 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-BUMPER-E2-1-C1.md#13-consolidación-en-v023).

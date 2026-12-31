@@ -259,4 +259,4 @@ El propietario eligió P2 con la corrección el 2026-12-30.
 
 **Pendientes que hereda v023.** Siguen abiertos los límites de [§10](#10-límites-y-hallazgos): la esquina más brillante, el destello del labio y los lóbulos de la cebra vertical. La toma sigue dependiendo del reflejo de su fondo; conviene revisarla con la pintura definitiva (E.2.2). También hereda los de [E.2.1-B](AUTOMOBILE-B-FLANK-E2-1-B.md#12-consolidación-en-v022).
 
-E.2.1-C.2, C.3, C.4 y D no están autorizadas.
+Después, [E.2.1-C.2](AUTOMOBILE-B-FRONT-FENDER-E2-1-C2.md) partió de v023 y se consolidó en v024, el maestro vigente, con el mismo parachoques.

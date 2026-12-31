@@ -75,7 +75,7 @@ def main():
     args = cli.parse_args()
     require(not args.inspect_only or args.action == 'all', '--inspect-only requiere all')
     building = args.action in ('build', 'all')
-    for name in ('REPU_HOOD_DESIGN', 'REPU_FLANK_DESIGN', 'REPU_FRONT_DESIGN'):
+    for name in ('REPU_HOOD_DESIGN', 'REPU_FLANK_DESIGN', 'REPU_FRONT_DESIGN', 'REPU_FENDER_DESIGN'):
         require(name not in os.environ, f'{name} es solo para estudios. Un maestro numerado usa el diseño aprobado')
     require(building == (args.version is None), 'Indica --version solo para entregas existentes')
     require(building or not args.variant, 'La variante pertenece al maestro')

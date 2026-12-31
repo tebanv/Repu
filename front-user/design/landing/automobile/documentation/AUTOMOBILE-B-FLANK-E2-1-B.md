@@ -222,4 +222,4 @@ El propietario eligió D2 el 2026-12-30.
 
 **Pendientes que hereda v022.** La aprobación cubre D2 tal como se revisó, así que no se retocó nada. Siguen abiertos los límites de [§9](#9-límites-y-hallazgos): el hueco residual, la mancha clara junto a la rueda delantera, la cebra vertical en S y el perfil oscuro con B3. También los que ya heredó v021 de [E.2.1-A](AUTOMOBILE-B-HOOD-E2-1-A.md#8-consolidación-en-v021).
 
-Después, [E.2.1-C.1](AUTOMOBILE-B-BUMPER-E2-1-C1.md) partió de v022 y se consolidó en v023, el maestro vigente, con el mismo costado.
+Después, [E.2.1-C.1](AUTOMOBILE-B-BUMPER-E2-1-C1.md) partió de v022 y se consolidó en v023, con el mismo costado. También lo conserva v024, el maestro vigente.

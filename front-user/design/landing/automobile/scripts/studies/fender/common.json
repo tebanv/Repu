@@ -1,0 +1,854 @@
+{
+ "schemaVersion": 1,
+ "note": "E.2.1-C.2. Cámaras auxiliares y diagnósticos de la aleta. Materiales, mundo, color, muestreo y cámaras oficiales salen de lighting/common.json; la luz, de refinement/b3-magnetic-graphite.json y refinement/b1-refined.json. Ninguno se modifica.",
+ "baseline": {
+  "version": "v023",
+  "sha256": "7e34a583a17fbf4f167117488a374c246d36e1f714ba41279f7643d3e1526903",
+  "historicalTake": "take-04",
+  "historicalJob": "job-recalculated-p2.json"
+ },
+ "cameras": {
+  "e21c_front_ortho": {
+   "position": [
+    0,
+    -12,
+    0.74
+   ],
+   "target": [
+    0,
+    0,
+    0.74
+   ],
+   "ortho": 2.4,
+   "pixels": [
+    1920,
+    1300
+   ]
+  },
+  "e21c_front": {
+   "position": [
+    0,
+    -9.5,
+    0.95
+   ],
+   "target": [
+    0,
+    -1.6,
+    0.6
+   ],
+   "lens": 110,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_quarter": {
+   "position": [
+    3.0,
+    -5.6,
+    0.85
+   ],
+   "target": [
+    0.12,
+    -1.75,
+    0.52
+   ],
+   "lens": 70,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_low": {
+   "position": [
+    2.2,
+    -4.6,
+    0.3
+   ],
+   "target": [
+    0.15,
+    -1.8,
+    0.5
+   ],
+   "lens": 52,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_center": {
+   "position": [
+    0.55,
+    -4.6,
+    0.8
+   ],
+   "target": [
+    0.0,
+    -2.05,
+    0.5
+   ],
+   "lens": 75,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_corner_left": {
+   "position": [
+    2.9,
+    -3.9,
+    0.7
+   ],
+   "target": [
+    0.68,
+    -1.86,
+    0.47
+   ],
+   "lens": 95,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_corner_right": {
+   "position": [
+    -2.9,
+    -3.9,
+    0.7
+   ],
+   "target": [
+    -0.68,
+    -1.86,
+    0.47
+   ],
+   "lens": 95,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_duct": {
+   "position": [
+    1.9,
+    -4.2,
+    0.55
+   ],
+   "target": [
+    0.74,
+    -1.87,
+    0.42
+   ],
+   "lens": 150,
+   "pixels": [
+    1600,
+    1200
+   ]
+  },
+  "e21c_lip": {
+   "position": [
+    1.1,
+    -4.3,
+    0.34
+   ],
+   "target": [
+    0.34,
+    -2.02,
+    0.31
+   ],
+   "lens": 90,
+   "pixels": [
+    1920,
+    860
+   ]
+  },
+  "e21c_joint": {
+   "position": [
+    1.5,
+    -4.3,
+    0.95
+   ],
+   "target": [
+    0.5,
+    -2.0,
+    0.68
+   ],
+   "lens": 120,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21c_anchor": {
+   "position": [
+    0.95,
+    -3.5,
+    0.86
+   ],
+   "target": [
+    0.42,
+    -1.99,
+    0.7
+   ],
+   "lens": 130,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21_hood_high": {
+   "position": [
+    2.0,
+    -4.7,
+    3.1
+   ],
+   "target": [
+    0.05,
+    -1.42,
+    0.93
+   ],
+   "lens": 62,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21b_doors": {
+   "position": [
+    6.2,
+    -3.6,
+    0.95
+   ],
+   "target": [
+    0.88,
+    0.2,
+    0.6
+   ],
+   "lens": 86,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21b_profile": {
+   "position": [
+    12.0,
+    0.11,
+    0.72
+   ],
+   "target": [
+    0.0,
+    0.11,
+    0.72
+   ],
+   "ortho": 4.6,
+   "pixels": [
+    1920,
+    900
+   ]
+  },
+  "e21d_fender": {
+   "position": [
+    3.4,
+    -4.9,
+    1.05
+   ],
+   "target": [
+    0.8,
+    -1.28,
+    0.66
+   ],
+   "lens": 120,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_fender_right": {
+   "position": [
+    -3.4,
+    -4.9,
+    1.05
+   ],
+   "target": [
+    -0.8,
+    -1.28,
+    0.66
+   ],
+   "lens": 120,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_arch": {
+   "position": [
+    7,
+    -1.23,
+    0.7
+   ],
+   "target": [
+    0,
+    -1.23,
+    0.62
+   ],
+   "lens": 150,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_lip": {
+   "position": [
+    3.2,
+    -2.9,
+    0.95
+   ],
+   "target": [
+    0.88,
+    -1.2,
+    0.7
+   ],
+   "lens": 170,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_seam": {
+   "position": [
+    3.6,
+    -3.2,
+    1.0
+   ],
+   "target": [
+    0.88,
+    -0.9,
+    0.68
+   ],
+   "lens": 150,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_rear_quarter": {
+   "position": [
+    4.2,
+    4.6,
+    1.15
+   ],
+   "target": [
+    0,
+    0.1,
+    0.6
+   ],
+   "lens": 46,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_rear": {
+   "position": [
+    0,
+    9.5,
+    0.95
+   ],
+   "target": [
+    0,
+    1.6,
+    0.65
+   ],
+   "lens": 110,
+   "pixels": [
+    1920,
+    1080
+   ]
+  },
+  "e21d_profile_right": {
+   "position": [
+    -12,
+    0.11,
+    0.72
+   ],
+   "target": [
+    0,
+    0.11,
+    0.72
+   ],
+   "ortho": 4.6,
+   "pixels": [
+    1920,
+    900
+   ]
+  }
+ },
+ "shots": {
+  "concept": "e1_concept",
+  "01-desktop": "cam_01_desktop",
+  "01-mobile": "cam_01_mobile",
+  "02-desktop": "cam_02_start",
+  "02-mobile": "cam_02_start_mobile_variant",
+  "07-desktop": "cam_07_desktop",
+  "07-mobile": "cam_07_mobile",
+  "front": "e21c_front",
+  "quarter": "e21c_quarter",
+  "low": "e21c_low",
+  "corner-left": "e21c_corner_left",
+  "hood-high": "e21_hood_high",
+  "doors": "e21b_doors",
+  "profile": "e21b_profile",
+  "fender": "e21d_fender",
+  "fender-right": "e21d_fender_right",
+  "arch": "e21d_arch",
+  "lip": "e21d_lip",
+  "seam": "e21d_seam",
+  "rear-quarter": "e21d_rear_quarter",
+  "rear": "e21d_rear",
+  "profile-right": "e21d_profile_right"
+ },
+ "recalculatedShots": [
+  "concept",
+  "01-desktop",
+  "01-mobile",
+  "quarter",
+  "fender"
+ ],
+ "secondaryShots": [
+  "concept",
+  "01-mobile",
+  "07-mobile",
+  "quarter",
+  "fender",
+  "doors"
+ ],
+ "diagnostics": {
+  "percent": 60,
+  "zebra": {
+   "cameras": [
+    "e21d_fender",
+    "e21d_arch",
+    "e21c_quarter"
+   ],
+   "bands": 18,
+   "samples": 48,
+   "surface": {
+    "baseColor": [
+     0.92,
+     0.92,
+     0.92
+    ],
+    "metallic": 1.0,
+    "roughness": 0.02
+   }
+  },
+  "kinds": {
+   "grazing-side": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.32,
+      0.32,
+      0.32
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55
+    },
+    "light": {
+     "position": [
+      1.35,
+      -4.6,
+      0.75
+     ],
+     "target": [
+      0.88,
+      -1.1,
+      0.7
+     ],
+     "size": [
+      0.3,
+      0.3
+     ],
+     "power": 420
+    }
+   },
+   "grazing-top": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.32,
+      0.32,
+      0.32
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55
+    },
+    "light": {
+     "position": [
+      1.5,
+      -1.2,
+      4.4
+     ],
+     "target": [
+      0.89,
+      -1.2,
+      0.7
+     ],
+     "size": [
+      2.4,
+      0.2
+     ],
+     "power": 520
+    }
+   },
+   "grazing-diagonal": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.32,
+      0.32,
+      0.32
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55
+    },
+    "light": {
+     "position": [
+      1.6,
+      -3.6,
+      3.4
+     ],
+     "target": [
+      0.88,
+      -1.1,
+      0.7
+     ],
+     "size": [
+      0.3,
+      0.3
+     ],
+     "power": 520
+    }
+   },
+   "neutral": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch",
+     "e21c_quarter",
+     "e21b_profile"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.32,
+      0.32,
+      0.32
+     ],
+     "metallic": 0.0,
+     "roughness": 0.55
+    },
+    "light": {
+     "position": [
+      4.5,
+      -4,
+      4.5
+     ],
+     "target": [
+      0.6,
+      -1.2,
+      0.6
+     ],
+     "size": [
+      2,
+      2
+     ],
+     "power": 600
+    }
+   },
+   "gloss": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08
+    },
+    "light": {
+     "position": [
+      6.5,
+      1.2,
+      2.0
+     ],
+     "target": [
+      0.88,
+      -1.2,
+      0.72
+     ],
+     "size": [
+      11,
+      0.7
+     ],
+     "power": 700
+    }
+   },
+   "gloss-narrow": {
+    "cameras": [
+     "e21d_fender",
+     "e21d_arch"
+    ],
+    "samples": 96,
+    "surface": {
+     "baseColor": [
+      0.03,
+      0.03,
+      0.03
+     ],
+     "metallic": 0.0,
+     "roughness": 0.08
+    },
+    "light": {
+     "position": [
+      6.5,
+      1.2,
+      2.0
+     ],
+     "target": [
+      0.88,
+      -1.2,
+      0.72
+     ],
+     "size": [
+      11,
+      0.1
+     ],
+     "power": 420
+    }
+   }
+  }
+ },
+ "sweeps": {
+  "camera": "e21d_fender",
+  "percent": 50,
+  "samples": 48,
+  "frames": 36,
+  "facing": [
+   -1,
+   -0.25,
+   0
+  ],
+  "surface": {
+   "baseColor": [
+    0.03,
+    0.03,
+    0.03
+   ],
+   "metallic": 0.0,
+   "roughness": 0.08
+  },
+  "tracks": {
+   "horizontal": {
+    "from": [
+     6,
+     -6,
+     1.4
+    ],
+    "to": [
+     6,
+     9,
+     1.4
+    ],
+    "size": [
+     0.35,
+     4
+    ],
+    "power": 260
+   },
+   "vertical": {
+    "from": [
+     6,
+     1.5,
+     5.0
+    ],
+    "to": [
+     6,
+     1.5,
+     0.12
+    ],
+    "size": [
+     13,
+     0.3
+    ],
+    "power": 340
+   }
+  }
+ },
+ "travel": {
+  "percent": 50,
+  "samples": 128,
+  "maskPercent": 50,
+  "paths": {
+   "arc-landscape": {
+    "frames": 60,
+    "target": [
+     0.0,
+     -1.2,
+     0.6
+    ],
+    "azimuthDeg": [
+     -48.0,
+     -132.0
+    ],
+    "height": [
+     1.05,
+     0.9
+    ],
+    "radius": [
+     6.4,
+     6.4
+    ],
+    "lens": 62,
+    "pixels": [
+     1920,
+     1080
+    ]
+   },
+   "arc-portrait": {
+    "frames": 60,
+    "target": [
+     0.0,
+     -1.2,
+     0.6
+    ],
+    "azimuthDeg": [
+     -48.0,
+     -132.0
+    ],
+    "height": [
+     1.05,
+     0.9
+    ],
+    "radius": [
+     11.0,
+     11.0
+    ],
+    "lens": 58,
+    "pixels": [
+     1080,
+     1920
+    ]
+   },
+   "approach": {
+    "frames": 60,
+    "from": "cam_01_desktop",
+    "position": [
+     1.05,
+     -3.35,
+     0.84
+    ],
+    "target": [
+     0.44,
+     -1.99,
+     0.69
+    ],
+    "lens": 62,
+    "pixels": [
+     1920,
+     1080
+    ]
+   },
+   "near": {
+    "frames": 36,
+    "target": [
+     0.86,
+     -1.2,
+     0.7
+    ],
+    "azimuthDeg": [
+     -75,
+     0
+    ],
+    "height": [
+     0.95,
+     0.85
+    ],
+    "radius": [
+     2.1,
+     2.1
+    ],
+    "lens": 60,
+    "pixels": [
+     1920,
+     1080
+    ]
+   }
+  }
+ },
+ "particles": {
+  "note": "Solo diagnóstico. exitM: entorno de la salida, dentro del faro, que no cuenta para la distancia.",
+  "exitM": 0.1,
+  "radiiMm": [
+   2,
+   5,
+   10,
+   20
+  ],
+  "cameras": [
+   "cam_01_desktop",
+   "cam_01_mobile",
+   "e21c_quarter"
+  ],
+  "descent": {
+   "descent": [
+    [
+     0.4,
+     -2.16,
+     0.7
+    ],
+    [
+     0.36,
+     -2.3,
+     0.58
+    ],
+    [
+     0.32,
+     -2.38,
+     0.36
+    ],
+    [
+     0.28,
+     -2.44,
+     0.14
+    ],
+    [
+     0.2,
+     -2.6,
+     0.02
+    ],
+    [
+     -0.1,
+     -3.0,
+     0.012
+    ]
+   ]
+  }
+ }
+}

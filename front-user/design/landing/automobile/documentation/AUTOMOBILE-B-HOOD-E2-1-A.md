@@ -132,4 +132,4 @@ Construir y validar tres maestros en paralelo tarda 30 s. La toma de revisión, 
 
 **Pendientes que hereda v021.** La aprobación cubre H2 tal como se revisó, así que no se retocó nada. Quedan para E.2.1-D: la altura de la esquina trasera, el anillo que deja en la cebra, el ancho del reflejo del flanco y el brillo junto al espejo derecho.
 
-Después, [E.2.1-B](AUTOMOBILE-B-FLANK-E2-1-B.md) partió de v021 y se consolidó en v022, con el mismo capó. También lo conserva v023, el maestro vigente.
+Después, [E.2.1-B](AUTOMOBILE-B-FLANK-E2-1-B.md) partió de v021 y se consolidó en v022, con el mismo capó. También lo conserva v024, el maestro vigente.
