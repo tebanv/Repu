@@ -21,6 +21,8 @@ from fender import STEP, outline, relax, sample, smooth
 # después, marca un bulto.
 # full, level y power dan la sección; pull, cuánto manda frente a la tersura; ease, en qué altura entra
 # bajo el hombro; core, en qué largo entra desde la puerta, dónde acaba tras el eje y en qué largo cede.
+# turn: ancho de la franja tras la junta de la puerta donde se gira la diagonal de las caras, y altura
+# hasta la que llega. Ver diagonals.
 # Las estaciones se miden desde el eje.
 ANGLES = (0, 15, 30, 45, 60, 90, 120, 150, 180)
 REACH, CROWN = (-.45, -.25, -.10, .05, .20, .36), (-.45, -.05, .10, .36)
@@ -41,10 +43,14 @@ REAR_FENDERS = {
                full=(REACH, (.8945, .8955, .8968, .8975, .8986, .8990)), level=(REACH, (.62, .66, .69, .69, .62, .55)),
                power=1.05, pull=.20, ease=.07, core=(.24, .12, .30)),
 }
+# R2 con la misma superficie, vértice a vértice, y la diagonal girada junto a la puerta.
+REAR_FENDERS['r2c'] = dict(REAR_FENDERS['r2'], turn=(.21, .93))
 
-# «v024» conserva la aleta vigente. REPU_REAR_FENDER_DESIGN elige otra solo en los estudios y queda
-# anotada en body_shell['rearFenderDesign'].
-REAR_FENDER_DESIGN = os.environ.get('REPU_REAR_FENDER_DESIGN', 'v024')
+# «v025» es el aprobado y consolidado en v025, y el valor por defecto: R2 corregida, sin cambios.
+# «v024» conserva la aleta anterior. REPU_REAR_FENDER_DESIGN elige otro solo en los estudios. Salvo
+# v024, queda anotado en body_shell['rearFenderDesign'].
+REAR_FENDERS['v025'] = REAR_FENDERS['r2c']
+REAR_FENDER_DESIGN = os.environ.get('REPU_REAR_FENDER_DESIGN', 'v025')
 
 # Zona de cálculo, desde el eje, y correcciones sucesivas de los puntos de control.
 Y, Z, PASSES = (-.56, .46), (.36, 1.04), 4
@@ -118,3 +124,39 @@ def shape(points, fill, read, axle, wheel, opening, curve):
         left = 1000*np.abs(made-x)[~fixed]
         print('Aleta trasera, pasada', turn+1, 'resto medio y p99 (mm)', left.mean().round(3), np.percentile(left, 99).round(3), flush=True)
     return points
+
+
+def diagonals(shell, axle, wheel, opening):
+    """Gira la diagonal de las caras de cuatro lados en una franja junto a la puerta trasera.
+
+    El motor parte cada cara en dos triángulos e interpola la normal en cada uno. Junto a esta junta el
+    brillo cambia en diagonal y la partición por defecto lo cruza: se veía una cuadrícula de facetas. La
+    contraria sigue el cambio. No mueve ni añade vértices, y el modificador actúa antes de la simetría.
+    """
+    spec = REAR_FENDERS[REAR_FENDER_DESIGN] or {}
+    if 'turn' not in spec:
+        return
+    import bpy
+    data = shell.data
+    points = np.array([v.co[:] for v in data.vertices])
+    corners = points[np.array([p.vertices[:] for p in data.polygons])]
+    x, y, z = np.abs(corners[..., 0]), corners[..., 1], corners[..., 2]
+    behind = y-seams(axle, z)[0]
+    # Solo caras enteras de la aleta: las que corta la junta o el paso conservan su partición.
+    inside = (x > .60) & (behind > .004) & (behind < spec['turn'][0]) & (z > spec['bottom']) & (z < spec['turn'][1])
+    inside &= np.hypot(y-axle, np.maximum(0, z-wheel)) > opening+.006
+    mark = data.attributes.new('turned_diagonal', 'BOOLEAN', 'FACE')
+    mark.data.foreach_set('value', inside.all(1))
+    tree = bpy.data.node_groups.new('turned_diagonal', 'GeometryNodeTree')
+    tree.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry')
+    tree.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry')
+    enter, leave, named, split = (tree.nodes.new(k) for k in ('NodeGroupInput', 'NodeGroupOutput', 'GeometryNodeInputNamedAttribute', 'GeometryNodeTriangulate'))
+    named.data_type = 'BOOLEAN'
+    named.inputs['Name'].default_value = mark.name
+    split.inputs['Quad Method'].default_value = 'Fixed Alternate'
+    tree.links.new(enter.outputs[0], split.inputs['Mesh'])
+    tree.links.new(next(s for s in named.outputs if s.name == 'Attribute' and s.enabled), split.inputs['Selection'])
+    tree.links.new(split.outputs[0], leave.inputs[0])
+    shell.modifiers.new('turned_diagonal', 'NODES').node_group = tree
+    shell.modifiers.move(len(shell.modifiers)-1, shell.modifiers.find('shell_symmetry'))
+    print('Diagonal girada en', int(inside.all(1).sum()), 'caras de la jaula densa', flush=True)

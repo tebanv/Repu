@@ -2,11 +2,13 @@
 
     rear_arch_report.py <toma> [<diagnóstico>]           metrics.json, sheets/ y videos/
     rear_arch_report.py <toma> <diagnóstico> gallery     previews/rear-fender-refinement en Git
+    rear_arch_report.py <toma> <diagnóstico> correction  láminas de la corrección del moteado
     rear_arch_report.py <toma> <maestro> consolidated    añade a esa galería el maestro aprobado
 
 Todo se mide sobre la aleta izquierda, entre la junta de la puerta trasera y la del parachoques, en
 (y, z) de la carrocería. «Pliegues» y «ramas» tienen el mismo sentido que en fender_report.py.
-«Lóbulos»: anillos cerrados de la cebra calculada desde la cámara de la aleta, es decir, puntos donde
+«Moteado»: brillo que cambia
+a lo largo de la junta de la puerta con el período de la malla, en niveles de luma. «Lóbulos»: anillos cerrados de la cebra calculada desde la cámara de la aleta, es decir, puntos donde
 el reflejo deja de avanzar y vuelve. Curvatura: rejilla de 5 mm y media de 25 mm. No acredita G2 ni
 Clase A.
 """
@@ -31,8 +33,8 @@ import lighting_report as base
 import refinement_report as past
 
 BASE = 'v024'
-NAMES = {'v024': 'v024', 'r1': 'R1 · Integrated Precision', 'r2': 'R2 · Sculpted Stability', 'r3': 'R3 · Monolithic Shoulder'}
-COLORS = {'v024': (213, 81, 129), 'r1': (0, 131, 0), 'r2': (57, 135, 229), 'r3': (201, 133, 0)}
+NAMES = {'v024': 'v024', 'r1': 'R1 · Integrated Precision', 'r2': 'R2 · Sculpted Stability', 'r3': 'R3 · Monolithic Shoulder', 'r2c': 'R2 corregida'}
+COLORS = {'v024': (213, 81, 129), 'r1': (0, 131, 0), 'r2': (57, 135, 229), 'r3': (201, 133, 0), 'r2c': (144, 133, 233)}
 AXLE, WHEEL, OPENING, STEP = 1.45, .3425, .3775, .005
 # Juntas de body.py en la batalla extendida: SHUT['rear'] y BUMPER_SEAM. band: unión tras la del parachoques.
 DOOR = np.array([(1.395, 1.088), (1.402, .955), (1.345, .835), (1.205, .725), (1.065, .590), (.985, .440), (.962, .268)])[::-1]
@@ -241,6 +243,30 @@ def outside(folder, s, shots, zones):
     return out
 
 
+def mottle(image, region):
+    """Amplitud del moteado de la aleta junto a la puerta, en niveles de luma.
+
+    Recorre líneas paralelas a la junta y mide la oscilación con el período de la malla, de 13 a 21 mm.
+    La luz real cambia ahí mucho más despacio. None si la vista no tiene resolución suficiente.
+    """
+    p, v, step = region['position'].astype(np.float32), past.luma(np.asarray(image)), .002
+    z, d = p[..., 2], p[..., 1]-door(p[..., 2])
+    m = (p[..., 0] > .60) & (d > .030) & (d < .130) & (z > .58) & (z < .84) & (np.hypot(p[..., 1]-AXLE, z-WHEEL) > .40)
+    i, j = ((z[m]-.58)/step).astype(int), ((d[m]-.030)/.004).astype(int)
+    total, count, power = np.zeros((131, 26)), np.zeros((131, 26)), []
+    np.add.at(total, (i, j), v[m])
+    np.add.at(count, (i, j), 1)
+    for t, n in zip(total.T, count.T):
+        ok = np.nonzero(n > 2)[0]
+        if len(ok) < 40:
+            continue
+        x = np.arange(ok[0], ok[-1]+1)
+        line = np.interp(x, ok, t[ok]/n[ok])
+        line, window = line-np.polyval(np.polyfit(x*step, line, 5), x*step), np.hanning(len(x))
+        power.append([(2*abs((line*window*np.exp(-2j*np.pi*q*x*step)).sum())/window.sum())**2 for q in (50, 56, 62, 68, 74)])
+    return round(float(np.sqrt(np.mean(power))), 3) if len(power) > 10 else None
+
+
 # ---------------------------------------------------------------- Movimiento
 
 def frame(args):
@@ -426,7 +452,7 @@ def videos(folder, subjects, spec):
     def one(track):
         inputs = [x for s in subjects for x in ('-framerate', '12', '-i', str(folder/f'{track}-{s}-%02d.png'))]
         crop = 'crop=iw:ih*0.30:0:ih*0.35,' if track.endswith('portrait') else ''
-        chain = ''.join(f'[{i}:v]{crop}scale=960:-2[v{i}];' for i in range(4))+'[v0][v1][v2][v3]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0'
+        chain = ''.join(f'[{i}:v]{crop}scale=960:-2[v{i}];' for i in range(len(subjects)))+''.join(f'[v{i}]' for i in range(len(subjects)))+f'xstack=inputs={len(subjects)}:fill=black:layout='+'|'.join(('0_0', 'w0_0', '0_h0', 'w0_h0')[:len(subjects)])
         path = target/f'{track}.webm'
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', chain, '-an', '-c:v', 'libvpx-vp9', '-crf', '32', '-b:v', '0', '-row-mt', '1', str(path)], check=True)
         return track, dict(file=f'videos/{path.name}', bytes=path.stat().st_size, order=subjects)
@@ -450,7 +476,8 @@ def subject_metrics(args):
     for line in paths['lines'].values():
         line.pop('points')
     travel = [r for r in load('travel')['shots'] if r['path'] in ('retreat', 'near')]
-    row = dict(images=images, mobile=mobile(folder, s, zones), branches={c: branches(folder, s, 'e21e_'+c, zones[c]) for c in ('haunch', 'arch')}, symmetry=flank.symmetry(folder, s),
+    spots = {k: mottle(picture(folder, f'frozen-{s}-{k}'), np.load(folder/f'region-{s}-{k}.npz')) for k in ('lip', 'door-joint', 'haunch')}
+    row = dict(images=images, mottle=spots, mobile=mobile(folder, s, zones), branches={c: branches(folder, s, 'e21e_'+c, zones[c]) for c in ('haunch', 'arch')}, symmetry=flank.symmetry(folder, s),
                triangles=dict(car=mesh['carTriangles'], bodyShell=mesh['pieces']['body_shell']['triangles']), bounds=mesh['bounds'], anchor=anchor, paths=paths,
                clearanceM={p: min(r['clearanceM'] for r in travel if r['path'] == p) for p in ('retreat', 'near')},
                frozen=dict(snapshotSha256=frozen['snapshotSha256'], equalToLock=frozen['equalToLock'], absentPieces=frozen['absentPieces']))
@@ -506,8 +533,64 @@ def gallery(folder, diagnosis):
     return manifest
 
 
-def consolidated(folder, master, design='r2'):
-    """Compara el candidato aprobado con el maestro numerado y publica las vistas de este.
+# Vistas del maestro consolidado, en la galería.
+VIEWS = {'concept': 'Cámara conceptual', 'rear-quarter': '3/4 trasero', 'profile': 'Perfil lateral', 'haunch': 'Guardabarros trasero', 'fender': 'Guardabarros delantero F2', 'joint': 'Junta con el parachoques',
+         'door-joint': 'Junta con la puerta', 'lip': 'Labio del paso', '01-desktop': 'Cámara 01 escritorio', '07-desktop': 'Cámara 07 escritorio', '01-mobile': 'Cámara 01 móvil', '07-mobile': 'Cámara 07 móvil'}
+
+
+def relief(im, gain=40):
+    """Lo que cambia entre 2 y 14 píxeles, ampliado: deja a la vista la cuadrícula de la malla."""
+    v = past.luma(np.asarray(im)).astype(float)
+
+    def blur(a, q):
+        k = np.exp(-np.arange(-3*q, 3*q+1)**2/(2*q*q))
+        k /= k.sum()
+        for _ in range(2):
+            a = np.stack([np.convolve(np.pad(c, 3*q, 'edge'), k, 'valid') for c in a]).T
+        return a
+    return Image.fromarray(np.clip(128+gain*(blur(v, 2)-blur(v, 14)), 0, 255).astype(np.uint8)).convert('RGB')
+
+
+def correction(folder, diagnosis, before='r2', after='r2c'):
+    """Láminas de la corrección del moteado: origen, antes y después, y movimiento."""
+    folder, diagnosis = Path(folder), Path(diagnosis)
+    out, subjects = folder/'sheets', (BASE, before, after)
+    out.mkdir(exist_ok=True)
+    gap = lambda a, b: Image.fromarray(np.minimum(8*np.abs(np.asarray(a, np.int16)-np.asarray(b, np.int16)), 255).astype(np.uint8))
+    bright = lambda im, k: im.point(lambda p: min(255, int(p*k)))
+
+    def row(name, lift=1.0, box=None, view=None):
+        ims = [picture(folder, name.format(s)) for s in subjects]
+        ims = [hood.crop(im, box) if box else im for im in ims]
+        return [view(im) for im in ims] if view else [bright(im, lift) for im in ims]+[gap(ims[1], ims[2])]
+    columns, near = [NAMES[BASE], 'R2 original', 'R2 corregida', 'Diferencia R2 original y corregida ×8'], (.08, 0, .70, .62)
+    base.sheet(out/'mottle-correction.png', 'Corrección del moteado junto a la puerta', 'B3 congelada, mismas cámaras, materiales y exposición. La superficie es la misma: solo cambia la diagonal de las caras en una franja junto a la puerta.', columns, [
+        ('Labio del paso ×1,8', row('frozen-{}-lip', 1.8, near)), ('Labio del paso, solo detalle fino ×40', row('frozen-{}-lip', box=near, view=relief)), ('Junta con la puerta ×1,8', row('frozen-{}-door-joint', 1.8)),
+        ('Junta con el parachoques ×1,8', row('frozen-{}-joint', 1.8)), ('3/4 trasero', row('frozen-{}-rear-quarter')), ('Cebra vertical', row('zebra-vertical-{}-e21e_haunch')), ('Cebra horizontal', row('zebra-horizontal-{}-e21e_haunch')),
+        ('Rasante longitudinal', row('grazing-side-{}-e21e_haunch')), ('Rasante transversal', row('grazing-top-{}-e21e_haunch')), ('Rasante diagonal', row('grazing-diagonal-{}-e21e_haunch'))], 600)
+    found = json.loads((diagnosis/'diagnosis.json').read_text())['cases']
+
+    def label(im, text):
+        im = im.resize((1200, round(im.height*1200/im.width)), Image.LANCZOS)
+        pen, face = ImageDraw.Draw(im), base.font(40, 'Medium')
+        pen.rectangle((0, im.height-64, 1200, im.height), fill=base.PAPER)
+        pen.text((14, im.height-56), text, fill=base.INK, font=face)
+        return im
+    cases, pages = list(found), []
+    for i in range(0, len(cases), 4):
+        group = cases[i:i+4]
+        ims = [hood.crop(picture(diagnosis, f'{k}-lip'), near) for k in group]
+        pages += [('Aspecto ×1,8', [label(bright(im, 1.8), found[k]['note']+' · '+f"{found[k]['mottle']:.2f}".replace('.', ',')) for k, im in zip(group, ims)]), ('Solo detalle fino ×40', [relief(im) for im in ims])]
+    base.sheet(out/'mottle-isolation.png', 'Origen del moteado de R2', 'Un solo factor cambia cada vez. La cifra es la amplitud del moteado, en niveles de 255. Basta con cambiar la diagonal de las caras para quitar la cuadrícula.', ['']*4, pages, 600)
+    rows = []
+    for t, picks in (('sweep-horizontal', (14, 20, 26)), ('sweep-vertical', (12, 20, 28)), ('travel-near', (4, 16, 28)), ('travel-arc-landscape', (4, 24, 46))):
+        rows += [(f'{TRACKS[t]} · fotograma {i:02d}', row(t+'-{}-'+f'{i:02d}', 1 if t.startswith('sweep') else 1.4)) for i in picks]
+    base.sheet(out/'correction-motion.png', 'Movimiento antes y después de la corrección', 'Fotogramas equivalentes. Los recorridos están aclarados ×1,4. Los vídeos están en el almacenamiento externo.', columns, rows, 480)
+    return ['mottle-correction.png', 'mottle-isolation.png', 'correction-motion.png']
+
+
+def consolidated(folder, master, original='r2', approved='r2c'):
+    """Compara el maestro numerado con v024, con R2 original y con la R2 corregida, y publica sus vistas.
 
     Las vistas del maestro están en validation/<maestro>/frozen-b3, con la luz congelada de la toma.
     """
@@ -515,20 +598,25 @@ def consolidated(folder, master, design='r2'):
     folder = Path(folder)
     root, out = folder.parents[3], ASSET/'previews/rear-fender-refinement'
     own = root/'validation'/master/'frozen-b3'
-    job, take, manifest = (json.loads(p.read_text()) for p in (own/f'job-frozen-{master}.json', folder/'take.json', out/'manifest.json'))
+    job, take, manifest, metrics = (json.loads(p.read_text()) for p in (own/f'job-frozen-{master}.json', folder/'take.json', out/'manifest.json', folder/'metrics.json'))
     if not job['equalToLock'] or past.sha(own/'frozen-b3.json') != past.sha(folder/'frozen-b3.json'):
         raise ValueError('El maestro no se ha renderizado con la luz congelada de la toma')
     rows, difference, images = [], {}, []
-    titles = {'concept': 'Cámara conceptual', 'rear-quarter': '3/4 trasero', 'haunch': 'Aleta trasera', '01-desktop': 'Cámara 01 escritorio', '01-mobile': 'Cámara 01 móvil'}
-    for shot in SINGLES:
-        old, approved, final = picture(folder, f'frozen-{BASE}-{shot}'), picture(folder, f'frozen-{design}-{shot}'), picture(own, f'frozen-{master}-{shot}')
-        gap = np.abs(np.asarray(approved, np.int16)-np.asarray(final, np.int16))
-        difference[shot] = dict(max=int(gap.max()), mean=round(float(gap.mean()), 5), pixels=int((gap.max(axis=2) > 0).sum()), of=gap.shape[0]*gap.shape[1])
-        rows.append((titles[shot], [old, approved, final, Image.fromarray(np.minimum(gap*8, 255).astype(np.uint8))]))
+    for shot, title in VIEWS.items():
+        old, first, second = (picture(folder, f'frozen-{s}-{shot}') for s in (BASE, original, approved))
+        final = picture(own, f'frozen-{master}-{shot}')
+        gap = lambda a: np.abs(np.asarray(a, np.int16)-np.asarray(final, np.int16))
+        same = gap(second)
+        difference[shot] = dict(max=int(same.max()), mean=round(float(same.mean()), 5), pixels=int((same.max(axis=2) > 0).sum()), of=same.shape[0]*same.shape[1])
+        row = [old, first, final, Image.fromarray(np.minimum(gap(first)*8, 255).astype(np.uint8))]
+        # En móvil casi todo el cuadro es fondo: se recorta al carro.
+        rows.append((title, [hood.crop(im, (0, .46, 1, .84)) for im in row] if shot.endswith('mobile') else row))
     sheet = own/f'consolidation-{master}.png'
-    base.sheet(sheet, f'{NAMES[design]} y el maestro {master}', 'B3 congelada, mismas cámaras, materiales y exposición. Última columna: diferencia entre el candidato aprobado y el maestro, multiplicada por 8.',
-               [f'{BASE}, maestro anterior', f'{design.upper()}, candidato aprobado', f'{master}, maestro', 'Diferencia ×8'], rows, 600)
-    for source, name, kind, limit in [(sheet, f'consolidation-{master}.webp', 'sheet', 2400)]+[(own/f'frozen-{master}-{k}.png', f'{master}-{k}.webp', 'render', 1600) for k in SINGLES]:
+    base.sheet(sheet, f'De {BASE} a {master}', 'B3 congelada, mismas cámaras, materiales y exposición. Última columna: diferencia entre R2 original y el maestro, multiplicada por 8.',
+               [f'{BASE}, maestro anterior', 'R2 original', f'{master}, maestro', f'Diferencia R2 original y {master} ×8'], rows, 600)
+    wanted = [(sheet, f'consolidation-{master}.webp', 'sheet', 2400)]+[(folder/'sheets'/f'{k}.png', f'{name}.webp', 'sheet', 2400) for k, name in (('mottle-correction', 'mottle-correction'), ('mottle-isolation', 'mottle-isolation'),
+              ('correction-motion', 'correction-motion'), ('surface-diagnostics', f'{master}-surface-diagnostics'))]
+    for source, name, kind, limit in wanted+[(own/f'frozen-{master}-{k}.png', f'{master}-{k}.webp', 'render', 1600) for k in VIEWS]:
         image = Image.open(source).convert('RGB')
         image.thumbnail((limit, limit), Image.LANCZOS)
         content, quality, error = webp(image, name)
@@ -537,16 +625,21 @@ def consolidated(folder, master, design='r2'):
                            source=source.name, sourceSha256=past.sha(source)))
     names = {r['file'] for r in images}
     manifest['images'] = [r for r in manifest['images'] if r['file'] not in names]+images
-    manifest.update(status=f'{design.upper()} aprobado y consolidado en {master}', totalBytes=sum(r['bytes'] for r in manifest['images']),
-                    consolidation=dict(master=master, sha256=past.sha(root/f'blender/{master}/automobile-b-clay-{master}.blend'), approved=design, approvedSha256=take['masters'][design],
-                                       lockSha256=past.sha(own/'frozen-b3.json'), imageDifference=difference, reportSha256=past.sha(Path(__file__))))
+    keep = lambda s: {k: metrics['subjects'][s][k] for k in ('mottle', 'triangles', 'geometry')}
+    versions = (BASE, original, approved)
+    manifest.update(status=f'R2 corregida, aprobada y consolidada en {master}', totalBytes=sum(r['bytes'] for r in manifest['images']),
+                    consolidation=dict(master=master, sha256=past.sha(root/f'blender/{master}/automobile-b-clay-{master}.blend'), approved=approved, approvedSha256=take['masters'][approved], take=take['take'], set=take['set'],
+                                       lockSha256=past.sha(own/'frozen-b3.json'), imageDifference=difference, metrics={s: keep(s) for s in versions}, sequences={s: metrics['sequences'][s] for s in versions},
+                                       reportSha256=past.sha(Path(__file__))))
     (out/'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False)+'\n')
     return manifest
 
 
 if __name__ == '__main__':
     if sys.argv[-1] == 'consolidated':
-        print(json.dumps(consolidated(*sys.argv[1:3])['consolidation'], indent=1))
+        print(json.dumps(consolidated(*sys.argv[1:3])['consolidation']['imageDifference'], indent=1))
+    elif sys.argv[-1] == 'correction':
+        print(json.dumps(correction(*sys.argv[1:3])))
     elif sys.argv[-1] == 'gallery':
         done = gallery(*sys.argv[1:3])
         print(len(done['images']), 'imágenes', done['totalBytes'], 'bytes')

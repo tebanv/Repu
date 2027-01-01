@@ -1,8 +1,8 @@
 # Automóvil B · E.2.1-C.3 · Rear Fender and Wheel Arch Refinement
 
-**Fase 0.5.6-E.2.1-C.3, en revisión desde el 2026-12-31.** Compara tres propuestas para la aleta y el paso de rueda traseros sobre v024 (SHA-256 `2fa54b4a36f9f211a8026179bc9e849a15bad9118ff1f25c1ae2441bc9755b80`), que no se ha modificado. Recomendada: R2, Sculpted Stability. **Ninguna está aprobada y v025 no existe.** Luz B3 Magnetic Graphite; solo cambia la geometría de la aleta trasera. [Galería](../previews/rear-fender-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-c3--aleta-y-paso-de-rueda-traseros) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
+**Fase 0.5.6-E.2.1-C.3, cerrada el 2027-01-01.** R2, Sculpted Stability, aprobada con una corrección local del moteado junto a la puerta y consolidada en v025 ([§14](#14-corrección-del-moteado) y [§15](#15-consolidación-en-v025)). Compara tres propuestas para la aleta y el paso de rueda traseros sobre v024 (SHA-256 `2fa54b4a36f9f211a8026179bc9e849a15bad9118ff1f25c1ae2441bc9755b80`), que no se ha modificado. Luz B3 Magnetic Graphite; solo cambia la geometría de la aleta trasera. [Galería](../previews/rear-fender-refinement/README.md) · [Procedimiento](../scripts/README.md#e21-c3--aleta-y-paso-de-rueda-traseros) · [Plan, §14](../../../../docs/PLAN-REDISEÑO_LANDING.md)
 
-Cifras de `validation/rear-fender-refinement/takes/take-08` (revisión), `diagnosis/take-02` (ablación, calibración) y `masters/set-08`, en la raíz externa. Son mediciones, salvo donde se indica que es una valoración.
+Cifras de `validation/rear-fender-refinement/takes/take-08` (revisión), `diagnosis/take-02` (ablación, calibración) y `masters/set-08`, en la raíz externa. Son mediciones, salvo donde se indica que es una valoración. Las secciones 1 a 13 recogen la revisión de las tres propuestas, antes de la corrección.
 
 ## 1. Diagnóstico
 
@@ -94,7 +94,7 @@ Valoración de 1 a 5, juicio propio sobre las láminas. Las filas en cursiva se 
 Afectan a las tres, incluida la recomendada:
 
 - **Cebra junto a la puerta.** Aparecen anillos pequeños que v024 no tiene, a 23–62 mm de la junta: uno en R1, tres en R2 y cuatro en R3. El reflejo gira en ellos entre 2 y 5°.
-- **Facetas tenues en la misma zona.** En el primer plano del labio, la pintura muestra un moteado suave: claro en R3, débil en R2 y apenas visible en R1. Causa probable, sin demostrar: la malla evaluada, de unos 38 × 12 mm por cara, no sigue bien un cambio que cruza en diagonal. No se aprecia en el resto de vistas.
+- **Facetas tenues en la misma zona.** En el primer plano del labio, la pintura muestra un moteado suave: claro en R3, débil en R2 y apenas visible en R1. Causa y corrección, en [§14](#14-corrección-del-moteado). No se aprecia en el resto de vistas.
 - **Más curvatura a lo largo** junto al parachoques: la aleta nueva tiene que encontrarse con un flanco que no cambia.
 - **El borde se retrae** en la corona 0,9, 3,1 y 3,5 mm. El hueco radial no cambia.
 - **Aleta algo menos contrastada en móvil:** el contraste con la puerta a 390 px baja de 1,69 a 1,63, 1,41 y 1,35, al desaparecer la mancha más intensa.
@@ -107,7 +107,7 @@ La curvatura se estima con una rejilla de 5 mm y media de 25 mm: compara version
 
 | Dónde | Qué queda | Corresponde a |
 |---|---|---|
-| Flanco del parachoques tras la rueda | Conserva el anillo antiguo, con el doble trazo de luz. La ablación indica que sin él la banda llegaría entera a la rueda | **C.4.** No se ha adelantado |
+| Flanco del parachoques tras la rueda | Conserva el anillo antiguo, con el doble trazo de luz. La ablación indica que sin él la banda llegaría entera a la rueda | **C.4, dependencia prioritaria.** No se ha adelantado |
 | Esquina inferior trasera de la puerta D2 | Arranque del anillo, con remolinos de cebra | D2 está aprobada. Tocarla necesita autorización propia |
 
 Mientras no se trabaje C.4, cualquiera de las tres termina en un parachoques con más relieve que la aleta.
@@ -198,4 +198,73 @@ La malla base, los 209 objetos y los modificadores no cambian. Revisión: 1.359 
 
 **Antes de consolidar** conviene suavizar el moteado junto a la puerta; es un ajuste local y no cambia el diseño. Si la zona nunca se verá de cerca, puede esperar. **Para después:** el flanco del parachoques (C.4) y, solo si se autoriza, la esquina de la puerta D2.
 
-Pendiente de la elección del propietario. E.2.1-C.4 y D no están autorizadas.
+## 14. Corrección del moteado
+
+**Origen.** El moteado es una cuadrícula regular que sigue las caras de la malla, de unos 29 × 12 mm en esa zona. También está en v024 y en R1, más débil. Se ha aislado cambiando un solo factor sobre R2; la amplitud es la oscilación del brillo con el período de la malla, en niveles de 255 (`diagnosis/take-04`, cámara del labio):
+
+| Prueba | Amplitud | Lectura |
+|---|---|---|
+| R2 | 0,52 | Referencia |
+| Sin normales transferidas | 0,53 | No es la transferencia de normales |
+| Normales tomadas de una piel más densa | 0,56 | No es la resolución de las normales de origen |
+| Malla visible más densa | 0,34 | Cuadrícula más pequeña |
+| Malla y normales más densas | 0,17 | Mínimo de referencia, con el triple de caras en toda la carrocería |
+| Triangulada con la misma diagonal | 0,52 | Triangular no cambia nada |
+| **Triangulada con la otra diagonal** | **0,23** | **Desaparece la cuadrícula. Causa demostrada** |
+
+El motor parte cada cara en dos triángulos e interpola la normal dentro de cada uno. Junto a esta junta el brillo cambia en diagonal y la partición lo cruzaba. El error medio de la normal en el centro de las caras es de 0,57° con la diagonal original y de 0,37° con la otra. Junto al parachoques ocurre lo contrario (0,17° y 0,19°), así que ahí no se toca. La forma de R2 no era la causa: al afinar la malla sin cambiar la superficie, el defecto se reduce.
+
+**Corrección.** `rear_fender.diagonals` gira la diagonal en 48 caras de la jaula densa, que son 192 de la malla visible, repartidas por igual en los dos lados. Ocupan una franja de 210 mm como máximo tras la junta de la puerta, entre z 0,71 y 0,93 m. No hay subdivisión ni suavizado.
+
+| R2 original frente a R2 corregida (`take-09`) | Resultado |
+|---|---|
+| Vértices de toda la carrocería | Idénticos: diferencia máxima 0,0 mm |
+| Objetos del carro | 246 de 247 idénticos; en `body_shell` solo cambian caras y normales |
+| Normales fuera de la franja | 0,03° como máximo |
+| Triángulos evaluados | Los mismos, 432.098 |
+| Moteado en el labio | De 0,48 a **0,14**; v024 tiene 0,42 |
+| Imagen fuera de la aleta, 22 vistas | 2 niveles de 255 como máximo, media inferior a 0,01 |
+
+**Lo que se pidió vigilar.** Como la superficie no cambia, la corrección no mejora ni empeora ninguno de estos puntos, salvo el último:
+
+| | v024 | R2 original | R2 corregida |
+|---|---|---|---|
+| Anillos pequeños de cebra | 0 | 3 | 3, en el mismo sitio y con bordes más limpios |
+| Hundimiento del borde del paso (mm) | 0,6 | 1,4 | 1,4 |
+| Curvatura longitudinal, P99 (1/m) | 3,9 | 5,4 | 5,4 |
+| Banda de unión de 55 mm, máximo (mm) | — | 9,4 | 9,4 |
+| Borde de la puerta D2, máximo (mm) | — | 0,14 | 0,14 |
+| Arco horizontal, P95 (mm) | 52 | 75 | 82 |
+
+**Sobre el arco horizontal.** Entre las dos R2, los fotogramas difieren como mucho en 6 niveles y 38 píxeles. La subida de 75 a 82 mm viene de unas pocas celdas que cruzan el umbral con que se detectan las manchas. Al variar ese umbral entre el 40 y el 60 % del brillo máximo, R2 da 58–80 mm, la corregida 57–80 y v024 49–66. **La diferencia entre las dos R2 no es concluyente; la regresión frente a v024 sí es real** y aparece con al menos cuatro de los cinco umbrales probados.
+
+**R2 no es mejor en todos los movimientos.** Desplazamiento P95 del reflejo, en mm, y apariciones:
+
+| | v024 | R2 original | R2 corregida | Frente a v024 |
+|---|---|---|---|---|
+| Barrido vertical | 78 / 11 | 57 / 7 | 58 / 7 | Mejora |
+| Recorrido próximo | 57 / 6 | 47 / 3 | 47 / 3 | Mejora |
+| Arco vertical | 73 / 8 | 54 / 10 | 54 / 10 | Menos desplazamiento, más apariciones |
+| Barrido horizontal | 84 / 5 | 87 / 5 | 87 / 5 | Algo peor |
+| Alejamiento | 3,7 / 2 | 5,4 / 2 | 5,4 / 2 | Algo peor |
+| Arco horizontal | 52 / 8 | 75 / 7 | 82 / 7 | **Peor** |
+
+**Condiciones.** La luz B3 congelada coincide byte a byte con la de `take-08`. Por eso `take-09` enlaza sus imágenes de v024 y R2 y solo calcula la corregida: 579 imágenes en 833 s, con OptiX en la RTX 5050.
+
+## 15. Consolidación en v025
+
+**Maestro.** `blender/v025/automobile-b-clay-v025.blend`, en la raíz externa, construido y validado con `build_automobile.py` en ambas batallas: 432.098 triángulos en la extendida y 432.854 en la estándar, sin colisiones con los neumáticos. SHA-256 `0a7e865b0a4d9ccd6b900e674d4567675ff23b66da8e9a8025a688fdae0defd4`. v020, v021, v022, v023 y v024 conservan su huella.
+
+**Correspondencia.** Los 247 objetos coinciden con los de la R2 corregida que se revisó (`masters/set-11`, SHA-256 `0c99d6932a4100a87601c509828f243f38eabb0a102a9283b4522f560a320a3e`): transformaciones, vértices, normales, caras, materiales y modificadores. Solo cambia la anotación del diseño, `v025`, y por eso el archivo tiene otra huella. Con la luz B3 congelada, las doce vistas comparadas difieren como máximo en 1 nivel de 255, en menos del 0,6 % de los píxeles; es ruido de cálculo.
+
+**Reproducibilidad.** Una segunda construcción (`masters/set-12`) da los mismos 247 objetos que el maestro. También se reconstruyen v024 y R2 original, objeto a objeto. La huella del archivo `.blend` no se repite entre construcciones; la de la geometría, sí.
+
+**Vistas.** La [galería](../previews/rear-fender-refinement/README.md#maestro-v025) incluye la comparación entre v024, R2 original y v025, el diagnóstico del moteado y doce renders del maestro. Los originales están en `validation/v025/frozen-b3`, y las ocho vistas de arcilla, en `renders/v025`.
+
+**Generador.** `v025` es la aleta trasera por defecto de `rear_fender.py`; `r2c` da la misma geometría, `r2` la original y `v024` la anterior. Para repetir los estudios de E.2.1-A, E.2.1-B, E.2.1-C.1 y E.2.1-C.2 hay que fijar `REPU_REAR_FENDER_DESIGN=v024`.
+
+**Dependencia prioritaria de C.4.** La continuidad entre la aleta y el flanco del parachoques trasero. La aleta tiene 4,4 mm de relieve y el flanco conserva el anillo anterior, que en v024 tenía 9,5: la luz baja en un solo trazo por la aleta y se divide en dos al pasar la junta. La banda de unión de 55 mm absorbe la diferencia y es donde C.4 debería empezar.
+
+**Otros pendientes.** La esquina inferior trasera de la puerta D2, que solo se tocaría con autorización propia, y los tres anillos pequeños de cebra.
+
+E.2.1-C.4 y D no están autorizadas.

@@ -1,15 +1,39 @@
 # REPU · Automóvil B · E.2.1-C.3 · Aleta y paso de rueda traseros
 
-**0.5.6-E.2.1-C.3 · en revisión.** Ninguna propuesta está aprobada; v024 sigue siendo el maestro vigente. [Informe](../../documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Procedimiento](../../scripts/README.md#e21-c3--aleta-y-paso-de-rueda-traseros) · [Manifiesto](manifest.json)
+**0.5.6-E.2.1-C.3 · cerrada.** R2, aprobada con una corrección local y consolidada en v025. [Informe](../../documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Procedimiento](../../scripts/README.md#e21-c3--aleta-y-paso-de-rueda-traseros) · [Manifiesto](manifest.json)
 
-Solo cambia la geometría de la aleta trasera. Luz B3 congelada, con las mismas cámaras, materiales y exposición. Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OptiX. Abrir cada imagen para ampliar.
+Entre v024 y las propuestas solo cambia la geometría de la aleta trasera. Luz B3 congelada, con las mismas cámaras, materiales y exposición. Blender 5.3.0 · Cycles · NVIDIA GeForce RTX 5050 Laptop GPU · OptiX. Abrir cada imagen para ampliar.
 
-- **v024.** Maestro vigente.
+- **v024.** Maestro anterior.
 - **R1 · Integrated Precision.** Mínima intervención.
-- **R2 · Sculpted Stability.** El volumen crece del hombro a la rueda. Recomendada.
+- **R2 · Sculpted Stability.** El volumen crece del hombro a la rueda. Aprobada.
 - **R3 · Monolithic Shoulder.** Un plano casi recto del hombro al paso.
 
+## Maestro v025
+
+R2 con el moteado junto a la puerta corregido. La superficie es la misma que la de R2. SHA-256 `0a7e865b0a4d9ccd6b900e674d4567675ff23b66da8e9a8025a688fdae0defd4`. Las métricas y las huellas de los archivos están en `consolidation`, dentro del [manifiesto](manifest.json).
+
+[![v024, R2 original y v025](consolidation-v025.webp)](consolidation-v025.webp)
+
+[![Corrección del moteado](mottle-correction.webp)](mottle-correction.webp)
+
+[![Origen del moteado](mottle-isolation.webp)](mottle-isolation.webp)
+
+[![Mapas de superficie](v025-surface-diagnostics.webp)](v025-surface-diagnostics.webp)
+
+[![Movimiento](correction-motion.webp)](correction-motion.webp)
+
+| Conjunto | Detalle | Cámaras de la landing |
+|---|---|---|
+| [Concepto](v025-concept.webp) | [Guardabarros trasero](v025-haunch.webp) | [01 escritorio](v025-01-desktop.webp) |
+| [Tres cuartos trasero](v025-rear-quarter.webp) | [Guardabarros delantero](v025-fender.webp) | [07 escritorio](v025-07-desktop.webp) |
+| [Perfil lateral](v025-profile.webp) | [Junta con el parachoques](v025-joint.webp) | [01 móvil](v025-01-mobile.webp) |
+| | [Junta con la puerta](v025-door-joint.webp) | [07 móvil](v025-07-mobile.webp) |
+| | [Labio del paso](v025-lip.webp) | |
+
 ## Comparaciones principales
+
+Las tres propuestas, antes de la corrección.
 
 [![Referencia y luz](comparison-reference.webp)](comparison-reference.webp)
 

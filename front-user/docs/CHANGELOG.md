@@ -5,9 +5,16 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2027-01-01 — Landing · Maestro v025 del automóvil B, cierre de 0.5.6-E.2.1-C.3
+
+- El propietario aprobó R2, Sculpted Stability, con una corrección local del moteado junto a la puerta trasera. Consolidada en el maestro v025 (SHA-256 `0a7e865b…efd4`). v020–v024 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md#15-consolidación-en-v025).
+- El moteado venía de la diagonal con que se parten las caras, no de la forma ni de las normales. `rear_fender.py` la gira en una franja junto a la puerta, sin mover ni añadir vértices. El moteado baja de 0,48 a 0,14 niveles de 255.
+- Frente a v024, R2 mejora el barrido vertical y el recorrido próximo, y empeora el arco horizontal de cámara.
+- `v025` es la aleta trasera por defecto; `v024`, `r1`, `r2` y `r3` quedan como diseños con nombre. Nuevo `studies/rear_arch_mottle.py`. La continuidad con el flanco del parachoques trasero queda como dependencia prioritaria de C.4, sin autorizar.
+
 ## 2026-12-31 — Landing · Aleta y paso de rueda traseros del automóvil B, 0.5.6-E.2.1-C.3
 
-- **En revisión.** Tres propuestas sobre v024: R1 Integrated Precision, R2 Sculpted Stability (recomendada) y R3 Monolithic Shoulder. v024 no cambia y v025 no se ha creado. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../design/landing/automobile/previews/rear-fender-refinement/README.md).
+- Tres propuestas sobre v024: R1 Integrated Precision, R2 Sculpted Stability (recomendada) y R3 Monolithic Shoulder. v024 no cambia. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../design/landing/automobile/previews/rear-fender-refinement/README.md).
 - La luz partida sobre la rueda trasera nace del anillo casi plano del paso, como en el delantero. R2 y R3 la unen en el tres cuartos trasero; en las cámaras de la landing el cambio apenas se nota. El flanco del parachoques conserva el anillo y queda para C.4.
 - Nuevo `rear_fender.py` con diseños de aleta trasera con nombre (`REPU_REAR_FENDER_DESIGN`, solo para estudios); por defecto reproduce v024. `build_automobile.py` rechaza la variable. Nuevos `studies/rear_arch.py`, `studies/rear_arch_ablation.py` y `studies/rear_arch_report.py`.
 

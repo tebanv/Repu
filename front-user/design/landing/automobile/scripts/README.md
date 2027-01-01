@@ -8,7 +8,7 @@ tool=design/landing/automobile/scripts/build_automobile.py
 python3 -B "$tool" build --variant extendedWheelbase
 ```
 
-El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v024` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
+El primer renglón indica la versión reservada. Usar ese valor en `v`. Para consultar el maestro actual, usar `v=v025` y omitir la construcción y el render. Cada construcción reserva el siguiente número en las tres ramas externas, incluso si una entrega anterior quedó incompleta.
 
 ```bash
 read -r -p "Versión reservada (vNNN) " v
@@ -207,7 +207,7 @@ python3 -B $studies/fender_report.py "$fender/takes/take-NN" vNNN consolidated
 
 ## E.2.1-C.3 · Aleta y paso de rueda traseros
 
-Estudio de 0.5.6-E.2.1-C.3, en revisión. [Informe](../documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../previews/rear-fender-refinement/README.md). Reutiliza `fender.py`, `bumper.py`, `flank.py` y `hood.py` de `studies/`, sin modificarlos.
+Estudio de 0.5.6-E.2.1-C.3, cerrado con R2, corregida junto a la puerta y consolidada en v025. [Informe](../documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../previews/rear-fender-refinement/README.md). Reutiliza `fender.py`, `bumper.py`, `flank.py` y `hood.py` de `studies/`, sin modificarlos.
 
 ```bash
 export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
@@ -219,16 +219,26 @@ python3 -B $studies/rear_arch.py render set-NN --quality review
 python3 -B $studies/rear_arch_ablation.py take-NN
 python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN"
 python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN" gallery
+# Corrección del moteado y consolidación
+python3 -B $studies/rear_arch.py masters --designs v024 r2 r2c
+python3 -B $studies/rear_arch_mottle.py set-NN take-08
+python3 -B $studies/rear_arch.py render set-NN --quality review --subjects v024 r2 r2c --reference take-08
+python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN"
+python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN" correction
+python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" vNNN consolidated
 ```
 
-- `REPU_REAR_FENDER_DESIGN` elige un diseño de `rear_fender.REAR_FENDERS` (`r1`, `r2`, `r3`). Sin ella se construye `v024`, la aleta vigente. `body_shell['rearFenderDesign']` anota el diseño, salvo en v024. `build_automobile.py` rechaza la variable.
+- `REPU_REAR_FENDER_DESIGN` elige un diseño de `rear_fender.REAR_FENDERS` (`r1`, `r2`, `r3`, `r2c`). Sin ella se construye `v025`, el aprobado, con la geometría de `r2c`: la superficie de R2 y la diagonal girada junto a la puerta. `v024` reproduce la aleta anterior y hay que fijarlo para repetir los estudios anteriores a C.3. `body_shell['rearFenderDesign']` anota el diseño, salvo en v024. `build_automobile.py` rechaza la variable.
 - `scripts/rear_fender.py` usa el método de `fender.py`, con sus mismas funciones, entre dos juntas: la de la puerta trasera y la del parachoques. Tras esta última hay una banda de unión de 55 mm donde la chapa nueva se encuentra con la actual.
 - La junta entre aleta y parachoques es ahora la constante `body.BUMPER_SEAM`, con los mismos valores.
 - El paso trasero fija la anchura máxima del carro en su parte baja, que es del parachoques. Si una propuesta la cambiara, `settle` escalaría el carro entero.
-- `rear_arch_report.py` cuenta además los anillos cerrados de la cebra y el hundimiento del borde del paso.
-- La toma de revisión completa tarda unos 66 minutos; la ablación, 4.
-- Maestros: `set-01`, solo v024; de `set-02` a `set-05`, diseños anteriores; `set-06`, primera entrega, descartada porque el borde de R2 y R3 se hundía junto al parachoques; `set-07`, primera prueba de la corrección; `set-08`, los candidatos revisados y v024 reconstruido.
-- Tomas: `take-01`, diagnóstico de v024; de `take-02` a `take-05` y `take-07`, calibración; `take-06`, revisión de `set-06`, descartada; `take-08`, revisión final. Diagnósticos: `take-01`, sobre `set-06`; `take-02`, final.
+- `rear_fender.diagonals` marca las caras de la jaula densa en el atributo `turned_diagonal` y añade un modificador de Geometry Nodes del mismo nombre, antes de la simetría. Solo parte caras: no mueve ni añade vértices. Una exportación debe aplicar los modificadores para conservarlo.
+- `rear_arch_report.py` cuenta además los anillos cerrados de la cebra, el hundimiento del borde del paso y el moteado.
+- `--reference` enlaza las imágenes de una toma completa anterior para las versiones ya calculadas. Exige que la luz congelada sea idéntica byte a byte.
+- `consolidated` necesita antes los renders del maestro en `validation/vNNN/frozen-b3`, hechos con el `frozen-b3.json` de la toma. Ejecutar `gallery` de nuevo quita esas vistas del manifiesto; repetir después `consolidated`.
+- La toma de revisión completa tarda unos 66 minutos; la de la corrección, 14; la ablación, 4, y el diagnóstico del moteado, 2.
+- Maestros: `set-01`, solo v024; de `set-02` a `set-05`, diseños anteriores; `set-06`, primera entrega, descartada porque el borde de R2 y R3 se hundía junto al parachoques; `set-07`, primera prueba de la corrección; `set-08`, los candidatos revisados y v024 reconstruido; `set-09` y `set-10`, pruebas de la corrección; `set-11`, la corrección revisada; `set-12`, v024, R2 y v025 reconstruidos con el generador final.
+- Tomas: `take-01`, diagnóstico de v024; de `take-02` a `take-05` y `take-07`, calibración; `take-06`, revisión de `set-06`, descartada; `take-08`, revisión final de las tres propuestas; `take-09`, revisión de la corrección. Diagnósticos: `take-01`, sobre `set-06`; `take-02`, final; `take-03`, prueba del moteado sobre `set-10`; `take-04`, final del moteado.
 
 ## D.4 · Validación técnica y artística · v020
 

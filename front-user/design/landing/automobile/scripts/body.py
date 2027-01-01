@@ -2,6 +2,7 @@
 from math import cos, sin, pi
 import bpy
 import front
+import rear_fender
 from geometry import box, clay, link, loft, mix, oval, ramp, steps
 from mathutils import Vector
 from panels import (Layer, Skin, balance, carve, contour, cutter, drape, fair, frame_ring, groove, inlay,
@@ -138,6 +139,7 @@ def build(groups, h, w, v, e, p):
     subtract(shell, cuts)
     finish(shell)
     settle(shell, w['bodyWidth']/2, smooth)
+    rear_fender.diagonals(shell, axles[1], v['wheelRadius'], v['wheelArchRadius'])
     normals = shell.modifiers.new('face_balance', 'WEIGHTED_NORMAL')
     normals.keep_sharp = True
     # Los cortes dejan triángulos finos que ensucian el reflejo. La cara vista

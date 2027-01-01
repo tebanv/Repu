@@ -8,7 +8,10 @@ Uso desde front-user/, con REPU_ASSETS_ROOT configurada:
 
 Mismo procedimiento que fender.py (E.2.1-C.2), del que reutiliza las trayectorias auxiliares.
 v024 siempre es el maestro oficial. Los recorridos rodean la rueda trasera. Láminas:
-rear_arch_report.py.
+rear_arch_report.py. Con --reference se enlazan las imágenes de otra toma completa para las versiones
+ya calculadas, si la luz congelada es la misma byte a byte:
+
+    python3 -B design/landing/automobile/scripts/studies/rear_arch.py render set-10 --quality review --subjects v024 r2 r2c --reference take-08
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +20,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -96,7 +100,14 @@ def masters(designs):
     print(folder, json.dumps(made, indent=1), flush=True)
 
 
-def render(name, quality, subjects, kinds, shots, note):
+def adopt(past, folder, subjects):
+    """Enlaza en folder los archivos de una toma anterior para esas versiones. No los copia ni los cambia."""
+    for path in sorted(past.iterdir()):
+        if path.is_file() and any(re.search(rf'(^|-){s}[-.]', path.name) for s in subjects):
+            os.link(path, folder/path.name)
+
+
+def render(name, quality, subjects, kinds, shots, note, reference=None):
     require(git('branch', '--show-current') == 'echava', 'Rama incorrecta')
     spec, root = json.loads(CONFIG.read_text()), allocate('v024', read_only=True)[0]
     base = root/'validation/rear-fender-refinement'
@@ -104,6 +115,15 @@ def render(name, quality, subjects, kinds, shots, note):
     paths = {s: base/'masters'/name/group['masters'][s]['file'] for s in subjects if s != 'v024'}
     paths['v024'] = root/'blender/v024/automobile-b-clay-v024.blend'
     expected = {s: spec['baseline']['sha256'] if s == 'v024' else group['masters'][s]['sha256'] for s in paths}
+    done, previous = [], base/'takes'/reference if reference else None
+    if reference:
+        old = json.loads((previous/'take.json').read_text())
+        require(old['status'] == 'complete' and quality == 'review' and set(kinds) == set(KINDS) and not shots, 'Solo se reutiliza una toma completa en otra completa')
+        done = [s for s in subjects if s in old['subjects']]
+        for s in done:
+            expected[s] = old['masters'][s]
+            if s != 'v024':
+                paths[s] = base/'masters'/old['set']/'blender'/s/f'automobile-b-clay-{s}.blend'
     check = lambda: {s: digest(p) for s, p in paths.items()}
     require(check() == expected, 'Huella de maestro distinta de la registrada')
     folder = hood.fresh(base/'takes', 'take')
@@ -118,7 +138,7 @@ def render(name, quality, subjects, kinds, shots, note):
     write(folder/'take.json', take)
     # Los trabajos largos primero, para que el último proceso no se quede solo.
     order = ['travel', 'frozen', 'diagnostics', 'secondary', 'sweeps', 'recalculated', 'regions', 'mesh', 'anchor']
-    jobs = [f'{kind}-{s}' for kind in order if kind in kinds for s in subjects if not (kind == 'recalculated' and s == 'v024')]
+    jobs = [f'{kind}-{s}' for kind in order if kind in kinds for s in subjects if s not in done and not (kind == 'recalculated' and s == 'v024')]
     stop, samples = threading.Event(), []
     probe = threading.Thread(target=lighting.memory_probe, args=(stop, samples))
     probe.start()
@@ -126,6 +146,11 @@ def render(name, quality, subjects, kinds, shots, note):
     try:
         with ThreadPoolExecutor(WORKERS) as pool:
             take['jobs'] += list(pool.map(lambda key: hood.launch(folder, paths['v024'], f'lock-{key}', quality, []), RIGS))
+            if reference:
+                locks = {k: digest(folder/f'frozen-{k}.json') for k in RIGS}
+                require(locks == {k: digest(previous/f'frozen-{k}.json') for k in RIGS}, 'La luz congelada no es la de la toma de referencia')
+                adopt(previous, folder, done)
+                take['reference'] = dict(take=reference, subjects=done, locks=locks, takeSha256=digest(previous/'take.json'))
             take['jobs'] += list(pool.map(lambda j: hood.launch(folder, paths[j.rsplit('-', 1)[1]], j, quality, shots), jobs))
         require(check() == expected, 'El estudio alteró un maestro')
         take['status'] = 'calibration' if quality == 'calibration' or shots or set(kinds) != set(KINDS) else 'complete'
@@ -179,9 +204,10 @@ if __name__ == '__main__':
         two.add_argument('--kinds', nargs='+', choices=KINDS, default=KINDS)
         two.add_argument('--shots', nargs='+', default=[])
         two.add_argument('--note', default='')
+        two.add_argument('--reference')
         args = cli.parse_args()
         if args.action == 'masters':
             masters(args.designs)
         else:
             require('v024' in args.subjects, 'v024 es el control y no se omite')
-            render(args.set, args.quality, args.subjects, args.kinds, args.shots, args.note)
+            render(args.set, args.quality, args.subjects, args.kinds, args.shots, args.note, args.reference)

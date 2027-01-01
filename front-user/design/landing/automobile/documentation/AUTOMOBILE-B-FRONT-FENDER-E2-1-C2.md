@@ -225,4 +225,4 @@ Frente a v023 cambian siete objetos: la piel y su referencia, las dos lentes de 
 
 **Queda para después** la diferencia de relieve entre el arco delantero, de 3,9 mm, y el trasero, de 9,5. Es la primera decisión de C.3.
 
-E.2.1-C.3, C.4 y D no están autorizadas.
+Después, [E.2.1-C.3](AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) partió de v024 y se consolidó en v025, el maestro vigente, con la misma aleta delantera. El relieve trasero queda en 4,4 mm.
