@@ -5,6 +5,12 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2026-12-31 — Landing · Aleta y paso de rueda traseros del automóvil B, 0.5.6-E.2.1-C.3
+
+- **En revisión.** Tres propuestas sobre v024: R1 Integrated Precision, R2 Sculpted Stability (recomendada) y R3 Monolithic Shoulder. v024 no cambia y v025 no se ha creado. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../design/landing/automobile/previews/rear-fender-refinement/README.md).
+- La luz partida sobre la rueda trasera nace del anillo casi plano del paso, como en el delantero. R2 y R3 la unen en el tres cuartos trasero; en las cámaras de la landing el cambio apenas se nota. El flanco del parachoques conserva el anillo y queda para C.4.
+- Nuevo `rear_fender.py` con diseños de aleta trasera con nombre (`REPU_REAR_FENDER_DESIGN`, solo para estudios); por defecto reproduce v024. `build_automobile.py` rechaza la variable. Nuevos `studies/rear_arch.py`, `studies/rear_arch_ablation.py` y `studies/rear_arch_report.py`.
+
 ## 2026-12-31 — Landing · Maestro v024 del automóvil B, cierre de 0.5.6-E.2.1-C.2
 
 - El propietario aprobó F2, Sculpted Flow, consolidado en el maestro v024 (SHA-256 `2fa54b4a…5b80`), con la misma geometría que el candidato revisado. v020–v023 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-FRONT-FENDER-E2-1-C2.md#14-consolidación-en-v024).

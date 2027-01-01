@@ -113,9 +113,9 @@ def relax(x, free, pull, goal, stretch=1.0):
     return out
 
 
-def sample(field, y, z):
-    """Lectura bicúbica de Catmull-Rom de una rejilla (z, y)."""
-    v, u = (z-Z[0])/STEP, (y-Y[0])/STEP
+def sample(field, y, z, corner=(Y[0], Z[0])):
+    """Lectura bicúbica de Catmull-Rom de una rejilla (z, y) con origen en corner."""
+    v, u = (z-corner[1])/STEP, (y-corner[0])/STEP
     i, j = np.clip(np.floor(v).astype(int), 1, field.shape[0]-3), np.clip(np.floor(u).astype(int), 1, field.shape[1]-3)
     t, s = np.clip(v-i, 0, 1), np.clip(u-j, 0, 1)
     w = lambda q: ((-q+2*q*q-q**3)/2, (2-5*q*q+3*q**3)/2, (q+4*q*q-3*q**3)/2, (q**3-q*q)/2)

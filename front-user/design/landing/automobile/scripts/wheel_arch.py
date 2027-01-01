@@ -2,6 +2,7 @@
 from math import cos, hypot, pi, sin
 import bpy
 import fender
+import rear_fender
 from geometry import loft, mix, steps
 
 
@@ -78,7 +79,7 @@ def recesses(panel, axles, radius, opening):
             a = fraction*pi/2
             ring = []
             for x, dy, dz, base, fillet, _ in profile:
-                seat = fender.seat(label, base+opening*dz)
+                seat = (rear_fender if label == 'rear' else fender).seat(label, base+opening*dz)
                 # Cuarto de círculo de 6 mm. Menor vuelo junto al bajo.
                 r = opening+fillet*(1-cos(a))
                 ring.append((x-seat-fillet*(1-sin(a)), axle+r*dy, base+r*dz))

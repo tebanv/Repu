@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A, E.2.1-B, E.2.1-C.1 y E.2.1-C.2
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A, E.2.1-B, E.2.1-C.1, E.2.1-C.2 y E.2.1-C.3
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -204,6 +204,31 @@ python3 -B $studies/fender_report.py "$fender/takes/take-NN" vNNN consolidated
 - La toma de revisión completa tarda 53 minutos. Si el equipo se suspende, continúa al despertar.
 - Maestros: `set-01`, `set-02` y `set-04`, diseños anteriores; `set-03`, incompleto; `set-05`, primera entrega, descartada por el reflejo escalonado y el borde mordido; `set-06`, los candidatos revisados; `set-07`, v023 y F2 reconstruidos con el generador final.
 - Tomas: de `take-01` a `take-03`, calibración; `take-04`, interrumpida; `take-05`, revisión de `set-05`, descartada; `take-06`, revisión final. Diagnósticos: `take-01`, sobre `set-05`; `take-02`, final.
+
+## E.2.1-C.3 · Aleta y paso de rueda traseros
+
+Estudio de 0.5.6-E.2.1-C.3, en revisión. [Informe](../documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) · [Galería](../previews/rear-fender-refinement/README.md). Reutiliza `fender.py`, `bumper.py`, `flank.py` y `hood.py` de `studies/`, sin modificarlos.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+rear="$REPU_ASSETS_ROOT/landing/automobile/validation/rear-fender-refinement"
+python3 -B $studies/rear_arch.py masters
+python3 -B $studies/rear_arch.py render set-NN --quality calibration --kinds mesh frozen
+python3 -B $studies/rear_arch.py render set-NN --quality review
+python3 -B $studies/rear_arch_ablation.py take-NN
+python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN"
+python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN" gallery
+```
+
+- `REPU_REAR_FENDER_DESIGN` elige un diseño de `rear_fender.REAR_FENDERS` (`r1`, `r2`, `r3`). Sin ella se construye `v024`, la aleta vigente. `body_shell['rearFenderDesign']` anota el diseño, salvo en v024. `build_automobile.py` rechaza la variable.
+- `scripts/rear_fender.py` usa el método de `fender.py`, con sus mismas funciones, entre dos juntas: la de la puerta trasera y la del parachoques. Tras esta última hay una banda de unión de 55 mm donde la chapa nueva se encuentra con la actual.
+- La junta entre aleta y parachoques es ahora la constante `body.BUMPER_SEAM`, con los mismos valores.
+- El paso trasero fija la anchura máxima del carro en su parte baja, que es del parachoques. Si una propuesta la cambiara, `settle` escalaría el carro entero.
+- `rear_arch_report.py` cuenta además los anillos cerrados de la cebra y el hundimiento del borde del paso.
+- La toma de revisión completa tarda unos 66 minutos; la ablación, 4.
+- Maestros: `set-01`, solo v024; de `set-02` a `set-05`, diseños anteriores; `set-06`, primera entrega, descartada porque el borde de R2 y R3 se hundía junto al parachoques; `set-07`, primera prueba de la corrección; `set-08`, los candidatos revisados y v024 reconstruido.
+- Tomas: `take-01`, diagnóstico de v024; de `take-02` a `take-05` y `take-07`, calibración; `take-06`, revisión de `set-06`, descartada; `take-08`, revisión final. Diagnósticos: `take-01`, sobre `set-06`; `take-02`, final.
 
 ## D.4 · Validación técnica y artística · v020
 

@@ -85,6 +85,8 @@ SHUT = {
     'middle': [(.275, 1.050), (.272, .90), (.262, .66), (.262, .46), (.272, .268)],
     'rear': [(1.395, 1.088), (1.402, .955), (1.345, .835), (1.205, .725), (1.065, .590), (.985, .440), (.962, .268)],
 }
+# Aleta y parachoques traseros: y, z y parte del cambio de batalla que acompaña a cada punto.
+BUMPER_SEAM = [(1.812, .925, 0), (1.800, .840, .2), (1.768, .730, .6), (1.722, .622, 1)]
 HOOD_LINE = [(0, -1.945), (.30, -1.930), (.50, -1.872), (.640, -1.760), (.722, -1.58), (.768, -1.32),
              (.786, -1.05), (.784, -.86)]
 
@@ -324,8 +326,7 @@ def tail(skin, groups, cuts, h, p):
     cuts.append(groove(skin, 'hatch', 'rear', [(-x, z) for x, z in half[:0:-1]]+half, count=10))
     # Aleta y parachoques. El extremo inferior acompaña al paso de rueda.
     shift = p['rearLeftWheelCenter'][1]-SHUT_AXLE
-    cuts.append(groove(skin, 'bumper', 'left', [(y+shift*k, z) for y, z, k in
-                [(1.812, .925, 0), (1.800, .840, .2), (1.768, .730, .6), (1.722, .622, 1)]], depth=.006, count=30))
+    cuts.append(groove(skin, 'bumper', 'left', [(y+shift*k, z) for y, z, k in BUMPER_SEAM], depth=.006, count=30))
 
 
 def details(skin, groups, cuts, w, e, p):

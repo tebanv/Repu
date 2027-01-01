@@ -9,7 +9,7 @@
 > E.1–E.5**. E.1 y E.1.1 cerradas: B3 Magnetic Graphite es la dirección de
 > iluminación aprobada. E.2.1-A y E.2.1-B cerradas: el maestro vigente es
 > v024, con el capó H2, el costado D2, el parachoques delantero P2 y la
-> aleta delantera F2. E.2.1-C se divide en C.1–C.4; C.1 y C.2 cerradas.
+> aleta delantera F2. E.2.1-C se divide en C.1–C.4; C.1 y C.2 cerradas, C.3 en revisión.
 > Ninguna otra entrega está autorizada. La apariencia
 > definitiva del carro no está aprobada. Aprobados la arquitectura
 > híbrida y el almacenamiento externo. Sin implementación ni mediciones web.
@@ -1757,10 +1757,10 @@ de abajo siguen siendo los de E completa.
 | E.2.1 | Body Surface Refinement, en cuatro subfases con aprobación propia | En curso. Subfases A y B cerradas |
 | E.2.1-A | Capó, nervaduras y base del parabrisas | Cerrada el 2026-12-24. H2, Sculpted Precision, aprobado y consolidado en v021. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-HOOD-E2-1-A.md) |
 | E.2.1-B | Puertas y estribo | Cerrada el 2026-12-30. D2, Sculpted Tension, aprobado y consolidado en v022. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-FLANK-E2-1-B.md) |
-| E.2.1-C | Parachoques y guardabarros, en cuatro intervenciones con aprobación propia | En curso. C.1 y C.2 cerradas |
+| E.2.1-C | Parachoques y guardabarros, en cuatro intervenciones con aprobación propia | En curso. C.1 y C.2 cerradas, C.3 en revisión |
 | E.2.1-C.1 | Front Bumper Refinement. Parachoques delantero, conductos, toma y labio | Cerrada el 2026-12-30. P2, Sculpted Precision, aprobado y consolidado en v023 con el fondo de la toma corregido. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-BUMPER-E2-1-C1.md) |
 | E.2.1-C.2 | Front Fender and Wheel Arch Refinement. Guardabarros y paso de rueda delanteros | Cerrada el 2026-12-31. F2, Sculpted Flow, aprobado y consolidado en v024. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-FRONT-FENDER-E2-1-C2.md) |
-| E.2.1-C.3 | Rear Fender and Quarter Panel Refinement. Guardabarros y panel traseros | Sin autorizar |
+| E.2.1-C.3 | Rear Fender and Quarter Panel Refinement. Guardabarros y panel traseros | En revisión. Tres propuestas sobre v024; recomendada R2, Sculpted Stability. [Estudio](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md) |
 | E.2.1-C.4 | Rear Bumper Refinement. Parachoques trasero | Sin autorizar |
 | E.2.1-D | Integrated Surface Validation. Validación integrada de la carrocería | Sin autorizar |
 | E.2.2 | Automotive Paint Development. Pintura final y capa transparente | Aplazada |
@@ -2379,17 +2379,17 @@ defiendas la solución que consideres de mayor calidad.
 
 **Estado de pausa.** La Fase 0.5.5 espera revisión del propietario.
 0.5.6-D está cerrada: D.4 se aprobó el 2026-12-23 y v020 fue el maestro aprobado en ese cierre.
-E.1 y E.1.1 están cerradas con B3 como dirección de iluminación. E.2.1-A y E.2.1-B están cerradas: el capó H2 se consolidó en v021, y las puertas y el estribo D2 en v022. E.2.1-C.1 está cerrada: el parachoques delantero P2 se consolidó en v023. E.2.1-C.2 está cerrada: la aleta y el paso de rueda delanteros F2 se consolidaron en v024, el maestro vigente.
+E.1 y E.1.1 están cerradas con B3 como dirección de iluminación. E.2.1-A y E.2.1-B están cerradas: el capó H2 se consolidó en v021, y las puertas y el estribo D2 en v022. E.2.1-C.1 está cerrada: el parachoques delantero P2 se consolidó en v023. E.2.1-C.2 está cerrada: la aleta y el paso de rueda delanteros F2 se consolidaron en v024, el maestro vigente. E.2.1-C.3 está en revisión: tres propuestas de aleta trasera, sin aprobar.
 Leer §14, informe, diseño y arquitectura en ese orden. Comprobar Git
 y ejecutar los dos validadores antes de usar los planos v3.
 No ejecutar Blender con este documento como única autorización.
 
 **Decisiones abiertas por momento de trabajo.**
 
-- Autorizar la siguiente entrega de E. Por orden sigue E.2.1-C.3,
-  guardabarros y panel traseros, sobre v024. Decide si el arco trasero
-  se acerca al relieve del delantero.
-  E.2.1-C.3, C.4, E.2.1-D, E.2.2, E.3, E.4 y E.5 se autorizan cada una después.
+- Elegir entre R1, R2, R3 o conservar v024 en E.2.1-C.3, guardabarros y
+  panel traseros. Después sigue C.4, que recibe de C.3 el flanco del
+  parachoques tras la rueda.
+  C.4, E.2.1-D, E.2.2, E.3, E.4 y E.5 se autorizan cada una después.
   F y G comprueban legibilidad y coste antes de la integración de Fase 1.
 - Al prototipar, validar particiones de línea, indicación de inicio,
   nombre del medidor, siete reposos propuestos, intervalo de 07, entrega

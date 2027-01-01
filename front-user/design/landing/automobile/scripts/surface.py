@@ -11,6 +11,7 @@ import bpy
 import numpy as np
 import fender
 import front
+import rear_fender
 from geometry import link, mix
 from wheel_arch import sculpt
 
@@ -460,6 +461,8 @@ def skin(parent, w, v, axles, materials):
     if fender.FENDERS[fender.FENDER_DESIGN]:
         # También después del ajuste: la aleta lee la piel terminada y solo mueve su zona.
         last = fender.shape(last, fill, lambda: fender.reader(ob), axles[0], r, opening, curve)
+    if rear_fender.REAR_FENDERS[rear_fender.REAR_FENDER_DESIGN]:
+        last = rear_fender.shape(last, fill, lambda: fender.reader(ob), axles[1], r, opening, curve)
     for face in data.polygons:
         face.use_smooth = True
     if HOOD_DESIGN != 'v020':
@@ -470,4 +473,6 @@ def skin(parent, w, v, axles, materials):
         ob['frontDesign'] = front.FRONT_DESIGN
     if fender.FENDER_DESIGN != 'v023':
         ob['fenderDesign'] = fender.FENDER_DESIGN
+    if rear_fender.REAR_FENDER_DESIGN != 'v024':
+        ob['rearFenderDesign'] = rear_fender.REAR_FENDER_DESIGN
     return ob
