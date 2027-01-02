@@ -11,6 +11,7 @@ import bpy
 import numpy as np
 import fender
 import front
+import rear_bumper
 import rear_fender
 from geometry import link, mix
 from wheel_arch import sculpt
@@ -463,6 +464,9 @@ def skin(parent, w, v, axles, materials):
         last = fender.shape(last, fill, lambda: fender.reader(ob), axles[0], r, opening, curve)
     if rear_fender.REAR_FENDERS[rear_fender.REAR_FENDER_DESIGN]:
         last = rear_fender.shape(last, fill, lambda: fender.reader(ob), axles[1], r, opening, curve)
+    if rear_bumper.REAR_BUMPERS[rear_bumper.REAR_BUMPER_DESIGN]:
+        # El último: parte de la aleta trasera ya resuelta y no la mueve.
+        last = rear_bumper.shape(last, *grid, fill, rear_bumper.reader(ob), axles[1], r, opening, curve)
     for face in data.polygons:
         face.use_smooth = True
     if HOOD_DESIGN != 'v020':
@@ -475,4 +479,6 @@ def skin(parent, w, v, axles, materials):
         ob['fenderDesign'] = fender.FENDER_DESIGN
     if rear_fender.REAR_FENDER_DESIGN != 'v024':
         ob['rearFenderDesign'] = rear_fender.REAR_FENDER_DESIGN
+    if rear_bumper.REAR_BUMPER_DESIGN != 'v025':
+        ob['rearBumperDesign'] = rear_bumper.REAR_BUMPER_DESIGN
     return ob

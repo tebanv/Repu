@@ -37,24 +37,36 @@ CASES = {
     'v024-soft-relief': ('v024 con el anillo a la mitad de altura', CONTROL),
     'r1': ('R1 completo', CONTROL), 'r2': ('R2 completo', CONTROL), 'r3': ('R3 completo', CONTROL),
 }
+# rear_end_ablation.py (E.2.1-C.4) cambia estos valores, los de arriba y prepare.
+BASE, STUDY = 'v024', 'rear_arch'
 PERCENT = 60
 SHOTS = {'concept': 'e1_concept', 'rear-quarter': 'e21d_rear_quarter', 'haunch': 'e21e_haunch', 'arch': 'e21e_arch'}
+
+
+def relief(share):
+    """Deja el anillo del paso trasero en esa fracción de su altura."""
+    import numpy as np
+    import surface
+    sculpt = surface.sculpt
+
+    def partial(point, *args, **options):
+        made = sculpt(point, *args, **options)
+        return type(point)(np.asarray(point)+share*(np.asarray(made)-np.asarray(point))) if point[1] > 0 else made
+    surface.sculpt = partial
+
+
+def prepare(key, change):
+    import rear_fender
+    rear_fender.REAR_FENDER_DESIGN = key
+    if change:
+        relief(0 if change == 'no-relief' else .5)
 
 
 def run(folder, case):
     import bpy
     import numpy as np
-    import rear_fender
-    import surface
     key, _, change = case.partition('-')
-    rear_fender.REAR_FENDER_DESIGN = key
-    if change:
-        sculpt, share = surface.sculpt, 0 if change == 'no-relief' else .5
-
-        def partial(point, *args, **options):
-            made = sculpt(point, *args, **options)
-            return type(point)(np.asarray(point)+share*(np.asarray(made)-np.asarray(point))) if point[1] > 0 else made
-        surface.sculpt = partial
+    prepare(key, change)
     import body
     import flank
     import geometry
@@ -77,7 +89,7 @@ def run(folder, case):
     geometry.wheels(groups, p, w, v)
     studio.setup(scene, c)
     lock = json.loads((folder/'frozen-b3.json').read_text())
-    flank.stage(scene, json.loads((HERE/'rear_arch/common.json').read_text()), 'OPTIX', 'calibration', 'b3', lock['strikes'])
+    flank.stage(scene, json.loads((HERE/STUDY/'common.json').read_text()), 'OPTIX', 'calibration', 'b3', lock['strikes'])
     shell = scene.objects['body_shell']
     normals = shell.modifiers['skin_normals']
     rough = bpy.data.materials['mat_e1_body_paint'].node_tree.nodes['Principled BSDF'].inputs['Roughness']
@@ -112,10 +124,13 @@ def run(folder, case):
 
 
 def main(take, resume=None):
-    root, _ = allocate('v024', read_only=True)
-    base = root/'validation/rear-fender-refinement/diagnosis'
+    from importlib import import_module
+    study, report = import_module(STUDY), import_module(STUDY+'_report')
+    setup, own = getattr(study, 'study', study), STUDY+'_ablation'
+    root, _ = allocate(BASE, read_only=True)
+    base = root/'validation'/setup.FAMILY/'diagnosis'
     folder = base/resume if resume else hood.fresh(base, 'take')
-    light = root/'validation/rear-fender-refinement/takes'/take/'frozen-b3.json'
+    light = root/'validation'/setup.FAMILY/'takes'/take/'frozen-b3.json'
     if not resume:
         (folder/'frozen-b3.json').write_bytes(light.read_bytes())
     # Al reanudar solo se calculan los casos que no terminaron.
@@ -124,7 +139,7 @@ def main(take, resume=None):
     def launch(case):
         log = folder/f'case-{case}.log'
         with log.open('w') as stream:
-            code = subprocess.run([BLENDER, '--background', '--factory-startup', '--debug-cycles', '--python-exit-code', '1', '--python', Path(__file__).resolve(),
+            code = subprocess.run([BLENDER, '--background', '--factory-startup', '--debug-cycles', '--python-exit-code', '1', '--python', HERE/f'{own}.py',
                                    '--', folder, case], stdout=stream, stderr=subprocess.STDOUT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1')).returncode
         text = log.read_text(errors='replace')
         require(code == 0, f'{case}: {text[-900:]}')
@@ -133,11 +148,9 @@ def main(take, resume=None):
         print(case, flush=True)
     with ThreadPoolExecutor(hood.WORKERS) as pool:
         list(pool.map(launch, pending))
-    import rear_arch
-    import rear_arch_report
-    write(folder/'diagnosis.json', dict(schemaVersion=1, phase='0.5.6-E.2.1-C.3', light=dict(take=take, sha256=digest(folder/'frozen-b3.json')),
-                                        cases={k: v[0] for k, v in CASES.items()}, optics=OPTICS, shots=SHOTS, metrics=rear_arch_report.ablation(folder, CASES, SHOTS),
-                                        scripts=dict(rear_arch.sources(), **{f'scripts/studies/{k}.py': digest(HERE/f'{k}.py') for k in ('rear_arch_ablation', 'rear_arch_report')})))
+    write(folder/'diagnosis.json', dict(schemaVersion=1, phase=setup.PHASE, light=dict(take=take, sha256=digest(folder/'frozen-b3.json')),
+                                        cases={k: v[0] for k, v in CASES.items()}, optics=OPTICS, shots=SHOTS, metrics=report.ablation(folder, CASES, SHOTS),
+                                        scripts=dict(setup.sources(), **{f'scripts/studies/{k}.py': digest(HERE/f'{k}.py') for k in ('rear_arch_ablation', own, STUDY+'_report')})))
     print(folder)
 
 

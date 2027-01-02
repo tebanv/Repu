@@ -32,7 +32,8 @@ import hood_report as hood
 import lighting_report as base
 import refinement_report as past
 
-BASE = 'v024'
+# rear_end_report.py (E.2.1-C.4) cambia estos valores y sustituye las funciones propias de la aleta.
+BASE, FAMILY, REPORT = 'v024', 'rear-fender-refinement', Path(__file__)
 NAMES = {'v024': 'v024', 'r1': 'R1 · Integrated Precision', 'r2': 'R2 · Sculpted Stability', 'r3': 'R3 · Monolithic Shoulder', 'r2c': 'R2 corregida'}
 COLORS = {'v024': (213, 81, 129), 'r1': (0, 131, 0), 'r2': (57, 135, 229), 'r3': (201, 133, 0), 'r2c': (144, 133, 233)}
 AXLE, WHEEL, OPENING, STEP = 1.45, .3425, .3775, .005
@@ -45,6 +46,8 @@ CELL, YS, ZS = .015, (.95, 1.85), (.42, .96)
 TRACKS = {'sweep-horizontal': 'Barrido horizontal', 'sweep-vertical': 'Barrido vertical', 'travel-arc-landscape': 'Arco horizontal', 'travel-arc-portrait': 'Arco vertical',
           'travel-retreat': 'Alejamiento', 'travel-near': 'Recorrido próximo a la aleta'}
 SINGLES = ('concept', 'rear-quarter', 'haunch', '01-desktop', '01-mobile')
+# Cámara de los barridos: el carro no se mueve y una sola máscara vale para todos sus fotogramas.
+SWEPT = 'haunch'
 picture, smooth, branches = bumper.picture, bumper.smooth, front.branches
 
 
@@ -269,6 +272,11 @@ def mottle(image, region):
 
 # ---------------------------------------------------------------- Movimiento
 
+def unroll(p):
+    """Zona seguida y coordenada a lo largo de la chapa."""
+    return (p[..., 0] > .60) & panel(p[..., 1], p[..., 2]), p[..., 1]
+
+
 def frame(args):
     path, mask, own = args
     image, data = Image.open(path).convert('RGB'), np.load(mask)
@@ -277,12 +285,13 @@ def frame(args):
     if shell.shape != (image.height, image.width):
         pick = lambda a: np.asarray(Image.fromarray(a).resize(image.size, Image.NEAREST))
         p, shell = np.stack([pick(p[..., i]) for i in range(3)], -1), pick(shell.astype(np.uint8)) > 0
-    zone = shell & (p[..., 0] > .60) & panel(p[..., 1], p[..., 2]) & (p[..., 2] > ZS[0]) & (p[..., 2] < ZS[1])
+    zone, way = unroll(p)
+    zone &= shell & (p[..., 2] > ZS[0]) & (p[..., 2] < ZS[1])
     if zone.sum() < 300:
         return None
     v = past.luma(np.asarray(image))[zone]
     n, m = round((ZS[1]-ZS[0])/CELL), round((YS[1]-YS[0])/CELL)
-    i, j = np.clip(((p[..., 1][zone]-YS[0])/CELL).astype(int), 0, m-1), np.clip(((p[..., 2][zone]-ZS[0])/CELL).astype(int), 0, n-1)
+    i, j = np.clip(((way[zone]-YS[0])/CELL).astype(int), 0, m-1), np.clip(((p[..., 2][zone]-ZS[0])/CELL).astype(int), 0, n-1)
     total, count = np.zeros((n, m)), np.zeros((n, m))
     np.add.at(total, (j, i), v)
     np.add.at(count, (j, i), 1)
@@ -303,7 +312,7 @@ def sequences(folder, subjects, spec):
         job = json.loads((folder/f'job-regions-{s}.json').read_text())
         own = dict(shell=job['objects'].index('body_shell')+1, paint=job['materials'].index('mat_e1_body_paint')+1)
         for t in spec['sweeps']['tracks']:
-            jobs += [((s, 'sweep-'+t), (folder/f'sweep-{t}-{s}-{i:02d}.png', folder/f'region-{s}-haunch.npz', own)) for i in range(spec['sweeps']['frames'])]
+            jobs += [((s, 'sweep-'+t), (folder/f'sweep-{t}-{s}-{i:02d}.png', folder/f'region-{s}-{SWEPT}.npz', own)) for i in range(spec['sweeps']['frames'])]
         for t, item in spec['travel']['paths'].items():
             jobs += [((s, 'travel-'+t), (folder/f'travel-{t}-{s}-{i:02d}.png', folder/f'mask-{t}-{s}-{i:02d}.npz', own)) for i in range(item['frames'])]
     with ProcessPoolExecutor(10) as pool:
@@ -501,7 +510,7 @@ def build(folder, diagnosis=None):
         result['diagnosis'] = json.loads((Path(diagnosis)/'diagnosis.json').read_text())['metrics']
     result['sheets'] = sheets(folder, zones, forms, result['sequences'], subjects, spec, diagnosis, result)
     result['videos'] = videos(folder, subjects, spec)
-    result['reportSha256'] = past.sha(Path(__file__))
+    result['reportSha256'] = past.sha(REPORT)
     (folder/'metrics.json').write_text(json.dumps(result, indent=1, ensure_ascii=False)+'\n')
     return result
 
@@ -512,7 +521,7 @@ def gallery(folder, diagnosis):
     take, metrics = (json.loads((folder/k).read_text()) for k in ('take.json', 'metrics.json'))
     if take['status'] != 'complete':
         raise ValueError('Solo una toma completa alimenta la galería')
-    out, rows = ASSET/'previews/rear-fender-refinement', []
+    out, rows = ASSET/'previews'/FAMILY, []
     out.mkdir(exist_ok=True)
 
     def put(source, name, kind, limit):
@@ -528,7 +537,7 @@ def gallery(folder, diagnosis):
         for shot in SINGLES:
             put(folder/f'frozen-{s}-{shot}.png', f'{s}-{shot}.webp', 'render', 1600)
     manifest = dict(schemaVersion=1, phase=take['phase'], take=take['take'], diagnosis=Path(diagnosis).name, set=take['set'], masters=take['masters'], commit=take['commit'], scripts=take['scripts'],
-                    reportSha256=past.sha(Path(__file__)), status='Pendiente de decisión del propietario', images=rows, totalBytes=sum(r['bytes'] for r in rows))
+                    reportSha256=past.sha(REPORT), status='Pendiente de decisión del propietario', images=rows, totalBytes=sum(r['bytes'] for r in rows))
     (out/'manifest.json').write_text(json.dumps(manifest, indent=1, ensure_ascii=False)+'\n')
     return manifest
 

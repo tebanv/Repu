@@ -1,4 +1,4 @@
-# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A, E.2.1-B, E.2.1-C.1, E.2.1-C.2 y E.2.1-C.3
+# Automóvil B · Generador de arcilla D.1, D.1.1 y D.2, comparación D.3 y estudios E.1, E.1.1, E.2.1-A, E.2.1-B, E.2.1-C.1, E.2.1-C.2, E.2.1-C.3 y E.2.1-C.4
 
 Ejecutar desde `front-user/` en la estación de autoría. El controlador usa Python del sistema, Git local, Blender oficial 5.3.0 y Pillow ya disponible para inspección y codificación. El proceso de Blender usa su propio Python, NumPy incluido, BMesh y las funciones de [validación v3](../validation/README.md). No guardar preferencias. Revisar antes el estado del árbol y ejecutar los validadores v3.
 
@@ -239,6 +239,30 @@ python3 -B $studies/rear_arch_report.py "$rear/takes/take-NN" vNNN consolidated
 - La toma de revisión completa tarda unos 66 minutos; la de la corrección, 14; la ablación, 4, y el diagnóstico del moteado, 2.
 - Maestros: `set-01`, solo v024; de `set-02` a `set-05`, diseños anteriores; `set-06`, primera entrega, descartada porque el borde de R2 y R3 se hundía junto al parachoques; `set-07`, primera prueba de la corrección; `set-08`, los candidatos revisados y v024 reconstruido; `set-09` y `set-10`, pruebas de la corrección; `set-11`, la corrección revisada; `set-12`, v024, R2 y v025 reconstruidos con el generador final.
 - Tomas: `take-01`, diagnóstico de v024; de `take-02` a `take-05` y `take-07`, calibración; `take-06`, revisión de `set-06`, descartada; `take-08`, revisión final de las tres propuestas; `take-09`, revisión de la corrección. Diagnósticos: `take-01`, sobre `set-06`; `take-02`, final; `take-03`, prueba del moteado sobre `set-10`; `take-04`, final del moteado.
+
+## E.2.1-C.4 · Parachoques trasero
+
+Estudio de 0.5.6-E.2.1-C.4, en revisión. [Informe](../documentation/AUTOMOBILE-B-REAR-BUMPER-E2-1-C4.md) · [Galería](../previews/rear-bumper-refinement/README.md). `rear_end*.py` reutiliza los programas `rear_arch*.py` de C.3 con otra zona, otras cámaras y v025 como control.
+
+```bash
+export REPU_ASSETS_ROOT="$HOME/Projects/Repu-Assets"
+studies=design/landing/automobile/scripts/studies
+rear="$REPU_ASSETS_ROOT/landing/automobile/validation/rear-bumper-refinement"
+python3 -B $studies/rear_end.py masters
+python3 -B $studies/rear_end.py render set-NN --quality calibration --kinds mesh frozen
+python3 -B $studies/rear_end.py render set-NN --quality review
+python3 -B $studies/rear_end_ablation.py take-NN
+python3 -B $studies/rear_end_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN"
+python3 -B $studies/rear_end_report.py "$rear/takes/take-NN" "$rear/diagnosis/take-NN" gallery
+```
+
+- `REPU_REAR_BUMPER_DESIGN` elige un diseño de `rear_bumper.REAR_BUMPERS` (`rb1`, `rb2`, `rb3`). Sin ella se construye `v025`, el parachoques vigente. `body_shell['rearBumperDesign']` anota el diseño, salvo en v025. `build_automobile.py` rechaza la variable.
+- `scripts/rear_bumper.py` trabaja sobre la planta desarrollada: `s`, distancia desde el centro; `z`, altura; `h`, avance. El diseño se evalúa exacto en cada punto y solo la corrección que lo une a sus vecinos se resuelve en una rejilla de 10 mm.
+- Los contornos de la placa, la moldura y el difusor de cada diseño salen de `rear_bumper.piece`. El del portón es ahora la constante `body.HATCH`, con los mismos valores.
+- `inset` ajusta el borde del paso de cada diseño para que la anchura máxima sea la de v025. Si cambia, `settle` escala el carro entero y mueve paneles aprobados: comprobar `guards` en `metrics.json` antes de una toma de revisión.
+- La toma de revisión completa tarda unos 47 minutos; la ablación, 3; el informe, 1 y medio.
+- Maestros: `set-01`, primeros candidatos; `set-02` a `set-04`, rechazados por el validador por longitud o anchura; `set-05` a `set-07`, pruebas de la esquina; `set-08`, primera entrega, descartada porque la anchura movía paneles aprobados hasta 0,24 mm; `set-09`, los candidatos revisados y v025 reconstruido.
+- Tomas: `take-01` a `take-04`, calibración; `take-05`, revisión de `set-08`, descartada; `take-06`, solo mediciones de `set-09`; `take-07`, revisión final. Diagnósticos: `take-01`, interrumpido; `take-02`, final.
 
 ## D.4 · Validación técnica y artística · v020
 

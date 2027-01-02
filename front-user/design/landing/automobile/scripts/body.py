@@ -2,6 +2,7 @@
 from math import cos, sin, pi
 import bpy
 import front
+import rear_bumper
 import rear_fender
 from geometry import box, clay, link, loft, mix, oval, ramp, steps
 from mathutils import Vector
@@ -77,7 +78,7 @@ CHANNEL = [(.752, .268, .010), (.812, .290, .012), (.786, .530, .014), (.706, .5
 # El piloto abraza la esquina y muere en punta bajo el hombro.
 TAIL = [(.388, .904, .010), (.62, .900, .2), (.800, .916, .03), (.858, .981, .004),
         (.60, .989, .4), (.336, .976, .006)]
-PLATE = both([(.505, .408, .018), (.350, .562, .035)])
+PLATE = [(.505, .408, .018), (.350, .562, .035)]
 # La junta trasera pertenece a la batalla extendida, la elegida. Al construir la
 # estándar se adapta 60 mm con el eje; no es una comparación con puerta fija.
 SHUT_AXLE = 1.45
@@ -88,6 +89,7 @@ SHUT = {
 }
 # Aleta y parachoques traseros: y, z y parte del cambio de batalla que acompaña a cada punto.
 BUMPER_SEAM = [(1.812, .925, 0), (1.800, .840, .2), (1.768, .730, .6), (1.722, .622, 1)]
+HATCH = [(0, .728), (.30, .729), (.56, .734), (.690, .756), (.752, .806), (.772, .870), (.776, .920)]
 HOOD_LINE = [(0, -1.945), (.30, -1.930), (.50, -1.872), (.640, -1.760), (.722, -1.58), (.768, -1.32),
              (.786, -1.05), (.784, -.86)]
 
@@ -315,17 +317,17 @@ def tail(skin, groups, cuts, h, p):
             pair(inlay, layer, f'light_tail_fin_{i}_{j}', lights, 'rear', rounded(fin, .004), -.0150, -.0035, .20,
                  edge=.0004, step=.02)
     embed(layer, lights, 'rear', lens, cutters, line, 'light_tail')
-    cuts.append(pocket(skin, 'plate', 'rear', rounded(PLATE), .024, fillet=.010, step=.025))
+    cuts.append(pocket(skin, 'plate', 'rear', rounded(both(rear_bumper.piece('plate', PLATE))), .024, fillet=.010, step=.025))
     inlay(skin, 'plate_blank', trim, 'rear', rounded(both([(.268, .424, .006), (.268, .540, .006)])),
           -.027, -.017, .2)
-    valance = both([(.692, .240, .012), (.782, .280, .012), (.668, .386, .05)])
-    inlay(skin, 'rear_valance', trim, 'rear', rounded(valance), -.014, .0085, DARK, edge=.003, step=.022)
+    valance = both(rear_bumper.piece('valance', [(.692, .240, .012), (.782, .280, .012), (.668, .386, .05)]))
+    rise = rear_bumper.piece('rise', .0085)
+    inlay(skin, 'rear_valance', trim, 'rear', rounded(valance), -.014, rise, DARK, edge=.003, step=.022)
     # Segundo plano del difusor, más estrecho, que parte la banda oscura.
-    lower = both([(.560, .246, .010), (.640, .322, .012)])
-    inlay(skin, 'rear_diffuser', trim, 'rear', rounded(lower), .004, .0130, BLACK, edge=.003, step=.022)
+    lower = both(rear_bumper.piece('diffuser', [(.560, .246, .010), (.640, .322, .012)]))
+    inlay(skin, 'rear_diffuser', trim, 'rear', rounded(lower), rise-.0045, rise+.0045, BLACK, edge=.003, step=.022)
     # Portón: baja junto a la esquina, gira y corre bajo la repisa.
-    half = [(0, .728), (.30, .729), (.56, .734), (.690, .756), (.752, .806), (.772, .870), (.776, .920)]
-    cuts.append(groove(skin, 'hatch', 'rear', [(-x, z) for x, z in half[:0:-1]]+half, count=10))
+    cuts.append(groove(skin, 'hatch', 'rear', [(-x, z) for x, z in HATCH[:0:-1]]+HATCH, count=10))
     # Aleta y parachoques. El extremo inferior acompaña al paso de rueda.
     shift = p['rearLeftWheelCenter'][1]-SHUT_AXLE
     cuts.append(groove(skin, 'bumper', 'left', [(y+shift*k, z) for y, z, k in BUMPER_SEAM], depth=.006, count=30))

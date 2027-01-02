@@ -5,6 +5,12 @@
 - **Verificado en local (2026-11-01):** el commit `dad7e6e` ya no existe, `git log --all -- front-user/.env.local` no devuelve nada y `.env.local` está ignorado. No se verificó el remoto ni sus forks o cachés.
 - **Falta:** rotar `NEXT_PUBLIC_MAPBOX_TOKEN`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y la contraseña de base de datos que circuló por chat. Reescribir el historial no invalida una clave ya expuesta, y desde el repositorio no se puede comprobar si ya se rotaron.
 
+## 2027-01-01 — Landing · Parachoques trasero del automóvil B, 0.5.6-E.2.1-C.4
+
+- **En revisión.** Tres propuestas sobre v025: RB1 Refined Minimalism (recomendada), RB2 Sculpted Balance y RB3 Architectural Rear. v025 no cambia y v026 no se ha creado. [Informe](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-BUMPER-E2-1-C4.md) · [Galería](../design/landing/automobile/previews/rear-bumper-refinement/README.md).
+- El volumen de v025 cae 125 mm hacia las esquinas y el flanco conserva el anillo antiguo del paso. Las tres propuestas corrigen ambas cosas y resuelven la continuidad con la aleta R2. A cambio, la zaga queda más oscura con B3; en las cámaras de la landing el cambio no se ve.
+- Nuevo `rear_bumper.py` con diseños con nombre (`REPU_REAR_BUMPER_DESIGN`, solo para estudios); por defecto reproduce v025. `build_automobile.py` rechaza la variable. Nuevos `studies/rear_end.py`, `studies/rear_end_ablation.py` y `studies/rear_end_report.py`, sobre los programas de C.3, que ahora admiten otra zona y dan los mismos resultados.
+
 ## 2027-01-01 — Landing · Maestro v025 del automóvil B, cierre de 0.5.6-E.2.1-C.3
 
 - El propietario aprobó R2, Sculpted Stability, con una corrección local del moteado junto a la puerta trasera. Consolidada en el maestro v025 (SHA-256 `0a7e865b…efd4`). v020–v024 no cambian. [Detalle](../design/landing/automobile/documentation/AUTOMOBILE-B-REAR-FENDER-E2-1-C3.md#15-consolidación-en-v025).
